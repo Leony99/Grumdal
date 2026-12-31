@@ -202,11 +202,11 @@ function guia() {
   g.alvo = alvoDe(q[0], q[1]); g.ok = q[2] >= 0 && livre(q[2]) ? 1 : 0; if (!plano) return g; const x = c2((g.alvo[0] + 1) * C.QUADRO), z = c2((g.alvo[1] + 1) * C.QUADRO), D = plano === 'heroi' ? null : C.defDe(eu.raca, plano), r = D && (D.torre ? D.alc : D.raio); if (r) m.push([x, z, r, '#fff0b0', .5, 0, .97]);
   return Object.assign(g, { mod: P.mod(casaMod(eu.raca, plano === 'heroi' ? heroiLivre() || herois[0] : plano), 1), x, z, rot: c3(eu.dir * Math.PI / 2), esc: .36 });
 }
-// o chão da base no tema da raça que deu o castelo: quatro tons, a cor do desenho, o desenho (0 liso, 1 calçamento, 2 lajes, 3 rachaduras, 4 tábuas, 5 labirinto) e o que enfeita a borda
+// o chão da base no tema da raça que deu o castelo: quatro tons, a cor do desenho, o desenho (0 liso, 1 calçamento, 2 lajes, 3 manchas de terra, 4 tábuas, 5 labirinto) e o que enfeita a borda
 const NEUTRO = [['#8f8674', '#9b927f', '#a69d8a', '#b2a996'], '#857c6b', 0, []], CHAO = {
-  humano: [['#a39a86', '#aea591', '#b9b09c', '#c4bba7'], '#7f7765', 1, ['lt_flor', 'lt_tufo']], orc: [['#a2592f', '#ae6436', '#b96f3e', '#c57b48'], '#743c1f', 3, ['lt_pedra', 'lt_pedram']],
-  morto: [['#565a63', '#60646e', '#6a6f79', '#757a85'], '#4fae72', 3, ['lt_pantano1', 'lt_pedra']], elfo: [['#3f9a52', '#49a85b', '#55b566', '#66c274'], '#a6e07a', 0, ['lt_flor', 'lt_flor', 'lt_tufo']],
-  anao: [['#7c8794', '#8793a0', '#939fac', '#a0acb8'], '#55606c', 2, ['lt_pedran', 'lt_neve1']], demonio: [['#4a2c2c', '#553232', '#603938', '#6b4140'], '#ff7a1f', 3, ['lt_pedra', 'lt_paredao']],
+  humano: [['#a39a86', '#aea591', '#b9b09c', '#c4bba7'], '#7f7765', 1, ['lt_flor', 'lt_tufo']], orc: [['#a2592f', '#ae6436', '#b96f3e', '#c57b48'], '#8f4c28', 3, ['lt_pedra', 'lt_pedram']],
+  morto: [['#565a63', '#60646e', '#6a6f79', '#757a85'], '#4b5059', 3, ['lt_pantano1', 'lt_pedra']], elfo: [['#3f9a52', '#49a85b', '#55b566', '#66c274'], '#a6e07a', 0, ['lt_flor', 'lt_flor', 'lt_tufo']],
+  anao: [['#7c8794', '#8793a0', '#939fac', '#a0acb8'], '#55606c', 2, ['lt_pedran', 'lt_neve1']], demonio: [['#4a2c2c', '#553232', '#603938', '#6b4140'], '#3d2424', 3, ['lt_pedra', 'lt_paredao']],
   goblin: [['#8a6a3c', '#967444', '#a27f4d', '#ae8a57'], '#5d4524', 4, ['lt_pedram', 'lt_tufo']], troll: [['#5b6b38', '#657640', '#708148', '#7c8d52'], '#3f4c26', 0, ['lt_pantano1', 'lt_pantano2', 'lt_tufo']],
   mino: [['#c09a62', '#cba56c', '#d5b077', '#dfbb84'], '#94703f', 5, ['lt_outono1', 'lt_pedra']] };
 let tema = null;   // o que mudou no chão desde o último pedido, para o Godot repintar

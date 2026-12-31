@@ -103,10 +103,6 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	if mais.has("placar"): tela._pediu("placar")
 	if p.size() > 3 and p[3]: var v := p[3].split(","); tela.mundo.vista = Vector3(float(v[0]), float(v[1]), float(v[2])); tela.mundo.quer = float(v[2])
 	await get_tree().create_timer(float(p[2])).timeout; print("quadros/s ", Engine.get_frames_per_second(), " · desenhos ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " · pontas ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " · cpu ms ", snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000, .1))
-	if mais.has("chaos"):
-		for c in String(mais.chaos).split(","):
-			var z := c.split("@"); var tt: Array = tela.mapa.tons.duplicate(true); tt[2][5] = int(z[0]); if z[1]: tt[2][4] = "#" + z[1]
-			tela.mapa.tons = tt; tela.mundo.pinta(tela.mapa); await get_tree().create_timer(.3).timeout; get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_%s.png" % z[0]))
 	get_viewport().get_texture().get_image().save_png(saida); Dados.pref.jogo = antes
 
 var net := {}         # a partida online que acabou de começar
