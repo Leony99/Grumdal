@@ -191,9 +191,10 @@ function abrir(o) {
   J = Sim.novo(o.net ? o.net : { raca: o.raca, classe: o.classe, mapa: Sim.mapaPara(o.n), n: o.n, dif: o.dif, semente: o.semente, times: o.equipes ? Equipes.escalar({ equipes: o.equipes, bots: true, n: o.n, gente: [{ time: o.meu }] }) : undefined });
   primeiro = true; if (o.net) { J.meu = o.net.meu; pedir(); } eu = J.js[J.meu || 0]; for (const p of J.js) p.eu = p === eu; if (!o.net) eu.nome = o.nome || 'Você'; M = P.mundo(); sel.clear(); pausa = false; modoClique = null; adiada = false; ofertas = 0; cartaAte = 0; alvoB = null; placar = false; M.vista = { x: eu.x + eu.dx * 2, z: eu.z + eu.dz * 2, d: 34, vd: 34 };
   msg('Clique com o botão direito no chão para mandar a tropa.', 'bom'); msg('Você tem 1 ponto para gastar em Skills.');
-  const X0 = J.LX + 26, Z0 = J.LZ + 26, px = J.linX, pz = J.linZ, mx = Math.max(...px), mz = Math.max(...pz), n = P.ruido;
+  const X0 = J.LX + 26, Z0 = J.LZ + 26, n = P.ruido;
+  // terra só nas bases e nas clareiras; entre elas é tudo mato (os caminhos seguem livres de árvore)
   const terra = (x, z) => { let t = 0; for (const p of J.js) { const d = Math.max(Math.abs(x - p.x), Math.abs(z - p.z)) + Math.min(Math.abs(x - p.x), Math.abs(z - p.z)) * .18; if (d < 11) t = Math.max(t, (9.6 + Math.sin(x * 1.1 + z) * .5 - d) * .9 + .5); } for (const [a, b] of J.clareiras) t = Math.max(t, (4.6 + Math.sin(x * 1.3 + z * .9) * .6 - Math.hypot(x - a, z - b)) * .7 + .2);
-    if (Math.abs(x) < mx + 1) for (const q of pz) t = Math.max(t, (1.7 + Math.sin(x * .7) * .5 - Math.abs(z - q - Math.sin(x * .35) * .7)) * .8 + .3); if (Math.abs(z) < mz + 1) for (const q of px) t = Math.max(t, (1.7 + Math.sin(z * .7) * .5 - Math.abs(x - q - Math.sin(z * .35) * .7)) * .8 + .3); return t > .5 ? 1 : 0; };
+    return t > .5 ? 1 : 0; };
   const itens = [], arv = (x, z, s, i) => itens.push(['lt_floresta' + (1 + Math.floor(n(i, 3, 7) * 3)), c2(x), 0, c2(z), c2(n(i, 1, 1) * 6.28), c2(s * .92)]); let q = 0;
   J.ob.forEach((o, i) => { if (o.tipo === 'arvore') { arv(o.x, o.z, o.s, i); q++; } else if (o.tipo === 'pedra') itens.push(['lt_pedra', c2(o.x), 0, c2(o.z), c2(i * 2 % 6.28), c2(o.s * 1.1)]); });
   for (let k = 0; k < 2600 && q < 1150; k++) { const x = (n(k, 1, 3) * 2 - 1) * (X0 - 1), z = (n(k, 2, 5) * 2 - 1) * (Z0 - 1), f = Math.max(Math.abs(x) - J.LX, Math.abs(z) - J.LZ); if (f > 1.6 && f < 24) { arv(x, z, 1 + n(k, 4, 4) * .9, k + 999); q++; } }
