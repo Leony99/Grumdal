@@ -41,7 +41,7 @@ func _ready() -> void:
 	mapa.clicou.connect(func(p, b): no_mapa.emit(p, b)); var pm := PanelContainer.new(); pm.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); pm.add_child(mapa); add_child(pm); pm.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); pm.grow_vertical = GROW_DIRECTION_BEGIN; pm.offset_left = 12; pm.offset_bottom = -12
 	var col := Estilo.coluna(8); add_child(col); col.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM); col.grow_horizontal = GROW_DIRECTION_BOTH; col.grow_vertical = GROW_DIRECTION_BEGIN; col.offset_bottom = -12; col.alignment = BoxContainer.ALIGNMENT_END; soltos.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(soltos); baixo.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(baixo)
 	add_child(avisos); avisos.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); avisos.grow_vertical = GROW_DIRECTION_BEGIN; avisos.offset_left = 16; avisos.offset_bottom = -290; avisos.alignment = BoxContainer.ALIGNMENT_END
-	for p in [ficha, placar, cartas, voto, pausa, fim]: p.visible = false; add_child(p); p.set_anchors_and_offsets_preset(PRESET_CENTER); p.grow_horizontal = GROW_DIRECTION_BOTH; p.grow_vertical = GROW_DIRECTION_BOTH
+	for p in [ficha, cartas, voto, placar, pausa, fim]: p.visible = false; add_child(p); p.set_anchors_and_offsets_preset(PRESET_CENTER); p.grow_horizontal = GROW_DIRECTION_BOTH; p.grow_vertical = GROW_DIRECTION_BOTH
 	voto.set_anchors_and_offsets_preset(PRESET_TOP_LEFT); voto.grow_horizontal = GROW_DIRECTION_END; voto.grow_vertical = GROW_DIRECTION_END; voto.position = Vector2(12, 112)   # ao lado, para não cobrir a base
 	balao.visible = false; balao.mouse_filter = MOUSE_FILTER_IGNORE; balao.add_theme_stylebox_override("panel", Estilo.placa("painel", 14)); add_child(balao); ficha.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT); ficha.grow_horizontal = GROW_DIRECTION_BEGIN; ficha.grow_vertical = GROW_DIRECTION_BEGIN; ficha.offset_right = -12; ficha.offset_bottom = -12
 
@@ -128,15 +128,22 @@ func _segue() -> void:
 	var m := get_local_mouse_position(); var t := balao.size; balao.position = Vector2(clampf(m.x + 22, 8, size.x - t.x - 8), clampf(m.y - t.y - 16 if m.y > size.y * .5 else m.y + 26, 8, size.y - t.y - 8))
 
 func _grade_tabela(q: Dictionary) -> VBoxContainer:
-	var v := Estilo.coluna(3); var n: int = q.cab.size(); var ls: Array = [{"c": q.cab, "cab": 1}]; ls.append_array(q.l)
+	var v := Estilo.coluna(3); var n: int = q.cab.size(); var ls: Array = [{"c": q.cab, "cab": 1}]; ls.append_array(q.l); var larg_cores := 76.0; for l in q.l: for k in l.c: if k is Array: larg_cores = maxf(larg_cores, k.size() * 19.0)
 	for l in ls:
 		var h := Estilo.linha(12); var k := ColorRect.new(); k.custom_minimum_size = Vector2(12, 22); k.color = Color(l.cor) if l.has("cor") else Color(0, 0, 0, 0); k.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(k)
 		for i in n:
-			var x := Estilo.texto(str(l.c[i]) if i < l.c.size() else "", 20 if l.get("time") else 18, Estilo.FRACO if l.has("cab") or l.get("fora", 0) else Estilo.AZUL if l.get("eu", 0) else Estilo.TINTA); x.custom_minimum_size.x = 210 if i == 0 else 130 if i == 1 and n > 4 else maxf(76, Estilo.fonte().get_string_size(str(q.cab[i]), 0, -1, 18).x + 8) if i > 1 or n > 4 else 190.0
+			if i < l.c.size() and l.c[i] is Array: h.add_child(_cores(l.c[i], larg_cores)); continue
+			var x := Estilo.texto(str(l.c[i]) if i < l.c.size() else "", 20 if l.get("time") else 18, Estilo.FRACO if l.has("cab") or l.get("fora", 0) else Estilo.AZUL if l.get("eu", 0) else Estilo.TINTA); x.custom_minimum_size.x = larg_cores if q.l.size() and q.l[0].c[i] is Array else 210 if i == 0 else 130 if i == 1 and n > 4 else maxf(76, Estilo.fonte().get_string_size(str(q.cab[i]), 0, -1, 18).x + 8) if i > 1 or n > 4 else 190.0
 			if i > 1 or n > 4 and i > 0: x.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			h.add_child(x)
 		v.add_child(h)
 	return v
+
+## As cartinhas de alguém no placar: só a cor de cada uma, da primeira à última.
+func _cores(l: Array, larg: float) -> HBoxContainer:
+	var h := Estilo.linha(4); h.custom_minimum_size.x = larg; h.alignment = BoxContainer.ALIGNMENT_END; h.size_flags_vertical = SIZE_SHRINK_CENTER
+	for c in l: var k := Panel.new(); var s := StyleBoxFlat.new(); s.bg_color = Color(c); s.border_color = Color("#3a2a18"); s.set_border_width_all(2); k.add_theme_stylebox_override("panel", s); k.custom_minimum_size = Vector2(15, 21); k.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(k)
+	return h
 
 func _tabela(p: PanelContainer, q) -> void:
 	p.visible = q != null; if q == null: return
@@ -183,7 +190,7 @@ func menu(liga: bool, titulo := "Jogo pausado") -> void:
 		var x := Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 23); x.custom_minimum_size.x = 330; x.focus_mode = FOCUS_NONE; c.add_child(x); if b[1] == "som": bts["som"] = x
 		if b[1] == "parar": bt_parar = x
 	if bt_parar: bt_parar.visible = titulo == "Menu"
-	c.add_child(_rico("Mouse na borda ou setas: mover o mapa\nRoda do mouse: aproximar\nTab: placar · Esc: este menu · F11: tela cheia", 17))
+	c.add_child(_rico("Mouse na borda, setas ou botão do meio: mover o mapa\nRoda do mouse: aproximar\nTab: placar · Esc: este menu · F11: tela cheia", 17))
 
 func avisa(t: String, tipo := "") -> void:
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vaga", 8)); p.mouse_filter = MOUSE_FILTER_IGNORE; p.size_flags_horizontal = SIZE_SHRINK_BEGIN; var l := Estilo.texto(t, 18, Color("#a02c1c") if tipo in ["ruim", "mau", "perigo"] else Color("#2f7a24") if tipo == "bom" else Estilo.TINTA, true); l.custom_minimum_size.x = minf(400, Estilo.fonte().get_string_size(t, 0, -1, 18).x + 6); p.add_child(l); avisos.add_child(p)

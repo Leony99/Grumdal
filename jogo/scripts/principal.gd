@@ -58,6 +58,10 @@ func _mouse(p: PackedStringArray, saida: String) -> void:
 		for i in 8:
 			await clica.call(meio + Vector2(-260 + i * 60, 130 if i % 2 else -120)); if t.mundo.obras.filter(func(b): return int(b[9]) == 0).size() > n0: break
 		diz.call("clique no chão constrói (%d para %d peças)" % [n0, t.mundo.obras.filter(func(b): return int(b[9]) == 0).size()], t.mundo.obras.filter(func(b): return int(b[9]) == 0).size() > n0); await tecla.call(KEY_Q); await move.call(meio); diz.call("tecla Q também escolhe", float(t.mundo.chao.get_shader_parameter("grade")) > .5); await clica.call(meio, 2); diz.call("botão direito cancela", not float(t.mundo.chao.get_shader_parameter("grade")) > .5)
+	t.mundo.vista = Vector3((t.mundo.lim.position.x + t.mundo.lim.end.x) / 2, (t.mundo.lim.position.y + t.mundo.lim.end.y) / 2, t.mundo.vista.z); await get_tree().create_timer(.3).timeout; var v0 := t.mundo.vista; await move.call(meio); var chao0 := t.mundo.plano(meio); await bot.call(meio, 3, true)
+	for i in 4: var e := InputEventMouseMotion.new(); var a := meio + Vector2(-40, -25) * (i + 1); e.position = escala * a; e.global_position = e.position; e.button_mask = MOUSE_BUTTON_MASK_MIDDLE; ev.call(e); await get_tree().create_timer(.1).timeout
+	var erro := t.mundo.plano(meio + Vector2(-160, -100)).distance_to(chao0); await bot.call(meio + Vector2(-160, -100), 3, false); var v1 := t.mundo.vista; await move.call(meio)
+	diz.call("botão do meio arrasta o mapa (%.1f passos, folga %.2f)" % [Vector2(v1.x - v0.x, v1.y - v0.y).length(), erro], Vector2(v1.x - v0.x, v1.y - v0.y).length() > 1 and erro < .3); diz.call("soltar para de arrastar", t.mundo.vista.distance_to(v1) < .05)
 	await tecla.call(KEY_ESCAPE); diz.call("Esc abre o menu", t.pausado); await clica.call(t.painel.pausa.get_child(0).get_child(1).get_global_rect().get_center()); diz.call("Continuar volta", not t.pausado)
 	get_viewport().get_texture().get_image().save_png(saida); Dados.pref = antes; Dados.guardar()
 
@@ -96,8 +100,13 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	if mais.has("cmd"): for k in String(mais.cmd).split(","): tela._comando(k)
 	if mais.has("vai"): var g := String(mais.vai).split(","); await get_tree().create_timer(.5).timeout; tela._pede({"t": "clique", "b": 2, "x": float(g[0]), "z": float(g[1])})
 	if mais.has("rapido"): tela.veloc = mais.rapido
+	if mais.has("placar"): tela._pediu("placar")
 	if p.size() > 3 and p[3]: var v := p[3].split(","); tela.mundo.vista = Vector3(float(v[0]), float(v[1]), float(v[2])); tela.mundo.quer = float(v[2])
 	await get_tree().create_timer(float(p[2])).timeout; print("quadros/s ", Engine.get_frames_per_second(), " · desenhos ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " · pontas ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " · cpu ms ", snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000, .1))
+	if mais.has("chaos"):
+		for c in String(mais.chaos).split(","):
+			var z := c.split("@"); var tt: Array = tela.mapa.tons.duplicate(true); tt[2][5] = int(z[0]); if z[1]: tt[2][4] = "#" + z[1]
+			tela.mapa.tons = tt; tela.mundo.pinta(tela.mapa); await get_tree().create_timer(.3).timeout; get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_%s.png" % z[0]))
 	get_viewport().get_texture().get_image().save_png(saida); Dados.pref.jogo = antes
 
 var net := {}         # a partida online que acabou de começar

@@ -17,6 +17,7 @@ var sobre := ""
 var placar := false
 var arrasta := Vector2(-1, -1)
 var caixa := false
+var puxa = null            # o ponto do chão agarrado com o botão do meio
 var clique_dir := 0.0
 var sons := {}
 var tocam: Array[AudioStreamPlayer] = []
@@ -121,7 +122,8 @@ func _som(q: String, v: float) -> void:
 
 func _camera(d: float) -> void:
 	var v := Vector2.ZERO; var m := mouse
-	if get_window().has_focus() and not pausado:
+	if puxa != null: var v2: Vector2 = puxa - mundo.plano(m); mundo.vista.x += v2.x; mundo.vista.y += v2.y
+	elif get_window().has_focus() and not pausado:
 		if m.x < 5 or Input.is_physical_key_pressed(KEY_LEFT): v.x -= 1
 		if m.x > size.x - 6 or Input.is_physical_key_pressed(KEY_RIGHT): v.x += 1
 		if m.y < 5 or Input.is_physical_key_pressed(KEY_UP): v.y -= 1
@@ -145,6 +147,7 @@ func _pediu(q: String) -> void:
 
 func _input(e: InputEvent) -> void:
 	if e is InputEventMouse: mouse = make_input_local(e).position
+	if puxa != null and (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_MIDDLE and not e.pressed or e is InputEventMouseMotion and not e.button_mask & MOUSE_BUTTON_MASK_MIDDLE): puxa = null
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not pronto: return
@@ -152,6 +155,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		var p := mouse
 		if e.button_index == MOUSE_BUTTON_WHEEL_UP and e.pressed: mundo.quer = clampf(mundo.quer * .89, mundo.perto, mundo.longe)
 		elif e.button_index == MOUSE_BUTTON_WHEEL_DOWN and e.pressed: mundo.quer = clampf(mundo.quer * 1.12, mundo.perto, mundo.longe)
+		elif e.button_index == MOUSE_BUTTON_MIDDLE: puxa = mundo.plano(p) if e.pressed else null
 		elif pausado: return
 		elif e.button_index == MOUSE_BUTTON_RIGHT and e.pressed:
 			var t := Time.get_ticks_msec() / 1000.0; var g := mundo.ponto(p); _pede({"t": "clique", "b": 2, "x": g.x, "z": g.y, "dois": t - clique_dir < .3, "shift": e.shift_pressed}); clique_dir = t

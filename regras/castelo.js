@@ -8,11 +8,11 @@
   const FAIXA = [0, 8, 10, 13];   // metade da largura da lane, também por jogadores: cada tropa segue a sua linha, senão todas se espremem no meio
   // as duas torres que já vêm com a base, uma de cada lado de onde a lane entra. São do time: ninguém ataca, evolui nem vende, e a pesquisa Muralha as deixa mais fortes.
   // Nos níveis 3, 5, 7... entra mais uma de cada lado: a segunda ao lado da primeira, para dentro da lane, e daí em diante aos pares, subindo a lane até o meio do campo
-  const GUARDA = { nome: 'Torre da entrada', casa: 1, torre: 1, dano: 46, cad: .8, alc: 16, sobe: .4, passo: 3.6, texto: 'Do time, e não pode ser atacada. Fica mais forte a cada nível da Muralha.' };
+  const GUARDA = { nome: 'Torre da entrada', casa: 1, torre: 1, dano: 46, cad: .8, alc: 18.4, sobe: .4, passo: 3.6, texto: 'Do time, e não pode ser atacada. Fica mais forte a cada nível da Muralha.' };
   const INICIO = { ouro: 260, madeira: 60, wisps: 1 };
   // o diferencial de cada raça: o do castelo vale para a tropa do time todo; o das torres, só para as torres da entrada
-  const VOTO = 15, BONUS = {
-    humano: { castelo: { nome: 'Muralha Real', curto: '+7% de vida', texto: 'A tropa do time nasce com 7% mais vida.', b: { vida: .07 } }, torres: { nome: 'Torres de Vigia', curto: '+3 de alcance', texto: 'As torres atiram mais longe.', d: { alc: 19 } } },
+  const VOTO = 30, BONUS = {
+    humano: { castelo: { nome: 'Muralha Real', curto: '+7% de vida', texto: 'A tropa do time nasce com 7% mais vida.', b: { vida: .07 } }, torres: { nome: 'Torres de Vigia', curto: '+3 de alcance', texto: 'As torres atiram mais longe.', d: { alc: 21.4 } } },
     orc: { castelo: { nome: 'Fortaleza da Horda', curto: '+7% de dano', texto: 'A tropa do time nasce com 7% mais dano.', b: { dano: .07 } }, torres: { nome: 'Torres de Machados', curto: 'atiram 28% mais rápido', texto: 'As torres não param de jogar machado.', d: { cad: .625 } } },
     morto: { castelo: { nome: 'Necrópole', curto: '8% levantam', texto: '8% da tropa do time levanta uma vez, com metade da vida.', b: { volta: .08 } }, torres: { nome: 'Obeliscos Gelados', curto: 'inimigo 30% mais lento', texto: 'O tiro das torres deixa o inimigo mais lento por 2 s.', d: { atq: 'magia', lento: .3 } } },
     elfo: { castelo: { nome: 'Árvore-Mãe', curto: '+1 de madeira/s', texto: 'Cada jogador do time ganha 1 de madeira por segundo.', b: { madeira: 1 } }, torres: { nome: 'Torres dos Arqueiros', curto: 'dois alvos por vez', texto: 'Cada tiro acerta mais um inimigo, com 60% do dano.', d: { duplo: .6 } } },
@@ -47,7 +47,7 @@
       cavaleiro: T('Cavaleiro', 220, 22, 360, 25, 1.2, 1.3, 5.6, 'corte', 'pesada', 'A primeira pancada bate dobrado.', { carga: 2.2, r: .8 }),
       trabuco: T('Trabuco', 240, 30, 170, 50, 3, 13, 2.8, 'cerco', 'pesada', 'Derruba construção de longe e acerta em área.', { area: 2.2, r: .95 }),
       grifo: T('Grifo', 270, 26, 285, 29, 1.3, 3.5, 5, 'magia', 'leve', 'Voa: só tropa de longe, torre e voador acertam.', { voa: 1, r: .8 }),
-      titan: T('Titã de Aço', 600, 40, 2250, 70, 1.5, 1.6, 3.2, 'corte', 'pesada', 'Armadura viva. O escudo segura metade do dano de flecha, e cada golpe acerta em volta.', { escudo: .5, area: 1.8, r: 1.25, grande: 1 })
+      titan: T('Titã de Aço', 600, 40, 1850, 58, 1.5, 1.6, 3.2, 'corte', 'pesada', 'Armadura viva. O escudo segura metade do dano de flecha, e cada golpe acerta em volta.', { escudo: .5, area: 1.8, r: 1.25, grande: 1 })
     } },
     orc: { nome: 'Orcs', um: 'Orc', frase: 'Força bruta. Quanto mais feridos, mais rápido batem.', cor: '#6f9a35', tropas: {
       bruto: T('Bruto', 110, 15, 209, 13.2, 1.1, 1, 3.9, 'corte', 'media', 'Bate mais rápido quando está ferido.', { furia: .7 }),
@@ -56,7 +56,7 @@
       xama: T('Xamã', 180, 22, 138, 21, 1.6, 7, 3.7, 'magia', 'leve', 'O raio pula para mais dois inimigos.', { corrente: 2 }),
       ogro: T('Ogro', 260, 26, 485, 33, 1.6, 1.4, 3.5, 'corte', 'pesada', 'Cada golpe acerta todo mundo em volta.', { area: 1.9, r: .9 }),
       catapulta: T('Catapulta', 240, 30, 180, 50, 3, 13, 2.8, 'cerco', 'pesada', 'Derruba construção de longe e acerta em área.', { area: 2.2, r: .95 }),
-      mamute: T('Mamute de Guerra', 600, 40, 2350, 84, 1.9, 1.6, 4.2, 'corte', 'pesada', 'A primeira investida bate 2,5 vezes mais forte, e as presas varrem quem está em volta.', { carga: 2.5, area: 2, r: 1.3, grande: 1 })
+      mamute: T('Mamute de Guerra', 600, 40, 1850, 66, 1.9, 1.6, 4.2, 'corte', 'pesada', 'A primeira investida bate 2,5 vezes mais forte, e as presas varrem quem está em volta.', { carga: 2.5, area: 2, r: 1.3, grande: 1 })
     } },
     morto: { nome: 'Mortos-vivos', um: 'Morto-vivo', frase: 'Muitos, baratos e teimosos: caem e levantam.', cor: '#e2dcc0', tropas: {
       esqueleto: T('Esqueletos', 95, 15, 84, 8.6, 1, 1, 4, 'corte', 'leve', 'Vêm em dupla. Metade levanta uma vez.', { q: 2, revive: .5, r: .48 }),
@@ -65,7 +65,7 @@
       morcego: T('Morcegos', 170, 19, 88, 10, .9, 1.4, 5.8, 'corte', 'leve', 'Dupla voadora que suga vida.', { q: 2, voa: 1, roubo: .4, r: .5 }),
       aberracao: T('Aberração', 260, 27, 500, 23, 1.4, 1.3, 3.3, 'corte', 'pesada', 'O corte envenena por 4 s.', { veneno: 9, r: .95 }),
       lancaossos: T('Lança-Ossos', 235, 30, 165, 42, 3, 13, 2.8, 'cerco', 'pesada', 'Derruba construção de longe e acerta em área.', { area: 2.2, r: .95 }),
-      dracolich: T('Dragão de Ossos', 620, 40, 1450, 60, 1.6, 5.5, 4.2, 'magia', 'media', 'Voa e sopra gelo em área, que deixa o inimigo mais lento.', { voa: 1, area: 2, lento: .35, r: 1.2, grande: 1 })
+      dracolich: T('Dragão de Ossos', 620, 40, 950, 39, 1.6, 5.5, 4.2, 'magia', 'media', 'Voa e sopra gelo em área, que deixa o inimigo mais lento.', { voa: 1, area: 2, lento: .35, r: 1.2, grande: 1 })
     } },
     elfo: { nome: 'Elfos', um: 'Elfo', frase: 'Rápidos e de longo alcance, mas frágeis.', cor: '#eebb45', tropas: {
       lamina: T('Lâmina Lunar', 115, 15, 171, 14.9, .9, 1, 4.6, 'corte', 'media', 'Escapa de 1 em cada 4 golpes.', { esquiva: .25 }),
@@ -74,7 +74,7 @@
       pantera: T('Pantera', 145, 15, 194, 16, .85, 1.1, 6.8, 'corte', 'leve', 'Um em cada 4 golpes bate dobrado.', { critico: .25, r: .65 }),
       ent: T('Ent', 270, 28, 560, 34, 1.8, 1.6, 3, 'cerco', 'pesada', 'Árvore que anda. Esmaga construções.', { area: 1.6, r: 1.05 }),
       fada: T('Dragão-Fada', 220, 23, 202, 23.5, 1.3, 5.5, 5, 'magia', 'leve', 'Voa e cospe magia de longe.', { voa: 1, r: .65 }),
-      cervo: T('Cervo Ancestral', 600, 40, 2350, 78, 1.1, 1.5, 5.2, 'corte', 'media', 'Quem anda perto dele recupera 1,5% da vida por segundo, e a galhada acerta em volta.', { aura: 'vida', auraV: .015, area: 1.5, r: 1.15, grande: 1 })
+      cervo: T('Cervo Ancestral', 600, 40, 1450, 49, 1.1, 1.5, 5.2, 'corte', 'media', 'Quem anda perto dele recupera 1,5% da vida por segundo, e a galhada acerta em volta.', { aura: 'vida', auraV: .015, area: 1.5, r: 1.15, grande: 1 })
     } },
     anao: { nome: 'Anões', um: 'Anão', frase: 'Armadura pesada, pólvora e máquinas.', cor: '#d9681d', tropas: {
       guardiao: T('Guardião', 120, 16, 254, 13.5, 1.2, 1, 3.4, 'corte', 'pesada', 'Lento e duro de derrubar.'),
@@ -83,7 +83,7 @@
       runista: T('Runista', 175, 22, 168, 21, 1.6, 7, 3.5, 'magia', 'media', 'Um em cada 4 raios atordoa.', { atordoa: .25 }),
       canhao: T('Canhão', 250, 30, 195, 50, 3, 13, 2.7, 'cerco', 'pesada', 'Derruba construção de longe e acerta em área.', { area: 2.2, r: .95 }),
       giro: T('Girocóptero', 240, 24, 236, 16, .8, 6, 5, 'furo', 'media', 'Voa e metralha.', { voa: 1, r: .75 }),
-      tanque: T('Tanque a Vapor', 620, 40, 2300, 155, 2.4, 8, 2.8, 'cerco', 'pesada', 'O canhão acerta em área de longe, e o casco aguenta quase tudo.', { area: 2.2, r: 1.25, grande: 1 })
+      tanque: T('Tanque a Vapor', 620, 40, 1700, 115, 2.4, 8, 2.8, 'cerco', 'pesada', 'O canhão acerta em área de longe, e o casco aguenta quase tudo.', { area: 2.2, r: 1.25, grande: 1 })
     } },
     demonio: { nome: 'Demônios', um: 'Demônio', frase: 'Fogo e dano em área.', cor: '#c4352c', tropas: {
       diabrete: T('Diabretes', 110, 16, 98, 11, 1.2, 5.5, 4.2, 'magia', 'leve', 'Dupla que joga fogo de perto.', { q: 2, r: .45 }),
@@ -92,7 +92,7 @@
       bruxa: T('Bruxa do Fogo', 190, 23, 126, 22, 1.7, 7.5, 3.7, 'magia', 'leve', 'Bola de fogo em área.', { area: 2 }),
       gargula: T('Gárgula', 200, 21, 262, 21, 1.1, 1.4, 5.3, 'corte', 'media', 'Voa e ataca de perto.', { voa: 1, r: .7 }),
       infernal: T('Infernal', 280, 29, 485, 33.5, 1.8, 1.5, 3.2, 'cerco', 'pesada', 'Rocha em chamas. Esmaga construções em área.', { area: 1.9, r: 1 }),
-      cerbero: T('Cérbero', 600, 40, 1900, 62, 1, 1.5, 5, 'corte', 'media', 'As três cabeças mordem todos em volta, e a mordida queima por 4 s.', { area: 1.8, veneno: 18, r: 1.25, grande: 1 })
+      cerbero: T('Cérbero', 600, 40, 1450, 47, 1, 1.5, 5, 'corte', 'media', 'As três cabeças mordem todos em volta, e a mordida queima por 4 s.', { area: 1.8, veneno: 18, r: 1.25, grande: 1 })
     } },
     goblin: { nome: 'Goblins', um: 'Goblin', frase: 'Baratos, ladrões e barulhentos. O que não roubam, explodem.', cor: '#b9c43c', tropas: {
       trombadinha: T('Trombadinhas', 105, 15, 107, 9.4, .9, 1, 4.8, 'corte', 'leve', 'Vêm em dupla. O abate deles paga 50% mais ouro.', { q: 2, ladrao: .5, r: .45 }),
@@ -101,7 +101,7 @@
       alquimista: T('Alquimista', 180, 22, 133, 16.4, 1.6, 6.5, 3.9, 'magia', 'leve', 'O frasco envenena todo mundo em volta do alvo.', { area: 1.7, veneno: 7 }),
       javali: T('Javali Montado', 190, 20, 322, 22.5, 1.1, 1.2, 5.8, 'corte', 'media', 'A primeira chifrada bate dobrado.', { carga: 2, r: .75 }),
       balao: T('Balão-Bomba', 260, 27, 268, 45.5, 2.2, 2.5, 4, 'cerco', 'leve', 'Voa devagar e solta bomba em cima da base.', { voa: 1, area: 2, estouro: 1, r: .85 }),
-      broca: T('Broca Gigante', 580, 40, 2100, 110, 1.3, 1.5, 3.4, 'cerco', 'pesada', 'Fura muralha, tropa e o que mais houver. Quando quebra, explode.', { area: 1.6, estoura: .12, r: 1.25, grande: 1 })
+      broca: T('Broca Gigante', 580, 40, 1650, 87, 1.3, 1.5, 3.4, 'cerco', 'pesada', 'Fura muralha, tropa e o que mais houver. Quando quebra, explode.', { area: 1.6, estoura: .12, r: 1.25, grande: 1 })
     } },
     troll: { nome: 'Trolls', um: 'Troll', frase: 'Pacientes: a ferida fecha sozinha enquanto a briga demora.', cor: '#3f86ad', tropas: {
       brigao: T('Brigão', 115, 15, 210, 14.6, 1.1, 1, 4, 'corte', 'media', 'Recupera 2% da vida por segundo.', { regen: .02 }),
@@ -110,7 +110,7 @@
       hiena: T('Hiena', 135, 15, 178, 15.3, .85, 1.1, 6.4, 'corte', 'leve', 'Quanto mais ferida, mais rápido morde.', { furia: .5, r: .65 }),
       totem: T('Totem Andante', 265, 28, 530, 32, 1.8, 1.6, 3, 'cerco', 'pesada', 'Esmaga construções e se conserta sozinho.', { area: 1.6, regen: .01, r: 1 }),
       serpente: T('Serpente Alada', 225, 23, 218, 20, 1.25, 5, 5, 'magia', 'leve', 'Voa e cospe veneno.', { voa: 1, veneno: 6, r: .65 }),
-      tricorne: T('Três-Chifres', 600, 40, 2250, 68, 1.6, 1.6, 3.8, 'corte', 'pesada', 'A primeira chifrada bate dobrado, e a ferida fecha sozinha: 1,2% da vida por segundo.', { carga: 2, regen: .012, area: 1.6, r: 1.3, grande: 1 })
+      tricorne: T('Três-Chifres', 600, 40, 1600, 48, 1.6, 1.6, 3.8, 'corte', 'pesada', 'A primeira chifrada bate dobrado, e a ferida fecha sozinha: 1,2% da vida por segundo.', { carga: 2, regen: .012, area: 1.6, r: 1.3, grande: 1 })
     } },
     mino: { nome: 'Minotauros', um: 'Minotauro', frase: 'Poucos, enormes e caros. Um golpe acerta vários.', cor: '#8a5533', tropas: {
       machadeiro: T('Machadeiro', 165, 19, 310, 21, 1.3, 1.2, 3.8, 'corte', 'media', 'Cada golpe acerta em volta.', { area: 1.5, r: .75 }),
@@ -119,7 +119,7 @@
       touro: T('Touro Bravo', 170, 18, 240, 16.5, 1, 1.2, 6.4, 'corte', 'media', 'Dispara, e a primeira chifrada bate 2,5 vezes mais forte.', { carga: 2.5, r: .8 }),
       couracado: T('Couraçado', 210, 22, 415, 19.5, 1.3, 1.1, 3.3, 'corte', 'pesada', 'O escudo segura metade do dano de flecha.', { escudo: .5, r: .8 }),
       ariete: T('Aríete', 240, 29, 420, 58, 2.4, 1.4, 3, 'cerco', 'pesada', 'Encosta na construção e derruba.', { r: 1 }),
-      talos: T('Colosso do Labirinto', 650, 42, 2800, 108, 2.2, 1.8, 2.7, 'corte', 'pesada', 'Estátua viva. Cada golpe acerta em volta, e 1 em cada 3 atordoa.', { area: 2.2, atordoa: .33, r: 1.3, grande: 1 })
+      talos: T('Colosso do Labirinto', 650, 42, 2150, 82, 2.2, 1.8, 2.7, 'corte', 'pesada', 'Estátua viva. Cada golpe acerta em volta, e 1 em cada 3 atordoa.', { area: 2.2, atordoa: .33, r: 1.3, grande: 1 })
     } }
   };
   /* ---- heróis: três por raça. Cada um sai do seu altar, é um só em campo e volta algum tempo depois de cair ----
@@ -141,15 +141,15 @@
      bonus: soma nas contas do jogador. sobe: quanto a próxima fica mais cara. Os outros campos são lidos em casa(), atirador() e cair() */
   const B = (nome, custo, madeira, texto, o) => ({ nome, custo, madeira, texto, casa: 1, vida: 520, max: 2, sobe: [90, 70], ...o }), TO = (nome, texto, dano, cad, alc, atq, o = {}) => ({ nome, custo: 140, madeira: 110, texto, casa: 1, torre: 1, vida: 750, dano, cad, alc, atq, ...o });
   const CASAS = {
-    humano: { torre: TO('Torre de Vigia', 'Enxerga e atira mais longe que as outras.', 24, 1, 17.5, 'furo'), capela: B('Capela', 170, 110, 'Cura a tropa e conserta as construções em volta dela.', { cura: .025, raio: 15 }), forja: B('Forja Real', 190, 150, 'Sua tropa nasce com 4% mais dano e 4% mais vida.', { bonus: { dano: .04, vida: .04 } }) },
-    orc: { torre: TO('Torre de Machados', 'Joga machado sem parar.', 18, .68, 14.5, 'furo'), tambor: B('Tambor Tribal', 180, 140, 'Sua tropa ataca 14% mais rápido.', { bonus: { cad: .14 } }), saque: B('Acampamento de Saque', 170, 90, 'Cada abate paga 28% mais ouro.', { bonus: { premio: .28 } }) },
-    morto: { torre: TO('Obelisco Gelado', 'O raio deixa o inimigo mais lento.', 21, 1, 15, 'magia', { lento: .35 }), cripta: B('Cripta', 190, 150, '10% da sua tropa levanta uma vez, com metade da vida.', { bonus: { volta: .1 } }), cemiterio: B('Cemitério', 170, 120, 'A cada 7 tropas suas que caem, um esqueleto sai da terra.', { cova: 7 }) },
-    elfo: { torre: TO('Árvore Guardiã', 'Joga pedra e acerta em área.', 40, 1.7, 14, 'cerco', { area: 2.2 }), poco: B('Poço da Lua', 180, 120, 'Cura a tropa e conserta as construções em volta dele.', { cura: .025, raio: 15 }), bosque: B('Árvore da Vida', 150, 0, 'Dá 1,4 de madeira por segundo, sem precisar de wisp.', { bonus: { madeira: 1.4 }, sobe: [70, 0] }) },
-    anao: { torre: TO('Torre de Canhão', 'Tiro pesado, devagar e em área.', 60, 2.5, 15, 'cerco', { area: 2.2 }), runas: B('Forja de Runas', 190, 150, 'Sua tropa nasce com 8% mais vida.', { bonus: { vida: .08 } }), fundicao: B('Fundição', 250, 90, 'Derrete o ouro que os outros jogam fora: 2,3 por segundo.', { bonus: { ouro: 2.3 }, sobe: [110, 50] }) },
-    demonio: { torre: TO('Torre de Fogo', 'O fogo continua queimando por 4 s.', 20, 1, 14.5, 'magia', { veneno: 7 }), altar: B('Altar de Sangue', 190, 150, 'Os golpes da sua tropa queimam: 5 de dano por segundo, por 4 s.', { bonus: { veneno: 5 } }), portal: B('Portal Infernal', 200, 140, 'Suas tropas nascem 12% mais rápido.', { bonus: { nasce: .12 } }) },
-    goblin: { torre: TO('Torre de Foguetes', 'O foguete explode em área.', 32, 1.35, 15, 'cerco', { area: 2.4 }), sucata: B('Ferro-Velho', 170, 100, 'Cada tropa sua que cai devolve 1,6% do preço da construção.', { sucata: .016 }), minado: B('Campo Minado', 130, 90, 'Explode quando o inimigo chega perto e se arma de novo em 16 s.', { minado: 330, raio: 4.2, recarga: 16, max: 4, sobe: [40, 30], vida: 700 }) },
-    troll: { torre: TO('Totem da Serpente', 'O veneno corrói por 4 s.', 19, .95, 15, 'furo', { veneno: 8 }), cabana: B('Cabana Vodu', 190, 150, 'Toda a sua tropa recupera 1,3% da vida por segundo.', { bonus: { regen: .013 } }), fogueira: B('Fogueira Ancestral', 180, 130, 'Sua tropa ataca 12% mais rápido e anda 8% mais rápido.', { bonus: { cad: .12, vel: .08 } }) },
-    mino: { torre: TO('Torre de Pedra', 'Um em cada 3 pedregulhos atordoa.', 40, 1.6, 14.5, 'furo', { atordoa: .33 }), labirinto: B('Labirinto', 160, 130, 'Inimigo em volta dele anda 40% mais devagar.', { lerdo: .4, raio: 13, vida: 900 }), arena: B('Arena', 190, 150, 'Mais 8% de chance de a sua tropa bater dobrado.', { bonus: { critico: .08 } }) }
+    humano: { torre: TO('Torre de Vigia', 'Enxerga e atira mais longe que as outras.', 24, 1, 20.1, 'furo'), capela: B('Capela', 170, 110, 'Cura a tropa e conserta as construções em volta dela.', { cura: .025, raio: 15 }), forja: B('Forja Real', 190, 150, 'Sua tropa nasce com 4% mais dano e 4% mais vida.', { bonus: { dano: .04, vida: .04 } }) },
+    orc: { torre: TO('Torre de Machados', 'Joga machado sem parar.', 18, .68, 16.7, 'furo'), tambor: B('Tambor Tribal', 180, 140, 'Sua tropa ataca 14% mais rápido.', { bonus: { cad: .14 } }), saque: B('Acampamento de Saque', 170, 90, 'Cada abate paga 28% mais ouro.', { bonus: { premio: .28 } }) },
+    morto: { torre: TO('Obelisco Gelado', 'O raio deixa o inimigo mais lento.', 21, 1, 17.3, 'magia', { lento: .35 }), cripta: B('Cripta', 190, 150, '10% da sua tropa levanta uma vez, com metade da vida.', { bonus: { volta: .1 } }), cemiterio: B('Cemitério', 170, 120, 'A cada 7 tropas suas que caem, um esqueleto sai da terra.', { cova: 7 }) },
+    elfo: { torre: TO('Árvore Guardiã', 'Joga pedra e acerta em área.', 40, 1.7, 16.1, 'cerco', { area: 2.2 }), poco: B('Poço da Lua', 180, 120, 'Cura a tropa e conserta as construções em volta dele.', { cura: .025, raio: 15 }), bosque: B('Árvore da Vida', 150, 0, 'Dá 1,4 de madeira por segundo, sem precisar de wisp.', { bonus: { madeira: 1.4 }, sobe: [70, 0] }) },
+    anao: { torre: TO('Torre de Canhão', 'Tiro pesado, devagar e em área.', 60, 2.5, 17.3, 'cerco', { area: 2.2 }), runas: B('Forja de Runas', 190, 150, 'Sua tropa nasce com 8% mais vida.', { bonus: { vida: .08 } }), fundicao: B('Fundição', 250, 90, 'Derrete o ouro que os outros jogam fora: 2,3 por segundo.', { bonus: { ouro: 2.3 }, sobe: [110, 50] }) },
+    demonio: { torre: TO('Torre de Fogo', 'O fogo continua queimando por 4 s.', 20, 1, 16.7, 'magia', { veneno: 7 }), altar: B('Altar de Sangue', 190, 150, 'Os golpes da sua tropa queimam: 5 de dano por segundo, por 4 s.', { bonus: { veneno: 5 } }), portal: B('Portal Infernal', 200, 140, 'Suas tropas nascem 12% mais rápido.', { bonus: { nasce: .12 } }) },
+    goblin: { torre: TO('Torre de Foguetes', 'O foguete explode em área.', 32, 1.35, 17.3, 'cerco', { area: 2.4 }), sucata: B('Ferro-Velho', 170, 100, 'Cada tropa sua que cai devolve 1,6% do preço da construção.', { sucata: .016 }), minado: B('Campo Minado', 130, 90, 'Explode quando o inimigo chega perto e se arma de novo em 16 s.', { minado: 330, raio: 4.2, recarga: 16, max: 4, sobe: [40, 30], vida: 700 }) },
+    troll: { torre: TO('Totem da Serpente', 'O veneno corrói por 4 s.', 19, .95, 17.3, 'furo', { veneno: 8 }), cabana: B('Cabana Vodu', 190, 150, 'Toda a sua tropa recupera 1,3% da vida por segundo.', { bonus: { regen: .013 } }), fogueira: B('Fogueira Ancestral', 180, 130, 'Sua tropa ataca 12% mais rápido e anda 8% mais rápido.', { bonus: { cad: .12, vel: .08 } }) },
+    mino: { torre: TO('Torre de Pedra', 'Um em cada 3 pedregulhos atordoa.', 40, 1.6, 16.7, 'furo', { atordoa: .33 }), labirinto: B('Labirinto', 160, 130, 'Inimigo em volta dele anda 40% mais devagar.', { lerdo: .4, raio: 13, vida: 900 }), arena: B('Arena', 190, 150, 'Mais 8% de chance de a sua tropa bater dobrado.', { bonus: { critico: .08 } }) }
   };
   // o nome próprio de cada herói; o que está em HEROIS (Marechal, Lich...) vira o título dele
   const PROPRIO = {
@@ -170,7 +170,7 @@
   const SKILLS = {
     humano: { nome: 'Luz Divina', curto: 'Luz', nossa: 1, cura: .6, dur: 5, texto: 'Cura 60% da vida de toda a tropa do time, que por 5 s não sofre dano nenhum.' },
     orc: { nome: 'Fúria Sangrenta', curto: 'Fúria', nossa: 1, v: .6, dur: 10, texto: 'Por 10 s, toda a tropa do time bate 60% mais forte e 60% mais rápido.' },
-    morto: { nome: 'Erguer os Mortos', curto: 'Erguer', nossa: 1, max: 17, vida: 1, v: .3, dur: 20, texto: 'As últimas 17 tropas suas que caíram revivem juntas na saída da sua base, com a vida cheia, e partem em grupo. Por 20 s, batem 30% mais forte e mais rápido.' },
+    morto: { nome: 'Erguer os Mortos', curto: 'Erguer', nossa: 1, max: 17, vida: 1, v: .3, dur: 20, texto: 'As últimas 17 tropas suas que caíram revivem juntas no seu castelo, com a vida cheia, e partem em grupo. Por 20 s, batem 30% mais forte e mais rápido.' },
     elfo: { nome: 'Ira da Floresta', curto: 'Raízes', golpe: .2, dur: 5, texto: 'Raízes prendem todos os inimigos do campo por 5 s e tiram 20% da vida deles. Herói fica preso metade do tempo.' },
     anao: { nome: 'Barragem', curto: 'Barragem', golpe: .32, tiros: 16, cada: .27, raio: 4.5, cai: .6, texto: '16 obuses caem em cima dos inimigos mais avançados. Cada um tira 32% da vida de quem estiver embaixo.' },
     demonio: { nome: 'Queda dos Infernais', curto: 'Infernais', golpe: .27, q: 3, raio: 3.8, cai: .9, atordoa: 1.5, texto: 'Três Infernais caem do céu em cima dos inimigos: tiram 27% da vida, atordoam por 1,5 s e ficam para lutar.' },
@@ -240,7 +240,7 @@
     quem.forEach(q => senta({ ...q, humano: true }, q.lado === 1 ? 1 : 0)); const cabem = vaga.map(q => bots ? n : Math.max(1, q)), nomes = mistura(NOMES.filter(x => !quem.some(q => q.nome === x)));
     for (let i = 0; i < n * 2; i++) {
       if (i % n >= cabem[i < n ? 0 : 1]) continue; const q = lugares[i] || { nome: nomes.pop(), raca: LISTA[Math.floor(rnd() * LISTA.length)] }, lado = i < n ? 0 : 1, dir = lado ? -1 : 1, v = i % n;
-      const p = { i: J.js.length, nome: q.nome, raca: RACAS[q.raca] ? q.raca : 'humano', lado, dir, vaga: v, cor: CORES[lado * 3 + v], humano: !!q.humano, bot: false, ouro: INICIO.ouro, madeira: INICIO.madeira, pesq: bases[lado].pesq || (bases[lado].pesq = { armas: 0, couraca: 0, muralha: 0 }), skill: SKILL.primeira, caidos: [], wisps: INICIO.wisps, renda: 0, rendaM: 0, gasto: 0, saque: 0, abates: 0, perdas: 0, fDano: 1, fVida: 1, m: null, cartas: {}, ofertas: [], pegas: 0, casas: bases[lado].casas, ia: { pensa: 1 + rnd() * 2, plano: null, eco: .55 + rnd() * .6 }, lugares: bases[lado].lugares, ordem: terra };
+      const p = { i: J.js.length, nome: q.nome, raca: RACAS[q.raca] ? q.raca : 'humano', lado, dir, vaga: v, cor: CORES[lado * 3 + v], humano: !!q.humano, bot: false, ouro: INICIO.ouro, madeira: INICIO.madeira, pesq: bases[lado].pesq || (bases[lado].pesq = { armas: 0, couraca: 0, muralha: 0 }), skill: SKILL.primeira, caidos: [], wisps: INICIO.wisps, renda: 0, rendaM: 0, gasto: 0, saque: 0, abates: 0, perdas: 0, fDano: 1, fVida: 1, m: null, cartas: {}, pegou: [], ofertas: [], pegas: 0, casas: bases[lado].casas, ia: { pensa: 1 + rnd() * 2, plano: null, eco: .55 + rnd() * .6 }, lugares: bases[lado].lugares, ordem: terra };
       J.js.push(p);
     }
     for (const lado of [0, 1]) { const c = { castelo: true, lado, dir: lado ? -1 : 1, x: lado ? CASTELO_X : -CASTELO_X, z: 0, r: CASTELO.r, vida: CASTELO.vida, hp: CASTELO.vida, dano: CASTELO.dano, cad: CASTELO.cad, alc: CASTELO.alc, cd: 0, arm: 'predio', atq: 'furo', ult: -99, muralha: 0 }; J.castelos.push(c);
@@ -309,7 +309,7 @@
         case 'wisp': { if ((p.compras || 1) >= WISP.max || !paga(p, J.custo(p, 'wisp'))) return false; p.compras = (p.compras || 1) + 1; p.wisps++; contas(p); J.ev.push({ t: 'wisp', p }); return true; }
         // q = quantas a pessoa já pegou: dois toques seguidos não gastam a oferta seguinte
         case 'carta': {
-          if (!p.ofertas.length || m.q !== p.pegas || ![0, 1, 2].includes(m.i)) return false; const k = p.ofertas.shift()[m.i], antes = p.m.casa; p.pegas++; p.cartas[k] = (p.cartas[k] || 0) + 1;
+          if (!p.ofertas.length || m.q !== p.pegas || ![0, 1, 2].includes(m.i)) return false; const k = p.ofertas.shift()[m.i], antes = p.m.casa; p.pegas++; p.pegou.push(k); p.cartas[k] = (p.cartas[k] || 0) + 1;
           if (k === 'bolsa' || k === 'midas') p.ouro += 300; if (k === 'lenha') { p.madeira += 300; p.ouro += 120; } if (k === 'wisp') { p.wisps += 3; p.ouro += 100; }
           contas(p); if (p.m.casa !== antes) for (const b of p.casas) if (b && b.p === p) { b.vida *= p.m.casa / antes; b.hp *= p.m.casa / antes; } J.ev.push({ t: 'carta', p, k }); return true; }
         case 'skill': { if (J.semSkill(p)) return false; soltar(p); p.skill = SKILL.cd; return true; }
@@ -457,10 +457,11 @@
       const D = f.torre.D || {}, um = (v, k) => { achado = D.ganho || 0; ferir(v, f.dano * k * (.9 + rnd() * .2), f.dono, { atq: f.atq }); achado = 0; if (v.morto) return; if (D.lento) gelar(v, D.lento, 2); if (D.veneno && (D.veneno >= v.venenoD || v.veneno <= 0)) { v.veneno = 4; v.venenoD = D.veneno; v.venenoP = f.dono; } if (D.atordoa && rnd() < D.atordoa) v.atord = Math.max(v.atord, .8); };
       if (!f.v.morto) um(f.v, 1); if (D.area) { perto(f.ax, f.az, D.area + 1, o => { if (o !== f.v && o.lado !== f.torre.lado && !o.morto) { const e = D.area + o.r; if ((o.x - f.ax) * (o.x - f.ax) + (o.z - f.az) * (o.z - f.az) < e * e) um(o, .5); } }); J.ev.push({ t: 'area', x: f.ax, z: f.az, r: D.area, torre: 1 }); }
     }
+    const maisPerto = (a, alc, menos) => { let m = null, md = alc * alc; const ve = v => { if (v.lado === a.lado || v.morto || v === menos) return; const d = dist2(a, v); if (d < md) { md = d; m = v; } }; perto(a.x, a.z, alc, ve); return [m, md]; };
     function atirador(a, alc, dano, atq, dono) {   // torres e castelos
-      if ((a.cd -= DT) > 0) return; let m = null, md = alc * alc; perto(a.x, a.z, alc, v => { if (v.lado === a.lado || v.morto) return; const d = dist2(a, v); if (d < md) { md = d; m = v; } }); if (!m) { a.cd = .2; return; }
+      if ((a.cd -= DT) > 0) return; const [m, md] = maisPerto(a, alc, null); if (!m) { a.cd = .2; return; }
       a.cd = a.castelo ? a.cad : a.D.cad; const tiro = (m, md, dano) => J.voo.push({ torre: a, v: m, x: a.x, z: a.z, ax: m.x, az: m.z, k: 0, dur: Math.max(DT, Math.sqrt(md) / 26), atq, dano, dono, alvoVoa: !!m.D.voa }); tiro(m, md, dano);
-      if (!a.castelo && a.D.duplo) { let o = null, od = alc * alc; perto(a.x, a.z, alc, v => { if (v.lado === a.lado || v.morto || v === m) return; const d = dist2(a, v); if (d < od) { od = d; o = v; } }); if (o) tiro(o, od, dano * a.D.duplo); } J.ev.push({ t: 'tiroTorre', x: a.x, z: a.z });
+      if (!a.castelo && a.D.duplo) { const [o, od] = maisPerto(a, alc, m); if (o) tiro(o, od, dano * a.D.duplo); } J.ev.push({ t: 'tiroTorre', x: a.x, z: a.z });
     }
 
     /* ---- skills das raças ---- */
@@ -475,7 +476,7 @@
         case 'humano': for (const u of l) { u.hp = Math.min(u.vida, u.hp + u.vida * S.cura); u.salvo = S.dur; u.veneno = u.atord = u.lento = u.lentoV = 0; } break;
         case 'orc': for (const u of l) gritar(u, S.v, S.dur); break;
         case 'troll': for (const u of l) { gritar(u, S.v, S.dur); u.cresce = S.dur; u.veneno = 0; } break;
-        case 'morto': { const c = tempo(p), F = 6, z = FAIXA[n] * .7; alvos = p.caidos.map((q, i, l) => { const f = Math.floor(i / F), k = Math.min(F, l.length - f * F); const u = nascer(p, q.D, c.porta - p.dir * (1.5 + f * 2.6), k > 1 ? ((i % F) / (k - 1) * 2 - 1) * z : 0, q.nv, true); u.hp = u.vida * S.vida; gritar(u, S.v, S.dur); return u; }); p.caidos = []; break; }
+        case 'morto': { const c = tempo(p), F = 6, z = 4; alvos = p.caidos.map((q, i, l) => { const f = Math.floor(i / F), k = Math.min(F, l.length - f * F); const u = nascer(p, q.D, c.x + p.dir * (c.r + 1.4 + (Math.ceil(l.length / F) - 1 - f) * 2), k > 1 ? ((i % F) / (k - 1) * 2 - 1) * z : 0, q.nv, true); u.hp = u.vida * S.vida; gritar(u, S.v, S.dur); return u; }); p.caidos = []; break; }
         case 'elfo': for (const u of l) { golpe(u, S.golpe, p); tonto(u, S.dur); } break;
         case 'anao': J.magias.push({ k: 'barragem', p, q: S.tiros, t: 0 }); break;
         case 'demonio': for (let i = 0; i < S.q; i++) { const u = l[Math.floor(i * Math.min(l.length, 24) / S.q)]; J.magias.push({ k: 'queda', p, x: u.x, z: Math.max(-LZ + 1, Math.min(LZ - 1, u.z + (l.length < S.q ? (i - 1) * 1.6 : 0))), t: S.cai + i * .25 }); } break;

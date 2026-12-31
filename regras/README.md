@@ -36,4 +36,4 @@ A resposta traz o tamanho nos 8 primeiros caracteres, para o Godot ler de uma ve
 - Mudar `castelo`, `elfos`, `equipes`, `pimpa`, `protocolo` ou `racas` muda a marca das regras: quem não atualizou o jogo não entra nas salas novas.
 - Mudou uma regra? Rode `node ferramentas/jogos.cjs`, para a enciclopédia acompanhar.
 - `castelo.js` e `elfos.js` usam só o sorteio da partida (`rnd`), para dar sempre o mesmo resultado com a mesma semente.
-- **Castle Wars, novidade daqui:** cada raça tem um diferencial de castelo (vale para o time) e um de torres (vale para elas), em `BONUS`. Em time com mais de uma raça, há votação de 15 segundos, e o empate vai para sorteio.
+- **Castle Wars, novidade daqui:** cada raça tem um diferencial de castelo (vale para o time) e um de torres (vale para elas), em `BONUS`. Em time com mais de uma raça, há votação de até 30 segundos (acaba antes se todos votarem), e o empate vai para sorteio.

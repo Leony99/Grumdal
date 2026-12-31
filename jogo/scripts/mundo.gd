@@ -102,6 +102,11 @@ func camera(d: float) -> void:
 	vista.z = lerpf(vista.z, quer, 1.0 - exp(-10.0 * d)); vista.x = clampf(vista.x, lim.position.x, lim.end.x); vista.y = clampf(vista.y, lim.position.y, lim.end.y); agito = maxf(0, agito - d * 1.6); var y := altura(vista.x, vista.y); var o := Vector3(vista.x, y, vista.y)
 	cam.position = o + Vector3(0, sin(OLHA) * vista.z, cos(OLHA) * vista.z); cam.look_at(o); if agito > 0: cam.position += Vector3(sin(hora * 71), sin(hora * 83), 0) * agito * .35
 
+## O chão liso debaixo do mouse, sem o relevo: arrastar a câmera por ele não treme.
+func plano(m: Vector2) -> Vector2:
+	var o := cam.project_ray_origin(m); var d := cam.project_ray_normal(m); if d.y > -.05: d.y = -.05
+	var p := o - d * (o.y / d.y); return Vector2(p.x, p.z)
+
 func ponto(m: Vector2) -> Vector2:
 	var o := cam.project_ray_origin(m); var d := cam.project_ray_normal(m); if d.y > -.05: d.y = -.05
 	var p := o - d * (o.y / d.y)
