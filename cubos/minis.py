@@ -10,6 +10,11 @@ def lote(L,sf,N,fim=''):
         q=Image.new('RGBA',(N,N));im=im.resize((max(1,round(im.width*k)),max(1,round(im.height*k))),3);q.alpha_composite(im,((N-im.width)//2,N-im.height));q.save(S+f'/{n}.webp',quality=88,method=4)
 if __name__=='__main__':
     parte=sys.argv[1] if len(sys.argv)>1 else 'uc'
+    if parte=='muralhas':
+        from p_muralhas import modelos
+        muros=[r+'_muralha' for r in modelos]
+        for k in range(1,6):lote(muros,f':32:{k}::24',112,'_'+str(k))
+        lote(muros,':32:5::24',256)
     if parte in('u','uc'):lote(U,':22:parado::6',256)
     if parte in('c','uc'):lote(C,':32:5::24',256)
     if parte[0]=='n':lote(C,f':32:{parte[1]}::24',112,'_'+parte[1])

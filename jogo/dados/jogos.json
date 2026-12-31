@@ -1567,23 +1567,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "humano_muralha",
           1
          ],
          [
-          "pm_muro",
+          "humano_muralha",
           2
          ],
          [
-          "pm_muro",
+          "humano_muralha",
           3
          ],
          [
-          "pm_muro",
+          "humano_muralha",
           4
          ],
          [
-          "pm_muro",
+          "humano_muralha",
           5
          ]
         ],
@@ -3241,23 +3241,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "orc_muralha",
           1
          ],
          [
-          "pm_muro",
+          "orc_muralha",
           2
          ],
          [
-          "pm_muro",
+          "orc_muralha",
           3
          ],
          [
-          "pm_muro",
+          "orc_muralha",
           4
          ],
          [
-          "pm_muro",
+          "orc_muralha",
           5
          ]
         ],
@@ -4925,23 +4925,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "morto_muralha",
           1
          ],
          [
-          "pm_muro",
+          "morto_muralha",
           2
          ],
          [
-          "pm_muro",
+          "morto_muralha",
           3
          ],
          [
-          "pm_muro",
+          "morto_muralha",
           4
          ],
          [
-          "pm_muro",
+          "morto_muralha",
           5
          ]
         ],
@@ -6614,23 +6614,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "te_muro",
           1
          ],
          [
-          "pm_muro",
+          "te_muro",
           2
          ],
          [
-          "pm_muro",
+          "te_muro",
           3
          ],
          [
-          "pm_muro",
+          "te_muro",
           4
          ],
          [
-          "pm_muro",
+          "te_muro",
           5
          ]
         ],
@@ -8303,23 +8303,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "anao_muralha",
           1
          ],
          [
-          "pm_muro",
+          "anao_muralha",
           2
          ],
          [
-          "pm_muro",
+          "anao_muralha",
           3
          ],
          [
-          "pm_muro",
+          "anao_muralha",
           4
          ],
          [
-          "pm_muro",
+          "anao_muralha",
           5
          ]
         ],
@@ -9987,23 +9987,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "demonio_muralha",
           1
          ],
          [
-          "pm_muro",
+          "demonio_muralha",
           2
          ],
          [
-          "pm_muro",
+          "demonio_muralha",
           3
          ],
          [
-          "pm_muro",
+          "demonio_muralha",
           4
          ],
          [
-          "pm_muro",
+          "demonio_muralha",
           5
          ]
         ],
@@ -11681,23 +11681,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "goblin_muralha",
           1
          ],
          [
-          "pm_muro",
+          "goblin_muralha",
           2
          ],
          [
-          "pm_muro",
+          "goblin_muralha",
           3
          ],
          [
-          "pm_muro",
+          "goblin_muralha",
           4
          ],
          [
-          "pm_muro",
+          "goblin_muralha",
           5
          ]
         ],
@@ -13365,23 +13365,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "troll_muralha",
           1
          ],
          [
-          "pm_muro",
+          "troll_muralha",
           2
          ],
          [
-          "pm_muro",
+          "troll_muralha",
           3
          ],
          [
-          "pm_muro",
+          "troll_muralha",
           4
          ],
          [
-          "pm_muro",
+          "troll_muralha",
           5
          ]
         ],
@@ -15064,23 +15064,23 @@
         ],
         "mods": [
          [
-          "pm_muro",
+          "mino_muralha",
           1
          ],
          [
-          "pm_muro",
+          "mino_muralha",
           2
          ],
          [
-          "pm_muro",
+          "mino_muralha",
           3
          ],
          [
-          "pm_muro",
+          "mino_muralha",
           4
          ],
          [
-          "pm_muro",
+          "mino_muralha",
           5
          ]
         ],
@@ -15347,7 +15347,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres de Vigia",
       "c": "+3 de alcance",
       "x": "As torres atiram mais longe.",
@@ -15994,7 +15994,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -16009,6 +16009,134 @@
          "nome": "Luz Divina",
          "texto": "Cura 60% da vida de toda a tropa do time, que por 5 s não sofre dano nenhum."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "humano_muralha",
+          1
+         ],
+         [
+          "humano_muralha",
+          2
+         ],
+         [
+          "humano_muralha",
+          3
+         ],
+         [
+          "humano_muralha",
+          4
+         ],
+         [
+          "humano_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -17042,7 +17170,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres de Machados",
       "c": "atiram 28% mais rápido",
       "x": "As torres não param de jogar machado.",
@@ -17689,7 +17817,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -17704,6 +17832,134 @@
          "nome": "Fúria Sangrenta",
          "texto": "Por 10 s, toda a tropa do time bate 60% mais forte e 60% mais rápido."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "orc_muralha",
+          1
+         ],
+         [
+          "orc_muralha",
+          2
+         ],
+         [
+          "orc_muralha",
+          3
+         ],
+         [
+          "orc_muralha",
+          4
+         ],
+         [
+          "orc_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -18717,7 +18973,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Obeliscos Gelados",
       "c": "inimigo 30% mais lento",
       "x": "O tiro das torres deixa o inimigo mais lento por 2 s.",
@@ -19364,7 +19620,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -19379,6 +19635,134 @@
          "nome": "Erguer os Mortos",
          "texto": "As últimas 17 tropas suas que caíram revivem juntas no seu castelo, com a vida cheia, e partem em grupo. Por 20 s, batem 30% mais forte e mais rápido."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "morto_muralha",
+          1
+         ],
+         [
+          "morto_muralha",
+          2
+         ],
+         [
+          "morto_muralha",
+          3
+         ],
+         [
+          "morto_muralha",
+          4
+         ],
+         [
+          "morto_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -20392,7 +20776,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres dos Arqueiros",
       "c": "dois alvos por vez",
       "x": "Cada tiro acerta mais um inimigo, com 60% do dano.",
@@ -21039,7 +21423,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -21054,6 +21438,134 @@
          "nome": "Ira da Floresta",
          "texto": "Raízes prendem todos os inimigos do campo por 5 s e tiram 20% da vida deles. Herói fica preso metade do tempo."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "te_muro",
+          1
+         ],
+         [
+          "te_muro",
+          2
+         ],
+         [
+          "te_muro",
+          3
+         ],
+         [
+          "te_muro",
+          4
+         ],
+         [
+          "te_muro",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -22087,7 +22599,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres de Canhão",
       "c": "+70% de dano, mais lentas",
       "x": "Tiro bem mais forte, um pouco mais devagar.",
@@ -22734,7 +23246,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -22749,6 +23261,134 @@
          "nome": "Barragem",
          "texto": "16 obuses caem em cima dos inimigos mais avançados. Cada um tira 32% da vida de quem estiver embaixo."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anao_muralha",
+          1
+         ],
+         [
+          "anao_muralha",
+          2
+         ],
+         [
+          "anao_muralha",
+          3
+         ],
+         [
+          "anao_muralha",
+          4
+         ],
+         [
+          "anao_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -23762,7 +24402,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres de Fogo",
       "c": "explodem em área",
       "x": "O tiro explode e pega em quem está em volta, com metade do dano.",
@@ -24409,7 +25049,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -24424,6 +25064,134 @@
          "nome": "Queda dos Infernais",
          "texto": "Três Infernais caem do céu em cima dos inimigos: tiram 27% da vida, atordoam por 1,5 s e ficam para lutar."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "demonio_muralha",
+          1
+         ],
+         [
+          "demonio_muralha",
+          2
+         ],
+         [
+          "demonio_muralha",
+          3
+         ],
+         [
+          "demonio_muralha",
+          4
+         ],
+         [
+          "demonio_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -25437,7 +26205,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres Gananciosas",
       "c": "+50% de ouro nos abates",
       "x": "O que as torres derrubam paga 50% mais ouro.",
@@ -26084,7 +26852,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -26099,6 +26867,134 @@
          "nome": "Bomba no Bolso",
          "texto": "Põe uma bomba em até 18 inimigos. Em 2 s ela tira 48% da vida de quem a carrega e 7% de quem estiver perto. Juntos, explodem juntos."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "goblin_muralha",
+          1
+         ],
+         [
+          "goblin_muralha",
+          2
+         ],
+         [
+          "goblin_muralha",
+          3
+         ],
+         [
+          "goblin_muralha",
+          4
+         ],
+         [
+          "goblin_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -27132,7 +28028,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Totens da Serpente",
       "c": "envenenam",
       "x": "O tiro das torres envenena: 8 de dano por segundo, por 4 s.",
@@ -27779,7 +28675,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -27794,6 +28690,134 @@
          "nome": "Sangue Ancestral",
          "texto": "Por 9 s, toda a tropa do time recupera 10% da vida por segundo e bate 30% mais forte e mais rápido."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_muralha",
+          1
+         ],
+         [
+          "troll_muralha",
+          2
+         ],
+         [
+          "troll_muralha",
+          3
+         ],
+         [
+          "troll_muralha",
+          4
+         ],
+         [
+          "troll_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",
@@ -28807,7 +29831,7 @@
       ]
      },
      {
-      "t": "Torres da entrada",
+      "t": "Torres e muralha",
       "n": "Torres de Pedra",
       "c": "1 em 4 atordoa",
       "x": "Um em cada 4 tiros das torres atordoa por 0,8 s.",
@@ -29454,7 +30478,7 @@
           ],
           [
            "Pesquisa",
-           "Muralha: O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane."
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
           ]
          ]
         ],
@@ -29469,6 +30493,134 @@
          "nome": "Estouro da Manada",
          "texto": "Uma manada atravessa o campo: tira 38% da vida de todo inimigo no caminho, joga para trás e atordoa por 2,3 s."
         }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "mino_muralha",
+          1
+         ],
+         [
+          "mino_muralha",
+          2
+         ],
+         [
+          "mino_muralha",
+          3
+         ],
+         [
+          "mino_muralha",
+          4
+         ],
+         [
+          "mino_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
        },
        {
         "id": "mercado",

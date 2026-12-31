@@ -26,6 +26,8 @@ python r_orcs.py bruto xama
 
 ```powershell
 python p_orc.py sede torre
+python p_muralhas.py
+python minis.py muralhas
 ```
 
 ```powershell

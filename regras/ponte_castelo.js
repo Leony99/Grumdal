@@ -1,9 +1,10 @@
 // A lógica da partida do Castle Wars: a mesma do navegador (painel, ordens, avisos, balões), falando com o Godot pela ponte.js.
+const Muralhas = require('./muralhas.js');
 const C = require('./castelo.js'), Racas = globalThis.Racas, P = require('./ponte.js'), { $, som, msg, flutua, performance, setTimeout, Rede, toque, esc, cartao, c2, c3 } = P, { RACAS, COMUNS, PESQUISAS, CARTAS, WISP, MULT, ATAQUES, ARMADURAS, CORES } = C;
 const dec = (n, c = 0) => n.toLocaleString('pt-BR', { maximumFractionDigits: c }), TIME = ['Azul', 'Vermelho'], retrato = () => '';
 let J = null, M = null, eu = null, pausa = false, uiT = 0, plano = null, casa = null, marcada = null, selB = null, selU = null, vender = 0, placar = false; const ocupa = new Map();
-const RAR = C.RARIDADES.map(([nome, chance], i) => [nome, ['#b9c2b0', '#6fb7ff', '#c78bff', '#ffb13d'][i], chance]);
-const TECLAS = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U'], DESENHO = { lamina: 'armas', pele: 'couraca', botas: 'bota', tambor: 'raio', bolsa: 'moeda', lenha: 'lenha', mineiro: 'moeda', pedreiro: 'muralha', sede: 'gota', premio: 'alvo', quartel: 'raio', wisp: 'wisp', aguia: 'alvo', escudeiro: 'couraca', sorte: 'estrela', marreta: 'martelo', treino: 'armas', raiva: 'raio', gelo: 'floco', veneno: 'gota', leva: 'dupla', volta: 'volta', obra: 'martelo', ferro: 'couraca', final: 'bomba', midas: 'coroa', elite: 'estrela', reserva: 'sol' }, DESENHO_SKILL = { humano: 'sol', orc: 'raio', morto: 'volta', elfo: 'arvore', anao: 'alvo', demonio: 'fogo', goblin: 'bomba', troll: 'gota', mino: 'chifres' };
+const RAR = C.RARIDADES.map(([nome, chance], i) => [nome, ['#ffffff', '#6fb7ff', '#c78bff', '#ffb13d'][i], chance]);
+const TECLAS = ['Q', 'W', 'E', 'R', 'T', 'Y', 'U'], DESENHO = { sentinela1: 'muralha', sentinela2: 'muralha', sentinela3: 'muralha', sentinela4: 'muralha', lamina: 'armas', pele: 'couraca', botas: 'bota', tambor: 'raio', bolsa: 'moeda', lenha: 'lenha', mineiro: 'moeda', pedreiro: 'muralha', sede: 'gota', premio: 'alvo', quartel: 'raio', wisp: 'wisp', aguia: 'alvo', escudeiro: 'couraca', sorte: 'estrela', marreta: 'martelo', treino: 'armas', raiva: 'raio', gelo: 'floco', veneno: 'gota', leva: 'dupla', volta: 'volta', obra: 'martelo', ferro: 'couraca', final: 'bomba', midas: 'coroa', elite: 'estrela', reserva: 'sol' }, DESENHO_SKILL = { humano: 'sol', orc: 'raio', morto: 'volta', elfo: 'arvore', anao: 'alvo', demonio: 'fogo', goblin: 'bomba', troll: 'gota', mino: 'chifres' };
 let pronta = false, CMD = [], herois = [], escolhe = false;
 const ritmoSkill = () => 1 + (eu.cartas.reserva || 0), faltaSkill = () => eu.skill / ritmoSkill();
 const livre = c => J.livreEm(eu.lado, c) && !(ocupa.get(c) > performance.now()), cheia = () => J.cheia(eu.lado), cabem = () => cheia() ? 0 : Math.max(1, J.terra.tropa.filter(livre).length);
@@ -36,7 +37,7 @@ function cartas() {
   const c = $('cartas'), n = eu.ofertas.length, o = eu.ofertas[0]; if (n > ofertas) adiada = false; ofertas = n;
   const ve = !!o && !adiada && performance.now() > cartaAte && !J.fim, h = ve ? eu.pegas + o.join() + n : ''; if (ve && c.dataset.h !== h) { if (c.hidden) som('nivel', .6); c.dataset.h = h; c.dataset.desde = performance.now(); } c.hidden = !ve; if (!ve) c.dataset.h = ''; $('c-carta').hidden = !(o && adiada && !J.fim);
 }
-function pegarCarta(i) { if ($('cartas').hidden || pausa || performance.now() - $('cartas').dataset.desde < 450) return; ordena({ t: 'carta', i, q: eu.pegas }); cartaAte = performance.now() + (Rede.ativa ? 700 : 0); $('cartas').hidden = true; $('cartas').dataset.h = ''; hud(); }
+function pegarCarta(i) { if ($('cartas').hidden || pausa || performance.now() - $('cartas').dataset.desde < 450) return; ordena({ t: 'carta', i, q: eu.pegas + eu.revisao }); cartaAte = performance.now() + (Rede.ativa ? 700 : 0); $('cartas').hidden = true; $('cartas').dataset.h = ''; hud(); }
 const DICAS = { ouro: ['Ouro', 'Vem de derrubar tropa inimiga e das suas construções.'], madeira: ['Madeira', 'Os wisps colhem nas árvores em volta da base. Paga níveis, pesquisas, as construções da raça, as três tropas mais fortes e os heróis.'], tempo: ['Tempo de partida', `Aos ${C.FURIA / 60} minutos as construções ficam mais frágeis a cada minuto. Aos ${C.FIM / 60}, os castelos começam a ruir sozinhos.`], placar: ['Placar', 'Mostra ou esconde quem está jogando e quanto cada um gastou.'], menu: ['Menu', 'Som, sair e continuar. Contra o computador, também pausa.'], pausa: ['Pausa', 'Para o jogo para todos. Qualquer um pode pausar, e qualquer um pode continuar. Tecla P.'], mini: ['Minimapa', 'Clique ou arraste para olhar outro lugar.'] };
 const DIFS = ['O computador ganha menos ouro e demora para decidir.', 'Disputa justa.', 'O computador ganha mais ouro e decide rápido.'];
 const preco = ([o, m]) => `${o ? dec(o) + ' de ouro' : ''}${o && m ? ' e ' : ''}${m ? dec(m) + ' de madeira' : ''}`, curto = ([o, m]) => `${o || ''}${m ? ` <u>${o ? '+' : ''}${m}</u>` : ''}`;
@@ -49,7 +50,7 @@ function fichaTropa(D, nv = 1, p = null) {
 const fichaCasa = D => D.torre ? [['Dano', `${dec(D.dano)} a cada ${dec(D.cad, 1)} s`], ['Alcance', dec(D.alc, 1)], ['Ataque', ATAQUES[D.atq]], ['Vida', dec(D.vida)]] : [D === COMUNS.mercado && ['Cada um dá', dec(C.RENDA.mercado, 1) + ' de ouro por segundo'], D.raio && ['Alcance', dec(D.raio, 1)], ['Vida', dec(D.vida)]].filter(Boolean);
 function explica(c, d) {
   if (d) { const [q, v, k] = d.split(':'); if (q === 'tropa') { const D = RACAS[v].todas[k]; return cartao(D.nome, '', sobre(D) + D.texto, [...fichaTropa(D), ['Preço', preco(C.custoDe(v, k))]]); } if (q === 'dif') return cartao(['Manso', 'Normal', 'Bravo'][v], '', DIFS[v]);
-    if (q === 'castelo' && J) { const c = J.castelos[v]; return cartao(+v === eu.lado ? 'Seu castelo' : 'Castelo inimigo', '', J.js.filter(p => p.lado === +v).map(p => esc(p.nome) + ' (' + RACAS[p.raca].nome + ')').join(', '), [['Vida', `${dec(Math.ceil(c.hp))} de ${dec(c.vida)}`], ['Muralha', c.muralha ? 'nível ' + c.muralha : 'nenhuma'], ['Flechas', dec(c.dano) + ' de dano'], c.raca.castelo && [C.BONUS[c.raca.castelo].castelo.nome, C.BONUS[c.raca.castelo].castelo.curto], c.raca.torres && [C.BONUS[c.raca.torres].torres.nome, C.BONUS[c.raca.torres].torres.curto]]); }
+    if (q === 'castelo' && J) { const c = J.castelos[v]; return cartao(+v === eu.lado ? 'Seu castelo' : 'Castelo inimigo', '', J.js.filter(p => p.lado === +v).map(p => esc(p.nome) + ' (' + RACAS[p.raca].nome + ')').join(', '), [['Vida', `${dec(Math.ceil(c.hp))} de ${dec(c.vida)}`], ['Torres', c.torres + '/' + C.MAX_TORRES + ' · nível ' + c.muralha], ['Flechas', dec(c.dano) + ' de dano'], c.raca.castelo && [C.BONUS[c.raca.castelo].castelo.nome, C.BONUS[c.raca.castelo].castelo.curto], c.raca.torres && [C.BONUS[c.raca.torres].torres.nome, C.BONUS[c.raca.torres].torres.curto]]); }
     if (q === 'carta') return cartao(CARTAS[v].nome, '', CARTAS[v].texto, [['Raridade', RAR[CARTAS[v].r][0]]]);
     return DICAS[q] ? cartao(DICAS[q][0], '', DICAS[q][1], q === 'ouro' && J ? [['Por segundo', dec(eu.renda, 1)], ['Ganho com abates', dec(eu.saque)]] : q === 'madeira' && J ? [['Wisps', String(eu.wisps)], ['Por segundo', dec(eu.rendaM, 1)]] : []) : ''; }
   if (!J) return ''; if (c === 'skill') { const S = C.SKILLS[eu.raca]; return cartao(S.nome, 'F', S.texto, [['Vale', 'no campo inteiro'], ['Recarrega em', dec(C.SKILL.cd / ritmoSkill()) + ' s']], eu.skill > 0 ? `Pronta em ${Math.ceil(faltaSkill())} s.` : ''); }
@@ -58,7 +59,7 @@ function explica(c, d) {
   const q = CMD.find(q => q.k === c) || herois.includes(c) && { t: String(herois.indexOf(c) + 1), D: C.defDe(eu.raca, c) }; if (!q) return ''; const D = q.D;
   if (c === 'carta') return cartao('Cartinha', 'C', 'Abre as três opções que estão esperando por você.');
   if (c === 'wisp') return cartao(D.nome, q.t, D.texto, [['Você tem', String(eu.wisps)], ['Cada um colhe', dec(C.RENDA.wisp, 1) + ' por segundo'], ['Preço', preco(J.custo(eu, c))]], semWisp());
-  if (q.p) { const n = eu.pesq[c]; return cartao(D.nome, q.t, D.texto, [['Nível', String(n)], c !== 'muralha' && ['Agora', `+${n * 8}%`], ['Preço', preco(J.custo(eu, c))]], falta(J.custo(eu, c))); }
+  if (q.p) { const n = eu.pesq[c]; return cartao(D.nome, q.t, D.texto, [['Nível', String(n)], ['Agora', '+' + n * (c === 'muralha' ? 40 : 8) + '%'], c === 'muralha' && ['Torres', J.castelos[eu.lado].torres + ' de ' + C.MAX_TORRES], ['Preço', preco(J.custo(eu, c))]], falta(J.custo(eu, c))); }
   const custo = J.custo(eu, c), tem = minhas(c); if (D.casa) return cartao(D.nome, q.t, D.texto, [...fichaCasa(D), ['Você tem', D.max ? `${tem} de ${D.max}` : String(tem)], ['Preço', preco(custo)]], porque(c));
   return cartao(D.nome, q.t, sobre(D) + D.texto, [...fichaTropa(D, 1 + eu.m.nv, eu), ['Preço', preco(custo)]], porque(c));
 }
@@ -66,7 +67,7 @@ let alvoB = null; const semBonus = 'Do time inimigo. Não pode ser atacada.';
 function balao(el) { const b = $('balao'), h = J ? explica(el.dataset.c, el.dataset.dica) : ''; b.hidden = !h; b.innerHTML = h; b.deTela = false; }
 function espia() {
   const b = $('balao'); b.hidden = true; if (!P.req.r || plano) return; const a = alvoEm(); if (!a || a.casa !== undefined) return;
-  const h = a.castelo ? explica(null, 'castelo:' + a.lado) : a.casas ? '' : a.guarda ? cartao(a.D.nome, '', a.lado === eu.lado ? a.D.texto : 'Do time inimigo. Não pode ser atacada.', [['Dano', `${dec(a.dano)} a cada ${dec(a.D.cad, 1)} s`], ['Alcance', dec(a.D.alc, 1)], ['Muralha', String(J.castelos[a.lado].muralha)]]) : a.D && a.gasto === undefined ? cartao(a.D.nome + (a.nv > 1 ? ' ' + Racas.romano(a.nv) : ''), '', a.p === eu ? 'Sua tropa.' : `De ${esc(a.p.nome)}, ${a.lado === eu.lado ? 'do seu time' : 'inimigo'}.`, [['Vida', `${dec(Math.ceil(a.hp))} de ${dec(a.vida)}`], ...fichaTropa(a.D, a.nv, a.p).slice(1, 5)]) : cartao(nomeNv(a), '', a.p === eu ? 'Sua. Clique para evoluir ou vender.' : `De ${esc(a.p.nome)}, ${a.lado === eu.lado ? 'do seu time' : 'inimigo'}.`, [['Vida', `${dec(Math.ceil(a.hp))} de ${dec(a.vida)}`], a.obra > 0 && ['Obra', dec(Math.ceil(a.obra)) + ' s']]);
+  const h = a.castelo ? explica(null, 'castelo:' + a.lado) : a.casas ? '' : a.guarda ? cartao(a.D.nome, '', a.lado === eu.lado ? a.D.texto : 'Do time inimigo. Não pode ser atacada.', [['Dano', `${dec(a.dano)} a cada ${dec(a.D.cad, 1)} s`], ['Alcance', dec(a.D.alc, 1)], ['Nível de Torres', String(J.castelos[a.lado].muralha)]]) : a.D && a.gasto === undefined ? cartao(a.D.nome + (a.nv > 1 ? ' ' + Racas.romano(a.nv) : ''), '', a.p === eu ? 'Sua tropa.' : `De ${esc(a.p.nome)}, ${a.lado === eu.lado ? 'do seu time' : 'inimigo'}.`, [['Vida', `${dec(Math.ceil(a.hp))} de ${dec(a.vida)}`], ...fichaTropa(a.D, a.nv, a.p).slice(1, 5)]) : cartao(nomeNv(a), '', a.p === eu ? 'Sua. Clique para evoluir ou vender.' : `De ${esc(a.p.nome)}, ${a.lado === eu.lado ? 'do seu time' : 'inimigo'}.`, [['Vida', `${dec(Math.ceil(a.hp))} de ${dec(a.vida)}`], a.obra > 0 && ['Obra', dec(Math.ceil(a.obra)) + ' s']]);
   if (h) { b.innerHTML = h; b.hidden = false; b.deTela = true; }
 }
 const escreve = (e, t) => { if (e.textContent !== t) e.textContent = t; }, troca = (e, h) => { if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h; } };
@@ -129,18 +130,24 @@ function eventos() {
       case 'evolui': M.predio(e.b); po(e.b.x, 1.6, e.b.z, 14, F.faisca); M.onda(e.b.x, e.b.z, 2.6, '#ffd84a', .5); if (meu) som('nivel', .7); break;
       case 'vende': M.tirar(e.b, false); po(e.b.x, .8, e.b.z, 14, F.ouro); if (meu) som('ouro'); break;
       case 'queda': M.tirar(e.b, true); po(e.b.x, 1, e.b.z, 20, F.tijolo); po(e.b.x, 1, e.b.z, 14, F.fumaca); som('queda', Math.max(.15, volume(e.b.x, e.b.z))); if (e.b.p === eu) msg(`Você perdeu uma construção: ${e.b.D.nome}.`, 'ruim'); break;
-      case 'pesquisa': if (e.k === 'muralha') { const c = J.castelos[e.p.lado]; M.castelo(c); M.onda(c.x, c.z, 6, '#c6a5ff', .7); } if (e.p.lado === eu.lado) { const n = eu.pesq[e.k]; som('nivel', .7); msg(`${meu ? '' : e.p.nome + ': '}${PESQUISAS[e.k].nome} no nível ${n}, para o time todo.${e.nova ? ' Mais uma torre de cada lado.' : ''}`, 'bom'); } break;
+      case 'pesquisa': if (e.k === 'muralha') { const c = J.castelos[e.p.lado]; M.castelo(c); M.onda(c.x, c.z, 6, '#c6a5ff', .7); } if (e.p.lado === eu.lado) { const n = eu.pesq[e.k]; som('nivel', .7); msg(`${meu ? '' : e.p.nome + ': '}${PESQUISAS[e.k].nome} no nível ${n}, para o time todo.`, 'bom'); } break;
       case 'skill': { const S = C.SKILLS[e.p.raca], cor = M.COR[e.p.raca], q = { humano: F.cura, orc: F.fogo, morto: F.alma, elfo: F.veneno, troll: F.cura }[e.p.raca]; if (q) for (const [x, z] of e.alvos.slice(0, 50)) if (volume(x, z)) { po(x, .8, z, 6, q); M.onda(x, z, 1.3, cor, .6); if (e.p.raca === 'humano') M.raio([x, z - 5], [x, z]); }
         const c = J.castelos[e.p.lado]; M.onda(c.x, 0, 12, cor, .8); M.clarao(cor); som('poder', 1); if (e.p.raca === 'mino' || e.p.raca === 'orc') som('ataque', .6); msg(`${meu ? 'Você' : e.p.nome} usou ${S.nome}!`, e.p.lado === eu.lado ? 'bom' : 'ruim'); break; }
       case 'estrondo': if (n) { M.onda(e.x, e.z, e.r, '#ff9a3c', .45); po(e.x, .6, e.z, 16, F.fogo); po(e.x, .6, e.z, 10, F.faisca); po(e.x, .4, e.z, 8, F.fumaca); som('boom', n * .6); } break; case 'atropelo': if (n) { po(e.x, .5, e.z, 6, F.poeira); som('golpe', n * .4); } break;
       case 'premio': if (meu && n > .35) { flutua(e.x, e.z, '+' + Math.max(1, Math.round(e.g)), '', 2.6); som('ouro', n * .18); } break;
       case 'wisp': if (meu) som('poder', .35); break;
       case 'oferta': if (meu && toque() === false && !eu.pegas) msg('Aperte 1, 2 ou 3 para escolher a cartinha.', 'bom'); break;
-      case 'carta': { const q = CARTAS[e.k]; for (const b of eu.casas) if (b && b.p === e.p) po(b.x, 1.6, b.z, 4, F.faisca); if (meu) { som(q.r > 1 ? 'poder' : 'nivel'); msg('Cartinha: ' + q.nome + '.', 'bom'); } else if (q.r > 1) msg(`${e.p.nome} pegou uma ${RAR[q.r][0].toLowerCase()}: ${q.nome}.`, e.p.lado === eu.lado ? 'bom' : 'ruim'); break; }
+      case 'carta': { const q = CARTAS[e.k];
+        if (q.torres) {
+          const c = J.castelos[e.p.lado];
+          for (const b of c.postos.slice(c.torres - q.torres, c.torres)) M.onda(b.x, b.z, 4, RAR[q.r][1], .8);
+          if (eu.lado === c.lado) msg(e.p.nome + ' • ' + q.nome + ' na muralha (' + c.torres + '/' + C.MAX_TORRES + ')', 'bom');
+        }
+        for (const b of eu.casas) if (b && b.p === e.p) po(b.x, 1.6, b.z, 4, F.faisca); if (meu) { som(q.r > 1 ? 'poder' : 'nivel'); if (!q.torres) msg('Cartinha: ' + q.nome + '.', 'bom'); } else if (q.r > 1) msg(`${e.p.nome} pegou uma ${RAR[q.r][0].toLowerCase()}: ${q.nome}.`, e.p.lado === eu.lado ? 'bom' : 'ruim'); break; }
       case 'bum': if (n) { M.onda(e.x, e.z, e.r || 2.6, '#ff9a3c', .3); po(e.x, .6, e.z, e.r ? 26 : 9, F.fogo); som('boom', n * (e.r ? .7 : .3)); } break; case 'bencao': if (n) { M.onda(e.x, e.z, 2.2, '#bfffd0', .6); po(e.x, 1.6, e.z, 3, F.cura); } break;
       case 'furia': msg('Hora da fúria! Castelos e construções estão mais frágeis.', 'ruim'); som('ataque'); break; case 'ruina': msg('Os castelos começaram a ruir. Quem tiver mais vida vence.', 'ruim'); som('ataque'); break;
       case 'castelo': po(e.c.x, 2, 0, 40, F.fogo); po(e.c.x, 2, 0, 40, F.tijolo); po(e.c.x, 2, 0, 30, F.fumaca); som('queda', 1); M.vista.x = e.c.x; M.vista.z = 0; break;
-      case 'votou': if (e.q === 'castelo') tema = { tons: tons(), itens: [...(tema ? tema.itens : []), ...enfeites(e.lado)] }; if (e.lado === eu.lado) { const B = C.BONUS[e.raca][e.q]; msg(`${e.q === 'castelo' ? 'Castelo' : 'Torres'}: ${B.nome}, ${B.curto}.${e.sorteio ? ' Deu empate e foi no sorteio.' : ''}`, 'bom'); som('nivel', .7); } break;
+      case 'votou': if (e.q === 'castelo') tema = { tons: tons(), itens: [...(tema ? tema.itens : []), ...enfeites(e.lado)] }; if (e.lado === eu.lado) { const B = C.BONUS[e.raca][e.q]; msg(`${e.q === 'castelo' ? 'Castelo' : 'Torres e muralha'}: ${B.nome}, ${B.curto}.${e.sorteio ? ' Deu empate e foi no sorteio.' : ''}`, 'bom'); som('nivel', .7); } break;
       case 'fim': acabou(); break;
     } }
   J.ev.length = 0; const c = J.castelos[eu.lado]; if (!J.fim && c.ult > ultAtaque + 14) { ultAtaque = c.ult; if (J.t - c.ult < 1) { msg('Seu castelo está sendo atacado!' + (!J.semSkill(eu) ? ` ${C.SKILLS[eu.raca].nome} está pronta (F).` : ''), 'ruim'); som('ataque'); } }
@@ -168,6 +175,26 @@ function gente(vivo) {
     for (const w of b) { if (vivo) { w.v = Math.min(1, w.v + DT * .45); w.g += DT * 1.5; } const k = w.v * w.v * (3 - 2 * w.v), r = 1.35 * w.a.s, c = J.castelos[p.lado], x = c.x + (w.a.x + Math.sin(w.g) * r - c.x) * k, z = (w.a.z + Math.cos(w.g) * r) * k, y = 1.6 + Math.sin(w.g * 2.3) * .35 + (1 - k) * 4; if (!perto(x, z)) continue; l.push([P.id(w), P.mod('wisp'), c2(x), c2(y), c2(z), c2(w.g % 6.283), .5, 0, 0, p.i, -1, 0, 0, 0, 0, 0, 0]); if (vivo) { const s = Math.random(); if (s < DT * 3) M.po(x, y, z, 1, F.brilho); else if (k === 1 && s < DT * 4.2) M.po(w.a.x, 1.1, w.a.z, 2, F.lasca); } } }
   return l;
 }
+// Recorta os trechos sob cada torre. Os painéis restantes dividem o vão
+// por igual, com a fachada para fora e um pequeno encaixe nas juntas.
+function paineis(c) {
+  if (c.paineis && c.paineis.total === c.torres) return c.paineis.lista;
+  const lista = [], passo = C.GUARDA.passo;
+  for (const { em, dist, s } of c.alas) {
+    const torres = Math.floor((c.torres + (s < 0 ? 1 : 0)) / 2);
+    for (let i = 0; i < torres; i++) {
+      const de = i * passo + .96, ate = i+1 === torres ? dist : (i+1)*passo - .96;
+      const n = Math.max(1, Math.round((ate - de) / 3.1));
+      for (let k = 0; k < n; k++) {
+        const a = em(de + (ate-de)*k/n), b = em(de + (ate-de)*(k+1)/n);
+        const dx = b.x-a.x, dz = b.z-a.z;
+        lista.push({ x: (a.x+b.x)/2, z: (a.z+b.z)/2, rot: Math.atan2(-dz,dx) + (s*c.dir > 0 ? Math.PI : 0), largura: Math.hypot(dx,dz) + .24 });
+      }
+    }
+  }
+  c.paineis = { total: c.torres, lista };
+  return lista;
+}
 function obras(vivo) {
   const l = [];
   for (const b of J.predios) {
@@ -176,7 +203,12 @@ function obras(vivo) {
     if (!b.D.casa && !ob) l.push([P.id(b) + .5, P.mod(b.k), c2(b.x + b.p.dir * 1.15), 0, c2(b.z + 1.1), c3(rot), .5, 1, 1, co, -1, 0, 0, 0, 0, 0]);   // quem sai daqui fica na porta
   }
   for (const c of J.castelos) { const r = c.raca.castelo || c.dono.raca, cai = J.fim && c.hp <= 0 ? .2 : 1; l.push([P.nota(c), P.mod(r + '_sede', Math.min(5, 1 + c.muralha)), c2(c.x), 0, c.z, c3(c.dir * Math.PI / 2), .84, cai, 1, J.js.length + c.lado, c3(c.hp / c.vida), 7.8, 5.4, lado(c.lado), J.t - c.ult < .15 ? 1 : 0, c === selB ? 4.3 : 0]); if (vivo && (cai < 1 || c.hp < c.vida * .5) && Math.random() < DT * (cai < 1 ? 30 : 7)) M.po(c.x + (Math.random() - .5) * 5, cai < 1 ? 1.5 : 4, (Math.random() - .5) * 5, 2, Math.random() < .5 ? F.fogo : F.fumaca); }
-  for (const g of J.guardas) l.push([P.nota(g), P.mod((J.castelos[g.lado].raca.torres || g.p.raca) + '_torre', g.nv), c2(g.x), 0, c2(g.z), c3((g.lado ? -1 : 1) * Math.PI / 2), .56, 1, 1, J.js.length + g.lado, -1, 0, 0, 0, 0, 0]);
+  for (const c of J.castelos) {
+    const raca = c.raca.torres || c.dono.raca, nv = C.visualDefesa(c.muralha);
+    const modelo = P.mod(Muralhas.modelo(raca), nv), altura = Muralhas.altura(raca, nv), largura = Muralhas.largura(raca, nv);
+    for (const m of paineis(c)) l.push([P.id(m), modelo, c2(m.x), 0, c2(m.z), c3(m.rot), 1, altura, c3(m.largura / largura), J.js.length + c.lado, -1, 0, 0, 0, 0, 0]);
+  }
+  for (const g of J.guardas) l.push([P.nota(g), P.mod((J.castelos[g.lado].raca.torres || g.p.raca) + '_torre', g.nv), c2(g.x), 0, c2(g.z), c3(g.rot), .8, 1.15, 1, J.js.length + g.lado, -1, 0, 0, 0, 0, 0]);
   return l;
 }
 function tiros(vivo) {
@@ -219,16 +251,20 @@ function fundura(c, x, z) {
 }
 function enfeites(l) {   // pedras, flores e mato do tema, só na faixa de fora, onde não se constrói
   const c = J.castelos[l], q = temaDe(l)[3], n = P.ruido, r = []; if (!q.length) return r;
-  for (let k = 0; k < 5200 && r.length < 130; k++) { const x = c.x + (n(k, 21, l) * 2 - 1) * (J.HX + 4), z = (n(k, 22, l) * 2 - 1) * (J.HZ + 4), f = fundura(c, x, z); if (f > .3 || f < -.75 || (x - c.x) * c.dir > 0 && Math.abs(z) < J.LZ * .66) continue; const m = q[k % q.length], leve = m === 'lt_flor' || m === 'lt_tufo'; if (!leve && r.some(a => Math.hypot(a[1] - x, a[3] - z) < 2.4)) continue; r.push([m, c2(x), 0, c2(z), c2(n(k, 23, 1) * 6.28), c2((leve ? .7 : /pedra/.test(m) ? .5 : /paredao/.test(m) ? .32 : .55) + n(k, 24, 1) * .3)]); }
+  for (let k = 0; k < 5200 && r.length < 130; k++) { const x = c.x + (n(k, 21, l) * 2 - 1) * (J.HX + 4), z = (n(k, 22, l) * 2 - 1) * (J.HZ + 4), f = fundura(c, x, z); if (c.muros.some(m => Math.hypot(x - m.x,z - m.z) < 2.2) || f > .3 || f < -.75 || (x - c.x) * c.dir > 0 && Math.abs(z) < J.LZ * .66) continue; const m = q[k % q.length], leve = m === 'lt_flor' || m === 'lt_tufo'; if (!leve && r.some(a => Math.hypot(a[1] - x, a[3] - z) < 2.4)) continue; r.push([m, c2(x), 0, c2(z), c2(n(k, 23, 1) * 6.28), c2((leve ? .7 : /pedra/.test(m) ? .5 : /paredao/.test(m) ? .32 : .55) + n(k, 24, 1) * .3)]); }
   return r;
 }
-const TIPO = { tropas: 'Tropas', base: 'Base', pesq: 'Pesquisas' };
+const TIPO = { tropas: 'Tropas', base: 'Base', pesq: 'Time' };
 function voto() {
   const c = J.castelos[eu.lado]; if (!(c.falta > 0) || J.fim) return null; const g = (q, casa) => c.racas.map(r => { const B = C.BONUS[r][q], v = J.js.filter(p => p.lado === eu.lado && c.voto[q][p.i] === r).map(p => p === eu ? 'você' : p.nome); return { r, mod: r + casa, n: B.nome, b: B.curto, d: `${RACAS[r].nome}. ${B.texto}`, v: v.length ? `${v.length} voto${v.length > 1 ? 's' : ''}: ${v.join(', ')}` : 'sem votos', meu: c.voto[q][eu.i] === r ? 1 : 0 }; });
   return { falta: Math.ceil(c.falta), c: g('castelo', '_sede'), t: g('torres', '_torre') };
 }
 function painelHud() {
   $('placar').hidden = true; hud(); const gr = ['tropas', 'base', 'pesq'].map(g => ({ id: g, nome: TIPO[g], sub: g === 'tropas' ? $('h-tropas').textContent : '', bt: CMD.filter(c => c.g === g).map(c => P.bt(c, c.k === 'heroi' ? { ic: 'coroa', cor: '#d09010' } : c.p ? { ic: c.k === 'armas' ? 'armas' : c.k, cor: { wisp: '#2f9ac8', armas: '#b0483a', couraca: '#4a78b0', muralha: '#8a7a5a' }[c.k] } : { img: c.g === 'base' ? casaMod(eu.raca, c.k) + '@1' : c.k })) }));
+  const upgrades = gr.find(g => g.id === 'pesq');
+  upgrades.col = 3; upgrades.larg = 84;
+  upgrades.sub = 'Torres da muralha · ' + J.castelos[eu.lado].torres + '/' + C.MAX_TORRES;
+  for (const b of upgrades.bt) b.rotulo = PESQUISAS[b.id].nome;
   const so = [], b = $('c-skill'); if (!J.fim) { so.push({ id: 'skill', t: 'F', ic: DESENHO_SKILL[eu.raca], cor: COR[eu.raca], a: $('c-skill').querySelector('small').textContent, m: '', nv: '', ok: b.cls.has('pode') ? 1 : 0, h: c3(Math.min(1, eu.skill / C.SKILL.cd)) }); if (!$('c-carta').hidden) so.push({ id: 'carta', t: 'C', ic: 'estrela', cor: '#ffb13d', a: 'Cartinha', m: '', nv: String(eu.ofertas.length), ok: 1 }); }
   const o = eu.ofertas[0], cs = [eu.lado, 1 - eu.lado].map((l, i) => [`${i ? 'Inimigo' : 'Seu castelo'}  ${dec(Math.ceil(J.castelos[l].hp))}`, c3(J.castelos[l].hp / J.castelos[l].vida), CORES[l * 3], 'd:castelo:' + l]);
   return { rec: [['ouro', $('t-ouro').textContent, $('t-renda').textContent, 'd:ouro'], ['madeira', $('t-mad').textContent, $('t-rendam').textContent, 'd:madeira'], ['wisps', String(eu.wisps), '', 'c:wisp']], tempo: [$('t-tempo').textContent, ''], ba_topo: cs, gr, so, fi: dadosFicha(), vo: voto(),
@@ -244,7 +280,7 @@ function abrir(m) {
   const base = J.castelos.map(c => (x, z) => Math.abs(x - c.x) > J.HX + 5 || Math.abs(z) > J.HZ + 5 ? -9 : fundura(c, x, z));
   const terra = (x, z) => { let t = (LZ * .62 + Math.sin(x * .45) * .8 + Math.sin(x * .17 + 2) * 1.2 - Math.abs(z)) * .5 + .1; const l = x < 0 ? 0 : 1, b = base[l](x, z); if (b > 0) return b > .45 ? 2 + l : 4 + l; if ((x - J.castelos[l].x) * J.castelos[l].dir < 0) t = 0; return t > .5 ? 1 : 0; };
   for (let k = 0; k < 6500 && arv.length < 1100; k++) { const x = (n(k, 1, 3) * 2 - 1) * (X0 - 1), z = (n(k, 2, 5) * 2 - 1) * (Z0 - 1), f = Math.max(Math.abs(x) - LX, Math.abs(z) - LZ); if (f > 1.6) { const a = { x, z, s: 1 + n(k, 4, 4) * .9 }; arv.push(a); itens.push(['lt_floresta' + (1 + Math.floor(n(k, 3, 7) * 3)), c2(x), 0, c2(z), c2(n(k, 1, 1) * 6.28), c2(a.s * .92)]); } }
-  for (let k = 0; k < 2600; k++) { const l = k % 2, c = J.castelos[l], x = c.x + (n(k, 31, 3) * 2 - 1) * (J.HX + 2), z = (n(k, 32, 5) * 2 - 1) * (J.HZ + 2), f = base[l](x, z); if (f > -1.6 || terra(x, z)) continue; const atras = f < -2.4 && (x - c.x) * c.dir < J.HX * .55; if (atras && !arv.some(a => Math.hypot(a.x - x, a.z - z) < 2.6)) { const a = { x, z, s: 1 + n(k, 4, 4) * .8 }; arv.push(a); itens.push(['lt_floresta' + (1 + Math.floor(n(k, 3, 7) * 3)), c2(x), 0, c2(z), c2(n(k, 1, 1) * 6.28), c2(a.s * .9)]); } else if (k % 3 === 0) itens.push([n(k, 5, 5) > .85 ? 'lt_flor' : 'lt_tufo', c2(x), 0, c2(z), c2(k % 6.28), c2(.5 + n(k, 7, 7) * .4)]); }
+  for (let k = 0; k < 2600; k++) { const l = k % 2, c = J.castelos[l], x = c.x + (n(k, 31, 3) * 2 - 1) * (J.HX + 2), z = (n(k, 32, 5) * 2 - 1) * (J.HZ + 2), f = base[l](x, z); if (f > -1.6 || terra(x, z) || c.muros.some(m => Math.hypot(x - m.x,z - m.z) < 2.5)) continue; const atras = f < -2.4 && (x - c.x) * c.dir < J.HX * .55; if (atras && !arv.some(a => Math.hypot(a.x - x, a.z - z) < 2.6)) { const a = { x, z, s: 1 + n(k, 4, 4) * .8 }; arv.push(a); itens.push(['lt_floresta' + (1 + Math.floor(n(k, 3, 7) * 3)), c2(x), 0, c2(z), c2(n(k, 1, 1) * 6.28), c2(a.s * .9)]); } else if (k % 3 === 0) itens.push([n(k, 5, 5) > .85 ? 'lt_flor' : 'lt_tufo', c2(x), 0, c2(z), c2(k % 6.28), c2(.5 + n(k, 7, 7) * .4)]); }
   for (const l of [0, 1]) itens.push(...enfeites(l));
   for (let k = 0; k < 40; k++) itens.push(['lt_pedra', c2((n(k, 6, 3) * 2 - 1) * LX), 0, c2((k % 2 ? 1 : -1) * (LZ + .9 + n(k, 3, 1))), c2(k % 6.28), c2(.5 + n(k, 9, 1) * .7)]);
   for (let k = 0; k < 1700; k++) { const x = (n(k, 8, 1) * 2 - 1) * LX, z = (n(k, 9, 2) * 2 - 1) * LZ; if (Math.abs(z) > LZ * .68 && Math.abs(x) < C.CASTELO_X - J.HX) itens.push([n(k, 5, 5) > .93 ? 'lt_flor' : 'lt_tufo', c2(x), 0, c2(z), c2(k % 6.28), c2(.45 + n(k, 7, 7) * .4)]); }

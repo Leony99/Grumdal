@@ -4,11 +4,12 @@
 (g => {
   const DT = .1, CELULA = 3.2, CASTELO_X = 96, VISAO = 9, FRENTE = 14;   // FRENTE: até onde a tropa enxerga tropa e construção, para a frente e para trás; para os lados, enxerga a lane inteira. VISAO: até onde a máquina de cerco prefere construção
   // a base é uma grade em volta do castelo, que ocupa os 3x3 quadros do meio. É do time inteiro: quem constrói primeiro fica com o quadro
-  const GRADE = [[3, 3], [17, 13], [17, 17], [17, 23]];   // quadros de comprimento e de largura, por jogadores de cada lado
+  const GRADE = [[3, 3], [17, 13], [17, 24], [17, 32]];   // quadros de comprimento e de largura, por jogadores de cada lado
   const FAIXA = [0, 8, 10, 13];   // metade da largura da lane, também por jogadores: cada tropa segue a sua linha, senão todas se espremem no meio
-  // as duas torres que já vêm com a base, uma de cada lado de onde a lane entra. São do time: ninguém ataca, evolui nem vende, e a pesquisa Muralha as deixa mais fortes.
-  // Nos níveis 3, 5, 7... entra mais uma de cada lado: a segunda ao lado da primeira, para dentro da lane, e daí em diante aos pares, subindo a lane até o meio do campo
-  const GUARDA = { nome: 'Torre da entrada', casa: 1, torre: 1, dano: 46, cad: .8, alc: 18.4, sobe: .4, passo: 3.6, texto: 'Do time, e não pode ser atacada. Fica mais forte a cada nível da Muralha.' };
+  // As duas torres iniciais e as seis de cartas são do time todo.
+  const visualDefesa = n => n >= 10 ? 5 : n >= 7 ? 4 : n >= 5 ? 3 : n >= 3 ? 2 : 1;
+  const MAX_TORRES = 8;
+  const GUARDA = { nome: 'Torre da entrada', casa: 1, torre: 1, dano: 46, cad: .8, alc: 18.4, sobe: .4, passo: 5.1, texto: 'Do time, e não pode ser atacada. Fica mais forte a cada nível de Torres.' };
   const INICIO = { ouro: 260, madeira: 60, wisps: 1 };
   // o diferencial de cada raça: o do castelo vale para a tropa do time todo; o das torres, só para as torres da entrada
   const VOTO = 30, BONUS = {
@@ -179,15 +180,19 @@
     mino: { nome: 'Estouro da Manada', curto: 'Manada', golpe: .38, empurra: 6, atordoa: 2.3, vel: 34, texto: 'Uma manada atravessa o campo: tira 38% da vida de todo inimigo no caminho, joga para trás e atordoa por 2,3 s.' }
   };
   const PESQUISAS = {
-    armas: { nome: 'Armas', texto: 'Toda a tropa do time causa 8% mais dano. O nível e o preço são do time.', custo: n => [70 + n * 45, 60 + n * 50] },
-    couraca: { nome: 'Couraças', texto: 'Toda a tropa do time tem 8% mais vida. O nível e o preço são do time.', custo: n => [70 + n * 45, 60 + n * 50] },
-    muralha: { nome: 'Muralha', texto: 'O castelo do time ganha 600 de vida e atira 10% mais forte, e as torres da entrada, 40%. Nos níveis 3, 5, 7 e assim por diante entra mais uma torre de cada lado, subindo a lane.', custo: n => [60 + n * 60, 100 + n * 70] }
+    armas: { nome: 'Ataque', texto: 'Toda a tropa do time causa 8% mais dano. O nível e o preço são do time.', custo: n => [70 + n * 45, 60 + n * 50] },
+    couraca: { nome: 'Defesa', texto: 'Toda a tropa do time tem 8% mais vida. O nível e o preço são do time.', custo: n => [70 + n * 45, 60 + n * 50] },
+    muralha: { nome: 'Torres', texto: 'Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até ' + (MAX_TORRES - 2) + ' torres extras.', custo: n => [60 + n * 60, 100 + n * 70] }
   };
   /* ---- cartinhas: uma escolha entre três de tempos em tempos. r = raridade, max = quantas vezes a mesma vale ----
      A primeira vem com 1:15 e cada espera cresce 15 s: 3 numa partida de 5 min, 4 numa de 8, 6 numa de 13. */
   const RARIDADES = [['Comum', 52], ['Rara', 29], ['Épica', 13], ['Lendária', 6]], CARTA_1 = 75, CARTA_MAIS = 15;
   const K = (r, nome, texto, max = 9) => ({ r, nome, texto, max });
   const CARTAS = {
+    ...Object.fromEntries(RARIDADES.map((_, r) => {
+      const n = r + 1, nome = n === 1 ? '1 torre' : n + ' torres';
+      return ['sentinela' + n, { ...K(r, '+' + nome, 'Adiciona ' + nome + ' à muralha do time, com todos os upgrades de Torres.', Math.floor((MAX_TORRES - 2) / n)), torres: n }];
+    })),
     lamina: K(0, 'Lâmina afiada', 'Sua tropa causa 10% mais dano.'), pele: K(0, 'Pele grossa', 'Sua tropa tem 10% mais vida.'), botas: K(0, 'Botas leves', 'Sua tropa anda 15% mais rápido e tem 5% mais vida.', 4), tambor: K(0, 'Tambor de guerra', 'Sua tropa ataca 12% mais rápido.'),
     bolsa: K(0, 'Bolsa de ouro', 'Ganhe 300 de ouro agora.'), lenha: K(0, 'Pilha de lenha', 'Ganhe 300 de madeira e 120 de ouro agora.'), mineiro: K(0, 'Mineiro', 'Mais 1,5 de ouro por segundo.'), pedreiro: K(0, 'Pedreiro', 'Suas construções têm 40% mais vida, e sua tropa, 8%.', 4),
     sede: K(1, 'Sede de sangue', 'Sua tropa recupera 20% do dano que causa.', 4), premio: K(1, 'Caça-recompensas', 'Cada abate paga 60% mais ouro.', 4), quartel: K(1, 'Quartel apressado', 'Suas tropas nascem 15% mais rápido.', 4), wisp: K(1, 'Wisps amigos', 'Ganhe 3 wisps e 100 de ouro.', 4),
@@ -240,12 +245,12 @@
     quem.forEach(q => senta({ ...q, humano: true }, q.lado === 1 ? 1 : 0)); const cabem = vaga.map(q => bots ? n : Math.max(1, q)), nomes = mistura(NOMES.filter(x => !quem.some(q => q.nome === x)));
     for (let i = 0; i < n * 2; i++) {
       if (i % n >= cabem[i < n ? 0 : 1]) continue; const q = lugares[i] || { nome: nomes.pop(), raca: LISTA[Math.floor(rnd() * LISTA.length)] }, lado = i < n ? 0 : 1, dir = lado ? -1 : 1, v = i % n;
-      const p = { i: J.js.length, nome: q.nome, raca: RACAS[q.raca] ? q.raca : 'humano', lado, dir, vaga: v, cor: CORES[lado * 3 + v], humano: !!q.humano, bot: false, ouro: INICIO.ouro, madeira: INICIO.madeira, pesq: bases[lado].pesq || (bases[lado].pesq = { armas: 0, couraca: 0, muralha: 0 }), skill: SKILL.primeira, caidos: [], wisps: INICIO.wisps, renda: 0, rendaM: 0, gasto: 0, saque: 0, abates: 0, perdas: 0, fDano: 1, fVida: 1, m: null, cartas: {}, pegou: [], ofertas: [], pegas: 0, casas: bases[lado].casas, ia: { pensa: 1 + rnd() * 2, plano: null, eco: .55 + rnd() * .6 }, lugares: bases[lado].lugares, ordem: terra };
+      const p = { i: J.js.length, nome: q.nome, raca: RACAS[q.raca] ? q.raca : 'humano', lado, dir, vaga: v, cor: CORES[lado * 3 + v], humano: !!q.humano, bot: false, ouro: INICIO.ouro, madeira: INICIO.madeira, pesq: bases[lado].pesq || (bases[lado].pesq = { armas: 0, couraca: 0, muralha: 0 }), skill: SKILL.primeira, caidos: [], wisps: INICIO.wisps, renda: 0, rendaM: 0, gasto: 0, saque: 0, abates: 0, perdas: 0, fDano: 1, fVida: 1, m: null, cartas: {}, pegou: [], ofertas: [], pegas: 0, revisao: 0, casas: bases[lado].casas, ia: { pensa: 1 + rnd() * 2, plano: null, eco: .55 + rnd() * .6 }, lugares: bases[lado].lugares, ordem: terra };
       J.js.push(p);
     }
     for (const lado of [0, 1]) { const c = { castelo: true, lado, dir: lado ? -1 : 1, x: lado ? CASTELO_X : -CASTELO_X, z: 0, r: CASTELO.r, vida: CASTELO.vida, hp: CASTELO.vida, dano: CASTELO.dano, cad: CASTELO.cad, alc: CASTELO.alc, cd: 0, arm: 'predio', atq: 'furo', ult: -99, muralha: 0 }; J.castelos.push(c);
       const p = { ...J.js.find(p => p.lado === lado), i: -1, nome: 'castelo', cor: CORES[lado * 3], casas: [] };   // dono de mentira, só com a raça e a cor
-      c.dono = p; c.porta = c.x + c.dir * (HX + 1.8); c.vao = LZ * .62 - 2.3; c.torres = 0; c.guarda = GUARDA; c.bonus = {}; c.racas = [...new Set(J.js.filter(p => p.lado === lado).map(p => p.raca))]; c.raca = { castelo: null, torres: null }; c.voto = { castelo: {}, torres: {} }; c.falta = c.racas.length > 1 ? VOTO : 0; vigiar(c); if (!c.falta) for (const q of ['castelo', 'torres']) escolher(c, q, c.racas[0]); }
+      c.dono = p; c.porta = c.x + c.dir * (HX + 1.8); c.vao = FAIXA[n] + 2.5; c.torres = 0; c.guarda = GUARDA; c.bonus = {}; c.racas = [...new Set(J.js.filter(p => p.lado === lado).map(p => p.raca))]; c.raca = { castelo: null, torres: null }; c.voto = { castelo: {}, torres: {} }; c.falta = c.racas.length > 1 ? VOTO : 0; murar(c); vigiar(c, 2); if (!c.falta) for (const q of ['castelo', 'torres']) escolher(c, q, c.racas[0]); }
     // o castelo e as torres do time: com uma raça só, já vêm escolhidos; com mais, o time vota
     function escolher(c, q, raca) { c.raca[q] = raca; if (q === 'castelo') c.bonus = BONUS[raca].castelo.b; else { c.guarda = { ...GUARDA, nome: BONUS[raca].torres.nome, texto: BONUS[raca].torres.texto, ...BONUS[raca].torres.d }; for (const g of J.guardas) if (g.lado === c.lado) { g.D = c.guarda; g.dano = c.guarda.dano * (1 + GUARDA.sobe * c.muralha); } } }
     function apurar(c) {   // o mais votado ganha; empate, ou ninguém votar, vai para o sorteio
@@ -256,14 +261,58 @@
       const time = J.js.filter(p => p.lado === c.lado); for (const p of time) if ((!p.humano || p.bot) && c.falta < VOTO - 2) for (const q of ['castelo', 'torres']) if (!c.voto[q][p.i] && rnd() < .03) c.voto[q][p.i] = c.racas[Math.floor(rnd() * c.racas.length)];
       if (c.falta > 1.5 && time.every(p => c.voto.castelo[p.i] && c.voto.torres[p.i])) c.falta = 1.5; c.falta -= DT; if (c.falta <= 0) { c.falta = 0; apurar(c); }
     }
-    // põe mais uma torre de cada lado, em duas colunas: a de fora na beira da lane, a de dentro ao lado dela. O bloco é a área que as torres daquele lado ocupam: ninguém do chão pisa nela
-    function vigiar(c) {
-      const i = c.torres, P = GUARDA.passo, x = c.porta + c.dir * P * Math.floor(i / 2); if (x * c.dir > -4) return false; c.torres++;
+    // Tangentes às células da base. Cada ala contorna a última fileira
+    // de terrenos sem ocupar locais de construção nem fechar a estrada.
+    function murar(c) {
+      c.muros = []; c.postos = []; c.alas = [];
       for (const s of [-1, 1]) {
-        const z = s * (c.vao - P * (i % 2)); J.guardas.push({ p: c.dono, k: 'torre', guarda: true, D: c.guarda, x, z, dano: c.guarda.dano * (1 + GUARDA.sobe * c.muralha), nv: Math.min(NIVEL.max, 1 + c.muralha), cd: 0, gasto: 0, lado: c.lado }); let b = J.blocos.find(b => b.c === c && b.s === s); if (!b) J.blocos.push(b = { c, s, x0: x, x1: x, z0: z, z1: z });
-        b.x0 = Math.min(b.x0, x - 1.3); b.x1 = Math.max(b.x1, x + 1.3); b.z0 = Math.min(b.z0, z - 1.3); b.z1 = Math.max(b.z1, z + 1.3);
+        const limites = [0, .35, .75, 1.3, 2.5, 5].map(a => {
+          let d = 0;
+          for (const [i, j] of terra.q) {
+            // O maior contorno dos dois flancos alinha as torres do portão.
+            const x = i + 2 - terra.L, z = Math.max(j + 2 - terra.A, terra.A - j);
+            d = Math.max(d, (x + a * z) * QUADRO);
+          }
+          return [a, d + 1.8 * Math.hypot(1, a)];
+        });
+        const borda = z => Math.min(...limites.map(([a, d]) => d - z * a));
+        const fim = Math.min(...limites.slice(1).map(([a, d]) => (d - 3) / a), LZ - .2);
+        const pontos = [];
+        let dist = 0;
+        for (let i = 0; i <= 80; i++) {
+          const z = c.vao + (fim - c.vao) * i / 80, x = c.x + c.dir * borda(z);
+          if (i) dist += Math.hypot(x - pontos[i-1].x, s*z - pontos[i-1].z);
+          pontos.push({ x, z: s*z, dist });
+        }
+        function em(d) {
+          d = Math.max(0, Math.min(dist, d));
+          const i = Math.max(1, pontos.findIndex(q => q.dist >= d));
+          const a = pontos[i-1], b = pontos[i], t = (d - a.dist) / (b.dist - a.dist);
+          return { x: a.x + t*(b.x - a.x), z: a.z + t*(b.z - a.z) };
+        }
+        c.alas.push({ em, dist, s });
+        const n = Math.ceil(dist / 3);
+        for (let i = 0; i < n; i++) {
+          const a = em(dist * i / n), b = em(dist * (i+1) / n);
+          const dx = b.x - a.x, dz = b.z - a.z;
+          c.muros.push({ a, dx, dz, x: (a.x+b.x)/2, z: (a.z+b.z)/2 });
+        }
+        for (let i = 0; i < MAX_TORRES / 2; i++) {
+          const d = i * GUARDA.passo, a = em(d - 1.5), b = em(d + 1.5);
+          const rot = Math.atan2(c.dir*s*(b.z-a.z), -c.dir*s*(b.x-a.x));
+          c.postos[2*i + (s > 0 ? 1 : 0)] = { ...em(d), rot };
+        }
+        const { x, z } = pontos[0];
+        J.blocos.push({ c, s, x0: x - 1.3, x1: x + 1.3, z0: z - 1.3, z1: z + 1.3 });
       }
-      return true;
+    }
+    function vigiar(c, n) {
+      for (let i = 0; i < n && c.torres < MAX_TORRES; i++) {
+        const { x, z, rot } = c.postos[c.torres++];
+        J.guardas.push({ p: c.dono, k: 'torre', guarda: true, D: c.guarda, x, z, rot,
+          dano: c.guarda.dano * (1 + GUARDA.sobe * c.muralha), nv: visualDefesa(c.muralha),
+          cd: 0, gasto: 0, lado: c.lado });
+      }
     }
     J.meu = J.js.findIndex(p => p.humano); if (J.meu < 0) J.meu = 0;
     const tempo = p => J.castelos[p.lado];
@@ -283,10 +332,24 @@
       for (const q of time) { const g = t * ((p ? .5 : 1) / time.length + (q === p ? .5 : 0) + (q === p ? ladrao : 0)) * q.m.premio * (1 + achado) * folga(q); q.ouro += g; q.saque += g; if (g >= .5) J.ev.push({ t: 'premio', p: q, x: v.x, z: v.z, g }); }
     }
     // três cartinhas diferentes: primeiro a sorte diz a raridade, depois qual delas
+    const cabe = (p, k) => (CARTAS[k].torres || 0) + tempo(p).torres <= MAX_TORRES;
+    function reforcar(p, n) {
+      vigiar(tempo(p), n);
+      // Outro jogador pode ter uma oferta aberta. Troca só a opção que
+      // deixou de caber e invalida cliques enviados antes da mudança.
+      for (const q of J.js) if (q.lado === p.lado) for (const o of q.ofertas) {
+        for (let i = 0; i < o.length; i++) if (!cabe(q, o[i])) {
+          const r = CARTAS[o[i]].r;
+          const opcoes = Object.keys(CARTAS).filter(k => !CARTAS[k].torres && !o.includes(k) && (q.cartas[k] || 0) < CARTAS[k].max);
+          o[i] = opcoes.find(k => CARTAS[k].r === r) || opcoes[0];
+          if (o === q.ofertas[0]) q.revisao++;
+        }
+      }
+    }
     function oferecer(p) {
       const tres = []; while (tres.length < 3) {
         let s = rnd() * 100, r = 0; while (r < 3 && s >= RARIDADES[r][1]) s -= RARIDADES[r++][1];
-        const l = Object.keys(CARTAS).filter(k => CARTAS[k].r === r && !tres.includes(k) && (p.cartas[k] || 0) < CARTAS[k].max); if (l.length) tres.push(l[Math.floor(rnd() * l.length)]);
+        const l = Object.keys(CARTAS).filter(k => CARTAS[k].r === r && cabe(p, k) && !tres.includes(k) && (p.cartas[k] || 0) < CARTAS[k].max); if (l.length) tres.push(l[Math.floor(rnd() * l.length)]);
       } p.ofertas.push(tres); J.ev.push({ t: 'oferta', p });
     }
     const quantas = (p, k) => { let q = 0; for (const b of p.casas) if (b && b.p === p && b.k === k) q++; return q; };
@@ -305,11 +368,12 @@
           contas(p); J.ev.push({ t: 'constroi', p, b }); return true; }
         case 'evolui': { const b = Number.isInteger(m.c) && p.casas[m.c]; if (!b || b.p !== p || b.nv >= NIVEL.max || !custoNivel(b)) return false; const c = custoNivel(b); if (!paga(p, c)) return false; b.gasto += c[0]; b.nv++; b.vida *= 1.3; b.hp = Math.min(b.vida, b.hp + b.vida * .3); const h = b.heroi; if (h && !h.morto) { const v = passoNv(NIVEL.vida, h.nv), d = passoNv(NIVEL.dano, h.nv); h.nv++; h.vida *= v; h.hp *= v; h.dano *= d; h.fNv *= d; } contas(p); J.ev.push({ t: 'evolui', p, b }); return true; }
         case 'vende': { const b = Number.isInteger(m.c) && p.casas[m.c]; if (!b || b.p !== p) return false; p.ouro += Math.floor(b.gasto * VENDA); tirar(b); J.ev.push({ t: 'vende', p, b }); return true; }
-        case 'pesquisa': { if (typeof m.k !== 'string' || !Object.hasOwn(PESQUISAS, m.k)) return false; if (!paga(p, custoPesq(p, m.k))) return false; p.pesq[m.k]++; let nova = false; if (m.k === 'muralha') { const c = tempo(p); c.vida += 600; c.hp += 600; c.dano += CASTELO.dano * .1; c.muralha++; nova = c.muralha > 2 && c.muralha % 2 === 1 && vigiar(c); for (const g of J.guardas) if (g.lado === p.lado) { g.dano = g.D.dano * (1 + GUARDA.sobe * c.muralha); g.nv = Math.min(NIVEL.max, 1 + c.muralha); } } for (const q of J.js) if (q.lado === p.lado) contas(q); J.ev.push({ t: 'pesquisa', p, k: m.k, nova }); return true; }
+        case 'pesquisa': { if (typeof m.k !== 'string' || !Object.hasOwn(PESQUISAS, m.k)) return false; if (!paga(p, custoPesq(p, m.k))) return false; p.pesq[m.k]++; if (m.k === 'muralha') { const c = tempo(p); c.vida += 600; c.hp += 600; c.dano += CASTELO.dano * .1; c.muralha++; for (const g of J.guardas) if (g.lado === p.lado) { g.dano = g.D.dano * (1 + GUARDA.sobe * c.muralha); g.nv = visualDefesa(c.muralha); } } for (const q of J.js) if (q.lado === p.lado) contas(q); J.ev.push({ t: 'pesquisa', p, k: m.k }); return true; }
         case 'wisp': { if ((p.compras || 1) >= WISP.max || !paga(p, J.custo(p, 'wisp'))) return false; p.compras = (p.compras || 1) + 1; p.wisps++; contas(p); J.ev.push({ t: 'wisp', p }); return true; }
         // q = quantas a pessoa já pegou: dois toques seguidos não gastam a oferta seguinte
         case 'carta': {
-          if (!p.ofertas.length || m.q !== p.pegas || ![0, 1, 2].includes(m.i)) return false; const k = p.ofertas.shift()[m.i], antes = p.m.casa; p.pegas++; p.pegou.push(k); p.cartas[k] = (p.cartas[k] || 0) + 1;
+          if (!p.ofertas.length || m.q !== p.pegas + p.revisao || ![0, 1, 2].includes(m.i)) return false; const k = p.ofertas.shift()[m.i], antes = p.m.casa; p.pegas++; p.pegou.push(k); p.cartas[k] = (p.cartas[k] || 0) + 1;
+          if (CARTAS[k].torres) reforcar(p, CARTAS[k].torres);
           if (k === 'bolsa' || k === 'midas') p.ouro += 300; if (k === 'lenha') { p.madeira += 300; p.ouro += 120; } if (k === 'wisp') { p.wisps += 3; p.ouro += 100; }
           contas(p); if (p.m.casa !== antes) for (const b of p.casas) if (b && b.p === p) { b.vida *= p.m.casa / antes; b.hp *= p.m.casa / antes; } J.ev.push({ t: 'carta', p, k }); return true; }
         case 'skill': { if (J.semSkill(p)) return false; soltar(p); p.skill = SKILL.cd; return true; }
@@ -394,6 +458,14 @@
     }
     const folgaDe = u => Math.min(.8, u.r * .8);
     function andar(u, x, z, vel) {
+      // As unidades terrestres saem pelo vão entre as torres.
+      if (!u.D.voa) {
+        const c = J.castelos[u.lado];
+        if ((u.x - c.x) * c.dir > 0 && (u.x - c.porta) * c.dir < 0 &&
+            Math.abs(u.z) > c.vao - 2.5 && (x - u.x) * c.dir > 0) {
+          x = c.x + c.dir * (HX - 5); z = Math.sign(u.z) * (c.vao - 3);
+        }
+      }
       // torres da entrada no caminho: mira a quina que dá a volta mais curta
       if (!u.D.voa) for (const b of J.blocos) {
         const f = folgaDe(u); if (Math.max(u.x, x) < b.x0 - f || Math.min(u.x, x) > b.x1 + f || !corta(u.x, u.z, x, z, b, f)) continue; let m = null, md = 1e9; const g = f + .25;
@@ -437,10 +509,28 @@
       }
       u.golpe = 0; const c = J.castelos[1 - u.lado]; andar(u, Math.abs(c.x - u.x) < 14 ? c.x : u.x + u.p.dir * 12, Math.abs(c.x - u.x) < 14 ? 0 : u.z + (u.faixa - u.z) * .28, vel);
     }
+    // Desliza ao longo do trecho mais próximo, mantendo a unidade no
+    // lado em que estava antes de andar ou de ser empurrada pela tropa.
+    function barreira(u) {
+      const c = J.castelos[u.x < 0 ? 0 : 1], frente = (u.x - c.x) * c.dir;
+      if (frente < 1 || frente > HX + 4 || Math.abs(u.z) < c.vao - 1.5) return;
+      let d = .55 + folgaDe(u), melhor = d*d, X, Z, nx, nz;
+      for (const m of c.muros) {
+        if (Math.abs(u.x - m.x) > 3 || Math.abs(u.z - m.z) > 3) continue;
+        const { a, dx, dz } = m, l = dx*dx + dz*dz;
+        const t = Math.max(0, Math.min(1, ((u.x-a.x)*dx + (u.z-a.z)*dz) / l));
+        const x = a.x+t*dx, z = a.z+t*dz, r = (u.x-x)**2 + (u.z-z)**2;
+        if (r >= melhor) continue;
+        const lado = (u.px-x)*dz - (u.pz-z)*dx < 0 ? -1 : 1;
+        melhor = r; X = x; Z = z; nx = lado*dz/Math.sqrt(l); nz = -lado*dx/Math.sqrt(l);
+      }
+      if (X !== undefined) { u.x = X + nx*d; u.z = Z + nz*d; }
+    }
     function afastar() {
       for (const u of J.un) { if (u.morto) continue; const D = u.D; perto(u.x, u.z, 2.6, o => { if (o.id <= u.id || o.morto || !!o.D.voa !== !!D.voa) return; const m = u.r + o.r; let x = o.x - u.x, z = o.z - u.z; const d2 = x * x + z * z; if (d2 >= m * m) return; let d = Math.sqrt(d2); if (d < .01) { x = .01 * u.desvio; z = .01; d = .0142; } const e = (m - d) * .5, pu = o.r * o.r / (u.r * u.r + o.r * o.r) * e, po = e - pu; x /= d; z /= d; u.x -= x * pu; u.z -= z * pu; o.x += x * po; o.z += z * po; });
         if (!D.voa) for (const c of J.castelos) { const x = u.x - c.x, z = u.z - c.z, m = c.r + u.r * .8, d2 = x * x + z * z; if (d2 < m * m && d2 > .0001) { const d = Math.sqrt(d2); u.x = c.x + x / d * m; u.z = c.z + z / d * m; } }
         u.x = Math.max(-LX + 1, Math.min(LX - 1, u.x)); u.z = Math.max(-LZ + .5, Math.min(LZ - .5, u.z));
+        if (!D.voa) barreira(u);
         if (!D.voa) for (const b of J.blocos) { const f = folgaDe(u), l = u.x - b.x0 + f, r = b.x1 + f - u.x, a = u.z - b.z0 + f, e = b.z1 + f - u.z; if (l <= 0 || r <= 0 || a <= 0 || e <= 0) continue; const m = Math.min(l, r, a, e); if (m === a) u.z -= a; else if (m === e) u.z += e; else if (m === l) u.x -= l; else u.x += r; } }
     }
     function gritar(o, v, t) { if (o.grito > 0 && o.gritoV > v) return; o.grito = t; o.gritoV = v; }
@@ -505,7 +595,7 @@
       const I = p.ia, R = RACAS[p.raca], tem = p.casas.filter(b => b && b.p === p), livre = !J.cheia(p.lado), outros = J.predios.filter(b => b.lado !== p.lado && !b.D.casa), c = tempo(p);
       const eu = J.un.filter(u => !u.morto && u.lado === p.lado).length, eles = J.un.filter(u => !u.morto && u.lado !== p.lado && dist2(u, c) < 900);
       if (p.skill <= 0 && rnd() < [.12, .5, 1][p.humano ? 1 : dif]) { const l = J.un.filter(u => !u.morto && u.alvo && (u.lado === p.lado) === !!SKILLS[p.raca].nossa).length; if ((p.raca === 'morto' ? p.caidos.length >= 8 : l >= 4 + J.n * 2) && ordem(p.i, { t: 'skill' })) return; }
-      if (p.ofertas.length) { const o = p.ofertas[0], v = o.map(k => CARTAS[k].r + rnd() * 1.6); return ordem(p.i, { t: 'carta', i: v.indexOf(Math.max(...v)), q: p.pegas }); }
+      if (p.ofertas.length) { const o = p.ofertas[0], v = o.map(k => CARTAS[k].r + rnd() * 1.6); return ordem(p.i, { t: 'carta', i: v.indexOf(Math.max(...v)), q: p.pegas + p.revisao }); }
       if (!I.plano) {
         const mil = tem.filter(b => !b.D.casa), op = [], poe = (o, v) => { if (v > 0) op.push([o, v * (.7 + rnd() * .6)]); };
         if (livre) for (const k in R.tropas) { const D = R.tropas[k]; let v = 1; const q = mil.filter(b => b.k === k).length; for (const o of outros) v += (MULT[D.atq][o.D.arm] - MULT[o.D.atq][D.arm]) * .25 * (o.D.custo / 150) / Math.max(3, outros.length) * 3; const ar = outros.filter(o => o.D.voa).length; if (ar && (D.alc > 2 || D.voa) && D.atq !== 'cerco') v += .25 * Math.min(3, ar); if (D.atq === 'cerco') v += mil.length > 5 ? .5 : -.7; if (D.cura || D.invoca) v += mil.length > 2 ? .15 : -.5; if (mil.length < 2 && D.custo > 140) v -= .6; if (tem.length > 12) v += D.custo / 400; poe({ t: 'constroi', k }, Math.max(.05, v - q * .28)); }
@@ -553,9 +643,9 @@
       for (const p of J.passos % 2 ? J.js.slice().reverse() : J.js) if (!p.humano || p.bot) { if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = [2.2, 1, .6][dif] * (.7 + rnd() * .6); pensar(p); } }
     };
     // resumo da partida num número: duas telas certas dão sempre o mesmo
-    J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const u of J.un) { m(u.x); m(u.z); m(u.hp); } for (const p of J.js) { m(p.ouro); m(p.madeira); m(p.pegas); m(p.skill); } for (const c of J.castelos) m(c.hp); return h; };
+    J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const u of J.un) { m(u.x); m(u.z); m(u.hp); } for (const p of J.js) { m(p.ouro); m(p.madeira); m(p.pegas); m(p.revisao); m(p.skill); } for (const c of J.castelos) { m(c.hp); m(c.torres); m(c.muralha); } return h; };
     return J;
   }
-  const Castelo = { novo, BONUS, VOTO, GUARDA, RACAS, COMUNS, PESQUISAS, MULT, ATAQUES, ARMADURAS, CORES, RENDA, PREMIO, WISP, CARTAS, RARIDADES, INICIO, NIVEL, vezes, VENDA, FURIA, FIM, CASTELO, CASTELO_X, CELULA, QUADRO, TERRENO, SKILL, SKILLS, DT, MADEIRA_HEROI, tObra, defDe, ondeVai, custoDe, custoNivel };
+  const Castelo = { novo, visualDefesa, MAX_TORRES, BONUS, VOTO, GUARDA, RACAS, COMUNS, PESQUISAS, MULT, ATAQUES, ARMADURAS, CORES, RENDA, PREMIO, WISP, CARTAS, RARIDADES, INICIO, NIVEL, vezes, VENDA, FURIA, FIM, CASTELO, CASTELO_X, CELULA, QUADRO, TERRENO, SKILL, SKILLS, DT, MADEIRA_HEROI, tObra, defDe, ondeVai, custoDe, custoNivel };
   if (typeof module !== 'undefined' && module.exports) module.exports = Castelo; else g.Castelo = Castelo;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

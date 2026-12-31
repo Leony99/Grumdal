@@ -37,7 +37,7 @@ func _txt(s: String, x: float, y: float, tam: int, cor: Color, al := HORIZONTAL_
 
 func _draw() -> void:
 	if d.is_empty(): return
-	var ok: bool = d.ok == 1; var aceso: bool = ok and d.get("compra", 0) == 1; var on: bool = d.get("on", 0) == 1; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
+	var ok: bool = d.ok == 1; var on: bool = d.get("on", 0) == 1; var aceso: bool = ok and not on; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
 	if aceso:
 		draw_rect(r.grow(-4), Color("#fff4af"), true)
 		draw_rect(r.grow(-3), Color("#ffce3c" if em_cima else "#ffac18"), false, 3)
@@ -47,10 +47,11 @@ func _draw() -> void:
 		ic = fotos[img]
 	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").darkened(.28)
 	if ic:
-		if aceso: cor = Color("#763900")
+		if aceso and not img: cor = Color("#763900")
 		var l := 52.0 if img else 33.0; var q := Rect2(Vector2((size.x - l) / 2, y0 + (4 if img else 12)), Vector2(l, l)); if not ok: cor = cor.lerp(Color("#9a917f"), .65)
 		if not img: draw_texture_rect(ic, Rect2(q.position + Vector2(0, 2), q.size), false, Color(0, 0, 0, .22))
 		draw_texture_rect(ic, q, false, cor)
+	if d.has("rotulo"): _txt(d.rotulo, 0, y0 + 60, 16, t, HORIZONTAL_ALIGNMENT_CENTER, size.x)
 	if d.get("t"): _txt(str(d.t), 7, y0 + 18, 15, Estilo.FRACO)
 	if d.get("nv"): _txt(str(d.nv), 0, y0 + 18, 15, Estilo.AZUL, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 7)
 	if d.has("pip"):

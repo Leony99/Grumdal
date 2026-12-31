@@ -37,4 +37,77 @@ for (const n of [1, 2, 3]) for (const lado of [0, 1]) {
 for (const lado of [0, 1]) { const j = C.novo({ jogadores: [{ nome: 'a', raca: 'morto', lado }], n: 1, dif: 1, semente: 4, bots: false }), p = j.js.find(q => q.lado === lado), c = j.castelos[lado], D = C.defDe('morto', 'esqueleto'); p.skill = 0; for (let i = 0; i < 17; i++) p.caidos.push({ D, nv: 1, x: 0, z: 0 }); j.ordem(p.i, { t: 'skill' }); j.passo();
   const l = j.un.filter(u => u.lado === lado), d = Math.max(...l.map(u => Math.hypot(u.x - c.x, u.z - c.z))); ok(`lado ${lado}: os 17 revivem junto do castelo`, l.length === 17 && d < 12, `no máximo a ${d.toFixed(1)} passos`); }
 { const j = C.novo({ jogadores: [{ nome: 'a', raca: 'orc', lado: 0 }], n: 1, dif: 1, semente: 4 }); while (j.t < 200) j.passo(); ok('as cartas ficam na ordem em que foram pegas', j.js.some(p => p.pegou.length > 0) && j.js.every(p => p.pegou.length === p.pegas && p.pegou.every(k => p.cartas[k]))); }
+for (const n of [1, 2, 3]) for (const lado of [0, 1]) for (let extras = 1; extras <= 4; extras++) {
+  const j = C.novo({ n, semente: 17 }), c = j.castelos[lado], p = j.js.find(a => a.lado === lado);
+  const torres = () => j.guardas.filter(g => g.lado === lado);
+  let certo = torres().length === 2 && c.muros.length > 0 && c.postos.length === 8;
+  p.ouro = p.madeira = 50000;
+  for (let nv = 1; nv <= 10; nv++) {
+    certo &&= j.ordem(p.i, { t: 'pesquisa', k: 'muralha' });
+    if (nv === 5) {
+      const k = 'sentinela' + extras;
+      p.ofertas.push([k, 'bolsa', 'pele']);
+      certo &&= C.CARTAS[k].r === extras - 1 && j.ordem(p.i, { t: 'carta', i: 0, q: 0 });
+    }
+    const visual = [1,1,2,2,3,3,4,4,4,5][nv-1];
+    certo &&= torres().length === (nv < 5 ? 2 : 2 + extras) &&
+      torres().every(g => g.nv === visual && g.dano === g.D.dano * (1 + .4 * nv));
+  }
+  ok('muralha e níveis', certo, [n, lado, extras]);
+}
+{
+  const j = C.novo({ n: 2, semente: 7 }), [p, q] = j.js.filter(p => !p.lado);
+  for (const a of [p,q]) a.ofertas.push(['sentinela4', 'sentinela2', 'bolsa']);
+  j.ordem(p.i, { t: 'carta', i: 0, q: 0 });
+  ok('simultâneas', !j.ordem(q.i, { t: 'carta', i: 0, q: 0 }) && q.pegas === 0 &&
+    q.ofertas[0][1] === 'sentinela2' && new Set(q.ofertas[0]).size === 3);
+  j.ordem(q.i, { t: 'carta', i: 1, q: q.revisao });
+  ok('limite por time', j.castelos[0].torres === 8 && j.castelos[1].torres === 2);
+}
+for (const n of [1,2,3]) {
+  const j = C.novo({ n, semente: 31 });
+  const area = j.terra.cel.reduce((a,v) => a + v, 0);
+  ok('área útil por jogador', n === 1 ? area === 648 : Math.abs(area / n - (n === 2 ? 600 : 550)) <= 10, area / n);
+  for (const c of j.castelos) {
+    const p = j.js.find(q => q.lado === c.lado);
+    for (let i = 0; i < 6; i++) {
+      p.ofertas.push(['sentinela1','bolsa','lenha']);
+      j.ordem(p.i, {t:'carta',i:0,q:i});
+    }
+    const torres = j.guardas.filter(g => g.lado === c.lado);
+    ok('oito torres distintas na muralha', torres.length === 8 && torres.every((g,i) =>
+      torres.slice(i+1).every(h => Math.hypot(g.x-h.x,g.z-h.z) > 4.3)), [n,c.lado]);
+  }
+}
+// As duas enciclopédias e os dois motores devem usar o mesmo modelo.
+{
+  const fs = require('node:fs'), jogos = require('../jogo/dados/jogos.json');
+  const modelos = new Set();
+  for (const jogo of ['castelo','pimpa']) for (const raca of Object.keys(C.BONUS)) {
+    const r = jogos.find(j => j.id === jogo).racas.find(r => r.id === raca);
+    const ficha = r.grupos.flatMap(g => g.itens).find(i => i.id === 'muro');
+    const modelo = raca === 'elfo' ? 'te_muro' : raca + '_muralha';
+    modelos.add(modelo);
+    const a = abre({ jogo, raca, n: jogo === 'castelo' ? 1 : 2, classe: 'guerreiro' });
+    const ponteJogo = require('./ponte_' + jogo), p = ponteJogo.eu;
+    const visuais = jogo === 'castelo' ? [0,3,5,7,10] : [0,5,10,15,20];
+    const nomes = a.m.slice();
+    let certo = ficha.mods.length === 5;
+    for (const [i, nv] of visuais.entries()) {
+      p.ouro = p.madeira = 100000;
+      if (jogo === 'pimpa') p.up.torre = nv;
+      else while (p.pesq.muralha < nv) {
+        if (!ponteJogo.J.ordem(p.i, { t: 'pesquisa', k: 'muralha' })) throw Error('pesquisa');
+      }
+      const quadro = i ? q({t:'q',dt:a.dt,n:1}) : a;
+      if (i) nomes.push(...quadro.m);
+      const [id, fase] = ficha.mods[i];
+      certo &&= id === modelo && fase === i+1 &&
+        fs.existsSync(__dirname + '/../jogo/miniaturas/' + id + '_' + fase + '.webp') &&
+        quadro.ob.some(o => nomes[o[1]] === id+'@'+fase && o[9] === (jogo === 'castelo' ? 2 : p.i));
+    }
+    ok('cinco visuais da muralha', certo, jogo + ' ' + raca);
+  }
+  ok('uma muralha por raça', modelos.size === 9);
+}
 console.log('RUINS:', ruim); process.exit(ruim ? 1 : 0);

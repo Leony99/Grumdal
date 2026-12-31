@@ -63,7 +63,7 @@ func _bt(d: Dictionary, onde: Control, tam := Vector2(66, 72)) -> Comando:
 	var b := Comando.new(tam); b.id = d.id; b.poe(d); b.clicou.connect(func(i): comando.emit(i)); _solto(b, "c:" + str(d.id)); onde.add_child(b); bts[d.id] = b; return b
 
 static func icone(k: String, cor: String, tam := 26) -> TextureRect:
-	var t := Estilo.foto(Comando.icone(Dados.pref.jogo, k)); t.modulate = Color(cor).darkened(.2); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
+	var t := Estilo.foto(Comando.icone(Dados.pref.jogo, k)); t.modulate = Color("#645d50") if cor == "#ffffff" else Color(cor).darkened(.2); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
 
 const RECURSO := {"ouro": ["moeda", "#d09010"], "madeira": ["lenha", "#5a8a2c"], "tropa": ["armas", "#4a78b0"], "wisps": ["wisp", "#2f9ac8"], "elfos": ["arvore", "#3a8a3a"], "mortos": ["chifres", "#b0402c"]}
 
@@ -89,7 +89,7 @@ func poe(d: Dictionary) -> void:
 		for g in d.gr:
 			if g.bt.is_empty(): continue
 			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); p.size_flags_vertical = SIZE_SHRINK_END; baixo.add_child(p); var c := Estilo.coluna(4); p.add_child(c); var h := Estilo.linha(8); h.add_child(Estilo.texto(g.nome, 18)); var s := Estilo.texto("", 14, Estilo.FRACO); s.clip_text = true; s.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; s.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(Estilo.cresce(s)); c.add_child(h); bts["sub:" + g.id] = s; var gr := GridContainer.new(); gr.columns = int(g.get("col", ceili(g.bt.size() / 2.0))); gr.add_theme_constant_override("h_separation", 4); gr.add_theme_constant_override("v_separation", 4); c.add_child(gr)
-			for b in g.bt: _bt(b, gr, Vector2(g.get("larg", 66), 72))
+			for b in g.bt: _bt(b, gr, Vector2(g.get("larg", 66), 90 if b.has("rotulo") else 72))
 	for g in d.gr:
 		if bts.has("sub:" + g.id) and is_instance_valid(bts["sub:" + g.id]): bts["sub:" + g.id].text = g.sub; bts["sub:" + g.id].tooltip_text = g.sub
 		for b in g.bt: if bts.has(b.id): bts[b.id].poe(b)
@@ -187,7 +187,7 @@ func _voto(q) -> void:
 	if _mudou("voto", [q.c, q.t]):
 		Estilo.limpar(voto); var c := Estilo.coluna(8); voto.add_child(c); var h := Estilo.linha(); h.add_child(Estilo.cresce(Estilo.texto("Votação do time", 25))); var s := Estilo.texto("", 25, Estilo.AZUL); h.add_child(s); c.add_child(h); bts["voto_s"] = s
 		var l := Estilo.linha(10); c.add_child(l)
-		for g in [["Castelo: vale para o time", q.c, "castelo"], ["Torres: vale para elas", q.t, "torres"]]:
+		for g in [["Castelo: vale para o time", q.c, "castelo"], ["Torres e muralha", q.t, "torres"]]:
 			var k := Estilo.coluna(6); l.add_child(k); k.add_child(Estilo.texto(g[0], 17, Estilo.FRACO))
 			for o in g[1]:
 				var b := Estilo.bloco("vaga", "sel"); b.focus_mode = FOCUS_NONE; b.set_pressed_no_signal(o.meu == 1); b.custom_minimum_size = Vector2(292, 100); b.tooltip_text = o.d; var v := Estilo.linha(6); var f := Estilo.foto(Dados.mini([o.mod, 3])); f.custom_minimum_size.x = 74; v.add_child(f); var d := Estilo.coluna(0); d.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(Estilo.cresce(d))
