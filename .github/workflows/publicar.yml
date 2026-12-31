@@ -16,7 +16,7 @@ jobs:
     defaults: { run: { shell: bash } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 0 }
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24.22.1 }
       - name: Conferir as regras
@@ -27,17 +27,17 @@ jobs:
         run: |
           curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/$GODOT/Godot_v${GODOT}_win64.exe.zip"
           mkdir -p ferramentas/godot && unzip -q godot.zip -d ferramentas/godot && rm godot.zip
-          cd ferramentas/godot && sha256sum -c <<'S'
-          8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c *Godot_v4.8-stable_win64.exe
-          ed6b4ff9746751385a42427bc2000307002a220d3672a9aed9c0fea44669527e *Godot_v4.8-stable_win64_console.exe
-          S
+          (cd ferramentas/godot && sha256sum -c ../godot.sha256)
       - name: Montar
-        env: { PYTHONUTF8: '1', MENSAGEM: '${{ github.event.head_commit.message }}' }
+        env: { PYTHONUTF8: '1', LC_ALL: C.UTF-8 }
         run: |
           python -m pip install -q pillow==13.0.0
           # versao.txt guarda os dois primeiros números; o terceiro sobe sozinho
           V="$(tr -d '\r\n ' < versao.txt).${{ github.run_number }}"; echo "V=$V" >> "$GITHUB_ENV"
-          python ferramentas/monta.py "$V" "$(printf '%s' "$MENSAGEM" | grep -viE '^(co-authored-by|signed-off-by):' || true)"
+          # as notas: os títulos dos commits que mexeram no jogo desde a última versão
+          T="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras atualizador)"
+          python ferramentas/monta.py "$V" "${N:-Melhorias internas.}"
           test "$(ls pronto/servidor/*.pck | wc -l)" -ge 20
       - name: Publicar
         run: |

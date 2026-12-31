@@ -10,7 +10,7 @@ Entrega o launcher e as atualizações. É só um site de arquivos: nenhum códi
 2. A cada minuto, a VPS confere se há versão nova, baixa só o que mudou, confere a soma de cada arquivo e troca tudo de uma vez.
 3. O launcher do jogador vê a versão nova ao abrir.
 
-O número é o do `versao.txt` mais a contagem de montagens (`0.5` vira `0.5.7`). As notas que o jogador lê são a mensagem do commit.
+O número é o do `versao.txt` mais a contagem de montagens (`0.5` vira `0.5.7`). As notas que o jogador lê são os títulos dos commits que mexeram no jogo desde a última versão.
 
 ## Arquivos
 
