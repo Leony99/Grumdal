@@ -24,10 +24,7 @@ jobs:
           node regras/testa_castelo.js
           node regras/prova.js pimpa 30 > /dev/null
       - name: Baixar o Godot
-        run: |
-          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/$GODOT/Godot_v${GODOT}_win64.exe.zip"
-          mkdir -p ferramentas/godot && unzip -q godot.zip -d ferramentas/godot && rm godot.zip
-          (cd ferramentas/godot && sha256sum -c ../godot.sha256)
+        run: python ferramentas/baixa_godot.py 2>&1
       - name: Montar
         env: { PYTHONUTF8: '1', LC_ALL: C.UTF-8 }
         run: |
