@@ -25,14 +25,14 @@ function comando(k) {
   else ({ todos: () => sel.clear(), parar: () => { J.parar(meus()); sel.clear(); }, recuar, base: irBase })[k]();
   hud();
 }
-const RAR = [['Comum', '#a9d18e'], ['Rara', '#6fb7ff'], ['Épica', '#ffb13d']], IC = { afiado: 'arma', casca: 'elmo', pressa: 'costas', maos: 'luvas', casa: 'comida', veio: 'mina', regen: 'fogueira', tesouro: 'mina', reforco: 'todos', muralha: 'escudo', sangria: 'roubo', golpe: 'critico', espinhos: 'atacar', cacador: 'raca', vigia: 'torre', folego: 'poder', ferreiro: 'arma', demolidor: 'garagem', furia: 'poder', redemoinho: 'recuar', gigante: 'super' };
+const RAR = Sim.AURAS.map(a => [a.nome, a.cor]), IC = { afiado: 'arma', casca: 'elmo', pressa: 'costas', maos: 'luvas', casa: 'comida', veio: 'mina', regen: 'fogueira', tesouro: 'mina', reforco: 'todos', muralha: 'escudo', sangria: 'roubo', golpe: 'critico', espinhos: 'atacar', cacador: 'raca', vigia: 'torre', folego: 'poder', ferreiro: 'arma', demolidor: 'garagem', furia: 'poder', redemoinho: 'recuar', gigante: 'super' };
 let adiada = false, ofertas = 0, cartaAte = 0;   // cartaAte: segura o painel até o servidor confirmar a escolha
 function cartas() {
   const n = eu.ofertas.length, o = eu.ofertas[0]; if (n > ofertas) adiada = false; ofertas = n; const ve = !!o && eu.vivo && !adiada && performance.now() > cartaAte && $('fim').hidden, c = $('cartas'), h = ve ? o.join() + n : '';
   if (ve && c.dataset.h !== h) { c.dataset.h = h; c.dataset.desde = performance.now(); } c.hidden = !ve; if (!ve) c.dataset.h = ''; $('c-carta').hidden = !(o && adiada);
 }
 function pegarCarta(k) { if (!k || $('cartas').hidden || pausa || performance.now() - $('cartas').dataset.desde < 450) return; if (J.escolher(eu, k)) { cartaAte = performance.now() + (Rede.ativa ? 700 : 0); $('cartas').hidden = true; $('cartas').dataset.h = ''; } hud(); }
-const DICAS = { ouro: ['Ouro', 'Vem de inimigos derrubados, dos Trogloditas do mapa, de baús e, sozinho, da sua base. A Mina, no grupo Base, aumenta essa parte.'], madeira: ['Madeira', 'Vem junto com o ouro: de inimigos derrubados e, sozinha, da sua base. A Mina, no grupo Base, aumenta essa parte.'], tropa: ['Tropa', 'Peões vivos e o limite. Aumente o limite com o Alojamento, no grupo Base.'], tempo: ['Tempo de partida', 'No fim do tempo começa a ruína: todas as construções desmoronam aos poucos.'], placar: ['Placar', 'Mostra ou esconde quem está vivo e quantos inimigos cada um derrubou.'], menu: ['Menu', 'Som, sair e continuar. Contra o computador, também pausa.'], pausa: ['Pausa', 'Para o jogo para todos. Qualquer um pode pausar, e qualquer um pode continuar. Tecla P.'], mini: ['Minimapa', 'Clique para olhar outro lugar. Botão direito manda a tropa para lá. Losango dourado: Trogloditas. Caveira vermelha: o chefe.'], nivel: ['Nível', 'A barra enche quando você derruba inimigos. Cada nível dá um ponto para gastar em Skills.'] };
+const DICAS = { ouro: ['Ouro', 'Vem de inimigos derrubados, dos Trogloditas do mapa, de baús e, sozinho, da sua base. A Mina, no grupo Base, aumenta essa parte.'], madeira: ['Madeira', 'Vem junto com o ouro: de inimigos derrubados e, sozinha, da sua base. A Mina, no grupo Base, aumenta essa parte.'], tropa: ['Tropa', 'Peões vivos e o limite. Aumente o limite com o Alojamento, no grupo Base.'], tempo: ['Tempo de partida', 'No fim do tempo começa a ruína: todas as construções desmoronam aos poucos.'], placar: ['Placar', 'Mostra ou esconde quem está vivo e quantos inimigos cada um derrubou.'], menu: ['Menu', 'Som, sair e continuar. Contra o computador, também pausa.'], pausa: ['Pausa', 'Para o jogo para todos. Qualquer um pode pausar, e qualquer um pode continuar. Tecla P.'], mini: ['Minimapa', 'Clique para olhar outro lugar. Botão direito manda a tropa para lá. Losango dourado: Trogloditas. Caveira na cor da aura do chefe. Baú turquesa: capture a área.'], nivel: ['Nível', 'A barra enche quando você derruba inimigos. Cada nível dá um ponto para gastar em Skills.'] };
 function explica(c, d) {
   if (d) { const [q, v] = d.split(':'); if (q === 'raca') { const r = RACAS[v]; return cartao(r.nome, '', r.frase, [['Talento', r.talento[0]], ['Poder', r.poder[0]]]); } if (q === 'classe') { const r = CLASSES[v]; return cartao(r.nome, '', r.frase, [['Habilidade', r.talento[0]], ['Luta', r.alc ? 'de longe' : 'de perto']]); } if (q === 'carta') return cartao(CARTAS[v].nome, '', CARTAS[v].texto, [['Raridade', RAR[CARTAS[v].r][0]], J && eu.cartas[v] > 1 && ['Você tem', eu.cartas[v]]]); if (q === 'dif') return cartao(['Manso', 'Normal', 'Bravo'][v], '', DIFS[v]); return cartao(DICAS[q][0], '', DICAS[q][1], [q === 'ouro' && J && ['Entra sozinho', Math.round(eu.st.renda * 60) + ' por minuto'], q === 'madeira' && J && ['Entra sozinha', Math.round(eu.st.rendaM * 60) + ' por minuto'], q === 'tempo' && J && ['Ruína', 'aos ' + J.ruinaEm / 60 + ' min']]); }
   if (!J) return ''; const cmd = CMD.find(q => q.k === c), t = cmd.t, l = LOJA[c], S = eu.st;
@@ -43,7 +43,7 @@ function explica(c, d) {
     if (k === 'super') { const f = n => `${dec(SUPER.vida(n) * 10) / 10}× a vida, ${SUPER.dura(n)} s`.replace('.', ','); return cartao(talDe(k)[0], t, 'O gigante aguenta mais, bate mais forte e fica mais tempo.', [nivel, ['Agora', f(n)], !max && ['Próximo', f(n + 1)], preco], falta); }
     const T = talDe(k); return cartao(T[0], t, (T[2](n) ? '' : 'Com 1 ponto: ') + poe(T[1], T[2](n) || T[2](1)), [nivel, !max && ['Próximo', String(T[2](n + 1)).replace('.', ',') + (/\{\}%/.test(T[1]) ? '%' : '')], preco], falta); }
   if (c === 'super') return cartao('Super Peão', t, `Chama um gigante com ${String(+S.sVida.toFixed(1)).replace('.', ',')} vezes a vida de um peão, por ${S.sDura} s.`, [['Preço', SUPER.ouro + ' de ouro'], ['Recarga', SUPER.espera + ' s']], eu.cdSuper > 0 ? `Volta em ${Math.ceil(eu.cdSuper)} s.` : eu.ouro < SUPER.ouro ? `Faltam ${Math.ceil(SUPER.ouro - eu.ouro)} de ouro.` : '');
-  if (c === 'carta') return cartao('Cartinha', t, 'Abre as três opções que o chefe deixou para você.');
+  if (c === 'carta') return cartao('Cartinha', t, 'Abre as três opções de recompensa.');
   if (c === 'poder') return cartao(eu.R.poder[0], t, poe(eu.R.poder[1], S.pod), [['Preço', 'De graça'], ['Recarga', dec(S.espera) + ' s']], eu.cdPoder > 0 ? `Volta em ${Math.ceil(eu.cdPoder)} s.` : '');
   return cartao(...{ atacar: ['Atacar até o ponto', t, 'Aperte e escolha o lugar: a tropa vai até lá lutando com quem aparecer no caminho. Sem isso, ela só obedece e anda.'], todos: ['Escolher todos', t, 'Solta a escolha: as próximas ordens valem para a tropa inteira.'], parar: ['Parar', t, 'Os peões escolhidos param e defendem o lugar.'], recuar: ['Recuar', t, 'Volta correndo para a garagem, sem lutar, para se curar.'], base: ['Ver base', t, 'Leva a câmera até a sua garagem.'], enc: ['Ponto de encontro', t, 'Escolha onde os peões que nascem vão esperar.'] }[c]);
 }
@@ -51,7 +51,7 @@ let alvoB = null;
 function balao() { const b = $('balao'), h = J ? explica(alvoB.c, alvoB.d) : ''; b.hidden = !h; b.innerHTML = h; b.deTela = false; }
 function espia() {
   const b = $('balao'); b.hidden = true; if (!P.req.r) return; const a = alvoEm(null, true) || alvoEm(null, false) || J.equipes && alvoEm(null, 'aliado'); if (!a) return;
-  const p = a.p, nome = esc(p.nome), S = p.st, lado = !J.equipes || p.selvagem ? '' : J.amigo(p, eu) ? ', do seu time' : `, do ${nomeTime(p)}`, vida = ['Vida', `${Math.max(1, Math.ceil(a.hp))} de ${Math.round(a.max)}`], h = a.tipo ? cartao(a.tipo === 'torre' ? 'Torre' : 'Garagem', '', p.eu ? 'É sua.' : `De ${nome} (${p.R.um} ${p.K.nome})${lado}.`, [vida, ['Defesa', `−${dec((1 - 1 / p.def) * 100)}% de dano`], a.tipo === 'torre' && ['Ataque', 'nível ' + p.up.torre], p.eu && ['Reforço', p.reforco + ' melhorias']]) : p.selvagem ? cartao(p.R.um, '', p.chefe ? 'O chefe. Quem mais bater nele ganha uma cartinha.' : 'Mora no mapa. Derrube para ganhar ouro.', [vida, ['Dano', dec(S.dano)], ['Armadura', dec(S.arm)]]) : cartao(a.super ? 'Super Peão' : a.extra ? 'Ajudante' : p.R.um + ' ' + p.K.nome, '', p.eu ? 'Da sua tropa.' : `Da tropa de ${nome}${lado}.`, [vida, ['Dano', dec(S.dano * (a.super ? S.sDano : 1))], ['Armadura', dec(S.arm)]]);
+  const p = a.p, nome = esc(p.nome), S = p.st, lado = !J.equipes || p.selvagem ? '' : J.amigo(p, eu) ? ', do seu time' : `, do ${nomeTime(p)}`, vida = ['Vida', `${Math.max(1, Math.ceil(a.hp))} de ${Math.round(a.max)}`], h = a.tipo ? cartao(a.tipo === 'torre' ? 'Torre' : 'Garagem', '', p.eu ? 'É sua.' : `De ${nome} (${p.R.um} ${p.K.nome})${lado}.`, [vida, ['Defesa', `−${dec((1 - 1 / p.def) * 100)}% de dano`], a.tipo === 'torre' && ['Ataque', 'nível ' + p.up.torre], p.eu && ['Reforço', p.reforco + ' melhorias']]) : p.selvagem ? cartao(p.R.um, '', p.chefe ? 'Aura ' + RAR[a.raridade][0] + '. Quem mais bater ganha uma carta dessa raridade.' : 'Mora no mapa. Derrube para ganhar ouro.', [vida, ['Dano', dec(S.dano * Sim.AURAS[a.raridade || 0].dano)], ['Armadura', dec(S.arm)]]) : cartao(a.super ? 'Super Peão' : a.extra ? 'Ajudante' : p.R.um + ' ' + p.K.nome, '', p.eu ? 'Da sua tropa.' : `Da tropa de ${nome}${lado}.`, [vida, ['Dano', dec(S.dano * (a.super ? S.sDano : 1))], ['Armadura', dec(S.arm)]]);
   b.innerHTML = h; b.hidden = false; b.deTela = true;
 }
 const curto = n => n < 1000 ? String(n) : (n / 1000).toFixed(n < 1e4 ? 1 : 0).replace('.', ',') + 'k';
@@ -110,11 +110,11 @@ function eventos() {
       case 'ataque': if (meu) { som('ataque'); msg('Sua base está sendo atacada!', 'ruim'); M.onda(e.x, e.z, 5, '#ff4a32', 1); } else if (J.equipes && J.amigo(e.p, eu)) msg('A base de ' + e.p.nome + ', do seu time, está sendo atacada!', 'ruim'); break;
       case 'queda': M.po(e.x, 1.5, e.z, 26, F.fumaca); M.po(e.x, 1, e.z, 22, F.fogo); M.po(e.x, 1, e.z, 16, F.faisca); som('queda', Math.max(.2, n)); if (e.b.p === eu && e.b.tipo === 'torre' && eu.vivo) msg('Você perdeu uma torre.', 'ruim'); break;
       case 'mobs': M.onda(e.x, e.z, 4, '#ffd23a', .8); M.po(e.x, .6, e.z, 22, F.fumaca); if (Math.hypot(e.x - eu.x, e.z - eu.z) < 45) msg('Trogloditas apareceram perto da sua base. Derrube e ganhe ouro.', 'bom'); break;
-      case 'chefe': msg('O Brutamontes apareceu! Quem mais bater nele ganha uma cartinha.', 'ruim'); som('poder', .8); M.onda(e.x, e.z, 6, '#ff3a2a', 1); M.po(e.x, 1, e.z, 24, F.fumaca); break;
+      case 'chefe': msg('Brutamontes com aura ' + RAR[e.raridade][0].toLowerCase() + '! Quem mais bater escolhe uma carta.', 'ruim'); som('poder', .8); M.onda(e.x, e.z, 6, RAR[e.raridade][1], 1); M.po(e.x, 1, e.z, 24, F.fumaca); break;
       case 'chefeMorto': M.po(e.x, 1.5, e.z, 40, F.ouro); M.po(e.x, 1.5, e.z, 30, F.faisca); M.onda(e.x, e.z, 7, '#ffd84a', .9); if (e.p) msg(meu ? 'Você derrubou o Brutamontes! Escolha uma cartinha.' : e.p.nome + ' derrubou o Brutamontes e ganhou uma cartinha.', meu ? 'bom' : ''); som(meu ? 'vitoria' : 'boom', meu ? .6 : n); break;
       case 'pisao': M.po(e.x, .3, e.z, 26, F.poeira); M.onda(e.x, e.z, 5, '#e0b070', .45); som('boom', n); break;
-      case 'carta': M.equipar(e.p); if (meu) { som('nivel'); msg('Cartinha: ' + CARTAS[e.k].nome + '.', 'bom'); } break;
-      case 'bau': msg('Apareceu um baú no mapa.'); break; case 'pegou': M.po(e.b.x, .8, e.b.z, 24, F.ouro); if (meu) { msg('Baú aberto: ' + e.b.o + ' de ouro e ' + e.b.m + ' de madeira.', 'bom'); som('nivel'); } break;
+      case 'carta': M.equipar(e.p); if (meu) { som('nivel'); msg(e.k.startsWith('up:') ? '+1 nível em ' + LOJA[e.k.slice(3)].nome + '!' : 'Cartinha: ' + CARTAS[e.k].nome + '.', 'bom'); } break;
+      case 'bau': msg(e.b.raro ? 'Baú de melhorias! Fique 5 s no círculo turquesa para capturar.' : 'Apareceu um baú no mapa.'); break; case 'pegou': M.po(e.b.x, .8, e.b.z, 24, F.ouro); if (meu) { msg('Baú aberto: ' + e.b.o + ' de ouro e ' + e.b.m + ' de madeira.', 'bom'); som('nivel'); } break;
       case 'ruina': msg('Hora da ruína! Todas as construções estão desmoronando.', 'ruim'); som('ataque'); break;
       case 'fora': if (e.p === eu) perdeu(e.de); else { msg(e.p.nome + ' (' + e.p.R.nome + ') caiu' + (e.de ? (e.de === eu ? ' para você!' : ' para ' + e.de.nome + '.') : '.'), e.de === eu ? 'bom' : J.equipes && J.amigo(e.p, eu) ? 'ruim' : ''); } break;
       case 'fim': if (J.amigo(e.p, eu)) venceu(); else if (J.equipes) { if (eu.vivo === false && !(eu.caiu > 0 && performance.now() - eu.caiu < 1600)) painel(nomeTime(e.p) + ' venceu', `Seu time ficou em ${eu.lugar}º lugar, em ${$('t-tempo').textContent}.`, false); } else if (eu.vivo === false && $('fim').hidden) { painel(e.p.nome + ' venceu', 'Com os ' + e.p.R.nome + ', em ' + $('t-tempo').textContent + '.', false); } break;
@@ -149,7 +149,7 @@ function obras(vivo) {
     for (const s of [1, -1]) for (const t of [1, -1]) { for (let i = 0; i < n; i++) { const a = ab + (i + .5) * tam; poe(p, 'm' + q++, 'pm_muro', nv, p.x + s * a, p.z + t * Sim.MURO, t > 0 ? 0 : Math.PI, 1, pe, c, -1, 0, 0, 0, tam / 3); poe(p, 'm' + q++, 'pm_muro', nv, p.x + t * Sim.MURO, p.z + s * a, t * Math.PI / 2, 1, pe, c, -1, 0, 0, 0, tam / 3); }
       if (p.estaca) for (let d = Sim.MURO + 1.4; d <= p.estaca; d += 1.8) for (let a = ab + .8; a < Sim.MURO + .6; a += 1.9) { poe(p, 'e' + q++, 'pm_estaca', nv, p.x + s * a, p.z + t * d, t > 0 ? 0 : Math.PI, 1, pe, c); poe(p, 'e' + q++, 'pm_estaca', nv, p.x + t * d, p.z + s * a, t * Math.PI / 2, 1, pe, c); } }
   }
-  for (const b of J.baus) poe(b, 'b', 'pm_bau', 1, b.x, b.z, 9, .7, 1, -1);
+  for (const b of J.baus) poe(b, 'b', 'pm_bau', 1, b.x, b.z, 9, b.raro ? 1 : .7, 1, -1, b.raro && b.progresso ? b.progresso : -1, 3, 3);
   if (eu.vivo) l.push([P.nota(eu.enc), -1, c2(eu.enc.x), 0, c2(eu.enc.z), 0, 1, 1, 1, cor(eu), -1, 0, 0, 0, 0]);
   return l;
 }
@@ -160,15 +160,37 @@ function tiros(vivo) {
 }
 function mm() {
   const l = []; for (const p of J.js) if (p.vivo) for (const b of p.predios) if (b.vivo) l.push([c2(b.x), c2(b.z), b.tipo === 'torre' ? 4.5 : 10, p.cor, 1, p.eu ? '#ffffff' : J.amigo(p, eu) ? '#8cc8ff' : '']);
-  for (const u of J.un) if (!u.morto && !u.p.selvagem) l.push([c2(u.x), c2(u.z), u.super ? 7.5 : 4, u.p.cor, 0, '']); for (const u of J.un) if (!u.morto && u.p.selvagem) l.push([c2(u.x), c2(u.z), u.p.chefe ? 13 : 7, u.p.chefe ? '#ff5a45' : '#ffcf5c', u.p.chefe ? 3 : 2, '']); for (const b of J.baus) l.push([c2(b.x), c2(b.z), 7, '#ffcf5c', 1, '']);
+  for (const u of J.un) if (!u.morto && !u.p.selvagem) l.push([c2(u.x), c2(u.z), u.super ? 7.5 : 4, u.p.cor, 0, '']); for (const u of J.un) if (!u.morto && u.p.selvagem) l.push([c2(u.x), c2(u.z), u.p.chefe ? 13 : 7, u.p.chefe ? RAR[u.raridade][1] : '#ffcf5c', u.p.chefe ? 3 : 2, '']); for (const b of J.baus) l.push([c2(b.x), c2(b.z), b.raro ? 10 : 7, b.raro ? '#2effed' : '#ffcf5c', 1, '']);
   return l;
+}
+function marcas() {
+  const l = [], pulso = Math.sin(J.t * 4);
+  for (const u of J.un) if (u.p.chefe && !u.morto) {
+    const c = RAR[u.raridade][1], r = 3.4 + pulso * .16;
+    l.push([u.x, u.z, r, c, .26 + pulso * .08, 0, 0], [u.x, u.z, r, c, .96, 0, .89],
+      [u.x, u.z, r + .35, c, .64, 0, .96]);
+  }
+  for (const b of J.baus) if (b.raro) {
+    const c = b.disputa ? '#ff5648' : '#2effed', r = Sim.CAPTURA.raio;
+    l.push([b.x, b.z, r, c, .18, 0, 0], [b.x, b.z, r, c, .95, 0, .94]);
+    if (b.progresso) l.push([b.x, b.z, r * b.progresso, c, .46, 0, 0]);
+  }
+  return l;
+}
+function recompensa(k) {
+  if (k.startsWith('up:')) {
+    const id = k.slice(3), item = LOJA[id];
+    return { n: item.nome, r: 'Nível ' + eu.up[id] + ' → ' + (eu.up[id] + 1), cor: '#129d93', x: item.texto, ic: CMD.find(c => c.k === id).i };
+  }
+  const q = CARTAS[k];
+  return { n: q.nome, r: RAR[q.r][0], cor: RAR[q.r][1], x: q.texto, ic: IC[k] };
 }
 function painelHud() {
   $('b-placar').hidden = true; $('placar').hidden = true; hud(); const g = {}; for (const k in GRUPOS) g[k] = { id: k, nome: GRUPOS[k][0], cor: GRUPOS[k][1], sub: k === 'peao' ? $('h-peao').textContent : k === 'base' ? $('h-base').textContent : k === 'skills' ? $('h-skills').textContent : $('h-acoes').textContent, bt: [] };
-  const soltos = []; for (const c of CMD) { const e = { ic: c.k === 's-classe' ? ICL[eu.classe] : c.i }, b = $('c-' + c.k); if (c.g === 'skills') { e.pip = [eu.tal[c.k.slice(2)], MAX_TAL]; e.a = ''; } if (c.k === 'super') e.h = c3(eu.cdSuper / SUPER.espera); if (c.k === 'poder') e.h = c3(eu.cdPoder / eu.st.espera); if (c.k === 'atacar') e.on = modoClique === 'atk' ? 1 : 0; if (c.k === 'enc') e.on = modoClique === 'enc' ? 1 : 0; const q = P.bt(c, e); if (c.g === 'soltos') { if (!b.hidden && eu.vivo) soltos.push(q); } else g[c.g].bt.push(q); }
+  const soltos = []; for (const c of CMD) { const e = { ic: c.k === 's-classe' ? ICL[eu.classe] : c.i }, b = $('c-' + c.k); if (c.g === 'skills') { e.pip = [eu.tal[c.k.slice(2)], MAX_TAL]; e.a = ''; } if (c.k === 'super') e.h = c3(eu.cdSuper / SUPER.espera); if (c.k === 'poder') e.h = c3(eu.cdPoder / eu.st.espera); if (c.k === 'atacar') e.on = modoClique === 'atk' ? 1 : 0; if (c.k === 'enc') e.on = modoClique === 'enc' ? 1 : 0; if (LOJA[c.k] || c.g === 'skills') e.compra = 1; const q = P.bt(c, e); if (c.g === 'soltos') { if (!b.hidden && eu.vivo) soltos.push(q); } else g[c.g].bt.push(q); }
   const o = eu.ofertas[0];
   return { rec: [['ouro', $('t-ouro').textContent, $('t-renda').textContent, 'd:ouro'], ['madeira', $('t-mad').textContent, $('t-rendam').textContent, 'd:madeira'], ['tropa', $('t-tropa').textContent, '', 'd:tropa']], xp: [eu.nivel, c3(eu.xp / Sim.XP(eu.nivel))], tempo: [$('t-tempo').textContent, $('t-vivos').textContent], gr: [g.peao, g.base, g.skills, g.acoes], so: soltos,
-    ca: $('cartas').hidden ? null : { t: 'Escolha uma cartinha' + (eu.ofertas.length > 1 ? ` (${eu.ofertas.length} esperando)` : ''), dp: 1, l: o.map(k => { const q = CARTAS[k]; return { n: q.nome, r: RAR[q.r][0], cor: RAR[q.r][1], x: q.texto, ic: IC[k] }; }) },
+    ca: $('cartas').hidden ? null : { t: (o[0].startsWith('up:') ? 'Baú conquistado! Escolha +1 nível' : 'Escolha uma cartinha') + (eu.ofertas.length > 1 ? ` (${eu.ofertas.length} esperando)` : ''), dp: 1, l: o.map(recompensa) },
     mi: Object.keys(CARTAS).filter(k => eu.cartas[k]).map(k => ['d:carta:' + k, IC[k], RAR[CARTAS[k].r][1], eu.cartas[k]]), ba: P.balao(), pl: placar ? tabela() : null, mm: mm(), sel: sel.size, fim: $('fim').hidden ? null : { t: $('f-tit').textContent, x: $('f-txt').textContent, ver: $('f-ver').hidden ? 0 : 1, tab: tabela() } };
 }
 let primeiro = true;
@@ -205,7 +227,7 @@ let ultObra = '';
 function pedido(m) {
   if (m.v) { M.vista.x = m.v[0]; M.vista.z = m.v[1]; M.vista.vd = m.v[2]; } const vx = M.vista.x, vz = M.vista.z; if (m.sobre !== undefined) alvoB = m.sobre ? { [m.sobre[0]]: m.sobre.slice(2) } : null; const r = { t: m.t };
   switch (m.t) {
-    case 'q': { pausa = false; P.passa(m.dt); if (Rede.ativa) chegou(m.net || [], m.dt); else for (let i = 0; i < m.n; i++) J.passo(DT); eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .16) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
+    case 'q': { pausa = false; P.passa(m.dt); if (Rede.ativa) chegou(m.net || [], m.dt); else for (let i = 0; i < m.n; i++) J.passo(DT); eventos(); uiT += m.dt; r.u = gente(true); r.guia = { marcas: marcas() }; r.p = tiros(true); if (uiT > .16) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
     case 'cmd': comando(m.k); break;
     case 'clique': { const g = { x: m.x, z: m.z }; if (m.b === 2) { modoClique = null; const a = m.mini ? null : alvoEm(null, false); if (a && !m.dois) ordem(a.x, a.z, 'atk', a); else ordem(g.x, g.z, 'mov', null, m.dois ? ultUs : undefined); } else if (modoClique) clicou(g); else { if (!m.shift) sel.clear(); const u = alvoEm(null, true); if (u && !u.tipo) sel.add(u); dica(); } break; }
     case 'caixa': if (!m.shift) sel.clear(); for (const i of m.ids) { const u = P.cena.get(i); if (u && u.s && u.p === eu && !u.morto) sel.add(u); } dica(); break;

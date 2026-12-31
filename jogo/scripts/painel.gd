@@ -115,10 +115,10 @@ func _cartas(q) -> void:
 	cartas.visible = q != null; if q == null: assina.erase("cartas"); return
 	if not _mudou("cartas", q): return
 	Estilo.limpar(cartas); var c := Estilo.coluna(12); cartas.add_child(c); var h := Estilo.linha(); h.add_child(Estilo.cresce(Estilo.texto(q.t, 27))); if q.get("dp"): var b := Estilo.botao("Depois", func(): carta.emit(-1), "cinza", 18); b.focus_mode = FOCUS_NONE; h.add_child(b)
-	c.add_child(h); var l := Estilo.linha(12); c.add_child(l)
+	c.add_child(h); var l := Estilo.linha(12); c.add_child(Estilo.cresce(l))
 	for i in q.l.size():
 		var k: Dictionary = q.l[i]; var b := Estilo.bloco("vaga"); b.focus_mode = FOCUS_NONE; b.custom_minimum_size = Vector2(236, 250); var v := Estilo.coluna(6); var f := ColorRect.new(); f.color = Color(k.cor); f.custom_minimum_size.y = 8; f.mouse_filter = MOUSE_FILTER_IGNORE; v.add_child(f); var ic := icone(k.ic, k.cor, 60); v.add_child(ic)
-		for t in [[k.n, 23, Estilo.TINTA], [k.r, 16, Color(k.cor).darkened(.35)], [k.x, 18, Estilo.TINTA]]: var x := Estilo.texto(t[0], t[1], t[2], true); x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(x)
+		for t in [[k.n, 23, Estilo.TINTA], [k.r, 16, Estilo.TINTA if k.cor == "#ffffff" else Color(k.cor).darkened(.45)], [k.x, 18, Estilo.TINTA]]: var x := Estilo.texto(t[0], t[1], t[2], true); x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; v.add_child(x)
 		Estilo.dentro(b, v, 14, 6); b.pressed.connect(func(): carta.emit(i)); l.add_child(b)
 
 func _rico(s: String, tam := 18, larg := 330) -> RichTextLabel:

@@ -30,12 +30,18 @@ func _ready() -> void:
 	Rede.comecou.connect(_comecou); Rede.erro.connect(_saiu); abrir("menu")
 
 func _mapas_sala(foto: String) -> void:
+	await get_tree().create_timer(.5).timeout
 	var q: Dictionary = Dados.sala[Dados.pref.jogo]; var r := []
-	for m in Dados.BASES if Dados.pref.jogo == "pimpa" else Dados.MAPAS: await _clica(_letra(tela.lado, m[1])); r.append("%s=%s(%d)" % [m[1], q.mapa == m[0], q.n if q.has("n") else q.elfos])
+	for m in Dados.BASES if Dados.pref.jogo == "pimpa" else Dados.MAPAS: await _clica(_letra(tela.mapas, m[1])); r.append("%s=%s(%d)" % [m[1], q.mapa == m[0], q.n if q.has("n") else q.elfos])
 	if Dados.pref.jogo == "elfos": for i in [1, 2, 0]: await _clica(_letra(tela.centro, Dados.LADOS[i][1])); r.append("%s=%s" % [Dados.LADOS[i][1], q.meu == i])
 	print("troca: ", " ".join(r)); get_viewport().get_texture().get_image().save_png(foto)
 
 func _clica(b: Control) -> void:
+	var movimento := InputEventMouseMotion.new()
+	movimento.position = get_viewport().get_screen_transform() * b.get_global_rect().get_center()
+	movimento.global_position = movimento.position
+	Input.parse_input_event(movimento)
+	await get_tree().process_frame
 	for v in [true, false]: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = v; e.position = get_viewport().get_screen_transform() * b.get_global_rect().get_center(); e.global_position = e.position; Input.parse_input_event(e); await get_tree().create_timer(.15).timeout
 
 func _letra(n: Node, s: String) -> Control: return n.find_children("*", "Label", true, false).filter(func(l): return l.text == s)[-1]

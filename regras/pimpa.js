@@ -89,12 +89,12 @@
     regen: { nome: 'Sangue bom', r: 0, texto: 'A tropa se cura 1,2% por segundo em qualquer lugar.' }, tesouro: { nome: 'Saco de ouro', r: 0, texto: 'Ouro e madeira na hora. Quanto mais tarde, mais vem.' },
     reforco: { nome: 'Reforços', r: 0, texto: 'Chegam 8 peões na hora, mesmo acima do limite.' },
     muralha: { nome: 'Muralha', r: 1, texto: 'Garagem e torres com 35% mais vida.' }, sangria: { nome: 'Sanguessuga', r: 1, texto: 'A tropa cura 6% do dano que causa.' },
-    golpe: { nome: 'Olho de águia', r: 1, texto: 'Mais 8% de chance de golpe duplo.' }, espinhos: { nome: 'Espinhos', r: 1, texto: 'Quem bate na sua tropa recebe 20% do dano de volta.' },
-    cacador: { nome: 'Caçador de prêmios', r: 1, texto: 'Cada inimigo derrubado rende 30% mais ouro.' }, vigia: { nome: 'Vigia extra', r: 1, texto: 'Cada torre atira em mais um inimigo por vez, além dos que o nível de Torres já dá.' },
-    folego: { nome: 'Fôlego', r: 1, texto: 'O poder da raça recarrega 20% mais rápido.' }, ferreiro: { nome: 'Ferreiro amigo', r: 1, texto: '2 níveis de graça em Arma, Elmo e Escudo.' },
-    demolidor: { nome: 'Demolidor', r: 1, texto: 'A tropa causa 35% mais dano em construções.' },
-    furia: { nome: 'Fúria total', r: 2, texto: 'A tropa bate 25% mais forte e 12% mais rápido.' }, redemoinho: { nome: 'Redemoinho', r: 2, texto: 'Cada golpe acerta também quem está em volta, com 25% da força.' },
-    gigante: { nome: 'Gigante lendário', r: 2, texto: 'O Super Peão tem 50% mais vida e dano e fica mais 20 s.' }
+    golpe: { nome: 'Olho de águia', r: 1, texto: 'Mais 8% de chance de golpe duplo.' }, espinhos: { nome: 'Espinhos', r: 2, texto: 'Quem bate na sua tropa recebe 20% do dano de volta.' },
+    cacador: { nome: 'Caçador de prêmios', r: 1, texto: 'Cada inimigo derrubado rende 30% mais ouro.' }, vigia: { nome: 'Vigia extra', r: 2, texto: 'Cada torre atira em mais um inimigo por vez, além dos que o nível de Torres já dá.' },
+    folego: { nome: 'Fôlego', r: 1, texto: 'O poder da raça recarrega 20% mais rápido.' }, ferreiro: { nome: 'Ferreiro amigo', r: 2, texto: '2 níveis de graça em Arma, Elmo e Escudo.' },
+    demolidor: { nome: 'Demolidor', r: 2, texto: 'A tropa causa 35% mais dano em construções.' },
+    furia: { nome: 'Fúria total', r: 3, texto: 'A tropa bate 25% mais forte e 12% mais rápido.' }, redemoinho: { nome: 'Redemoinho', r: 3, texto: 'Cada golpe acerta também quem está em volta, com 25% da força.' },
+    gigante: { nome: 'Gigante lendário', r: 3, texto: 'O Super Peão tem 50% mais vida e dano e fica mais 20 s.' }
   };
   // quem mora no mapa: inimigo de todo mundo, não tem base e não disputa a vitória
   const SELVAGENS = { troglodita: { nome: 'Trogloditas', um: 'Troglodita', raio: .95 }, brutamontes: { nome: 'Brutamontes', um: 'Brutamontes', raio: 1.05 } };
@@ -102,7 +102,14 @@
   const TALENTOS = { raca: null, classe: null, poder: null, critico: ['Olho clínico', '{}% de chance de golpe duplo.', n => n * 6], roubo: ['Sede de sangue', 'Cura {}% do dano causado.', n => n * 5], super: null };
   const MAX_TAL = 5, SUPER = { ouro: 100, espera: 90, dura: n => 40 + n * 5, vida: n => 7 + n * 1.2, dano: n => 2.4 + n * .25 }, ESPERA_PODER = n => 45 - n * 3, VIDA_GARAGEM = 2600, VIDA_TORRE = 1400, CHAMADO = { cada: 9, vive: 14, forca: .55 }, XP = n => 5 + n * 2, XP_SOZINHO = .2, PERTO = 1.2, DX = 43, DZ = 40, RUINA = n => n > 9 ? 1200 : n > 4 ? 1020 : 900;
   const MAPAS = { x1: [2, 1], '2x2': [2, 2], '3x3': [3, 3], '4x4': [4, 4] }, BASES = m => MAPAS[m][0] * MAPAS[m][1], mapaPara = n => Object.keys(MAPAS).find(m => BASES(m) >= n) || '4x4';
-  const MOBS = { primeiro: [30, 70], cada: [40, 100], grupo: 5 }, CHEFE = { primeiro: [100, 170], cada: [90, 200] };   // segundos, sorteados entre os dois
+  const MOBS = { primeiro: [30, 70], cada: [40, 100], grupos: [3, 5, 7] }, CHEFE = { primeiro: [110, 187], cada: [99, 220] };
+  const AURAS = [
+    { nome: 'Comum', cor: '#ffffff', vida: 1, dano: 1, ate: .5 },
+    { nome: 'Rara', cor: '#409eff', vida: 1.2, dano: 1.12, ate: .8 },
+    { nome: 'Épica', cor: '#bc62ff', vida: 1.45, dano: 1.25, ate: .95 },
+    { nome: 'Lendária', cor: '#ffc52b', vida: 1.8, dano: 1.45, ate: 1 }
+  ];
+  const CAPTURA = { raio: 5, segundos: 5, cada: 55 };   // segundos, sorteados entre os dois
   const NOMES = ['Zé Machadinha', 'Dona Pancada', 'Tonho Marreta', 'Bigode', 'Sebo nas Canelas', 'Marmita', 'Capitão Remendo', 'Ferrugem', 'Tia Cacetada', 'Pé de Chumbo', 'Rapadura', 'Xaveco', 'Juca Torto', 'Mão de Vaca', 'Trovoada', 'Barriga Verde', 'Chico Pancadaria', 'Nhô Cascudo'];
   const CORES = ['#d42a1f', '#2563eb', '#12a594', '#7c3aed', '#f2c511', '#f07818', '#1f9d3a', '#ec5fa8', '#8b949e', '#6fc3ea', '#0f5c46', '#6b4423', '#b8f03a', '#ff9a8c', '#3a2a78', '#f4ecd8'];
 
@@ -201,7 +208,8 @@
     // força dos selvagens pelo nível, que sobe com o tempo de partida
     J.forca = (q, nv) => { q.nv = nv; const base = { alc: 0, tc: 0, crit: 0, roubo: 0, tr: 0, cura: 0, sVida: 1, sDano: 1, regen: 0, espinhos: 0, premio: 1, demo: 1, volta: 0 };
       q.st = q.chefe ? { ...base, vida: Math.round(1600 * nv ** 1.5), dano: 26 * nv ** 1.05, arm: 3 + nv * 2, vel: 3.9, atk: 1.5 } : { ...base, vida: Math.round(70 + nv * 15), dano: 7 + nv * 1.8, arm: 1 + nv * .4, vel: 4.2, atk: 1.2 };
-      for (const u of J.un) if (u.p === q && !u.morto) { u.hp *= q.st.vida / u.max; u.max = q.st.vida; } };   // quem já estava no mapa acompanha o grupo novo, com a barra no mesmo lugar
+      for (const u of J.un) if (u.p === q && !u.morto) { const max = J.vidaSelvagem(u); u.hp *= max / u.max; u.max = max; } };   // quem já estava no mapa acompanha o grupo novo, com a barra no mesmo lugar
+    J.vidaSelvagem = u => Math.round(u.p.st.vida * AURAS[u.raridade || 0].vida);
     J.forca(J.selva, 2); J.forca(J.chefao, 1);
     function nascer(p, x, z, o = {}) {
       const s = p.tam || (o.super ? 1.75 : 1), max = p.st.vida * (o.super ? p.st.sVida : o.alma ? CHAMADO.forca : 1);
@@ -235,14 +243,21 @@
     J.chamarSuper = p => { if (!p.vivo || p.cdSuper > 0 || p.ouro < SUPER.ouro) return false; p.ouro -= SUPER.ouro; p.cdSuper = SUPER.espera; const u = nascer(p, p.enc.x, p.enc.z, { super: true, vive: p.st.sDura }); J.ev.push({ t: 'super', p, x: u.x, z: u.z }); return u; };
 
     /* ---- cartinhas ---- */
-    function ofertar(p) {
-      const saco = Object.keys(CARTAS), tres = [];
-      while (tres.length < 3) { let s = saco.reduce((a, k) => a + [6, 3, 1][CARTAS[k].r], 0) * rnd(); const k = saco.find(k => (s -= [6, 3, 1][CARTAS[k].r]) <= 0) || saco[0]; tres.push(k); saco.splice(saco.indexOf(k), 1); }
+    function ofertar(p, raridade = 0) {
+      const saco = raridade === -1 ? Object.keys(LOJA).filter(k => k !== 'torre' && J.temVaga(p, k)).map(k => 'up:' + k)
+        : Object.keys(CARTAS).filter(k => CARTAS[k].r === raridade);
+      const tres = [];
+      while (tres.length < 3 && saco.length) tres.push(saco.splice(Math.floor(rnd() * saco.length), 1)[0]);
       p.ofertas.push(tres); J.ev.push({ t: 'oferta', p });
     }
     J.ofertar = ofertar;
     J.escolher = (p, k) => {
-      if (!p.vivo || !p.ofertas.length || !p.ofertas[0].includes(k)) return false; p.ofertas.shift(); p.cartas[k]++;
+      if (!p.vivo || !p.ofertas.length || !p.ofertas[0].includes(k)) return false; p.ofertas.shift();
+      if (k.startsWith('up:')) {
+        const item = k.slice(3);
+        p.up[item]++; recalc(p); J.ev.push({ t: 'carta', p, k }); return true;
+      }
+      p.cartas[k]++;
       if (k === 'tesouro') { p.ouro += Math.round(150 + J.t * .6); p.madeira += Math.round(40 + J.t * .1); }
       if (k === 'ferreiro') for (const q of ['arma', 'elmo', 'escudo']) p.up[q] += 2;
       recalc(p); if (k === 'reforco') for (let i = 0; i < 8; i++) nascer(p, p.enc.x + (i % 4 - 1.5) * 1.2, p.enc.z + (Math.floor(i / 4) - .5) * 1.2);
@@ -272,7 +287,7 @@
     // o ouro do chefe é dividido pelo dano de cada um; a cartinha vai para quem bateu mais
     function premiar(v) {
       const q = J.js.filter(p => p.vivo && v.conta[p.i]), tot = q.reduce((a, p) => a + v.conta[p.i], 0); if (!q.length) { J.ev.push({ t: 'chefeMorto', x: v.x, z: v.z }); return; }
-      q.sort((a, b) => v.conta[b.i] - v.conta[a.i]).forEach(p => ganhar(p, (110 + J.t * .35) * v.conta[p.i] / tot, 25 * v.conta[p.i] / tot, v.x, v.z)); subir(q[0], 8); J.ev.push({ t: 'chefeMorto', p: q[0], x: v.x, z: v.z }); ofertar(q[0]);
+      q.sort((a, b) => v.conta[b.i] - v.conta[a.i]).forEach(p => ganhar(p, (110 + J.t * .35) * v.conta[p.i] / tot, 25 * v.conta[p.i] / tot, v.x, v.z)); subir(q[0], 8); J.ev.push({ t: 'chefeMorto', p: q[0], x: v.x, z: v.z }); ofertar(q[0], v.raridade);
     }
     function morrer(v, de) {
       const p = v.p; if (v.morto) return;
@@ -391,7 +406,7 @@
       } else if (u.ronda) rondar(u, dt); else if (Math.hypot(u.x - u.casa.x, u.z - u.casa.z) > 2.5) andar(u, u.casa.x, u.casa.z, dt, .5);
     }
     function bater(u, a) {
-      const p = u.p, S = p.st; let d = S.dano * (.88 + rnd() * .24) * (u.super ? S.sDano : u.alma ? CHAMADO.forca : 1), cr = false;
+      const p = u.p, S = p.st; let d = S.dano * AURAS[u.raridade || 0].dano * (.88 + rnd() * .24) * (u.super ? S.sDano : u.alma ? CHAMADO.forca : 1), cr = false;
       if (p.raca === 'orc') d *= 1 + S.tr / 100 * (1 - u.hp / u.max); if (u.junto) d *= 1 + S.tr / 100; if (p.fx.grito > 0) d *= 1.35; if (p.fx.fumaca > 0) d *= 1.4;
       if (p.classe === 'guerreiro' && u.ini !== a) { u.ini = a; d *= 1 + S.tc / 100; } if (p.classe === 'ladino' && a.hp < a.max * .5) d *= 1 + S.tc / 100;
       if (rnd() < S.crit) { d *= 2; cr = true; }
@@ -433,7 +448,7 @@
     const GOSTO = { orc: { arma: 3 }, goblin: { luvas: 2, comida: 2 }, morto: { comida: 4 }, anao: { escudo: 3 }, troll: { elmo: 3 }, mino: { elmo: 2, arma: 2 }, demonio: { arma: 3, luvas: 1 }, elfo: { luvas: 3 }, humano: { arma: 1, elmo: 1, escudo: 1 } };
     function pensar(p) {
       const I = p.ia, us = J.tropa(p), casa = us.filter(u => !u.onda), onda = us.filter(u => u.onda);
-      if (p.ofertas.length) { const o = p.ofertas[0]; J.escolher(p, o.slice().sort((a, b) => CARTAS[b].r - CARTAS[a].r)[rnd() < .6 ? 0 : 1]); }
+      if (p.ofertas.length) { const o = p.ofertas[0]; J.escolher(p, o[Math.floor(rnd() * o.length)]); }
       while (p.pontos) { const k = ['raca', 'raca', 'classe', 'classe', 'critico', 'roubo', 'poder', 'super'][Math.floor(rnd() * 8)]; if (!J.talento(p, k) && Object.values(p.tal).every(v => v >= MAX_TAL)) break; }
       for (let v = 0; v < 3; v++) { if (!I.quer) { const w = { arma: 4, elmo: 4, escudo: 3, costas: 1, luvas: 2, comida: 4, torre: .9, fogueira: .4, mina: J.t < 420 ? 2 : 0 }; for (const k in GOSTO[p.raca]) w[k] += GOSTO[p.raca][k]; const ks = Object.keys(w).filter(k => J.temVaga(p, k)); let s = ks.reduce((a, k) => a + w[k], 0) * rnd(); I.quer = ks.find(k => (s -= w[k]) <= 0) || ks[0]; if (!I.quer) break; }
         if (!J.temVaga(p, I.quer) || J.comprar(p, I.quer)) I.quer = null; else { if (LOJA[I.quer].custo(p.up[I.quer])[1] > p.madeira && rnd() < .3) I.quer = null; break; } }
@@ -463,8 +478,8 @@
     /* acontecimentos do mapa: baú, grupo de Trogloditas e chefe surgem do nada, em hora e lugar sorteados.
        Com mais jogadores, os selvagens vêm mais vezes. */
     const entre = ([a, b], v = 1) => (a + rnd() * (b - a)) / v, MUITOS = Math.max(1, n / 3), vivos = q => { let c = 0; for (const u of J.un) if (u.p === q && !u.morto) c++; return c; };
-    let proxBau = 30, proxMobs = entre(MOBS.primeiro), proxChefe = entre(CHEFE.primeiro), grupo = 0;
-    const lugar = (base, livre) => { for (let k = 0; k < 40; k++) { const x = (rnd() * 2 - 1) * (LX - 4), z = (rnd() * 2 - 1) * (LZ - 4); if (longe(x, z, base) && J.ob.every(o => Math.hypot(o.x - x, o.z - z) > livre) && !J.un.some(u => u.p.selvagem && !u.morto && Math.hypot(u.x - x, u.z - z) < 11)) return [x, z]; } return null; };
+    let proxRaro = CAPTURA.cada, proxBau = 30, proxMobs = entre(MOBS.primeiro), proxChefe = entre(CHEFE.primeiro), grupo = 0;
+    const lugar = (base, livre, margem = 4) => { for (let k = 0; k < 40; k++) { const x = (rnd() * 2 - 1) * (LX - margem), z = (rnd() * 2 - 1) * (LZ - margem); if (longe(x, z, base) && J.ob.every(o => Math.hypot(o.x - x, o.z - z) > livre) && !J.un.some(u => u.p.selvagem && !u.morto && Math.hypot(u.x - x, u.z - z) < 11)) return [x, z]; } return null; };
     const mora = (u, x, z, ronda) => { u.casa = { x, z, r: 8 }; u.grupo = grupo; u.rot = rnd() * 6.283; u.ronda = ronda; u.ox = x - ronda.cx; u.oz = z - ronda.cz; }, novaRonda = l => ({ cx: l[0], cz: l[1], x: null, z: 0, sai: J.t + 2, ate: 0, luta: -99 });
     // o próximo ponto da ronda: longe das bases, e o caminho até lá também
     function destino(x, z) {
@@ -478,10 +493,10 @@
       if (andar(u, g.x + u.ox, g.z + u.oz, dt * PASSEIO, .4) || J.t > g.ate) { g.x = null; g.sai = J.t + entre([1.5, 4]); }
     }
     function surgir() {
-      if (J.t >= proxMobs) { proxMobs = J.t + entre(MOBS.cada, MUITOS); const l = vivos(J.selva) < Math.ceil(n / 2) * MOBS.grupo && lugar(15.5, 2.2);
-        if (l) { grupo++; J.forca(J.selva, Math.max(2, Math.round(J.t / 30 * 100) / 100)); const ronda = novaRonda(l); for (let i = 0; i < MOBS.grupo; i++) { const a = i / MOBS.grupo * 6.283, x = l[0] + Math.cos(a) * 1.5, z = l[1] + Math.sin(a) * 1.5; mora(nascer(J.selva, x, z), x, z, ronda); } J.ev.push({ t: 'mobs', x: l[0], z: l[1] }); } }
+      if (J.t >= proxMobs) { proxMobs = J.t + entre(MOBS.cada, MUITOS); const l = vivos(J.selva) < Math.ceil(n / 2) * 5 && lugar(15.5, 2.2);
+        if (l) { grupo++; J.forca(J.selva, Math.max(2, Math.round(J.t / 30 * 100) / 100)); const ronda = novaRonda(l), tamanho = MOBS.grupos[Math.floor(rnd() * MOBS.grupos.length)]; for (let i = 0; i < tamanho; i++) { const a = i / tamanho * 6.283, x = l[0] + Math.cos(a) * 1.5, z = l[1] + Math.sin(a) * 1.5; mora(nascer(J.selva, x, z), x, z, ronda); } J.ev.push({ t: 'mobs', x: l[0], z: l[1] }); } }
       if (J.t >= proxChefe) { const l = vivos(J.chefao) < Math.ceil(n / 5) && lugar(16.5, 2.8); proxChefe = J.t + (l ? entre(CHEFE.cada, Math.max(1, n / 5)) : 8);
-        if (l) { grupo++; J.forca(J.chefao, Math.max(1, J.t / 150)); const u = nascer(J.chefao, l[0], l[1], { super: true }); u.conta = {}; mora(u, l[0], l[1], novaRonda(l)); J.ev.push({ t: 'chefe', x: l[0], z: l[1] }); } }
+        if (l) { grupo++; J.forca(J.chefao, Math.max(1, J.t / 150)); const u = nascer(J.chefao, l[0], l[1], { super: true }); const sorte = rnd(); u.raridade = AURAS.findIndex(a => sorte < a.ate); u.hp = u.max = J.vidaSelvagem(u); u.conta = {}; mora(u, l[0], l[1], novaRonda(l)); J.ev.push({ t: 'chefe', raridade: u.raridade, x: l[0], z: l[1] }); } }
     }
     // em quem a torre atira: os mais perto dela, entre os que estão ao alcance e os que já entraram na base
     function naMira(b) {
@@ -505,13 +520,37 @@
       empurrar(dt);
       for (const f of J.voo) { f.k += dt / f.dur; if (f.k >= 1) { if (f.u) { if (f.v.tipo ? f.v.vivo : !f.v.morto) acertar(f.u, f.v, f.d, f.cr, true); if (J.fim) break; } else if (f.t === 'tiro') ferir(f.v, f.d, f.p, null, true); else { J.ev.push({ t: 'boom', x: f.ax, z: f.az, R: f.R, q: f.t }); area(f.ax, f.az, f.R, f.d, f.p, null, f.ja); } } }
       J.voo = J.voo.filter(f => f.k < 1);
-      if ((proxBau -= dt) <= 0) { proxBau = 34; const l = J.baus.length < 3 && lugar(15.5, 2); if (l) { const b = { id: ids++, x: l[0], z: l[1], o: Math.round(35 + J.t * .12), m: 15 }; J.baus.push(b); J.ev.push({ t: 'bau', b }); } }
-      for (const b of J.baus) { let q = null; perto(unG, b.x, b.z, 1.6, u => { if (!q && !u.morto && Math.hypot(u.x - b.x, u.z - b.z) < 1.5) q = u; }); if (q) { b.foi = true; ganhar(q.p, b.o, b.m, b.x, b.z); J.ev.push({ t: 'pegou', b, p: q.p }); } }
+      if ((proxBau -= dt) <= 0) { proxBau = 34; const l = J.baus.filter(b => !b.raro).length < 3 && lugar(15.5, 2); if (l && !J.baus.some(b => b.raro && Math.hypot(b.x - l[0], b.z - l[1]) < 7)) { const b = { id: ids++, x: l[0], z: l[1], o: Math.round(35 + J.t * .12), m: 15 }; J.baus.push(b); J.ev.push({ t: 'bau', b }); } }
+      if ((proxRaro -= dt) <= 0) {
+        proxRaro = CAPTURA.cada;
+        const l = !J.baus.some(b => b.raro) && lugar(15.5, 2, CAPTURA.raio);
+        if (l && J.baus.every(b => Math.hypot(b.x - l[0], b.z - l[1]) > 7)) {
+          const b = { id: ids++, x: l[0], z: l[1], raro: true, progresso: 0 };
+          J.baus.push(b); J.ev.push({ t: 'bau', b });
+        }
+      }
+      for (const b of J.baus) {
+        if (b.raro) {
+          let dono = null, disputa = false;
+          perto(unG, b.x, b.z, CAPTURA.raio, u => {
+            if (u.morto || u.p.selvagem || !u.p.vivo || Math.hypot(u.x - b.x, u.z - b.z) > CAPTURA.raio) return;
+            if (dono && !amigo(dono, u.p)) disputa = true;
+            if (!dono || u.p.i === b.dono) dono = u.p;
+          });
+          b.disputa = disputa;
+          if (disputa) continue;
+          if (!dono || dono.i !== b.dono) { b.progresso = 0; b.dono = dono ? dono.i : null; }
+          if (dono && (b.progresso += dt / CAPTURA.segundos) >= .999999) {
+            b.foi = true; ofertar(dono, -1);
+          }
+          continue;
+        }
+        let q = null; perto(unG, b.x, b.z, 1.6, u => { if (!q && !u.morto && !u.p.selvagem && u.p.vivo && Math.hypot(u.x - b.x, u.z - b.z) < 1.5) q = u; }); if (q) { b.foi = true; ganhar(q.p, b.o, b.m, b.x, b.z); J.ev.push({ t: 'pegou', b, p: q.p }); } }
       J.baus = J.baus.filter(b => !b.foi);
     };
     J.recalc = recalc; J.LOJA = LOJA; J.RACAS = RACAS;
     return J;
   }
-  const Sim = { novo, XP, RACAS, CLASSES, LOJA, TALENTOS, MAX_TAL, SUPER, ESPERA_PODER, RENDA, MADEIRA, CADENCIA, TORRE, MURO, ABERTURA, ESTACAS, FASES, fase, tom, CARTAS, SELVAGENS, MAPAS, BASES, mapaPara, MOBS, CHEFE, DX, DZ, RUINA, CORES };
+  const Sim = { novo, XP, RACAS, CLASSES, LOJA, TALENTOS, MAX_TAL, SUPER, ESPERA_PODER, RENDA, MADEIRA, CADENCIA, TORRE, MURO, ABERTURA, ESTACAS, FASES, fase, tom, CARTAS, SELVAGENS, MAPAS, BASES, mapaPara, MOBS, CHEFE, AURAS, CAPTURA, DX, DZ, RUINA, CORES };
   if (typeof module !== 'undefined') module.exports = Sim; else g.Sim = Sim;
 })(typeof window !== 'undefined' ? window : globalThis);

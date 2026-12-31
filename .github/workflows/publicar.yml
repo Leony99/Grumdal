@@ -43,6 +43,7 @@ jobs:
         run: |
           node regras/testa_castelo.js
           node regras/testa_elfos.js
+          node regras/testa_eventos.js
           node regras/prova.js pimpa 30 > /dev/null
       - name: Conferir o online
         run: |

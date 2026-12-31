@@ -140,6 +140,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -250,6 +272,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -360,6 +404,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -470,6 +541,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -568,6 +666,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -666,6 +791,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -764,6 +901,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -862,6 +1026,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -1633,6 +1814,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -1743,6 +1946,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -1853,6 +2078,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -1963,6 +2215,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -2061,6 +2340,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -2159,6 +2465,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -2257,6 +2575,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -2355,6 +2700,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3136,6 +3498,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3246,6 +3630,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3356,6 +3762,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3466,6 +3899,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3564,6 +4024,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3662,6 +4149,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3760,6 +4259,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -3858,6 +4384,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -4644,6 +5187,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -4754,6 +5319,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -4864,6 +5451,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -4974,6 +5588,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -5072,6 +5713,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -5170,6 +5838,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -5268,6 +5948,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -5366,6 +6073,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6152,6 +6876,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6262,6 +7008,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6372,6 +7140,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6482,6 +7277,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6580,6 +7402,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6678,6 +7527,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6776,6 +7637,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -6874,6 +7762,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -7655,6 +8560,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -7765,6 +8692,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -7875,6 +8824,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -7985,6 +8961,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -8083,6 +9086,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -8181,6 +9211,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -8279,6 +9321,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -8377,6 +9446,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9168,6 +10254,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9278,6 +10386,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9388,6 +10518,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9498,6 +10655,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9596,6 +10780,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9694,6 +10905,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9792,6 +11015,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -9890,6 +11140,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -10671,6 +11938,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -10781,6 +12070,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -10891,6 +12202,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -11001,6 +12339,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -11099,6 +12464,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -11197,6 +12589,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -11295,6 +12699,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -11393,6 +12824,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12189,6 +13637,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12299,6 +13769,28 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "10% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 40%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12409,6 +13901,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12519,6 +14038,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "c": "Com pontos de skill, chega a 5"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12617,6 +14163,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12715,6 +14288,18 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12813,6 +14398,33 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
+         "c": "Com pontos de skill, chega a 60%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -12911,6 +14523,23 @@
           0
          ]
         ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
         "rotulo": [
          "No começo",
          "Equipado",
@@ -13570,7 +15199,7 @@
         "id": "troglodita",
         "nome": "Troglodita",
         "niveis": 1,
-        "papel": "Em grupo de 5",
+        "papel": "Grupos de 3, 5 ou 7",
         "texto": "Saem do mato em bando e dão ouro a quem os derrubar.",
         "dados": [
          [
@@ -13596,7 +15225,7 @@
         "nome": "Brutamontes",
         "niveis": 1,
         "papel": "O boss: dá a cartinha",
-        "texto": "O gigante do mapa. O ouro é dividido pelo dano de cada um, e quem bateu mais ganha a cartinha. Leve a tropa toda.",
+        "texto": "O gigante do mapa. O ouro é dividido pelo dano de cada um, e quem bateu mais ganha a cartinha. A aura branca, azul, roxa ou dourada indica a raridade das três opções. Quanto mais rara, mais forte ele fica.",
         "dados": [
          [
           [
@@ -13609,11 +15238,11 @@
           ],
           [
            "Aparece",
-           "a partir de 100 s"
+           "a partir de 110 s"
           ],
           [
            "Depois",
-           "a cada 90 a 200 s"
+           "a cada 99 a 220 s"
           ]
          ]
         ],

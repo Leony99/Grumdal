@@ -37,13 +37,17 @@ func _txt(s: String, x: float, y: float, tam: int, cor: Color, al := HORIZONTAL_
 
 func _draw() -> void:
 	if d.is_empty(): return
-	var ok: bool = d.ok == 1; var on: bool = d.get("on", 0) == 1; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
+	var ok: bool = d.ok == 1; var aceso: bool = ok and d.get("compra", 0) == 1; var on: bool = d.get("on", 0) == 1; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
+	if aceso:
+		draw_rect(r.grow(-4), Color("#fff4af"), true)
+		draw_rect(r.grow(-3), Color("#ffce3c" if em_cima else "#ffac18"), false, 3)
 	var t := Estilo.TINTA if ok else Color("#8a7c64"); var y0 := r.position.y; var img: String = d.get("img", "") if d.get("img") else ""; var ic: Texture2D = null; var cor := Color.WHITE
 	if img:   # fica guardada: solta, a placa de vídeo a perde antes de desenhar
 		if not fotos.has(img): fotos[img] = Dados.mini([img.get_slice("@", 0), int(img.get_slice("@", 1)) if "@" in img else 0])
 		ic = fotos[img]
 	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").darkened(.28)
 	if ic:
+		if aceso: cor = Color("#763900")
 		var l := 52.0 if img else 33.0; var q := Rect2(Vector2((size.x - l) / 2, y0 + (4 if img else 12)), Vector2(l, l)); if not ok: cor = cor.lerp(Color("#9a917f"), .65)
 		if not img: draw_texture_rect(ic, Rect2(q.position + Vector2(0, 2), q.size), false, Color(0, 0, 0, .22))
 		draw_texture_rect(ic, q, false, cor)
