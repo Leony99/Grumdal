@@ -21,7 +21,11 @@ class Teste {
         string pai=P("Meus jogos – João");
         Directory.CreateDirectory(pai); File.WriteAllText(Path.Combine(pai,"foto.txt"),"pessoal");
         var d=Instalacao.Destino(pai);
-        Ok(d==Path.Combine(pai,"Grumdal"),"Subpasta segura");
+        // O Windows pode expandir o caminho curto (8.3) da pasta temporária.
+        string paiReal=Directory.GetParent(d).FullName;
+        Ok(Path.GetFileName(d)=="Grumdal" && !Directory.Exists(d) &&
+           File.ReadAllText(Path.Combine(paiReal,"foto.txt"))=="pessoal" &&
+           Directory.GetParent(paiReal).Name==Path.GetFileName(raiz),"Subpasta segura");
         await t.Baixar(d); await Task.Delay(150);
         Instalacao.Localizar();
         Ok(Instalacao.Pasta==d && Instalacao.Instalada()!=null && t.Principal.Text=="Jogar" && t.Remover.Enabled,"Instalou e registrou");
