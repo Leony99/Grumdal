@@ -2,7 +2,7 @@
 """Roda na VPS a cada minuto (grumdal.timer). Se saiu versão nova no GitHub, baixa só o que mudou, confere e troca tudo de uma vez."""
 import hashlib, json, os, re, shutil, sys, urllib.request, zipfile
 ORIGEM = 'https://github.com/Leony99/Grumdal/releases/latest/download/'; CASA = '/srv/grumdal'; ATUAL = os.path.join(CASA, 'atual'); GUARDA = 2
-NOME = re.compile(r'Grumdal\.exe|[A-Za-z0-9_-]{1,40}\.(pck|zip|html|webp|png)'); SHA = re.compile(r'[0-9a-f]{64}'); MAX = 1 << 30; DENTRO = re.compile(r'(servidor|regras)/[A-Za-z0-9_./-]{1,100}')
+NOME = re.compile(r'Grumdal\.(?:exe|AppImage)|[A-Za-z0-9_-]{1,40}\.(pck|zip|html|webp|png)'); SHA = re.compile(r'[0-9a-f]{64}'); MAX = 1 << 30; DENTRO = re.compile(r'(servidor|regras)/[A-Za-z0-9_./-]{1,100}')
 
 def abre(n, versao=None):
     # A lista e os anexos de latest podem ficar em caches diferentes.

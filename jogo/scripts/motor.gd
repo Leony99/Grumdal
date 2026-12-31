@@ -27,7 +27,9 @@ static func _arquivos() -> PackedStringArray:
 			var f := FileAccess.open(d + "/" + a.trim_suffix(".bin"), FileAccess.WRITE)
 			if f: f.store_buffer(FileAccess.get_file_as_bytes("res://motor/" + a)); f.close()
 		var g := FileAccess.open(d + "/versao.txt", FileAccess.WRITE); g.store_string(v); g.close()
-	var u := ProjectSettings.globalize_path(d); return [u + "/node.exe", u + "/motor.js"]
+	var u := ProjectSettings.globalize_path(d)
+	var node := OS.get_executable_path().get_base_dir().path_join("node") if OS.get_name() == "Linux" else u + "/node.exe"
+	return [node, u + "/motor.js"]
 
 func ligar() -> bool:
 	var a := _arquivos(); var p := OS.execute_with_pipe(a[0], [a[1]]); if p.is_empty(): caiu = "O motor da partida não abriu."; return false

@@ -18,7 +18,7 @@ def lista(raiz,pacote):
         sub[:]=sorted(q for q in sub if q not in('editor','shader_cache'))
         for f in sorted(fs):
             c=os.path.join(d,f);r=os.path.relpath(c,raiz).replace('\\','/')
-            if (raiz==A and r.endswith('.cs')) or r.startswith('.godot/imported/') or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
+            if (raiz==A and r.endswith(('.cs','.py'))) or r.startswith('.godot/imported/') or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
             if f+'.import' in fs and f!='icone.svg':continue          # vai só a versão já preparada pelo Godot
             q=pacote(r);L.setdefault(q,[]).append(['res://'+r,c])
             if f.endswith('.import'):
@@ -66,6 +66,8 @@ Z+=[('servidor/node_modules/ws/'+os.path.relpath(c,W).replace('\\','/'),c) for c
 with zipfile.ZipFile(os.path.join(S,'salas.zip'),'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,c in Z:q=zipfile.ZipInfo(n,(2026,1,1,0,0,0));q.compress_type=zipfile.ZIP_DEFLATED;q.external_attr=0o644<<16;z.writestr(q,open(c,'rb').read())
 ficha=lambda f:dict(nome=f,tam=os.path.getsize(os.path.join(S,f)),sha256=hashlib.file_digest(open(os.path.join(S,f),'rb'),'sha256').hexdigest())
-V=json.dumps(dict(versao=ver,notas=notas,arquivos=F,site=[ficha(f) for f in('index.html','fundo.webp','letreiro.png','Grumdal.exe','Grumdal-launcher.zip','salas.zip')]),ensure_ascii=False,indent=1)
+lin=('Grumdal.AppImage','linux.zip') if os.path.isfile(os.path.join(P,'linux','Grumdal.AppImage')) else ()
+for nome in lin:shutil.copyfile(os.path.join(P,'linux',nome),os.path.join(S,nome))
+V=json.dumps(dict(versao=ver,notas=notas,arquivos=F,site=[ficha(f) for f in('index.html','fundo.webp','letreiro.png','Grumdal.exe','Grumdal-launcher.zip','salas.zip')+lin]),ensure_ascii=False,indent=1)
 for d in(D,S):open(os.path.join(d,'versao.json'),'w',encoding='utf8',newline='\n').write(V)
 print('versão',ver,'-',len(F),'pacotes,',round(sum(a['tam'] for a in F)/1e6),'MB; launcher,',round(os.path.getsize(os.path.join(S,'Grumdal.exe'))/1000),'KB')

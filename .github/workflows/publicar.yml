@@ -3,12 +3,32 @@ name: Publicar versão
 on:
   push:
     branches: [main]
-    paths: ['jogo/**', 'regras/**', 'servidor/**', 'atualizador/**', 'ferramentas/monta.py', 'ferramentas/launcher.py', 'ferramentas/TesteLauncher.cs', 'ferramentas/testa_launcher.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
+    paths: ['jogo/**', 'regras/**', 'servidor/**', 'atualizador/**', 'ferramentas/linux.py', 'ferramentas/linux.Dockerfile', 'ferramentas/testa_linux.py', 'ferramentas/monta.py', 'ferramentas/launcher.py', 'ferramentas/TesteLauncher.cs', 'ferramentas/testa_launcher.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
   workflow_dispatch:
 concurrency: { group: publicar, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: Montar o AppImage e conferir a janela no Linux
+        run: |
+          mkdir -p pronto/linux
+          docker build -t grumdal-linux - < ferramentas/linux.Dockerfile
+          docker run --init --rm -v "$PWD:/src:ro" -v "$PWD/pronto/linux:/out" grumdal-linux python3 /src/ferramentas/linux.py /tmp/downloads /out
+          docker run --init --rm -v "$PWD:/src:ro" grumdal-linux xvfb-run -a python3 /src/ferramentas/testa_linux.py /src/pronto/linux
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: linux
+          path: pronto/linux/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
   montar:
+    needs: linux
     runs-on: windows-latest
     timeout-minutes: 30
     permissions: { contents: write }
@@ -30,6 +50,10 @@ jobs:
           node servidor/testa.js
       - name: Baixar o Godot
         run: python ferramentas/baixa_godot.py 2>&1
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: linux
+          path: pronto/linux
       - name: Montar
         env: { PYTHONUTF8: '1', LC_ALL: C.UTF-8 }
         run: |
@@ -40,6 +64,7 @@ jobs:
           T="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
           N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras servidor atualizador)"
           python ferramentas/monta.py "$V" "${N:-Melhorias internas.}"
+          test -s pronto/servidor/Grumdal.AppImage && test -s pronto/servidor/linux.zip || exit 1
           test "$(ls pronto/servidor/*.pck | wc -l)" -ge 20
       - name: Conferir a instalação e a desinstalação em perfil temporário
         run: python -X utf8 ferramentas/testa_launcher.py

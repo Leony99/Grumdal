@@ -1,13 +1,29 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grumdal: baixar o jogo</title>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grumdal • Baixar o jogo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#8fd0f0 url(fundo.webp) center/cover fixed;font:600 19px/1.5 Bahnschrift,"Trebuchet MS",Arial,sans-serif;color:#3a2c1c;image-rendering:pixelated}
-main{width:min(560px,100%);background:#f3e8cf;border:4px solid #3a2c1c;box-shadow:0 10px 0 #2a1f12;padding:28px;text-align:center}img{max-width:100%;height:auto}p{margin:14px 0}
-a{display:block;margin:22px 0 10px;padding:16px;background:#4a9e2c;border:4px solid #26561a;box-shadow:0 6px 0 #26561a;color:#fff;font-size:27px;text-decoration:none}a:hover{background:#418f25}a:focus-visible{outline:4px solid #2f78b8;outline-offset:3px}
-small{display:block;color:#6b5636;font-size:16px}ol{text-align:left;margin:18px 0 0;padding-left:26px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:#8fd0f0 url(fundo.webp) center/cover fixed;font:600 18px/1.45 Bahnschrift,"Trebuchet MS",Arial,sans-serif;color:#3a2c1c}
+main{width:min(710px,100%);background:#f3e8cf;border:4px solid #3a2c1c;box-shadow:0 10px 0 #2a1f12;padding:28px;text-align:center}img{max-width:100%;width:480px;height:auto;image-rendering:pixelated}p{margin:10px 0 18px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px}a{display:block;padding:14px 4px;background:#448824;border:4px solid #26561a;box-shadow:0 5px 0 #26561a;color:#fff;text-decoration:none;font-size:22px;line-height:1.25}a:hover{background:#366f1c}a:focus-visible{outline:4px solid #2f78b8;outline-offset:4px}
+small{display:block;color:#6b5636;font-size:15px;margin:14px 0 0}ol{text-align:left;margin:22px 0 0;padding:16px 0 0 25px;border-top:2px solid #d8c59c}li{margin:6px 0}details{text-align:left;margin-top:14px;color:#60482c;font-size:16px}summary{cursor:pointer;color:#235d91}code{display:block;overflow-wrap:anywhere;margin-top:8px;padding:10px;background:#e4d5b7}
+@media(max-width:630px){body{padding:12px;font-size:16px}main{padding:18px}section{grid-template-columns:1fr;gap:14px}a{font-size:20px}}
 </style>
 <main><img src="letreiro.png" alt="Grumdal"><p>Jogos de estratégia com nove raças, em blocos.</p>
-<a href="Grumdal.exe" download="Grumdal.exe">Baixar para Windows</a><small id="v">Windows 10 ou 11, 64 bits</small>
-<ol><li>Salve o <b>Grumdal.exe</b> na área de trabalho.</li><li>Abra o arquivo, clique em <b>Instalar</b> e escolha a pasta do jogo.</li><li>Quando terminar, clique em <b>Jogar</b>.</li></ol></main>
-<script>fetch('versao.json').then(r=>r.json()).then(v=>{const z=v.site.find(a=>a.nome==='Grumdal.exe');document.getElementById('v').textContent=`Versão ${v.versao}, ${Math.ceil(z.tam/1024)} KB. Windows 10 ou 11, 64 bits`}).catch(()=>{})</script>
+<section>
+<div><a href="Grumdal.exe" download="Grumdal.exe">Baixar para Windows</a><small>Windows 10 ou 11 · 64 bits<span id="win"></span></small></div>
+<div><a href="Grumdal.AppImage" download="Grumdal.AppImage">Baixar para Linux</a><small>AppImage · x86-64<span id="lin"></span></small></div>
+</section>
+<ol><li>Salve o launcher no computador. No Linux, abra as propriedades do arquivo e marque <b>Permitir execução como programa</b>.</li><li>Abra o launcher, clique em <b>Instalar</b> e escolha a pasta do jogo.</li><li>Quando terminar, clique em <b>Jogar</b>.</li></ol>
+<details><summary>O AppImage não abriu no Linux?</summary>Na pasta do download, abra um terminal e execute<code>chmod +x Grumdal.AppImage<br>./Grumdal.AppImage --appimage-extract-and-run</code>Essa opção também funciona sem FUSE. Use uma distribuição com glibc 2.35 ou superior, como Ubuntu 22.04 ou mais recente.</details>
+<small id="v"></small></main>
+<script>
+fetch('versao.json').then(r=>r.json()).then(v=>{
+ document.getElementById('v').textContent='Versão '+v.versao;
+ for(const [id,n] of [['win','Grumdal.exe'],['lin','Grumdal.AppImage']]){
+  const a=v.site.find(x=>x.nome===n);
+  if(a)document.getElementById(id).textContent=' · '+(a.tam<1e6?Math.ceil(a.tam/1024)+' KB':(a.tam/1e6).toFixed(1).replace('.',',')+' MB');
+ }
+}).catch(()=>{});
+</script>
 </html>

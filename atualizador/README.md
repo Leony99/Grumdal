@@ -17,3 +17,11 @@ Na raiz, `python ferramentas/monta.py 0.6.10 "Notas"` gera o executável da raiz
 Depois da montagem, `python ferramentas/testa_launcher.py` usa um servidor local, uma pasta temporária e uma chave de registro de teste. As artes vêm de `jogo/interface/`.
 
 A versão anterior em Godot continua em `pronto/Grumdal/` para testar o jogo empacotado. O script `ferramentas/testa_atualizador.py` cobre esse fluxo antigo.
+
+## Linux x86-64
+
+O launcher em `linux.py` é um AppImage do tipo 2 com Python e Tk incluídos, montado no Ubuntu 22.04. Use uma distribuição com glibc 2.35 ou posterior e drivers Vulkan. Dê permissão de execução ao AppImage. Se não houver suporte ao FUSE, execute `./Grumdal.AppImage --appimage-extract-and-run`.
+
+A instalação verifica o SHA-256 do pacote `linux.zip` e também os hashes individuais do Godot e do Node.js antes de liberar a execução. O jogo usa o Node ao lado do executável e ignora o pacote `node.pck` do Windows. O registro fica em `$XDG_CONFIG_HOME/grumdal` e os dados do jogo em `$XDG_DATA_HOME/godot/app_userdata/Grumdal`. Por padrão essas duas bases são `~/.config` e `~/.local/share`.
+
+Para compilar, veja o job `linux` de `.github/workflows/publicar.yml`. A montagem coloca `Grumdal.AppImage` e `linux.zip` em `pronto/linux/`. Com os pacotes da versão disponíveis, rode no contêiner de teste `xvfb-run -a python3 ferramentas/testa_linux.py pronto/linux pronto/servidor` para instalar, abrir os três jogos, atualizar e remover em perfil temporário. Ao trocar o Godot ou o Node, confira os hashes de download em `ferramentas/linux.py` e dos binários em `atualizador/linux.py`.

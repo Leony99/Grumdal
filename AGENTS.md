@@ -1,6 +1,6 @@
 # Contexto para IAs
 
-Grumdal é a versão de computador (Windows, Godot) dos jogos da Struplay. Visão geral no [README](README.md).
+Grumdal é a versão de computador (Windows e Linux x86-64, Godot) dos jogos da Struplay. Visão geral no [README](README.md).
 
 ## Como se orientar
 
@@ -40,7 +40,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - Publicar, hospedar ou enviar qualquer coisa só com ordem do usuário. O repositório é `github.com/Leony99/Grumdal`, **público**. Todo envio para a `main` que mexa no jogo vai para os jogadores.
 - `regras/castelo.js` e `elfos.js` são deterministas: usar `rnd()` da partida, nunca `Math.random`.
 - `atualizador/estilo.gd` e `atualizador/interface/` são cópias feitas pelo `monta.py`: mexer só nos originais, em `jogo/`.
-- O `Grumdal.exe` da raiz é o launcher público independente, feito em C# por `ferramentas/launcher.py`. Teste com `python ferramentas/testa_launcher.py`. A pasta `pronto/Grumdal/` serve para testar o jogo montado sem instalar.
+- O `Grumdal.exe` da raiz é o launcher público independente, feito em C# por `ferramentas/launcher.py`. Teste com `python ferramentas/testa_launcher.py`. A pasta `pronto/Grumdal/` serve para testar o jogo montado sem instalar. O launcher Linux vem de `atualizador/linux.py` e é empacotado por `ferramentas/linux.py`.
 - Jogo que ainda não abre partida fica fora de `PRONTOS`, em `jogo/scripts/tela_sala.gd` e em `servidor/salas.js`.
 - Todo `Control` de tela cheia precisa de `MOUSE_FILTER_IGNORE`, ou engole os cliques da partida sem dar erro. Conferir com `--tela mouse:pimpa`, `mouse:castelo` e `mouse:elfos`.
 - A marca das regras é calculada em dois lugares iguais: `rede.gd` e `servidor/salas.js`.

@@ -19,6 +19,13 @@ def placa(nome,w,h):
                     img.paste(base.crop((a,c,a+min(56,b-i),c+min(56,d-j))),(x+i,y+j))
     return img
 
+def imagens():
+    fundo=ImageOps.fit(arte('fundo.webp'),(900,540))
+    fundo.alpha_composite(arte('letreiro.png').resize((482,104),getattr(Image,'Resampling',Image).LANCZOS),(76,22))
+    fundo.alpha_composite(placa('painel',828,212),(36,144))
+    fundo.alpha_composite(placa('painel',828,162),(36,362))
+    return [('fundo',fundo),('jogar',placa('verde',210,78)),('remover',placa('cinza',210,40)),('inativo',placa('cinza',210,78))]
+
 def compilar(saida, teste=None):
     csc=next(Path(os.environ['WINDIR']).glob('Microsoft.NET/Framework64/v4*/csc.exe'))
     cmd=[csc,'/nologo','/codepage:65001','/target:winexe','/platform:x64','/optimize+','/out:'+str(saida)]
@@ -28,11 +35,7 @@ def compilar(saida, teste=None):
         ic=t/'icone.ico'
         Image.open(R/'jogo/miniaturas/guardiao.webp').convert('RGBA').crop((62,51,187,176)).save(ic,sizes=[(16,16),(32,32),(48,48),(125,125)])
         cmd+=['/win32icon:'+str(ic)]
-        fundo=ImageOps.fit(arte('fundo.webp'),(900,540))
-        fundo.alpha_composite(arte('letreiro.png').resize((482,104),Image.Resampling.LANCZOS),(76,22))
-        fundo.alpha_composite(placa('painel',828,212),(36,144))
-        fundo.alpha_composite(placa('painel',828,162),(36,362))
-        for k,img in [('fundo',fundo),('jogar',placa('verde',210,78)),('remover',placa('cinza',210,40)),('inativo',placa('cinza',210,78))]:
+        for k,img in imagens():
             p=t/(k+'.png');img.save(p);cmd+=['/resource:'+str(p)+','+k]
         cmd+=['/resource:'+str(A/'endereco-publico.txt')+',endereco','/resource:'+str(R/'ferramentas/godot.sha256')+',godot.sha256']
         if teste: cmd+=['/define:TESTE','/main:Teste',teste]
