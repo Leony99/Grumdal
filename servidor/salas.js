@@ -97,9 +97,13 @@ class SalaPimpa extends SalaBase {
   dadosDaSala() { return { mapa: this.mapa, n: this.n, equipes: this.equipes, bots: this.bots }; }
   // com times, precisa de gente ou computador em pelo menos dois; sem times e sem computador, de duas pessoas
   pode() { return super.pode() && (this.equipes ? Equipes.pode(this) : this.bots || this.gente.length > 1); }
-  configurar(m) { Equipes.editar(this, m); if (Number.isInteger(m.n)) this.n = m.n; }
-  // a quantidade acompanha quem está na sala, e o mapa é o menor em que todos cabem
-  ajustar() { Equipes.ajustar(this); const g = this.equipes ? this.n = Equipes.soma(this.equipes) : Math.max(2, this.gente.length); this.n = Math.max(g, Math.min(this.n, this.maximo)); this.mapa = Sim.mapaPara(this.n); }
+  configurar(m) {
+    Equipes.editar(this, m); if (Number.isInteger(m.n)) this.n = m.n;
+    // escolher o mapa enche as bases dele; com times, só vale um em que todos eles cabem
+    if (tem(Sim.MAPAS, m.mapa) && Sim.BASES(m.mapa) >= (this.equipes ? Equipes.soma(this.equipes) : this.gente.length)) { this.mapa = m.mapa; this.n = Sim.BASES(m.mapa); }
+  }
+  // a quantidade acompanha quem está na sala, e o mapa cresce quando falta base
+  ajustar() { Equipes.ajustar(this); const g = this.equipes ? this.n = Equipes.soma(this.equipes) : Math.max(2, this.gente.length); this.n = Math.max(g, Math.min(this.n, this.maximo)); if (Sim.BASES(this.mapa) < this.n) this.mapa = Sim.mapaPara(this.n); }
   montar(semente) {
     const times = this.equipes ? Equipes.escalar(this) : undefined;
     this.cfg = { semente, mapa: this.mapa, n: times ? times.length : this.bots ? this.n : this.gente.length, times, dif: this.dif, jogadores: this.gente.map(g => ({ nome: g.nome, raca: g.raca, classe: g.classe })) };

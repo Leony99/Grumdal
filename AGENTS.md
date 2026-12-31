@@ -59,7 +59,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
-- **2026-12-31:** sala, a pedido do usuário: só o jogo marcado, com "Alterar jogo" numa janela, e os bônus da raça naquele jogo (`bonus` e `muda` em `jogos.json`, tirados das regras). Pimp My Peon sem caminhos de terra entre as bases; o Castle Wars mantém a estrada.
+- **2026-12-31:** sala, a pedido do usuário: só o jogo marcado, com "Alterar jogo" numa janela, e os bônus da raça naquele jogo (`bonus` e `muda` em `jogos.json`, tirados das regras). Pimp My Peon com escolha de mapa (1x1 a 4x4; o mapa só cresce sozinho quando falta base) e Troll and Elves com o lado no meio e os mapas na direita, com desenho feito pelo `ferramentas/mapas.py`. Pimp My Peon sem caminhos de terra entre as bases; o Castle Wars mantém a estrada.
 - **2026-12-31:** Castle Wars, a pedido do usuário: torres com 15% a mais de alcance, votação de até 30 s, Erguer os Mortos no castelo, cores das cartas no placar e tropa grande enfraquecida nas nove raças (cada uma vale perto de 3 construções comuns; antes, de 4 a 6). Botão do meio arrasta a câmera em todos os jogos.
 - **2026-12-31:** online do Pimp My Peon e do Castle Wars (`servidor/`); consertados os cliques no mapa, que a tela de fundo engolia desde a 0.5.3.
 - **2026-12-31:** Castle Wars joga; território irregular com quadriculado; VPS limpa (saíram o Struplay e o Docker) e montagem automática pelo GitHub.

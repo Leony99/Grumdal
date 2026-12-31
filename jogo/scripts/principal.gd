@@ -11,11 +11,15 @@ func _ready() -> void:
 		for i in range(1, a.size() - 1, 2):
 			var p := a[i].split(":"); if p[0] == "partida": await _filma(p, a[i + 1]); continue
 			if p[0] == "rede": await _online(p, a[i + 1]); continue
+			if p[0] == "salarede":   # salarede:jogo: cria uma sala no servidor, clica nos mapas e nos lados e tira a foto
+				Dados.pref.jogo = p[1]; await Rede.criar(p[1]); while not Rede.dentro(): await get_tree().process_frame
+				abrir("sala"); await get_tree().create_timer(1).timeout; await _mapas_sala(a[i + 1]); Rede.sair(); continue
 			if p[0] == "mouse": await _mouse(p, a[i + 1]); continue
 			abrir(p[0]); await get_tree().process_frame
 			if p[0] == "sala":   # sala:jogo:time em que entro:"times" (só no Pimp My Peon)
 				for j in Dados.JOGOS: if p.size() > 1 and j.id == p[1]: tela._jogo(j)
 				if p.size() > 3 and p[3] == "troca": await _troca(p[4], a[i + 1]); continue   # sala:jogo:0:troca:outro jogo, com cliques de verdade
+				if p.size() > 3 and p[3] == "mapas": await _mapas_sala(a[i + 1]); continue   # sala:jogo:0:mapas, clica em cada mapa e em cada lado
 				if p.size() > 4 and p[3] == "raca": Dados.pref.raca = p[4]; tela._tudo()
 				elif p.size() > 3: Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
 				if p.size() > 2: tela._entrar(int(p[2]))
@@ -25,16 +29,24 @@ func _ready() -> void:
 		get_tree().quit(); return
 	Rede.comecou.connect(_comecou); Rede.erro.connect(_saiu); abrir("menu")
 
+func _mapas_sala(foto: String) -> void:
+	var q: Dictionary = Dados.sala[Dados.pref.jogo]; var r := []
+	for m in Dados.BASES if Dados.pref.jogo == "pimpa" else Dados.MAPAS: await _clica(_letra(tela.lado, m[1])); r.append("%s=%s(%d)" % [m[1], q.mapa == m[0], q.n if q.has("n") else q.elfos])
+	if Dados.pref.jogo == "elfos": for i in [1, 2, 0]: await _clica(_letra(tela.centro, Dados.LADOS[i][1])); r.append("%s=%s" % [Dados.LADOS[i][1], q.meu == i])
+	print("troca: ", " ".join(r)); get_viewport().get_texture().get_image().save_png(foto)
+
+func _clica(b: Control) -> void:
+	for v in [true, false]: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = v; e.position = get_viewport().get_screen_transform() * b.get_global_rect().get_center(); e.global_position = e.position; Input.parse_input_event(e); await get_tree().create_timer(.15).timeout
+
+func _letra(n: Node, s: String) -> Control: return n.find_children("*", "Label", true, false).filter(func(l): return l.text == s)[-1]
+
 ## Confere o "Alterar jogo": abre a janela, tira a foto, fecha no Esc, abre de novo e escolhe o outro jogo.
 func _troca(outro: String, foto: String) -> void:
-	var clica := func(b: Control) -> void:
-		for v in [true, false]: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = v; e.position = get_viewport().get_screen_transform() * b.get_global_rect().get_center(); e.global_position = e.position; Input.parse_input_event(e); await get_tree().create_timer(.15).timeout
-	var acha := func(n: Node, s: String) -> Control: return n.find_children("*", "Label", true, false).filter(func(l): return l.text == s)[-1]
-	await get_tree().create_timer(.8).timeout; await clica.call(acha.call(tela, "Alterar jogo")); var abriu := is_instance_valid(tela.janela); get_viewport().get_texture().get_image().save_png(foto)
+	await get_tree().create_timer(.8).timeout; await _clica(_letra(tela, "Alterar jogo")); var abriu := is_instance_valid(tela.janela); get_viewport().get_texture().get_image().save_png(foto)
 	var k := InputEventKey.new(); k.keycode = KEY_ESCAPE; k.pressed = true; Input.parse_input_event(k); await get_tree().create_timer(.3).timeout; var fechou := not is_instance_valid(tela.janela) and tela is TelaSala
-	await clica.call(acha.call(tela, "Alterar jogo")); var nome := ""
+	await _clica(_letra(tela, "Alterar jogo")); var nome := ""
 	for j in Dados.JOGOS: if j.id == outro: nome = j.nome
-	await clica.call(acha.call(tela.janela, nome)); await get_tree().create_timer(.3).timeout
+	await _clica(_letra(tela.janela, nome)); await get_tree().create_timer(.3).timeout
 	print("troca: abriu %s · Esc fechou %s · trocou %s · janela sumiu %s" % [abriu, fechou, tela.jogo.id == outro, not is_instance_valid(tela.janela)])
 
 func _comecou(m: Dictionary) -> void: net = {"jogo": Rede.sala.jogo, "net": m}; abrir("partida")

@@ -188,7 +188,7 @@ function chegou(l, dt) {
   for (const m of l) { if (m.t === 'nao') { som('nao'); msg('Nenhum inimigo por perto.', 'ruim'); } if (!m.b) continue; const b = Buffer.from(m.b, 'base64'); Protocolo.aplicar(J, Protocolo.abrir(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), primeiro); primeiro = false; } Protocolo.enfeitar(J, dt);
 }
 function abrir(o) {
-  J = Sim.novo(o.net ? o.net : { raca: o.raca, classe: o.classe, mapa: Sim.mapaPara(o.n), n: o.n, dif: o.dif, semente: o.semente, times: o.equipes ? Equipes.escalar({ equipes: o.equipes, bots: true, n: o.n, gente: [{ time: o.meu }] }) : undefined });
+  J = Sim.novo(o.net ? o.net : { raca: o.raca, classe: o.classe, mapa: Object.hasOwn(Sim.MAPAS, o.mapa) && Sim.BASES(o.mapa) >= o.n ? o.mapa : Sim.mapaPara(o.n), n: o.n, dif: o.dif, semente: o.semente, times: o.equipes ? Equipes.escalar({ equipes: o.equipes, bots: true, n: o.n, gente: [{ time: o.meu }] }) : undefined });
   primeiro = true; if (o.net) { J.meu = o.net.meu; pedir(); } eu = J.js[J.meu || 0]; for (const p of J.js) p.eu = p === eu; if (!o.net) eu.nome = o.nome || 'Você'; M = P.mundo(); sel.clear(); pausa = false; modoClique = null; adiada = false; ofertas = 0; cartaAte = 0; alvoB = null; placar = false; M.vista = { x: eu.x + eu.dx * 2, z: eu.z + eu.dz * 2, d: 34, vd: 34 };
   msg('Clique com o botão direito no chão para mandar a tropa.', 'bom'); msg('Você tem 1 ponto para gastar em Skills.');
   const X0 = J.LX + 26, Z0 = J.LZ + 26, n = P.ruido;

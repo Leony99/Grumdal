@@ -8,6 +8,7 @@ Os scripts que montam, testam e alimentam o jogo.
 | `testa_atualizador.py` | Confere o launcher com um servidor falso | `python ferramentas\testa_atualizador.py` |
 | `catalogo.cjs` | Textos e números das raças → `jogo/dados/catalogo.json` | `node ferramentas\catalogo.cjs ..\Struplay\site` |
 | `jogos.cjs` | A enciclopédia de cada jogo → `jogo/dados/jogos.json` | `node ferramentas\jogos.cjs` |
+| `mapas.py` | O desenho dos mapas na sala → `jogo/interface/mapa_*.png` | `python ferramentas\mapas.py` |
 | `icones.cjs` | Os ícones dos botões → `jogo/dados/icones.json` | `node ferramentas\icones.cjs ..\Struplay\site` |
 | `sons.py` | Os efeitos sonoros → `jogo/sons/` | `python ferramentas\sons.py` |
 | `empacota.gd`, `abre.cs` | Usados pelo `monta.py`: gravam os pacotes e viram o `Grumdal.exe` da raiz | (automático) |
