@@ -51,7 +51,8 @@
 <text x="82" y="626" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">O motor entrega à ponte</text>
 <text x="850" y="626" font-size="12.5" fill="#3fb950" font-weight="600" text-anchor="end" class="m" xml:space="preserve">regras/motor.js</text>
 <rect x="46" y="638" width="810" height="66" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
-<text x="58" y="658" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">P.req = m; <tspan fill="#ff7b72">const</tspan> r = G.<tspan fill="#d2a8ff">pedido</tspan>(m) || {}; r.fx = P.fx.<tspan fill="#d2a8ff">splice</tspan>(<tspan fill="#79c0ff">0</tspan>); r.m = P.<tspan fill="#d2a8ff">novos</tspan>(); <tspan fill="#ff7b72">return</tspan> r;</text>
+<text x="58" y="658" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">P.req = m; <tspan fill="#ff7b72">const</tspan> r = G.<tspan fill="#d2a8ff">pedido</tspan>(m) || {}; r.fx = P.fx.<tspan fill="#d2a8ff">splice</tspan>(<tspan fill="#79c0ff">0</tspan>); r.m = P.<tspan fill="#d2a8ff">novos</tspan>(); <tspan fill="#ff7b72">if</tspan> (P.sai.length)</text>
+<text x="58" y="677" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">    r.sai = P.sai.<tspan fill="#d2a8ff">splice</tspan>(<tspan fill="#79c0ff">0</tspan>); <tspan fill="#ff7b72">return</tspan> r;</text>
 <text x="880" y="626" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A ponte é a do jogo aberto: ponte_pimpa.js.</text>
 <text x="880" y="648" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Leva junto os efeitos e avisos (P.fx).</text>
 <rect x="880" y="670" width="390" height="30" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1.2"/>

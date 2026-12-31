@@ -1,0 +1,27 @@
+[Unit]
+Description=Grumdal: salas do jogo online
+After=network-online.target
+# antes da primeira versão com o online, a pasta ainda não existe: tenta de novo até existir
+StartLimitIntervalSec=0
+
+[Service]
+User=grumdal
+Environment=PORT=8787 HOST=127.0.0.1 PROXY=1 VIGIA=/srv/grumdal/atual NODE_ENV=production
+# o caminho de verdade, e não o atalho: a versão pode trocar com partidas em andamento
+ExecStart=/bin/sh -c 'exec /usr/bin/node --max-old-space-size=1024 "$(readlink -f /srv/grumdal/atual)/salas/servidor/servidor.js"'
+Restart=always
+RestartSec=5
+MemoryMax=2G
+CPUQuota=150%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

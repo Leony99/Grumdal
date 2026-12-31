@@ -10,11 +10,10 @@ Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a ver
 |---|---|
 | Launcher e atualização | Funciona: um envio ao GitHub vira versão nova para todos (ver [vps](vps/README.md)) |
 | Enciclopédia (a base e uma por jogo) | Funciona |
-| Sala (jogo, raça, times, computador) | Funciona, só neste computador |
-| Pimp My Peon | Funciona contra o computador |
-| Castle Wars | Funciona contra o computador |
+| Sala (jogo, raça, times, computador) | Funciona pela internet, com código; sem conexão, só neste computador |
+| Pimp My Peon | Funciona com amigos (até 16) e contra o computador |
+| Castle Wars | Funciona com amigos (até 6) e contra o computador |
 | Troll and Elves | Em andamento: ainda não abre |
-| Jogar pela internet | A fazer |
 
 ## As partes
 
@@ -22,10 +21,11 @@ Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a ver
 |---|---|---|
 | [`jogo/`](jogo/README.md) | O jogo: telas, desenho das partidas, enciclopédia e sons | Godot 4.8 (GDScript) |
 | [`regras/`](regras/README.md) | As regras dos três jogos e o motor que calcula a partida num processo à parte | JavaScript (Node.js) |
+| [`servidor/`](servidor/README.md) | As salas do online: quem está em cada uma e as partidas entre amigos | Node.js |
 | [`atualizador/`](atualizador/README.md) | O launcher: baixa o que mudou e abre o jogo | Godot 4.8 (GDScript) |
 | [`cubos/`](cubos/README.md) | O código que desenha os modelos, as miniaturas e as peças de interface | Python |
 | [`ferramentas/`](ferramentas/README.md) | Montar a versão, testar o launcher, gerar textos, ícones e sons | Python e Node.js |
-| [`vps/`](vps/README.md) | O servidor que entrega o launcher e as atualizações | Caddy e Python |
+| [`vps/`](vps/README.md) | O servidor que entrega o launcher e as atualizações, e liga as salas | Caddy e Python |
 
 **Atualização automática:** a cada envio para a `main` que mexa no jogo, o GitHub monta a versão, publica em *Releases* e a VPS a entrega aos launchers.
 
@@ -59,6 +59,4 @@ python ferramentas\monta.py 0.4.1 "O que mudou"
 ## Próximos passos
 
 1. Fazer o Troll and Elves abrir.
-2. Escolher o nome definitivo.
-3. Jogar pela internet.
-4. Jogar pela internet.
+2. Escolher o nome definitivo e um domínio próprio.

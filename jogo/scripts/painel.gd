@@ -7,6 +7,9 @@ signal carta(i: int)
 signal pediu(q: String)
 signal no_mapa(p: Vector2, botao: int)
 var bts := {}
+var online := false   # com amigos: o menu não para o jogo, e a pausa vale para todos
+var tit_menu: Label
+var bt_parar: Button
 var assina := {}
 var esq := Estilo.coluna(6)
 var topo := PanelContainer.new()
@@ -115,6 +118,7 @@ func _corpo(q: Array) -> VBoxContainer:
 	return c
 
 func _balao(q) -> void:
+	if pausa.visible: q = null
 	balao.visible = q != null; if q == null: assina.erase("balao"); return
 	if _mudou("balao", q): Estilo.limpar(balao); balao.add_child(_corpo(q)); balao.reset_size()
 	_segue()
@@ -151,7 +155,7 @@ func _fim(q) -> void:
 	fim.visible = q != null; if q == null or not _mudou("fim", q): return
 	Estilo.limpar(fim); var c := Estilo.coluna(12); fim.add_child(c); var t := Estilo.texto(q.t, 44); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(t); if q.x: var x := Estilo.texto(q.x, 20, Estilo.FRACO, true); x.custom_minimum_size.x = 560; x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(x)
 	c.add_child(_grade_tabela(q.tab)); var h := Estilo.linha(); h.alignment = BoxContainer.ALIGNMENT_CENTER; c.add_child(h)
-	for b in [["Jogar de novo", "de_novo", "verde"], ["Voltar para a sala", "sair", "cinza"]]: h.add_child(Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 22))
+	for b in [["Voltar para a sala", "sair", "verde"]] if online else [["Jogar de novo", "de_novo", "verde"], ["Voltar para a sala", "sair", "cinza"]]: h.add_child(Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 22))
 	if q.get("ver"): h.add_child(Estilo.botao("Assistir ao resto", func(): pediu.emit("ver"), "cinza", 22))
 
 ## A votação do Castle Wars: {falta, castelo: [...], torres: [...]}
@@ -169,11 +173,16 @@ func _voto(q) -> void:
 		voto.reset_size()
 	bts["voto_s"].text = "%d s" % int(q.falta)
 
-func menu(liga: bool) -> void:
-	pausa.visible = liga; if not liga or pausa.get_child_count(): return
-	var c := Estilo.coluna(10); pausa.add_child(c); var t := Estilo.texto("Jogo pausado", 36); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(t)
-	for b in [["Continuar", "pausa", "verde"], ["Som: ligado", "som", "cinza"], ["Recomeçar", "de_novo", "cinza"], ["Sair da partida", "sair", "verm"]]:
+func menu(liga: bool, titulo := "Jogo pausado") -> void:
+	pausa.visible = liga; if not liga: return
+	balao.visible = false
+	if bt_parar: bt_parar.visible = titulo == "Menu"
+	if pausa.get_child_count(): tit_menu.text = titulo; return
+	var c := Estilo.coluna(10); pausa.add_child(c); var t := Estilo.texto(titulo, 36); tit_menu = t; t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(t)
+	for b in [["Continuar", "pausa", "verde"], ["Som: ligado", "som", "cinza"], ["Pausar para todos", "parar", "cinza"] if online else ["Recomeçar", "de_novo", "cinza"], ["Sair da partida", "sair", "verm"]]:
 		var x := Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 23); x.custom_minimum_size.x = 330; x.focus_mode = FOCUS_NONE; c.add_child(x); if b[1] == "som": bts["som"] = x
+		if b[1] == "parar": bt_parar = x
+	if bt_parar: bt_parar.visible = titulo == "Menu"
 	c.add_child(_rico("Mouse na borda ou setas: mover o mapa\nRoda do mouse: aproximar\nTab: placar · Esc: este menu · F11: tela cheia", 17))
 
 func avisa(t: String, tipo := "") -> void:

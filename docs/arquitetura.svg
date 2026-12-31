@@ -36,7 +36,7 @@
 <rect x="1160" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
 <g transform="translate(1229.0,172) scale(1.35)"><path d="M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z" fill="#bc8cff" fill-rule="evenodd"/></g>
 <text x="1245.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">VPS</text>
-<text x="1245.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">entrega versões</text>
+<text x="1245.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">versões · salas</text>
 <rect x="280" y="380" width="790" height="150" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="1.4"/>
 <text x="296" y="406" font-size="14" fill="#58a6ff" font-weight="700" text-anchor="start" xml:space="preserve">Onde roda</text>
 <text x="410" y="406" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">computador do jogador</text>
@@ -82,6 +82,8 @@
 <polyline points="675,264 675,410" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
 <text x="687" y="355" font-size="13" fill="#3fb950" font-weight="600" text-anchor="start" xml:space="preserve">modelos</text>
 <polyline points="955,264 955,410" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#s8b949e)"/>
+<polyline points="700,160 700,142 1205,142 1205,158" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<text x="955" y="136" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">online</text>
 <polyline points="1245,160 1245,112 395,112 395,158" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
 <text x="820" y="104" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">versão nova</text>
 <polyline points="130,474 130,682 308,682" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>

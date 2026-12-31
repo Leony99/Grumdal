@@ -9,7 +9,7 @@
 <text x="416" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Menu</text>
 <text x="416" y="158" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_menu.gd</text>
 <text x="416" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Nome, criar sala, enciclopédia</text>
-<text x="416" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Entrar por código: ainda não</text>
+<text x="416" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Entrar na sala com o código</text>
 <rect x="400" y="370" width="250" height="116" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
 <text x="416" y="398" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Enciclopédia</text>
 <text x="416" y="418" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_enciclopedia.gd</text>
@@ -19,12 +19,12 @@
 <text x="786" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Sala</text>
 <text x="786" y="158" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_sala.gd</text>
 <text x="786" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Jogo, raça, times, computador</text>
-<text x="786" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Guarda em dados.gd</text>
+<text x="786" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Online: rede.gd</text>
 <rect x="770" y="370" width="250" height="116" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
 <text x="786" y="398" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Partida</text>
 <text x="786" y="418" font-size="12.5" fill="#3fb950" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_partida.gd</text>
 <text x="786" y="444" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Dados: o motor, em regras/</text>
-<text x="786" y="464" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Hoje: só o Pimp My Peon</text>
+<text x="786" y="464" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Pimp My Peon e Castle Wars</text>
 <polyline points="280,168 398,168" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
 <text x="339" y="158" font-size="13" fill="#f0883e" font-weight="600" text-anchor="middle" xml:space="preserve">Jogar</text>
 <polyline points="650,150 768,150" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>

@@ -1,6 +1,6 @@
 # Segurança
 
-Hoje o jogo roda só no computador do jogador. O ponto sensível é a atualização: ela baixa arquivos que depois são executados.
+Dois pontos sensíveis: a atualização, que baixa arquivos que depois são executados, e o servidor de salas, que recebe mensagens de qualquer um.
 
 ## Ataques barrados
 
@@ -25,6 +25,19 @@ Hoje o jogo roda só no computador do jogador. O ponto sensível é a atualizaç
 
 Os casos de adulteração, lista maliciosa e endereço sem https são conferidos pelo `ferramentas/testa_atualizador.py`.
 
+### Salas (online)
+
+| Ataque | Defesa | Onde |
+|---|---|---|
+| Ordem inválida ou pelo jogador errado | O servidor confere tipo, dono e limites de cada mensagem, e roda a partida com as mesmas regras | `receber`, `jogada` e `ler`, em `servidor/salas.js` |
+| Mexer na sala dos outros | Só quem criou muda as opções e começa; o lugar de quem caiu só volta com a chave dele | `receber`, `entrar` |
+| Adivinhar códigos | 6 caracteres sorteados com gerador seguro (887 milhões) | `sortear`, em `servidor/servidor.js` |
+| Encher o servidor | 8 salas por minuto e 40 ligações por endereço, 200 salas, 800 ligações, mensagens de até 4 KB e 40 por segundo | `servidor/servidor.js` |
+| Site de fora usando as salas pelo navegador | Pedido com origem de site é recusado | `servidor/servidor.js` |
+| Uma sala com defeito derrubar as outras | O erro fecha só aquela sala | `ligar` |
+| Invadir a VPS pelo servidor de salas | Só atende por trás do Caddy, com usuário sem poderes, sem escrita em disco e com limite de memória e processador | `vps/grumdal-salas.service` |
+| Servidor adulterado na versão | Soma SHA-256 e só nomes esperados ao abrir o `salas.zip` | `vps/atualizar.py` |
+
 ### Partida
 
 | Risco | Defesa | Onde |
@@ -35,7 +48,8 @@ Os casos de adulteração, lista maliciosa e endereço sem https são conferidos
 
 ## Dados guardados
 
-- Só o nome, a raça e o jogo escolhidos, em `user://preferencias.json`. Nada é enviado.
+- Só o nome, a raça e o jogo escolhidos, em `user://preferencias.json`, e a chave da última sala, em `user://ultima_sala.json`.
+- Online, o servidor recebe o nome, a raça e as ordens, só na memória, enquanto a sala existe. Quem está na sala vê o nome.
 - O projeto não tem senhas nem chaves.
 
 ## Limites conhecidos
@@ -45,7 +59,8 @@ Os casos de adulteração, lista maliciosa e endereço sem https são conferidos
 - **O endereço depende do `sslip.io`**, um serviço de terceiros. Um domínio próprio resolve.
 - **O motor copiado para `user://motor` não é conferido de novo.** Quem já mexe nos arquivos do usuário consegue trocá-lo.
 - **O executável ainda é o de desenvolvimento** (aparece "(DEBUG)" na janela).
-- **Não há proteção contra trapaça:** a partida é só contra o computador. Pela internet, as regras terão de rodar no servidor.
+- **Um jogo adulterado vê o que está escondido no Castle Wars e no Troll and Elves:** todas as telas calculam a partida inteira. Mandar ordem proibida não funciona.
+- **As salas vivem na memória:** se o servidor cair, a partida se perde.
 
 ## Como manter
 

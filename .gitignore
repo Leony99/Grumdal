@@ -1,6 +1,7 @@
 # gerado ou baixado: não vai para o GitHub
 .godot/
 __pycache__/
+node_modules/
 *.log
 *.tmp
 /Grumdal.exe

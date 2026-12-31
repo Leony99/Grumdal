@@ -1,8 +1,8 @@
 #!/usr/bin/python3
 """Roda na VPS a cada minuto (grumdal.timer). Se saiu versão nova no GitHub, baixa só o que mudou, confere e troca tudo de uma vez."""
-import hashlib, json, os, re, shutil, sys, urllib.request
+import hashlib, json, os, re, shutil, sys, urllib.request, zipfile
 ORIGEM = 'https://github.com/Leony99/Grumdal/releases/latest/download/'; CASA = '/srv/grumdal'; ATUAL = os.path.join(CASA, 'atual'); GUARDA = 2
-NOME = re.compile(r'[A-Za-z0-9_-]{1,40}\.(pck|zip|html|webp|png)'); SHA = re.compile(r'[0-9a-f]{64}'); MAX = 1 << 30
+NOME = re.compile(r'[A-Za-z0-9_-]{1,40}\.(pck|zip|html|webp|png)'); SHA = re.compile(r'[0-9a-f]{64}'); MAX = 1 << 30; DENTRO = re.compile(r'(servidor|regras)/[A-Za-z0-9_./-]{1,100}')
 
 def abre(n): return urllib.request.urlopen(urllib.request.Request(ORIGEM + n, headers={'User-Agent': 'atualizador'}), timeout=60)
 
@@ -32,6 +32,12 @@ def main():
             while falta > 0 and (b := r.read(min(1 << 20, falta))): f.write(b); falta -= len(b)
         if os.path.getsize(para) != a['tam'] or soma(para) != a['sha256']: shutil.rmtree(parte); sys.exit(a['nome'] + ' chegou com defeito; continua a versão de antes')
         baixou += a['tam']
+    # o servidor de salas: só entram os arquivos esperados, sem caminho para fora da pasta
+    if os.path.exists(z := os.path.join(parte, 'salas.zip')):
+        with zipfile.ZipFile(z) as q:
+            for i in q.infolist():
+                if not DENTRO.fullmatch(i.filename) or '..' in i.filename or i.file_size > 5 << 20: shutil.rmtree(parte); sys.exit('servidor de salas estranho')
+            q.extractall(os.path.join(parte, 'salas'))
     with open(os.path.join(parte, 'versao.json'), 'wb') as f: f.write(bruto)
     shutil.rmtree(novo, ignore_errors=True); os.rename(parte, novo); elo = ATUAL + '.novo'
     if os.path.lexists(elo): os.remove(elo)

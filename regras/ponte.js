@@ -19,7 +19,16 @@ P.som = (q, v = 1) => { if (v > .03) P.fx.push(['som', q, c2(v)]); };
 P.msg = (t, c = '') => P.fx.push(['msg', t, c]);
 P.flutua = (x, z, t, cor, y = 2) => P.fx.push(['flut', c2(x), c2(z), String(t), cor || '#ffd84a', y]);
 P.mundo = () => ({ vista: { x: 0, z: 0, d: 34, vd: 34 }, F: P.F, po: (x, y, z, n, t) => { if (P.fx.length < 700) P.fx.push(['po', c2(x), c2(y), c2(z), n, t]); }, onda: (x, z, r, cor, dur = .5) => P.fx.push(['onda', c2(x), c2(z), c2(r), cor, dur]), marca: (x, z, cor, a) => P.fx.push(['marca', c2(x), c2(z), cor, a ? P.id(a) : 0, a ? c2(a.r + (a.tipo ? .5 : .25)) : .85]), raio: (a, b) => P.fx.push(['raio', c2(a[0]), c2(a[1]), c2(b[0]), c2(b[1])]), clarao: cor => P.fx.push(['clarao', cor]), predio() { }, tirar() { }, equipar() { }, castelo() { }, refazer() { } });
-P.Rede = { ativa: false }; P.toque = () => false; P.esc = String;
+P.Rede = { ativa: false };
+// online: P.sai junta o que vai para o servidor (o Godot envia) e m.net traz o que chegou dele
+P.sai = [];
+// jogos em que todas as telas calculam a mesma partida: a ordem da tela vai para o servidor, e volta dizendo em que passo vale
+P.passos = (J, net) => {
+  const vale = J.ordem; J.meu = net.meu; J.ordem = (i, o) => { P.sai.push(o); return true; }; let pos = 0, pediu = -1e9; const d = net.diario || [];
+  while (J.passos < net.passo) { while (pos < d.length && d[pos][0] === J.passos) { vale(d[pos][1], d[pos][2]); pos++; } J.passo(); J.ev.length = 0; }   // quem volta refaz a partida até aqui
+  const torta = () => { if (P.relogio - pediu > 11000) { pediu = P.relogio; P.sai.push({ t: 'repetir' }); } };   // a conta daqui ficou diferente: pede tudo de novo
+  return l => { for (const m of l) { if (m.t !== 'q' || m.n < J.passos) continue; if (m.n > J.passos) { torta(); continue; } for (const [i, o] of m.o || []) vale(i, o); if (m.c !== undefined && m.c !== J.marca()) torta(); J.passo(); } };
+}; P.toque = () => false; P.esc = String;
 // número de cada coisa em cena
 let prox = 1; const ids = new WeakMap(); P.id = o => { let i = ids.get(o); if (!i) ids.set(o, i = prox++); return i; };
 P.cena = new Map(); P.nota = o => { const i = P.id(o); P.cena.set(i, o); return i; };

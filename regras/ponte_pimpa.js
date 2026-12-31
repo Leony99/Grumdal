@@ -1,5 +1,5 @@
 // A lógica da partida do Pimp My Peon: a mesma do navegador (painel, ordens, avisos, balões), falando com o Godot pela ponte.js.
-const Sim = require('./pimpa.js'), Equipes = require('./equipes.js'), P = require('./ponte.js'), { $, som, msg, flutua, performance, setTimeout, Rede, toque, esc, cartao, c2, c3 } = P;
+const Sim = require('./pimpa.js'), Equipes = require('./equipes.js'), Protocolo = require('./protocolo.js'), P = require('./ponte.js'), { $, som, msg, flutua, performance, setTimeout, Rede, toque, esc, cartao, c2, c3 } = P;
 const { RACAS, CLASSES, LOJA, TALENTOS, MAX_TAL, SUPER, ESPERA_PODER, CARTAS } = Sim, dec = n => Math.round(n).toLocaleString('pt-BR');
 let J = null, M = null, eu = null, sel = new Set(), pausa = false, veloc = 1, uiT = 0, modoClique = null, placar = false;
 const I = new Proxy({}, { get: (_, k) => k }), innerWidth = 1600, matchMedia = () => ({ matches: false }), Pausa = { rever() { } };
@@ -171,9 +171,25 @@ function painelHud() {
     ca: $('cartas').hidden ? null : { t: 'Escolha uma cartinha' + (eu.ofertas.length > 1 ? ` (${eu.ofertas.length} esperando)` : ''), dp: 1, l: o.map(k => { const q = CARTAS[k]; return { n: q.nome, r: RAR[q.r][0], cor: RAR[q.r][1], x: q.texto, ic: IC[k] }; }) },
     mi: Object.keys(CARTAS).filter(k => eu.cartas[k]).map(k => ['d:carta:' + k, IC[k], RAR[CARTAS[k].r][1], eu.cartas[k]]), ba: P.balao(), pl: placar ? tabela() : null, mm: mm(), sel: sel.size, fim: $('fim').hidden ? null : { t: $('f-tit').textContent, x: $('f-txt').textContent, ver: $('f-ver').hidden ? 0 : 1, tab: tabela() } };
 }
+let primeiro = true;
+// online: as mesmas funções das regras, só que pedindo ao servidor
+function pedir() {
+  const eu = J.js[J.meu], manda = m => P.sai.push(m), quais = us => us.length === J.tropa(eu).length ? undefined : us.map(u => u.id);
+  J.ordenar = (us, x, z, tipo, foco) => manda({ t: 'ordem', x, z, m: tipo === 'mov' ? 1 : 0, i: quais(us), f: foco ? foco.tipo ? [foco.p.i, foco.p.predios.indexOf(foco)] : foco.id : undefined });
+  J.parar = us => manda({ t: 'parar', i: quais(us) }); J.encontro = (p, x, z) => { p.enc = { x, z }; manda({ t: 'encontro', x, z }); };
+  J.comprar = (p, k) => { if (!J.podeComprar(p, k)) return false; manda({ t: 'comprar', k }); return true; };
+  J.talento = (p, k) => { if (!p.vivo || !p.pontos || p.tal[k] >= MAX_TAL) return false; manda({ t: 'talento', k }); return true; };
+  J.escolher = (p, k) => { if (!p.vivo || !p.ofertas.length || !p.ofertas[0].includes(k)) return false; manda({ t: 'carta', k }); return true; };
+  J.chamarSuper = p => { if (!p.vivo || p.cdSuper > 0 || p.ouro < SUPER.ouro) return false; manda({ t: 'super' }); return true; };
+  J.poder = p => { if (!p.vivo || p.cdPoder > 0) return false; manda({ t: 'poder' }); return true; };
+}
+// cada pacote do servidor vira um passo da tela
+function chegou(l, dt) {
+  for (const m of l) { if (m.t === 'nao') { som('nao'); msg('Nenhum inimigo por perto.', 'ruim'); } if (!m.b) continue; const b = Buffer.from(m.b, 'base64'); Protocolo.aplicar(J, Protocolo.abrir(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), primeiro); primeiro = false; } Protocolo.enfeitar(J, dt);
+}
 function abrir(o) {
-  J = Sim.novo({ raca: o.raca, classe: o.classe, mapa: Sim.mapaPara(o.n), n: o.n, dif: o.dif, semente: o.semente, times: o.equipes ? Equipes.escalar({ equipes: o.equipes, bots: true, n: o.n, gente: [{ time: o.meu }] }) : undefined });
-  eu = J.js[J.meu || 0]; eu.eu = true; eu.nome = o.nome || 'Você'; M = P.mundo(); sel.clear(); pausa = false; modoClique = null; adiada = false; ofertas = 0; cartaAte = 0; alvoB = null; placar = false; M.vista = { x: eu.x + eu.dx * 2, z: eu.z + eu.dz * 2, d: 34, vd: 34 };
+  J = Sim.novo(o.net ? o.net : { raca: o.raca, classe: o.classe, mapa: Sim.mapaPara(o.n), n: o.n, dif: o.dif, semente: o.semente, times: o.equipes ? Equipes.escalar({ equipes: o.equipes, bots: true, n: o.n, gente: [{ time: o.meu }] }) : undefined });
+  primeiro = true; if (o.net) { J.meu = o.net.meu; pedir(); } eu = J.js[J.meu || 0]; for (const p of J.js) p.eu = p === eu; if (!o.net) eu.nome = o.nome || 'Você'; M = P.mundo(); sel.clear(); pausa = false; modoClique = null; adiada = false; ofertas = 0; cartaAte = 0; alvoB = null; placar = false; M.vista = { x: eu.x + eu.dx * 2, z: eu.z + eu.dz * 2, d: 34, vd: 34 };
   msg('Clique com o botão direito no chão para mandar a tropa.', 'bom'); msg('Você tem 1 ponto para gastar em Skills.');
   const X0 = J.LX + 26, Z0 = J.LZ + 26, px = J.linX, pz = J.linZ, mx = Math.max(...px), mz = Math.max(...pz), n = P.ruido;
   const terra = (x, z) => { let t = 0; for (const p of J.js) { const d = Math.max(Math.abs(x - p.x), Math.abs(z - p.z)) + Math.min(Math.abs(x - p.x), Math.abs(z - p.z)) * .18; if (d < 11) t = Math.max(t, (9.6 + Math.sin(x * 1.1 + z) * .5 - d) * .9 + .5); } for (const [a, b] of J.clareiras) t = Math.max(t, (4.6 + Math.sin(x * 1.3 + z * .9) * .6 - Math.hypot(x - a, z - b)) * .7 + .2);
@@ -182,19 +198,19 @@ function abrir(o) {
   J.ob.forEach((o, i) => { if (o.tipo === 'arvore') { arv(o.x, o.z, o.s, i); q++; } else if (o.tipo === 'pedra') itens.push(['lt_pedra', c2(o.x), 0, c2(o.z), c2(i * 2 % 6.28), c2(o.s * 1.1)]); });
   for (let k = 0; k < 2600 && q < 1150; k++) { const x = (n(k, 1, 3) * 2 - 1) * (X0 - 1), z = (n(k, 2, 5) * 2 - 1) * (Z0 - 1), f = Math.max(Math.abs(x) - J.LX, Math.abs(z) - J.LZ); if (f > 1.6 && f < 24) { arv(x, z, 1 + n(k, 4, 4) * .9, k + 999); q++; } }
   for (let k = 0; k < 1300; k++) { const x = (n(k, 8, 1) * 2 - 1) * J.LX, z = (n(k, 9, 2) * 2 - 1) * J.LZ; if (!terra(x, z) && J.js.every(p => Math.max(Math.abs(p.x - x), Math.abs(p.z - z)) > 15)) itens.push([n(k, 5, 5) > .93 ? 'lt_flor' : 'lt_tufo', c2(x), 0, c2(z), c2(k % 6.28), c2(.45 + n(k, 7, 7) * .4)]); }
-  return { dt: DT, cores: J.js.map(p => p.cor), meu: cor(eu), mapa: { chao: P.grade(-X0, -Z0, X0, Z0, .5, terra), tons: [['#4f9a38', '#5aa840', '#67b549', '#76c455'], ['#a8834e', '#b48f58', '#be9a63', '#c9a66f']], ceu: '#2f6b3a', itens, vista: [M.vista.x, M.vista.z, 34, 17, 58], lim: [-J.LX + 4, -J.LZ + 4, J.LX - 4, J.LZ - 2], mini: [-J.LX - 1, -J.LZ - 1, J.LX + 1, J.LZ + 1] }, hud: painelHud(), ob: obras(false) };
+  return { dt: o.net ? DT * 2 : DT, cores: J.js.map(p => p.cor), meu: cor(eu), mapa: { chao: P.grade(-X0, -Z0, X0, Z0, .5, terra), tons: [['#4f9a38', '#5aa840', '#67b549', '#76c455'], ['#a8834e', '#b48f58', '#be9a63', '#c9a66f']], ceu: '#2f6b3a', itens, vista: [M.vista.x, M.vista.z, 34, 17, 58], lim: [-J.LX + 4, -J.LZ + 4, J.LX - 4, J.LZ - 2], mini: [-J.LX - 1, -J.LZ - 1, J.LX + 1, J.LZ + 1] }, hud: painelHud(), ob: obras(false) };
 }
 let ultObra = '';
 function pedido(m) {
   if (m.v) { M.vista.x = m.v[0]; M.vista.z = m.v[1]; M.vista.vd = m.v[2]; } const vx = M.vista.x, vz = M.vista.z; if (m.sobre !== undefined) alvoB = m.sobre ? { [m.sobre[0]]: m.sobre.slice(2) } : null; const r = { t: m.t };
   switch (m.t) {
-    case 'q': { pausa = false; P.passa(m.dt); for (let i = 0; i < m.n; i++) J.passo(DT); eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .16) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
+    case 'q': { pausa = false; P.passa(m.dt); if (Rede.ativa) chegou(m.net || [], m.dt); else for (let i = 0; i < m.n; i++) J.passo(DT); eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .16) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
     case 'cmd': comando(m.k); break;
     case 'clique': { const g = { x: m.x, z: m.z }; if (m.b === 2) { modoClique = null; const a = m.mini ? null : alvoEm(null, false); if (a && !m.dois) ordem(a.x, a.z, 'atk', a); else ordem(g.x, g.z, 'mov', null, m.dois ? ultUs : undefined); } else if (modoClique) clicou(g); else { if (!m.shift) sel.clear(); const u = alvoEm(null, true); if (u && !u.tipo) sel.add(u); dica(); } break; }
     case 'caixa': if (!m.shift) sel.clear(); for (const i of m.ids) { const u = P.cena.get(i); if (u && u.s && u.p === eu && !u.morto) sel.add(u); } dica(); break;
     case 'carta': if (m.i < 0) adiada = true; else pegarCarta(eu.ofertas[0] && eu.ofertas[0][m.i]); break;
     case 'espaco': irTropa(); break; case 'esc': if (modoClique) modoClique = null; else r.menu = 1; break;
-    case 'tecla': if (!$('cartas').hidden && /^[123]$/.test(m.k)) pegarCarta(eu.ofertas[0] && eu.ofertas[0][m.k - 1]); else if (m.k === ' ') irTropa(); else if (m.k === 'P') r.menu = 1; else { const c = CMD.find(c => c.t === m.k); if (c) comando(c.k); } break; case 'placar': placar = !!m.liga; break; case 'pausa': pausa = !!m.liga; break; case 'ver': $('fim').hidden = true; placar = true; msg('Assistindo em velocidade 3×.'); break;
+    case 'tecla': if (!$('cartas').hidden && /^[123]$/.test(m.k)) pegarCarta(eu.ofertas[0] && eu.ofertas[0][m.k - 1]); else if (m.k === ' ') irTropa(); else if (m.k === 'P') r.menu = 1; else { const c = CMD.find(c => c.t === m.k); if (c) comando(c.k); } break; case 'placar': placar = !!m.liga; break; case 'pausa': pausa = !!m.liga; break; case 'ver': $('fim').hidden = true; placar = true; msg(Rede.ativa ? 'Assistindo ao resto da partida.' : 'Assistindo em velocidade 3×.'); break;
   }
   if (m.t !== 'q') r.hud = painelHud(); r.cur = modoClique === 'enc' ? 'mira' : modoClique === 'atk' || m.r && eu.vivo && !pausa && alvoEm(null, false) ? 'atacar' : ''; if (M.vista.x !== vx || M.vista.z !== vz) r.cam = [c2(M.vista.x), c2(M.vista.z)]; return r;
 }

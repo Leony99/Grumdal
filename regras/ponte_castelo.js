@@ -236,7 +236,7 @@ function painelHud() {
     mi: Object.keys(CARTAS).filter(k => eu.cartas[k]).map(k => ['d:carta:' + k, DESENHO[k], RAR[CARTAS[k].r][1], eu.cartas[k]]), ba: P.balao(), pl: placar ? tabela() : null, mm: mm(), fim: $('fim').hidden ? null : { t: $('f-tit').textContent, x: $('f-txt').textContent, tab: tabela() } };
 }
 function abrir(m) {
-  J = C.novo({ jogadores: [{ nome: m.nome, raca: m.raca, lado: m.lado }], n: m.n, dif: m.dif, semente: m.semente }); eu = J.js[J.meu]; M = P.mundo(); M.COR = COR; M.chao = () => P.req.r ? { x: P.req.r[0], z: P.req.r[1] } : null; M.casaX = -eu.dir * C.CASTELO_X; M.casa = () => { M.vista.x = M.casaX; M.vista.z = 0; }; M.vista = { x: M.casaX, z: 0, d: 48, vd: 48 };
+  J = C.novo(m.net || { jogadores: [{ nome: m.nome, raca: m.raca, lado: m.lado }], n: m.n, dif: m.dif, semente: m.semente }); anda = m.net ? P.passos(J, m.net) : null; eu = J.js[J.meu]; M = P.mundo(); M.COR = COR; M.chao = () => P.req.r ? { x: P.req.r[0], z: P.req.r[1] } : null; M.casaX = -eu.dir * C.CASTELO_X; M.casa = () => { M.vista.x = M.casaX; M.vista.z = 0; }; M.vista = { x: M.casaX, z: 0, d: 48, vd: 48 };
   tema = null; pausa = false; plano = marcada = casa = selB = selU = null; vender = 0; ocupa.clear(); ultAtaque = -99; adiada = false; ofertas = 0; cartaAte = 0; pronta = false; placar = false; alvoB = null; ultObra = ultGuia = '';
   const t = Object.keys(RACAS[eu.raca].tropas); herois = Object.keys(RACAS[eu.raca].herois); escolhe = false; CMD = [...t.map((k, i) => ({ g: 'tropas', k, t: TECLAS[i], D: RACAS[eu.raca].todas[k] })), { g: 'tropas', k: 'heroi', t: 'I', D: { nome: 'Casa de herói', curto: 'Herói', heroi: 1 } }, { g: 'base', k: 'mercado', t: 'S', D: COMUNS.mercado }, ...Object.keys(RACAS[eu.raca].casas).map((k, i) => ({ g: 'base', k, t: 'AHJ'[i], D: RACAS[eu.raca].casas[k] })), { g: 'base', k: 'wisp', t: 'D', D: WISP, p: 1 }, ...Object.keys(PESQUISAS).map((k, i) => ({ g: 'pesq', k, t: 'ZXC'[i], D: PESQUISAS[k], p: 1 }))];
   for (const l of [0, 1]) $('cas-' + l).lado = l ? 1 - eu.lado : eu.lado; msg(`Você é o time ${TIME[eu.lado].toLowerCase()}, ${eu.lado ? 'à direita' : 'à esquerda'}. A tropa anda e luta sozinha.`); msg('Clique numa tropa do painel e depois num lugar livre do quadriculado.', 'bom');
@@ -251,7 +251,7 @@ function abrir(m) {
   matas = [0, 1].map(l => { const c = J.castelos[l], f = a => Math.max(Math.abs(a.x - c.x) - J.HX, Math.abs(a.z) - J.HZ) + (Math.abs(a.x) > LX ? -3 : a.z > 0 ? 2.5 : 0); return arv.filter(a => Math.abs(a.x - c.x) < J.HX + 7).sort((a, b) => f(a) - f(b)).slice(0, 90); }); bandos = J.js.map(() => []);
   return { dt: DT, cores: [...J.js.map(p => p.cor), CORES[0], CORES[3]], meu: eu.i, mapa: { chao: P.grade(-X0, -Z0, X0, Z0, .5, terra), tons: tons(), ceu: '#2f6b3a', itens, vista: [M.vista.x, 0, 48, 16, 74], lim: [-LX + 8, -LZ + 3, LX - 8, LZ - 1], mini: [-LX - 1, -LZ - 1, LX + 1, LZ + 1] }, hud: painelHud(), ob: obras(false), u: gente(false), p: [] };
 }
-let ultObra = '', ultGuia = '';
+let ultObra = '', ultGuia = '', anda = null;
 function tecla(m) {
   const k = m.k; if (k === ' ') return Math.abs(M.vista.x - M.casaX) < 12 ? frente() : M.casa(); if (/^[123]$/.test(k) && escolhe) return comando(herois[k - 1]); if (/^[123]$/.test(k) && !$('cartas').hidden) return pegarCarta(k - 1); if (k === 'C' && eu.ofertas.length) return comando('carta');
   const c = CMD.find(c => c.t === k), q = c ? c.k : { F: 'skill', G: 'evoluir', V: 'vender' }[k]; if (q) comando(q);
@@ -259,7 +259,7 @@ function tecla(m) {
 function pedido(m) {
   if (m.v) { M.vista.x = m.v[0]; M.vista.z = m.v[1]; M.vista.vd = m.v[2]; } const vx = M.vista.x, vz = M.vista.z; if (m.sobre !== undefined) alvoB = m.sobre ? { dataset: { [m.sobre[0] === 'c' ? 'c' : 'dica']: m.sobre.slice(2) } } : null; const r = { t: m.t };
   switch (m.t) {
-    case 'q': P.passa(m.dt); for (let i = 0; i < m.n; i++) J.passo(); eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .15) { uiT = 0; r.hud = painelHud(); } { const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } } break;
+    case 'q': P.passa(m.dt); if (anda) anda(m.net || []); else for (let i = 0; i < m.n; i++) J.passo(); eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .15) { uiT = 0; r.hud = painelHud(); } { const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } } break;
     case 'cmd': if (m.k.startsWith('voto:')) { const [, q, raca] = m.k.split(':'); if (ordena({ t: 'voto', q, raca })) som('ordem'); } else comando(m.k); break;
     case 'clique': if (m.b === 2) cancela(); else clicou(0, 0, m.shift); break;
     case 'carta': if (m.i < 0) adiada = true; else pegarCarta(m.i); break;

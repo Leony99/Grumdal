@@ -5,7 +5,7 @@ Os programas de que o projeto precisa e como usá-los sem deixar nada instalado.
 | Parte | Ferramentas externas |
 |---|---|
 | [Jogo e atualizador](#jogo-e-atualizador) | Godot 4.8 |
-| [Regras](#regras) | Node.js |
+| [Regras e servidor](#regras-e-servidor) | Node.js |
 | [Cubos e scripts](#cubos-e-scripts) | Python 3.11, com numpy e Pillow |
 | [Modelos antigos](#modelos-antigos) | Blender 5.2 (não faz falta para o jogo) |
 
@@ -20,11 +20,12 @@ Quem só joga não precisa de nada disso: vai tudo junto na versão.
 - **Se faltar:** baixe o `Godot_v4.8-stable_win64.exe.zip` em [godotengine.org](https://godotengine.org/download/archive/) e descompacte nessa pasta.
 - **Remover:** apague a pasta.
 
-## Regras
+## Regras e servidor
 
 ### Node.js
 
-- **Para quê:** calcular as partidas (`motor.js`) e gerar os textos da enciclopédia. O `monta.py` põe o `node.exe` no `node.pck`.
+- **Para quê:** calcular as partidas (`motor.js`) e gerar os textos da enciclopédia. O `monta.py` põe o `node.exe` no `node.pck`. Também roda o servidor de salas (na VPS, o do Ubuntu).
+- **Biblioteca do servidor:** só a `ws`, baixada com `npm ci --prefix servidor`.
 - **Versão usada:** 24. Precisa estar no `PATH` ao montar a versão.
 - **Se faltar:** baixe o `.zip` para Windows em [nodejs.org](https://nodejs.org/), descompacte numa pasta temporária e ponha-a no `PATH` só daquele terminal.
 - **Remover:** apague a pasta.

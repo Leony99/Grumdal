@@ -9,6 +9,7 @@ const ROSTOS := {"humano": ["paladino", 93, 0, 94], "orc": ["bruto", 85, 38, 98]
 const GUARDA := "user://preferencias.json"
 ## Como a sala está montada em cada jogo. Vale enquanto o jogo está aberto.
 var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"times": false, "n": 4, "equipes": [2, 2], "meu": 0}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "clareira", "elfos": 3, "trolls": 1, "meu": 0}}
+var sem_rede := ""      # por que a sala é só deste computador
 const CORES := ["#d42a1f", "#2563eb", "#12a594", "#7c3aed", "#f2c511", "#f07818", "#1f9d3a", "#ec5fa8", "#8b949e", "#6fc3ea", "#0f5c46", "#6b4423", "#b8f03a", "#ff9a8c", "#3a2a78", "#f4ecd8"]
 ## Mapas do Troll and Elves: chave, nome, tamanho, quantos Elfos cabem, quantos entram ao escolher.
 const MAPAS := [["clareira", "Clareira", "Pequeno", 4, 3], ["nevado", "Vale Nevado", "Médio", 7, 5], ["outono", "Bosque de Outono", "Grande", 10, 8], ["pantano", "Pântano Sem Fim", "Enorme", 11, 11]]

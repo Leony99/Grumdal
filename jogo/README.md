@@ -14,7 +14,9 @@ Para conferir uma tela sem jogar, o jogo abre, tira a foto e fecha:
 ferramentas\godot\Godot_v4.8-stable_win64_console.exe --path jogo --windowed -- --tela partida:pimpa:6 ../provas/foto.png
 ```
 
-No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` ou `enciclopedia:raca:item:nivel:jogo`. Os detalhes estão no topo do `principal.gd`.
+No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` ou `enciclopedia:raca:item:nivel:jogo`. Os detalhes estão no `principal.gd`.
+
+Para conferir os cliques e as teclas, `mouse:pimpa` e `mouse:castelo` jogam com eventos de verdade e dizem `ok` ou `FALHA`. Rode depois de mexer em telas: uma camada por cima do mapa engole os cliques sem dar erro.
 
 ## Pastas
 
@@ -33,6 +35,7 @@ No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` ou `enciclo
 | `principal.gd`, `dados.gd` | Troca as telas; guarda as raças, as preferências e como a sala está montada |
 | `tela_menu.gd`, `tela_sala.gd`, `tela_enciclopedia.gd` | As telas fora da partida |
 | `tela_partida.gd` | Liga o motor, manda cliques e teclas e aplica as respostas |
+| `rede.gd` | A ligação com o servidor de salas: criar, entrar, voltar quando cai |
 | `motor.gd` | A conversa com o processo do motor, fora da linha da tela |
 | `mundo.gd`, `tropas.gd` | O mapa, a câmera, os efeitos e o desenho das tropas em lote |
 | `painel.gd`, `comando.gd` | Tudo que fica por cima do mapa: recursos, minimapa, botões, balões e placar |

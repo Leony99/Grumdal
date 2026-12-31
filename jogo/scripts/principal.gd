@@ -6,10 +6,12 @@ var tela: Control
 var fundo := ColorRect.new()
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); theme = Estilo.tema(); var f := fundo; f.color = Color("#8fd0f0"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; fundo.mouse_filter = MOUSE_FILTER_IGNORE; theme = Estilo.tema(); var f := fundo; f.color = Color("#8fd0f0"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
 	if a.size() > 2 and a[0] == "--tela":
 		for i in range(1, a.size() - 1, 2):
 			var p := a[i].split(":"); if p[0] == "partida": await _filma(p, a[i + 1]); continue
+			if p[0] == "rede": await _online(p, a[i + 1]); continue
+			if p[0] == "mouse": await _mouse(p, a[i + 1]); continue
 			abrir(p[0]); await get_tree().process_frame
 			if p[0] == "sala":   # sala:jogo:time em que entro:"times" (só no Pimp My Peon)
 				for j in Dados.JOGOS: if p.size() > 1 and j.id == p[1]: tela._jogo(j)
@@ -19,7 +21,70 @@ func _ready() -> void:
 			if p[0] != "sala" and p.size() > 3 and p[3]: tela._mostrar(tela.item, int(p[3]))
 			await get_tree().create_timer(2.2).timeout; get_viewport().get_texture().get_image().save_png(a[i + 1])
 		get_tree().quit(); return
-	abrir("menu")
+	Rede.comecou.connect(_comecou); Rede.erro.connect(_saiu); abrir("menu")
+
+func _comecou(m: Dictionary) -> void: net = {"jogo": Rede.sala.jogo, "net": m}; abrir("partida")
+
+## A sala acabou para esta pessoa. Quem está jogando sozinho nem percebe.
+func _saiu(q: String) -> void:
+	if tela is TelaMenu: return
+	if tela is TelaPartida and not tela.online: Dados.sem_rede = q; return
+	volta = "menu"; TelaMenu.recado = q; abrir("menu")
+
+## mouse:jogo — joga com eventos de mouse e teclado de verdade, pelo mesmo caminho dos do Windows, e diz se cada um fez efeito
+func _mouse(p: PackedStringArray, saida: String) -> void:
+	var antes: Dictionary = Dados.pref.duplicate(); Dados.pref.jogo = p[1]; Dados.pref.raca = "humano"; Dados.pref.nome = "Teste"; abrir("partida")
+	while not tela.pronto: await get_tree().process_frame
+	await get_tree().create_timer(1.0).timeout; var t: TelaPartida = tela; var escala := get_viewport().get_screen_transform()
+	var ev := func(e: InputEvent): Input.parse_input_event(e); Input.flush_buffered_events()
+	var move := func(a: Vector2, seg := false): var e := InputEventMouseMotion.new(); e.position = escala * a; e.global_position = e.position; e.button_mask = MOUSE_BUTTON_MASK_LEFT if seg else 0; ev.call(e); await get_tree().create_timer(.12).timeout
+	var bot := func(a: Vector2, b: int, liga: bool): var e := InputEventMouseButton.new(); e.position = escala * a; e.global_position = e.position; e.button_index = b; e.pressed = liga; ev.call(e); await get_tree().create_timer(.06).timeout
+	var clica := func(a: Vector2, b := 1): await move.call(a); await bot.call(a, b, true); await bot.call(a, b, false); await get_tree().create_timer(.4).timeout
+	var tecla := func(k: Key): var e := InputEventKey.new(); e.keycode = k; e.physical_keycode = k; e.pressed = true; ev.call(e); e = e.duplicate(); e.pressed = false; ev.call(e); await get_tree().create_timer(.4).timeout
+	var diz := func(n: String, ok: bool): print("ok    " if ok else "FALHA ", n)
+	var meio := t.size * Vector2(.5, .42); var alvo := func(id: String): return t.painel.bts[id].get_global_rect().get_center()
+	if p[1] == "pimpa":
+		t.mundo.vista.z = 34; var m0 := t.mundo.ponto(meio); var minhas := func(): return t.mundo.ordem.filter(func(u): return int(u[13]) == 0 and int(u[7]) != 3)
+		var c0: Vector2 = Vector2.ZERO; var us: Array = minhas.call(); for u in us: c0 += Vector2(u[2], u[4]) / us.size()
+		await clica.call(t.size * Vector2(.5, .15), 2); await get_tree().create_timer(1.5).timeout; us = minhas.call(); var c1 := Vector2.ZERO; for u in us: c1 += Vector2(u[2], u[4]) / us.size()
+		diz.call("botão direito move a tropa (%.1f passos)" % c0.distance_to(c1), c0.distance_to(c1) > 1.0)
+		await tecla.call(KEY_SPACE); await move.call(Vector2(200, 130)); await bot.call(Vector2(200, 130), 1, true); for i in 6: await move.call(Vector2(200, 130).lerp(t.size * Vector2(.92, .75), i / 5.0), true)
+		get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_caixa.png")); await bot.call(t.size * Vector2(.92, .75), 1, false); await get_tree().create_timer(.4).timeout
+		diz.call("arrastar seleciona (%d)" % minhas.call().filter(func(u): return int(u[15]) == 1).size(), minhas.call().any(func(u): return int(u[15]) == 1))
+		var a0: String = str(t.painel.bts["arma"].d.nv); t.veloc = 3; await get_tree().create_timer(3.0).timeout; await clica.call(alvo.call("arma")); diz.call("botão do painel compra (nível %s para %s)" % [a0, t.painel.bts["arma"].d.nv], str(t.painel.bts["arma"].d.nv) != a0)
+	else:
+		var n0: int = t.mundo.obras.filter(func(b): return int(b[9]) == 0).size(); var k: String = "espadachim" if t.painel.bts.has("espadachim") else t.painel.bts.keys().filter(func(q): return t.painel.bts[q] is Comando and t.painel.bts[q].d.get("ok"))[0]
+		await clica.call(alvo.call(k)); await move.call(meio); get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_grade.png")); diz.call("botão do painel escolhe %s e mostra a grade" % k, float(t.mundo.chao.get_shader_parameter("grade")) > .5)
+		for i in 8:
+			await clica.call(meio + Vector2(-260 + i * 60, 130 if i % 2 else -120)); if t.mundo.obras.filter(func(b): return int(b[9]) == 0).size() > n0: break
+		diz.call("clique no chão constrói (%d para %d peças)" % [n0, t.mundo.obras.filter(func(b): return int(b[9]) == 0).size()], t.mundo.obras.filter(func(b): return int(b[9]) == 0).size() > n0); await tecla.call(KEY_Q); await move.call(meio); diz.call("tecla Q também escolhe", float(t.mundo.chao.get_shader_parameter("grade")) > .5); await clica.call(meio, 2); diz.call("botão direito cancela", not float(t.mundo.chao.get_shader_parameter("grade")) > .5)
+	await tecla.call(KEY_ESCAPE); diz.call("Esc abre o menu", t.pausado); await clica.call(t.painel.pausa.get_child(0).get_child(1).get_global_rect().get_center()); diz.call("Continuar volta", not t.pausado)
+	get_viewport().get_texture().get_image().save_png(saida); Dados.pref = antes; Dados.guardar()
+
+## rede:jogo:segundos:quantas pessoas — cria a sala, espera a gente dar o pronto e começa; rede:=CODIGO:segundos — entra como convidado. Fotos da sala e da partida
+func _online(p: PackedStringArray, saida: String) -> void:
+	var antes: Dictionary = Dados.pref.duplicate(); var hospeda := not p[1].begins_with("="); Dados.pref.nome = "Ana" if hospeda else "Beto"; Dados.pref.raca = "elfo" if hospeda else "orc"; abrir("menu"); Rede.comecou.connect(_comecou); Rede.erro.connect(func(q): print("ERRO ", q))
+	var foto := func(n: String): get_viewport().get_texture().get_image().save_png(saida.replace(".png", n + ".png"))
+	if hospeda: Dados.pref.jogo = p[1]; tela._criar()
+	else: tela.codigo.text = p[1].substr(1); tela._entrar()
+	while not Rede.dentro():
+		if tela is TelaSala: await get_tree().create_timer(1.0).timeout; foto.call("_semrede"); print("sem rede: ", Dados.sem_rede); Dados.pref = antes; Dados.guardar(); return
+		await get_tree().process_frame
+	print("SALA ", Rede.sala.codigo); var gente := int(p[3]) if hospeda else 2
+	while Rede.sala.lista.size() < gente: await get_tree().process_frame
+	await get_tree().create_timer(1.5).timeout
+	if not hospeda: tela._comecar()
+	else: while Rede.sala.lista.any(func(g): return not g.pronto): await get_tree().process_frame
+	await get_tree().create_timer(1.5).timeout; foto.call("_sala"); if hospeda: tela._comecar()
+	while not (tela is TelaPartida and tela.pronto): await get_tree().process_frame
+	await get_tree().create_timer(float(p[2])).timeout; foto.call("_jogo"); print("quadros/s ", Engine.get_frames_per_second(), " · na fila ", Rede.fila.size())
+	if not tela.online: tela._pediu("sair"); await get_tree().create_timer(1.0).timeout; foto.call("_volta"); print("sozinho: longe=", Rede.eu().longe); Rede.sair(); Dados.pref = antes; Dados.guardar(); return
+	if not hospeda: Rede._ws.close(); await get_tree().create_timer(.25).timeout; foto.call("_queda"); print("caiu: ligado=", Rede.ligado); while not (Rede.ligado and tela.pronto): await get_tree().process_frame
+	if not hospeda: await get_tree().create_timer(1.0).timeout; print("voltou: fila ", Rede.fila.size(), " hud ", tela.painel.visible)
+	if hospeda: tela._pediu("parar")
+	await get_tree().create_timer(1.5).timeout; foto.call("_pausa")
+	if hospeda: tela._pediu("pausa")
+	await get_tree().create_timer(2.0).timeout; print("depois da pausa: parado=", tela.pausado); tela._pediu("sair"); await get_tree().create_timer(1.5).timeout; foto.call("_volta"); print("fim ", Rede.sala.get("jogando")); Rede.sair(); Dados.pref = antes; Dados.guardar()
 
 ## partida:jogo:segundos[:vista x,z,d][:chave=valor;…] — tira a foto depois de tantos segundos de jogo
 func _filma(p: PackedStringArray, saida: String) -> void:
@@ -35,13 +100,15 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	await get_tree().create_timer(float(p[2])).timeout; print("quadros/s ", Engine.get_frames_per_second(), " · desenhos ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " · pontas ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " · cpu ms ", snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000, .1))
 	get_viewport().get_texture().get_image().save_png(saida); Dados.pref.jogo = antes
 
+var net := {}         # a partida online que acabou de começar
 var volta := "menu"   # para onde a enciclopédia volta: a sala, quando foi aberta de lá
 
 func abrir(nome: String) -> void:
 	if tela is TelaEnciclopedia and nome == "menu": nome = volta
 	if nome == "enciclopedia": volta = "sala" if tela is TelaSala else "menu"
-	if tela: tela.queue_free()
-	tela = {"menu": TelaMenu, "sala": TelaSala, "enciclopedia": TelaEnciclopedia, "partida": TelaPartida}[nome].new(); if tela is TelaPartida: tela.opcoes = Dados.partida()
+	if nome == "menu": Rede.sair()
+	if tela: remove_child(tela); tela.queue_free()
+	tela = {"menu": TelaMenu, "sala": TelaSala, "enciclopedia": TelaEnciclopedia, "partida": TelaPartida}[nome].new(); if tela is TelaPartida: tela.opcoes = net if net else Dados.partida(); net = {}
 	fundo.visible = not tela is TelaPartida
 	tela.ir.connect(abrir); add_child(tela)
 

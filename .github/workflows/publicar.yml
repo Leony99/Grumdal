@@ -3,7 +3,7 @@ name: Publicar versão
 on:
   push:
     branches: [main]
-    paths: ['jogo/**', 'regras/**', 'atualizador/**', 'ferramentas/monta.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
+    paths: ['jogo/**', 'regras/**', 'servidor/**', 'atualizador/**', 'ferramentas/monta.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
   workflow_dispatch:
 concurrency: { group: publicar, cancel-in-progress: false }
 permissions: { contents: read }
@@ -23,6 +23,10 @@ jobs:
         run: |
           node regras/testa_castelo.js
           node regras/prova.js pimpa 30 > /dev/null
+      - name: Conferir o online
+        run: |
+          npm ci --prefix servidor --ignore-scripts --no-audit --no-fund
+          node servidor/testa.js
       - name: Baixar o Godot
         run: python ferramentas/baixa_godot.py 2>&1
       - name: Montar
@@ -33,7 +37,7 @@ jobs:
           V="$(tr -d '\r\n ' < versao.txt).${{ github.run_number }}"; echo "V=$V" >> "$GITHUB_ENV"
           # as notas: os títulos dos commits que mexeram no jogo desde a última versão
           T="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
-          N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras atualizador)"
+          N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras servidor atualizador)"
           python ferramentas/monta.py "$V" "${N:-Melhorias internas.}"
           test "$(ls pronto/servidor/*.pck | wc -l)" -ge 20
       - name: Publicar

@@ -1,13 +1,21 @@
 # Entrega o launcher e as atualizações. O Caddy pede e renova o certificado (https) sozinho
 163-176-56-53.sslip.io {
-	root * /srv/grumdal/atual
-	encode gzip
-	header X-Content-Type-Options nosniff
-	header X-Frame-Options DENY
-	header Referrer-Policy no-referrer
-	header /versao.json Cache-Control no-cache
-	header / Cache-Control no-cache
-	@outros not method GET HEAD
-	respond @outros 405
-	file_server
+	# o online: salas e partidas, num programa que só atende daqui de dentro
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+	handle {
+		root * /srv/grumdal/atual
+		encode gzip
+		header X-Content-Type-Options nosniff
+		header X-Frame-Options DENY
+		header Referrer-Policy no-referrer
+		header /versao.json Cache-Control no-cache
+		header / Cache-Control no-cache
+		@outros not method GET HEAD
+		respond @outros 405
+		file_server {
+			hide salas
+		}
+	}
 }

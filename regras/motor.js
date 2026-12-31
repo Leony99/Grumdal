@@ -3,8 +3,8 @@ globalThis.Racas = require('./racas.js');
 const P = require('./ponte.js'), pontes = { pimpa: './ponte_pimpa.js', castelo: './ponte_castelo.js', elfos: './ponte_elfos.js' };
 let G = null;
 function atende(m) {
-  if (m.t === 'abrir') { P.limpa(); P.zera(); G = require(pontes[m.jogo]); return { t: 'abriu', ...G.abrir(m), fx: P.fx.splice(0), m: P.novos() }; }
-  P.req = m; const r = G.pedido(m) || {}; r.fx = P.fx.splice(0); r.m = P.novos(); return r;
+  if (m.t === 'abrir') { P.limpa(); P.zera(); P.sai.length = 0; P.Rede.ativa = !!m.net; G = require(pontes[m.jogo]); return { t: 'abriu', ...G.abrir(m), fx: P.fx.splice(0), m: P.novos() }; }
+  P.req = m; const r = G.pedido(m) || {}; r.fx = P.fx.splice(0); r.m = P.novos(); if (P.sai.length) r.sai = P.sai.splice(0); return r;
 }
 if (require.main === module) {
   let resto = ''; process.stdin.setEncoding('utf8');

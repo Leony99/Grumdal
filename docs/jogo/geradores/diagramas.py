@@ -20,7 +20,7 @@ P=[('Grumdal/','o projeto inteiro',0,TX),('Grumdal.exe','abre o launcher',1,FR),
 ('atualizador/','o launcher, em Godot',1,LA),
 ('cubos/','código que desenha modelos e miniaturas (Python)',1,RO),
 ('ferramentas/','montar a versão, testar, gerar dados',1,RO),('godot/ · blender/','os programas, sem instalação',2,RO),
-('vps/','o servidor que entrega as versões',1,LA),('.github/workflows/','monta e publica a versão a cada envio',1,LA),
+('servidor/','as salas do online (Node.js)',1,VE),('vps/','o servidor que entrega as versões',1,LA),('.github/workflows/','monta e publica a versão a cada envio',1,LA),
 ('docs/','segurança, ferramentas externas e diagramas',1,FR),
 ('pronto/','gerado pelo monta.py',1,LA),('Grumdal/','o que o jogador recebe: launcher e dados/',2,LA),('servidor/','o que vai para o servidor de atualizações',2,LA),
 ('imagens/ · provas/','artes aprovadas e fotos de conferência',1,FR),('modelos/','modelos antigos, do Blender: fora de uso',1,FR)]
@@ -36,10 +36,10 @@ def cx(x,y,n,arq,ls,c):
     s.r(x,y,250,76+len(ls)*20,CA,c,1.6);s.t(x+16,y+28,n,17,TX,700);s.t(x+16,y+48,arq,12.5,c,mono=1)
     for i,l in enumerate(ls):s.t(x+16,y+74+i*20,l,13,FR)
 cx(30,110,'Launcher','atualizador.gd',['Confere e baixa a versão nova','Outro programa: abre o jogo'],LA)
-cx(400,110,'Menu','tela_menu.gd',['Nome, criar sala, enciclopédia','Entrar por código: ainda não'],AZ)
+cx(400,110,'Menu','tela_menu.gd',['Nome, criar sala, enciclopédia','Entrar na sala com o código'],AZ)
 cx(400,370,'Enciclopédia','tela_enciclopedia.gd',['Dados: catalogo.json, jogos.json','Modelos: blocos/*.blo'],AZ)
-cx(770,110,'Sala','tela_sala.gd',['Jogo, raça, times, computador','Guarda em dados.gd'],AZ)
-cx(770,370,'Partida','tela_partida.gd',['Dados: o motor, em regras/','Hoje: só o Pimp My Peon'],VE)
+cx(770,110,'Sala','tela_sala.gd',['Jogo, raça, times, computador','Online: rede.gd'],AZ)
+cx(770,370,'Partida','tela_partida.gd',['Dados: o motor, em regras/','Pimp My Peon e Castle Wars'],VE)
 s.l([(280,168),(398,168)],LA);s.t(339,158,'Jogar',13,LA,600,'middle');s.l([(650,150),(768,150)],AZ);s.t(709,140,'Criar sala',13,AZ,600,'middle');s.l([(770,190),(652,190)]);s.t(711,210,'Voltar',13,FR,400,'middle')
 s.l([(500,226),(500,368)],AZ);s.t(488,300,'Enciclopédia',13,AZ,600,'end');s.l([(550,370),(550,228)]);s.t(562,300,'Voltar',13,FR)
 s.l([(870,226),(870,368)],VE);s.t(858,322,'Começar',13,VE,600,'end');s.l([(930,370),(930,228)]);s.t(942,300,'Sair',13,FR)

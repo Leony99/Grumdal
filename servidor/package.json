@@ -1,0 +1,11 @@
+{
+  "name": "grumdal-salas",
+  "private": true,
+  "scripts": {
+    "start": "node servidor.js",
+    "teste": "node testa.js"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  }
+}

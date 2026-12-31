@@ -6,6 +6,7 @@ As regras dos três jogos, iguais às do navegador, e o motor que as liga ao God
 |---|---|
 | `pimpa.js`, `castelo.js`, `elfos.js` | As regras e o computador de cada jogo, sem nada de tela |
 | `racas.js`, `equipes.js` | O catálogo das raças e a divisão em times |
+| `protocolo.js` | O formato dos pacotes do Pimp My Peon online |
 | `motor.js` | Lê um pedido por linha (JSON) e devolve uma resposta, na mesma ordem |
 | `ponte.js` | Faz o papel da página: guarda botões, avisos e balões, e junta o que o Godot vai desenhar |
 | `ponte_pimpa.js`, `ponte_castelo.js` | A lógica da partida de cada jogo (painel, ordens, avisos). A do Troll and Elves ainda falta |
@@ -26,10 +27,13 @@ Mostra o painel no fim de 60 segundos de partida, o tempo por passo e os último
 2. A cada passo, ele pede `q`: a ponte avança a partida e devolve tropas, tiros, efeitos e painel.
 3. Cliques e teclas vão na hora, como pedidos próprios. Todos estão em [pedidos.svg](../docs/regras/pedidos.svg).
 
+**Online:** o `abrir` traz `net` (o começo da partida vindo do servidor) e cada `q` traz o que chegou dele. As ordens saem em `sai`, para o Godot enviar. Ver [`servidor/`](../servidor/README.md).
+
 A resposta traz o tamanho nos 8 primeiros caracteres, para o Godot ler de uma vez.
 
 ## Cuidados
 
+- Mudar `castelo`, `elfos`, `equipes`, `pimpa`, `protocolo` ou `racas` muda a marca das regras: quem não atualizou o jogo não entra nas salas novas.
 - Mudou uma regra? Rode `node ferramentas/jogos.cjs`, para a enciclopédia acompanhar.
 - `castelo.js` e `elfos.js` usam só o sorteio da partida (`rnd`), para dar sempre o mesmo resultado com a mesma semente.
 - **Castle Wars, novidade daqui:** cada raça tem um diferencial de castelo (vale para o time) e um de torres (vale para elas), em `BONUS`. Em time com mais de uma raça, há votação de 15 segundos, e o empate vai para sorteio.
