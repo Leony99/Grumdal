@@ -18,6 +18,7 @@ var codigo := ""
 var _ws: WebSocketPeer
 var _aberto := false
 var _chave := ""
+var _nova := false      # a chave veio do arquivo: só vale se o lugar estiver vazio
 var _vez := 0
 var _volta := 0.0       # segundos até a próxima tentativa
 var _sinal := 0.0
@@ -56,9 +57,9 @@ func criar(jogo: String) -> String:
 	entrar(j.codigo); return ""
 
 func entrar(c: String) -> void:
-	sair(); codigo = c; _vez = 0; _chave = ""
+	sair(); codigo = c; _vez = 0; _chave = ""; _nova = false
 	if FileAccess.file_exists(GUARDA):
-		var g = JSON.parse_string(FileAccess.get_file_as_string(GUARDA)); if g is Dictionary and g.get("codigo") == c and g.get("chave") is String: _chave = g.chave   # fechou o jogo no meio: volta para o mesmo lugar
+		var g = JSON.parse_string(FileAccess.get_file_as_string(GUARDA)); if g is Dictionary and g.get("codigo") == c and g.get("chave") is String: _chave = g.chave; _nova = true   # fechou o jogo no meio: volta para o mesmo lugar
 	_ligar()
 
 func sair() -> void:
@@ -84,12 +85,13 @@ func _process(d: float) -> void:
 		if _volta <= 0: _volta = 0; _ligar()
 	if not _ws: return
 	_ws.poll(); var e := _ws.get_ready_state(); _mudo += d
-	if e == WebSocketPeer.STATE_OPEN and not _aberto: _aberto = true; manda({"t": "entrar", "marca": marca(), "nome": Dados.pref.nome, "raca": Dados.pref.raca, "classe": Dados.sala.classe, "chave": _chave})
+	if e == WebSocketPeer.STATE_OPEN and not _aberto: _aberto = true; manda({"t": "entrar", "marca": marca(), "nome": Dados.pref.nome, "raca": Dados.pref.raca, "classe": Dados.sala.classe, "chave": _chave, "nova": _nova})
 	while _ws and _ws.get_available_packet_count() > 0:
 		var b := _ws.get_packet(); _mudo = 0
 		if _ws.was_string_packet(): _mensagem(JSON.parse_string(b.get_string_from_utf8()))
 		elif ativa: fila.append({"t": "p", "b": Marshalls.raw_to_base64(b)})
 	if not _ws: return
+	if e == WebSocketPeer.STATE_CLOSED and _ws.get_close_code() == 4000: _erro(_ws.get_close_reason()); return
 	if e == WebSocketPeer.STATE_CLOSED or e != WebSocketPeer.STATE_OPEN and _mudo > 12: _ws.close(); _caiu(); return
 	_sinal += d
 	if _sinal > 15: _sinal = 0; if _aberto: _ws.send_text("p")
@@ -100,7 +102,7 @@ func _mensagem(m) -> void:
 	if not m is Dictionary: return
 	match m.get("t"):
 		"voce":
-			_chave = m.chave; _vez = 0; ligado = true; var f := FileAccess.open(GUARDA, FileAccess.WRITE); if f: f.store_string(JSON.stringify({"codigo": codigo, "chave": _chave}))
+			_chave = m.chave; _nova = false; _vez = 0; ligado = true; var f := FileAccess.open(GUARDA, FileAccess.WRITE); if f: f.store_string(JSON.stringify({"codigo": codigo, "chave": _chave}))
 		"sala": sala = m; mudou.emit()
 		"inicio": ativa = true; acabou = false; fila.clear(); pausada = {}; comecou.emit(m)
 		"q": if ativa: fila.append(m)

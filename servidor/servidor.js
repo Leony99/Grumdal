@@ -55,7 +55,7 @@ web.on('upgrade', (req, sock, cabeca) => {
   if (req.headers.origin) return nao('403 Forbidden'); if (!m || !CODIGO.test(m[1])) return nao('404 Not Found'); if (wss.clients.size >= MAX_LIGADOS || (porIp.get(ip) || 0) >= POR_IP) return nao('503 Service Unavailable');
   wss.handleUpgrade(req, sock, cabeca, ws => {
     porIp.set(ip, (porIp.get(ip) || 0) + 1); ws.on('close', () => { const n = porIp.get(ip) - 1; n > 0 ? porIp.set(ip, n) : porIp.delete(ip); }); ws.on('error', () => { });
-    ws.ouviu = Date.now(); ws.con = { enviar: d => { if (ws.readyState !== ws.OPEN) return; if (ws.bufferedAmount > ATRASADO) return ws.terminate(); ws.send(d); }, fechar: () => { ws.close(1000); } };
+    ws.ouviu = Date.now(); ws.con = { enviar: d => { if (ws.readyState !== ws.OPEN) return; if (ws.bufferedAmount > ATRASADO) return ws.terminate(); if (typeof d === 'string' && d.startsWith('{"t":"erro"')) ws.motivo = JSON.parse(d).q; ws.send(d); }, fechar: () => { ws.close(ws.motivo ? 4000 : 1000, ws.motivo || ''); } };   // o motivo vai também no fecho: o Godot descarta o que chega junto dele
     const s = salas.get(m[1]); if (!s) { ws.con.enviar(JSON.stringify({ t: 'erro', q: 'nao-existe' })); ws.con.fechar(); return; } s.conectar(ws);
   });
 });

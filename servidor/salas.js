@@ -23,7 +23,7 @@ class SalaBase {
 
   /* con: { enviar(dado), fechar() } */
   entrar(con, m) {
-    let g = typeof m.chave === 'string' && this.gente.find(q => q.chave === m.chave);
+    let g = typeof m.chave === 'string' && this.gente.find(q => q.chave === m.chave); if (g && g.con && m.nova) g = null;   // outra janela no mesmo computador: é mais uma pessoa
     if (g) { if (g.con && g.con !== con) { this.para(g, { t: 'erro', q: 'outra-aba' }); g.con.fechar(); } g.con = con; if (g.p && !g.fora) this.assumir(g, false); }
     else {
       const erro = this.J ? 'andamento' : this.gente.length >= this.maximo ? 'cheia' : null;
