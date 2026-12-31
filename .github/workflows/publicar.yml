@@ -3,7 +3,7 @@ name: Publicar versão
 on:
   push:
     branches: [main]
-    paths: ['jogo/**', 'regras/**', 'servidor/**', 'atualizador/**', 'ferramentas/monta.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
+    paths: ['jogo/**', 'regras/**', 'servidor/**', 'atualizador/**', 'ferramentas/monta.py', 'ferramentas/launcher.py', 'ferramentas/TesteLauncher.cs', 'ferramentas/testa_launcher.py', 'ferramentas/empacota.gd', '.github/workflows/publicar.yml', '!**.md']
   workflow_dispatch:
 concurrency: { group: publicar, cancel-in-progress: false }
 permissions: { contents: read }
@@ -41,6 +41,8 @@ jobs:
           N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras servidor atualizador)"
           python ferramentas/monta.py "$V" "${N:-Melhorias internas.}"
           test "$(ls pronto/servidor/*.pck | wc -l)" -ge 20
+      - name: Conferir a instalação e a desinstalação em perfil temporário
+        run: python -X utf8 ferramentas/testa_launcher.py
       - name: Publicar
         run: |
           # rascunho primeiro: a versão só aparece para a VPS com todos os arquivos já enviados

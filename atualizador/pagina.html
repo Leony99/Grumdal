@@ -7,7 +7,7 @@ a{display:block;margin:22px 0 10px;padding:16px;background:#4a9e2c;border:4px so
 small{display:block;color:#6b5636;font-size:16px}ol{text-align:left;margin:18px 0 0;padding-left:26px}
 </style>
 <main><img src="letreiro.png" alt="Grumdal"><p>Jogos de estratégia com nove raças, em blocos.</p>
-<a href="Grumdal-launcher.zip" download>Baixar para Windows</a><small id="v">Windows 10 ou 11, 64 bits</small>
-<ol><li>Extraia o arquivo numa pasta sua, como Documentos.</li><li>Abra o <b>Grumdal.exe</b>. Ele baixa o jogo e, depois, só o que mudar.</li><li>Clique em <b>Jogar</b>.</li></ol></main>
-<script>fetch('versao.json').then(r=>r.json()).then(v=>{const z=v.site.find(a=>a.nome==='Grumdal-launcher.zip');document.getElementById('v').textContent=`Versão ${v.versao}, ${Math.round(z.tam/1e6)} MB. Windows 10 ou 11, 64 bits`}).catch(()=>{})</script>
+<a href="Grumdal.exe" download="Grumdal.exe">Baixar para Windows</a><small id="v">Windows 10 ou 11, 64 bits</small>
+<ol><li>Salve o <b>Grumdal.exe</b> na área de trabalho.</li><li>Abra o arquivo, clique em <b>Instalar</b> e escolha a pasta do jogo.</li><li>Quando terminar, clique em <b>Jogar</b>.</li></ol></main>
+<script>fetch('versao.json').then(r=>r.json()).then(v=>{const z=v.site.find(a=>a.nome==='Grumdal.exe');document.getElementById('v').textContent=`Versão ${v.versao}, ${Math.ceil(z.tam/1024)} KB. Windows 10 ou 11, 64 bits`}).catch(()=>{})</script>
 </html>

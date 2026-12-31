@@ -4,14 +4,15 @@ Os scripts que montam, testam e alimentam o jogo.
 
 | Script | O que faz | Como usar |
 |---|---|---|
-| `monta.py` | Gera a versão: `pronto/Grumdal` (jogador), `pronto/servidor` (atualizações, página e o `.zip` do launcher) e o `Grumdal.exe` da raiz | `python ferramentas\monta.py 0.4.1 "O que mudou"` |
+| `monta.py` | Gera a versão: `pronto/Grumdal` (jogador), `pronto/servidor` (atualizações, página e o launcher independente) e o `Grumdal.exe` da raiz | `python ferramentas\monta.py 0.4.1 "O que mudou"` |
+| `launcher.py` e `testa_launcher.py` | Compilam e testam o launcher independente | `python ferramentas/testa_launcher.py` |
 | `testa_atualizador.py` | Confere o launcher com um servidor falso | `python ferramentas\testa_atualizador.py` |
 | `catalogo.cjs` | Textos e números das raças → `jogo/dados/catalogo.json` | `node ferramentas\catalogo.cjs ..\Struplay\site` |
 | `jogos.cjs` | A enciclopédia de cada jogo e os bônus da sala → `jogo/dados/jogos.json` | `node ferramentas\jogos.cjs` |
 | `mapas.py` | O desenho dos mapas na sala → `jogo/interface/mapa_*.png` | `python ferramentas\mapas.py` |
 | `icones.cjs` | Os ícones dos botões → `jogo/dados/icones.json` | `node ferramentas\icones.cjs ..\Struplay\site` |
 | `sons.py` | Os efeitos sonoros → `jogo/sons/` | `python ferramentas\sons.py` |
-| `empacota.gd`, `abre.cs` | Usados pelo `monta.py`: gravam os pacotes e viram o `Grumdal.exe` da raiz | (automático) |
+| `empacota.gd` | Grava os pacotes usados pelo jogo | (automático) |
 
 As pastas `godot/` e `blender/` são os programas, sem instalação: veja [FERRAMENTAS.md](../docs/FERRAMENTAS.md).
 

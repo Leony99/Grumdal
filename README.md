@@ -2,7 +2,7 @@
 
 Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a versão de computador dos jogos da Struplay: as mesmas regras, com unidades, construções, mapas e telas novos.
 
-**Para jogar:** abra o `Grumdal.exe` desta pasta. Ele abre o launcher, que confere se há versão nova; clique em **Jogar**. (`Grumdal` é o nome em uso, ainda não é o definitivo.)
+**Para jogar**, baixe [Grumdal.exe](https://163-176-56-53.sslip.io/Grumdal.exe), clique em **Instalar** e escolha a pasta. Use o mesmo arquivo para jogar, atualizar ou desinstalar. (`Grumdal` é o nome em uso, ainda não é o definitivo.)
 
 ## O que funciona
 
@@ -22,7 +22,7 @@ Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a ver
 | [`jogo/`](jogo/README.md) | O jogo: telas, desenho das partidas, enciclopédia e sons | Godot 4.8 (GDScript) |
 | [`regras/`](regras/README.md) | As regras dos três jogos e o motor que calcula a partida num processo à parte | JavaScript (Node.js) |
 | [`servidor/`](servidor/README.md) | As salas do online: quem está em cada uma e as partidas entre amigos | Node.js |
-| [`atualizador/`](atualizador/README.md) | O launcher: baixa o que mudou e abre o jogo | Godot 4.8 (GDScript) |
+| [`atualizador/`](atualizador/README.md) | Instalação, atualização, jogo e desinstalação | C# e Windows Forms |
 | [`cubos/`](cubos/README.md) | O código que desenha os modelos, as miniaturas e as peças de interface | Python |
 | [`ferramentas/`](ferramentas/README.md) | Montar a versão, testar o launcher, gerar textos, ícones e sons | Python e Node.js |
 | [`vps/`](vps/README.md) | O servidor que entrega o launcher e as atualizações, e liga as salas | Caddy e Python |

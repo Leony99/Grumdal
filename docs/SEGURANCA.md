@@ -4,15 +4,17 @@ Dois pontos sensíveis: a atualização, que baixa arquivos que depois são exec
 
 ## Ataques barrados
 
-### Launcher
+### Launcher público em C# (atualizador/Instalacao.cs)
 
 | Ataque | Defesa | Onde |
 |---|---|---|
-| Trocar a atualização no meio do caminho | Só aceita `https://` (e `http` neste computador, para testes) | `_segura`, em `atualizador/atualizador.gd` |
-| Arquivo adulterado ou estragado | A soma SHA-256 de cada pacote precisa bater com a da lista | `_baixar` |
-| Lista que tenta gravar fora da pasta (`../fora.pck`) | O nome só pode ter letras minúsculas, números, `_` e `-`, com final `.pck` | `_valida` |
-| Resposta enorme para encher o disco | Lista até 1 MB; cada pacote até o tamanho anunciado, no máximo 2 GB | `procurar`, `_baixar`, `_valida` |
-| Atualização pela metade | Baixa como `.parte` e só troca os arquivos quando todos chegaram certos | `_baixar` |
+| Trocar a atualização no meio do caminho | Só aceita `https://` (e `http` neste computador, para testes) | `Abrir` e endereço incorporado na compilação |
+| Arquivo adulterado ou estragado | A soma SHA-256 de cada pacote precisa bater com a da lista | `Instalar` |
+| Lista que tenta gravar fora da pasta (`../fora.pck`) | O nome só pode ter letras minúsculas, números, `_` e `-`, com final `.pck` | `Ler` |
+| Resposta enorme para encher o disco | Lista até 1 MB; cada pacote até o tamanho anunciado, no máximo 2 GB | `Copiar` e `Ler` |
+| Atualização pela metade | Baixa como `.parte` e só troca os arquivos quando todos chegaram certos | `Instalar` |
+
+A pasta precisa ter a marca registrada pelo instalador. A remoção preserva o launcher, ignora arquivos pessoais na pasta de instalação e recusa junções. O hash do executável do Godot vem incorporado no launcher.
 
 ### Servidor e montagem
 
@@ -23,7 +25,7 @@ Dois pontos sensíveis: a atualização, que baixa arquivos que depois são exec
 | Usar o script para mexer no servidor | Roda com um usuário sem senha, que só escreve em `/srv/grumdal` | `vps/grumdal.service` |
 | Código de outra pessoa na montagem | Só envios para a `main` publicam. As ações são fixadas por código, e o Godot, pela soma | `.github/workflows/publicar.yml` |
 
-Os casos de adulteração, lista maliciosa e endereço sem https são conferidos pelo `ferramentas/testa_atualizador.py`.
+O launcher público é testado por `ferramentas/testa_launcher.py`. O anterior, em Godot, tem testes separados em `ferramentas/testa_atualizador.py`.
 
 ### Salas (online)
 
@@ -48,7 +50,7 @@ Os casos de adulteração, lista maliciosa e endereço sem https são conferidos
 
 ## Dados guardados
 
-- Só o nome, a raça e o jogo escolhidos, em `user://preferencias.json`, e a chave da última sala, em `user://ultima_sala.json`.
+- O launcher guarda caminho e identificador em `HKCU\Software\Grumdal`. O jogo guarda o nome, a raça e o jogo escolhidos, em `user://preferencias.json`, e a chave da última sala, em `user://ultima_sala.json`.
 - Online, o servidor recebe o nome, a raça e as ordens, só na memória, enquanto a sala existe. Quem está na sala vê o nome.
 - O projeto não tem senhas nem chaves.
 

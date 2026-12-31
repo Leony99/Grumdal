@@ -1,25 +1,19 @@
-# Atualizador (launcher)
+# Launcher do Grumdal para Windows
 
-O que abre primeiro: pergunta ao servidor qual é a versão nova, baixa só os pacotes que mudaram, confere cada um e libera o **Jogar**. Feito em Godot 4.8.
+O botão do site entrega um único `Grumdal.exe`. O launcher usa Windows Forms do .NET Framework 4.8 e não precisa de arquivos ao lado dele. Abra o mesmo executável para instalar, jogar, atualizar ou desinstalar.
 
-## Como funciona
+## Funcionamento
 
-1. Lê `dados/versao.json` (a versão instalada) e `dados/endereco.txt` (onde ficam as atualizações).
-2. Baixa o `versao.json` do servidor e compara a soma SHA-256 de cada pacote.
-3. Baixa o que falta como `.parte` e só troca os arquivos quando tudo chegou inteiro.
-4. **Jogar** abre o mesmo executável com o pacote `dados/base.pck`.
+- `Launcher.cs` mostra as novidades e os controles. Na primeira abertura só consulta a lista da versão. O download do jogo começa depois de confirmar o destino.
+- `Instalacao.cs` sugere `%LocalAppData%\Grumdal` e cria uma subpasta própria ao escolher outro diretório. O caminho e um identificador ficam em `HKCU\Software\Grumdal`. Um marcador na instalação precisa coincidir com esse identificador.
+- O site entrega os pacotes e o motor do Godot. O ZIP é interno. Só o executável esperado é extraído e seu SHA-256 é conferido com `ferramentas/godot.sha256`. Não se extrai um ZIP inteiro sobre o destino.
+- Só pacotes novos ou danificados são baixados. A versão instalada funciona sem conexão. Os arquivos de jogo ficam em `dados/`.
+- A remoção pede confirmação e preserva o launcher. Remove arquivos da instalação e os dados do Grumdal no perfil, incluindo preferências, última sala, motor e caches. Não apaga a pasta pai, nem pastas extraídas de instalações antigas. A pasta criada é removida se ficar vazia.
 
-Sem endereço ou sem internet, dá para jogar a versão instalada. O endereço que vai para os jogadores está em `endereco-publico.txt`; no `pronto/Grumdal` deste computador ele fica vazio. A `pagina.html` é a página de download. O caminho até o jogador está em [vps](../vps/README.md).
+## Montagem e testes
 
-## Como testar
+Na raiz, `python ferramentas/monta.py 0.6.10 "Notas"` gera o executável da raiz e a cópia em `pronto/servidor/Grumdal.exe`. Para compilar só o launcher, use `python ferramentas/launcher.py Grumdal.exe`.
 
-```powershell
-python ferramentas\testa_atualizador.py
-```
+Depois da montagem, `python ferramentas/testa_launcher.py` usa um servidor local, uma pasta temporária e uma chave de registro de teste. As artes vêm de `jogo/interface/`.
 
-Monta um servidor falso neste computador e confere 7 casos: do zero, sem novidade, versão nova, arquivo com defeito, lista maliciosa, servidor fora do ar e endereço sem https.
-
-## Cuidados
-
-- `estilo.gd` e `interface/` são cópias do jogo, refeitas pelo `monta.py`.
-- As proteções estão em [SEGURANCA.md](../docs/SEGURANCA.md).
+A versão anterior em Godot continua em `pronto/Grumdal/` para testar o jogo empacotado. O script `ferramentas/testa_atualizador.py` cobre esse fluxo antigo.

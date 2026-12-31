@@ -13,6 +13,8 @@ Entrega o launcher e as atualizações, e roda as [salas do online](../servidor/
 
 O número é o do `versao.txt` mais a contagem de montagens (`0.5` vira `0.5.7`). As notas que o jogador lê são os títulos dos commits que mexeram no jogo desde a última versão.
 
+O botão do site baixa `/Grumdal.exe`. Esse é o único nome de executável aceito por `atualizar.py`. A instalação usa o ZIP interno e os pacotes `.pck`.
+
 ## Arquivos
 
 | Arquivo | O que faz |

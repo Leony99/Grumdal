@@ -18,7 +18,7 @@ def lista(raiz,pacote):
         sub[:]=sorted(q for q in sub if q not in('editor','shader_cache'))
         for f in sorted(fs):
             c=os.path.join(d,f);r=os.path.relpath(c,raiz).replace('\\','/')
-            if r.startswith('.godot/imported/') or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
+            if (raiz==A and r.endswith('.cs')) or r.startswith('.godot/imported/') or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
             if f+'.import' in fs and f!='icone.svg':continue          # vai só a versão já preparada pelo Godot
             q=pacote(r);L.setdefault(q,[]).append(['res://'+r,c])
             if f.endswith('.import'):
@@ -47,13 +47,12 @@ for f in sorted(os.listdir(D)):
 if not os.path.exists(os.path.join(D,'endereco.txt')):open(os.path.join(D,'endereco.txt'),'w').close()
 x=os.path.join(P,'Grumdal','Grumdal.exe')
 if not os.path.exists(x) or os.path.getsize(x)!=os.path.getsize(E):shutil.copyfile(E,x)
-# o exe da raiz do projeto, que só abre o launcher
-ic=os.path.join(P,'icone.ico');from PIL import Image
-im=Image.open(os.path.join(J,'miniaturas/guardiao.webp')).convert('RGBA');im.crop((62,51,187,176)).save(ic,sizes=[(16,16),(32,32),(48,48),(125,125)])
-csc=glob.glob(r'C:\Windows\Microsoft.NET\Framework64\v4*\csc.exe');r=subprocess.run([csc[-1],'/nologo','/codepage:65001','/target:winexe','/r:System.Windows.Forms.dll','/win32icon:'+ic,'/out:'+os.path.join(R,'Grumdal.exe'),os.path.join(R,'ferramentas','abre.cs')],capture_output=True,text=True) if csc else None
-print('Grumdal.exe da raiz:','feito' if r and r.returncode==0 else 'falhou '+(r.stdout if r else 'sem o compilador do Windows'));os.remove(ic)
+# O executável baixado é independente da pasta de desenvolvimento.
+from launcher import compilar
+compilar(os.path.join(R,'Grumdal.exe'))
 # o que vai para o servidor: os pacotes, a página de download e o launcher para quem ainda não tem o jogo
 for f in os.listdir(S):os.remove(os.path.join(S,f))
+shutil.copyfile(os.path.join(R,'Grumdal.exe'),os.path.join(S,'Grumdal.exe'))
 for a in F:shutil.copyfile(os.path.join(D,a['nome']),os.path.join(S,a['nome']))
 shutil.copyfile(os.path.join(A,'pagina.html'),os.path.join(S,'index.html'))
 for f in('fundo.webp','letreiro.png'):shutil.copyfile(os.path.join(J,'interface',f),os.path.join(S,f))
@@ -67,6 +66,6 @@ Z+=[('servidor/node_modules/ws/'+os.path.relpath(c,W).replace('\\','/'),c) for c
 with zipfile.ZipFile(os.path.join(S,'salas.zip'),'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for n,c in Z:q=zipfile.ZipInfo(n,(2026,1,1,0,0,0));q.compress_type=zipfile.ZIP_DEFLATED;q.external_attr=0o644<<16;z.writestr(q,open(c,'rb').read())
 ficha=lambda f:dict(nome=f,tam=os.path.getsize(os.path.join(S,f)),sha256=hashlib.file_digest(open(os.path.join(S,f),'rb'),'sha256').hexdigest())
-V=json.dumps(dict(versao=ver,notas=notas,arquivos=F,site=[ficha(f) for f in('index.html','fundo.webp','letreiro.png','Grumdal-launcher.zip','salas.zip')]),ensure_ascii=False,indent=1)
+V=json.dumps(dict(versao=ver,notas=notas,arquivos=F,site=[ficha(f) for f in('index.html','fundo.webp','letreiro.png','Grumdal.exe','Grumdal-launcher.zip','salas.zip')]),ensure_ascii=False,indent=1)
 for d in(D,S):open(os.path.join(d,'versao.json'),'w',encoding='utf8',newline='\n').write(V)
-print('versão',ver,'-',len(F),'pacotes,',round(sum(a['tam'] for a in F)/1e6),'MB; launcher,',round(os.path.getsize(os.path.join(S,'Grumdal-launcher.zip'))/1e6),'MB')
+print('versão',ver,'-',len(F),'pacotes,',round(sum(a['tam'] for a in F)/1e6),'MB; launcher,',round(os.path.getsize(os.path.join(S,'Grumdal.exe'))/1000),'KB')
