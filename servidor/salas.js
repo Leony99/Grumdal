@@ -94,7 +94,7 @@ class SalaPimpa extends SalaBase {
   constructor(codigo) { super(codigo); this.jogo = 'pimpa'; this.unificado = false; this.maximo = 16; this.mapa = '2x2'; this.n = 4; this.equipes = null; this.bots = true; }
   perfil(g, m, novo) { if (novo) { g.raca = 'orc'; g.classe = 'guerreiro'; g.time = null; } if (tem(Sim.RACAS, m.raca)) g.raca = m.raca; if (tem(Sim.CLASSES, m.classe)) g.classe = m.classe; if (m.time !== undefined) Equipes.entrar(this, g, m.time); }
   cartao(g) { return { raca: g.raca, classe: g.classe, time: this.equipes ? g.time : null }; }
-  dadosDaSala() { return { mapa: this.mapa, unificado: this.unificado, n: this.n, equipes: this.equipes, bots: this.bots }; }
+  dadosDaSala() { return { mapa: this.mapa, unificado: this.unificado, n: this.n, equipes: this.equipes, bots: this.bots, semBots: this.semBots || [], padrao: this.padrao || 2 }; }
   // com times, precisa de gente ou computador em pelo menos dois; sem times e sem computador, de duas pessoas
   pode() { return super.pode() && (this.equipes ? Equipes.pode(this) : this.bots || this.gente.length > 1); }
   configurar(m) {

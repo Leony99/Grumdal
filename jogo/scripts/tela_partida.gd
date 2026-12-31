@@ -150,6 +150,7 @@ func _camera(d: float) -> void:
 
 func _pediu(q: String) -> void:
 	match q:
+		"fechar_placar": placar = false; _pede({"t": "placar", "liga": false})
 		"placar": placar = not placar; _pede({"t": "placar", "liga": placar})
 		"pausa" when online:
 			if pausado: Rede.manda({"t": "pausa", "v": false})
@@ -194,7 +195,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if e.keycode == KEY_ESCAPE:
 			if e.echo: return
-			if pausado or menu: _pediu("pausa")
+			if painel.placar.visible and not (pausado or menu): _pediu("fechar_placar")
+			elif pausado or menu: _pediu("pausa")
 			else: _pede({"t": "esc"})
 			return
 		if pausado or e.echo and e.keycode != KEY_SPACE: return

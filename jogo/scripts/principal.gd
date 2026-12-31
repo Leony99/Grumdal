@@ -19,6 +19,15 @@ func _ready() -> void:
 			if p[0] == "sala":   # sala:jogo:time em que entro:"times" (só no Pimp My Peon)
 				for j in Dados.JOGOS: if p.size() > 1 and j.id == p[1]: tela._jogo(j)
 				if p.size() > 3 and p[3] == "troca": await _troca(p[4], a[i + 1]); continue   # sala:jogo:0:troca:outro jogo, com cliques de verdade
+				if p.size() > 3 and p[3] == "tamanhos":
+					await get_tree().create_timer(.4).timeout
+					await _clica(_letra(tela.mapas, "Unificado"))
+					await _clica(_letra(tela.lado, "3"))
+					await _clica(_letra(tela.lado, "Criar time"))
+					print("Tamanho geral: ", Dados.sala.pimpa.equipes)
+					await _clica(tela.lado.find_children("*", "Label", true, false).filter(func(l): return l.text == "−")[0])
+					await _clica(tela.lado.find_children("*", "Label", true, false).filter(func(l): return l.text == "Com bots")[0])
+					print("Ajustes: ", Dados.sala.pimpa.equipes, " sem bots: ", Dados.sala.pimpa.semBots)
 				if p.size() > 3 and p[3] == "mapas": await _mapas_sala(a[i + 1]); continue   # sala:jogo:0:mapas, clica em cada mapa e em cada lado
 				if p.size() > 4 and p[3] == "raca":
 					Dados.pref.raca = p[4]
@@ -27,7 +36,7 @@ func _ready() -> void:
 					if p.size() > 7 and p[7] == "unificado":
 						Dados.sala.pimpa.merge({"times": true, "unificado": true, "equipes": [4, 4], "mapa": "x1"}, true)
 					tela._tudo()
-				elif p.size() > 3: Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
+				elif p.size() > 3 and p[3] != "tamanhos": Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
 				if p.size() > 2: tela._entrar(int(p[2]))
 			elif p.size() > 1: tela.abrir(p[1], p[2] if p.size() > 2 else "", p[4] if p.size() > 4 else "base")
 			if p[0] != "sala" and p.size() > 3 and p[3]: tela._mostrar(tela.item, int(p[3]))
@@ -144,6 +153,10 @@ func _online(p: PackedStringArray, saida: String) -> void:
 func _filma(p: PackedStringArray, saida: String) -> void:
 	var antes: String = Dados.pref.jogo; Dados.pref.jogo = p[1]; var mais := {}
 	for q in (p[4].split(";") if p.size() > 4 else PackedStringArray()): var k := q.split("="); mais[k[0]] = int(k[1]) if k[1].is_valid_int() else k[1]
+	if mais.has("times_teste"):
+		var times := []
+		times.resize(int(mais.times_teste)); times.fill(4)
+		mais.merge({"unificado": true, "equipes": times, "meu": 0, "n": times.size() * 4, "mapa": "4x4"}, true)
 	if tela: tela.queue_free()
 	var o := Dados.partida(); o.semente = 7; o.merge(mais, true); tela = TelaPartida.new(); tela.opcoes = o; fundo.visible = false; add_child(tela); Dados.pref.jogo = p[1]
 	while not tela.pronto: await get_tree().process_frame
@@ -153,7 +166,28 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	if mais.has("placar"): tela._pediu("placar")
 	if p.size() > 3 and p[3]: var v := p[3].split(","); tela.mundo.vista = Vector3(float(v[0]), float(v[1]), float(v[2])); tela.mundo.quer = float(v[2])
 	await get_tree().create_timer(float(p[2])).timeout; print("quadros/s ", Engine.get_frames_per_second(), " · desenhos ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " · pontas ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " · cpu ms ", snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000, .1))
-	get_viewport().get_texture().get_image().save_png(saida); Dados.pref.jogo = antes
+	if mais.has("testar_placar"):
+		var painel = tela.painel
+		var lista: ScrollContainer = painel.lista_placar
+		var ponto := get_viewport().get_screen_transform() * lista.get_global_rect().get_center()
+		var movimento := InputEventMouseMotion.new(); movimento.position = ponto; movimento.global_position = ponto; Input.parse_input_event(movimento)
+		await get_tree().process_frame
+		for i in 25:
+			var roda := InputEventMouseButton.new(); roda.position = ponto; roda.global_position = ponto; roda.button_index = MOUSE_BUTTON_WHEEL_DOWN; roda.pressed = true; Input.parse_input_event(roda)
+			var fim_roda := roda.duplicate() as InputEventMouseButton; fim_roda.pressed = false; Input.parse_input_event(fim_roda)
+		await get_tree().create_timer(.4).timeout
+		print("Rolagem: ", lista.scroll_vertical, " de ", lista.get_v_scroll_bar().max_value - lista.get_v_scroll_bar().page)
+		get_viewport().get_texture().get_image().save_png(saida)
+		await _clica(_letra(painel.placar, "Fechar"))
+		await get_tree().create_timer(.3).timeout
+		print("Fechou por clique: ", not painel.placar.visible)
+		tela._pediu("placar"); await get_tree().create_timer(.4).timeout
+		print("Reabriu: ", painel.placar.visible)
+		var tecla := InputEventKey.new(); tecla.keycode = KEY_ESCAPE; tecla.pressed = true; Input.parse_input_event(tecla)
+		await get_tree().create_timer(.4).timeout
+		print("Fechou com Esc: ", not painel.placar.visible)
+	else: get_viewport().get_texture().get_image().save_png(saida)
+	Dados.pref.jogo = antes
 
 var net := {}         # a partida online que acabou de começar
 

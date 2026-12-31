@@ -37,6 +37,7 @@ func _copia() -> void:
 	match m.jogo:
 		"pimpa":
 			q.n = int(m.n); q.mapa = m.mapa; q.unificado = m.get("unificado", false); q.times = m.equipes != null; q.meu = 0
+			q.padrao = int(m.get("padrao", 2)); q.semBots = m.get("semBots", []).map(func(v): return int(v))
 			if q.times: q.equipes = m.equipes.map(func(v): return int(v)); q.meu = int(eu.time) if eu.time != null else 0
 		"castelo": q.n = int(m.n); q.meu = int(eu.lado)
 		"elfos": q.mapa = m.mapa; q.elfos = int(m.elfos); q.trolls = int(m.trolls); q.meu = ["elfo", "troll", "sorte"].find(eu.lado)
@@ -196,12 +197,43 @@ func _modo_unificado(v: bool) -> void:
 		var q: Dictionary = S.pimpa
 		q.unificado = v
 		if v:
-			if not q.times: q.equipes = [2, 2]; q.meu = 0
-			q.times = true
+			if not q.times: q.equipes = [2, 2]; q.meu = 0; q.padrao = 2; q.semBots = []
+			q.times = true; q.padrao = mini(q.padrao, 4)
 			q.equipes = q.equipes.map(func(n): return mini(n, 4))
 		elif q.equipes.reduce(func(a, b): return a + b, 0) > MAX:
-			q.times = false; q.meu = 0; q.equipes = [2, 2]; q.n = _bases(q.mapa)
+			q.times = false; q.meu = 0; q.padrao = 2; q.semBots = []; q.equipes = [2, 2]; q.n = _bases(q.mapa)
 	)
+
+func _tamanhos(q: Dictionary) -> void:
+	var opcoes := []
+	var limite := 4 if q.unificado else floori(float(MAX) / q.equipes.size())
+	var minimo := 1
+	for i in q.equipes.size(): minimo = maxi(minimo, _gente(i).size())
+	for v in range(1, limite + 1): opcoes.append([v, str(v)])
+	var igual: bool = q.equipes.min() == q.equipes.max()
+	var botoes := _escolha(opcoes, q.equipes[0] if igual else 0, func(v):
+		_muda({"tamanho": v}, func(): q.padrao = v; q.equipes.fill(v)))
+	_livre(botoes)
+	for b in botoes.get_children():
+		b.custom_minimum_size.x = 44 if limite > 4 else 62
+		b.tooltip_text = "Aplicar a todos os times"
+		if b.get_index() + 1 < minimo: Estilo.desliga(b); b.tooltip_text = "Já há mais jogadores em um dos times."
+	if limite > 5:
+		lado.add_child(Estilo.texto("Tamanho dos times", 20))
+		lado.add_child(botoes)
+	else: lado.add_child(_linha("Tamanho dos times", botoes))
+
+func _bots_time(i: int, completa: bool) -> void:
+	_muda({"botTime": i, "completa": completa}, func():
+		if completa: S.pimpa.semBots.erase(i)
+		else: S.pimpa.semBots.append(i))
+
+func _tirar_time(i: int) -> void:
+	_muda({"tira": i}, func():
+		var q: Dictionary = S.pimpa
+		q.equipes.remove_at(i)
+		q.semBots = q.semBots.filter(func(t): return t != i).map(func(t): return t - 1 if t > i else t)
+		if q.meu >= i: q.meu = maxi(0, q.meu - 1))
 
 func _lado() -> void:
 	Estilo.limpar(mapas); Estilo.limpar(lado); var q: Dictionary = S[jogo.id]; var gs := _grupos(); var total := 0
@@ -220,12 +252,13 @@ func _lado() -> void:
 		_mapas(Dados.BASES.map(func(b): return [b[0], b[1], "%d bases" % b[2], b[2] >= (gs.size() if q.unificado else total if q.times else Rede.sala.lista.size() if rede else 1)]), q.mapa, 2, func(k): _muda({"mapa": k}, func(): q.mapa = k; q.n = _bases(k)))
 		if not q.unificado: lado.add_child(_livre(_escolha([[false, "Cada um por si"], [true, "Times"]], q.times, func(v): _muda({"times": v}, func(): q.times = v))))
 		if q.times:
-			var h := Estilo.linha(8); lado.add_child(h); var cria := _botao("Criar time", func(): _muda({"cria": true}, func(): q.equipes.append(q.equipes[0] if q.unificado else mini(q.equipes[0], MAX - total))), "Mais um time na partida"); h.add_child(Estilo.cresce(cria)); h.add_child(Estilo.cresce(_botao("Sortear", _sortear, "Põe cada pessoa num time sorteado")))
+			_tamanhos(q)
+			var h := Estilo.linha(8); lado.add_child(h); var cria := _botao("Criar time", func(): _muda({"cria": true}, func(): q.equipes.append(q.padrao if q.unificado else mini(q.padrao, MAX - total))), "Mais um time na partida"); h.add_child(Estilo.cresce(cria)); h.add_child(Estilo.cresce(_botao("Sortear", _sortear, "Põe cada pessoa num time sorteado")))
 			_livre(h); if (gs.size() if q.unificado else total) >= MAX: Estilo.desliga(cria)
 		else: lado.add_child(_linha("Quantos jogam", _livre(_passo(q.n, maxi(2, Rede.sala.lista.size() if rede else 0), MAX, func(v): _muda({"n": v}, func(): q.n = v)))))
 	elif jogo.id == "castelo": mapas.add_child(_livre(_escolha([[1, "1 x 1"], [2, "2 x 2"], [3, "3 x 3"]], q.n, func(v): _muda({"n": v}, func(): q.n = v))))
 	else: _mapas(Dados.MAPAS.map(func(m): return [m[0], m[1], "%s, até %d Elfos" % [m[2], m[3]], true]), q.mapa, 2, func(k): _muda({"mapa": k}, func(): q.mapa = k; q.elfos = _mapa()[4]))
-	lado.add_child(_linha("Computador completa", _livre(_escolha([[true, "Sim"], [false, "Não"]], S.bots, func(v): _muda({"bots": v}, func(): S.bots = v)))))
+	lado.add_child(_linha("Computador completa", _livre(_escolha([[true, "Sim"], [false, "Não"]], S.bots, func(v): _muda({"bots": v}, func(): S.bots = v; S.pimpa.semBots = [])))))
 	var forca := _escolha([[0, "Manso"], [1, "Normal"], [2, "Bravo"], [3, "Mogador"]], S.dif, func(v): _muda({"dif": v}, func(): S.dif = v)); for b in forca.get_children(): b.custom_minimum_size.x = 82
 	lado.add_child(_linha("Dificuldade", _livre(forca)))
 	lado.get_child(-1).visible = S.bots
@@ -233,6 +266,8 @@ func _lado() -> void:
 	for i in gs.size(): _time(gs, i, total)
 	var vale: bool = S.bots and jogo.id in PRONTOS; aviso.text = "Falta adversário: deixe o computador completar." if jogo.id in PRONTOS else "A partida deste jogo ainda está sendo feita."
 	if rede: vale = _estado(vale)
+	elif vale and jogo.id == "pimpa" and q.times and not range(gs.size()).any(func(i): return i != q.meu and not q.semBots.has(i)):
+		vale = false; aviso.text = "Ative os bots de pelo menos um time adversário."
 	elif vale: aviso.text = "Só contra o computador. " + Dados.sem_rede if Dados.sem_rede else ""
 	if recado: aviso.text = recado
 	aviso.visible = aviso.text != ""; comeca.disabled = not vale; comeca.modulate.a = 1.0 if vale else .55
@@ -251,7 +286,7 @@ func _estado(vale: bool) -> bool:
 	if jogo.id == "elfos" and not m.pode and not S.bots:
 		aviso.text = "Sem computador, precisa de gente nos dois lados. Também vale escolher Tanto faz."
 		return false
-	if not m.pode: aviso.text = "Falta adversário: chame um amigo com o código ou deixe o computador completar."; return false
+	if not m.pode: aviso.text = "Falta adversário: chame um amigo ou ative bots em outro time."; return false
 	var faltam: Array = m.lista.filter(func(g): return not g.pronto or g.longe or not g.on).map(func(g): return g.nome); aviso.text = "Falta o pronto de " + ", ".join(faltam) + "." if faltam else "Mande o código para os amigos, ou comece contra o computador." if m.lista.size() == 1 else ""; return faltam.is_empty()
 
 func _comecar() -> void:
@@ -272,8 +307,12 @@ func _time(gs: Array, i: int, total: int) -> void:
 		var h := Estilo.linha(10); var cor := ColorRect.new(); cor.color = Color(g.cor); cor.custom_minimum_size = Vector2(12, 34); cor.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(cor); h.add_child(Estilo.cresce(Estilo.texto(g.nome, 23)))
 		var piso := 1
 		if jogo.id == "pimpa":
+			if S.bots:
+				var fechado: bool = q.semBots.has(i)
+				var bot := _botao("Sem bots" if fechado else "Com bots", _bots_time.bind(i, fechado), "Ativar ou desativar os computadores só neste time")
+				bot.custom_minimum_size.x = 108; h.add_child(_livre(bot))
 			h.add_child(_livre(_passo(g.n, maxi(piso, _gente(i).size()), 4 if q.unificado else g.n + MAX - total, func(v): _muda({"lugares": [i, v]}, func(): q.equipes[i] = v))))
-			if gs.size() > 2: var x := _botao("×", func(): _muda({"tira": i}, func(): q.equipes.remove_at(i); q.meu = maxi(0, q.meu - 1) if q.meu >= i and q.meu > 0 else q.meu), "Tirar o " + g.nome); x.custom_minimum_size.x = 48; h.add_child(_livre(x))
+			if gs.size() > 2: var x := _botao("×", _tirar_time.bind(i), "Tirar o " + g.nome); x.custom_minimum_size.x = 48; h.add_child(_livre(x))
 		elif jogo.id == "elfos":
 			if i == 0: h.add_child(_livre(_passo(g.n, piso, _mapa()[3], func(v): _muda({"elfos": v}, func(): q.elfos = v))))
 			elif i == 1: h.add_child(_livre(_passo(g.n, piso, 2, func(v): _muda({"trolls": v}, func(): q.trolls = v))))
@@ -287,7 +326,7 @@ func _time(gs: Array, i: int, total: int) -> void:
 		if meu:
 			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs", 8)); p.custom_minimum_size.y = 52; var h := Estilo.linha(10); p.add_child(h); var f := _cara(i, Dados.pref.raca); f.custom_minimum_size = Vector2(38, 36); h.add_child(f); h.add_child(Estilo.cresce(Estilo.texto(Dados.pref.nome if Dados.pref.nome else "Peão", 21))); h.add_child(Estilo.texto("você ", 18, Estilo.FRACO)); c.add_child(p)
 		else:
-			var b := Estilo.bloco("vaga"); b.custom_minimum_size.y = 46; var h := Estilo.linha(8); h.add_child(Estilo.cresce(Estilo.texto("Computador" if S.bots else "Lugar livre", 19, Estilo.FRACO))); Estilo.dentro(b, h, 12, 0); c.add_child(b)
+			var b := Estilo.bloco("vaga"); b.custom_minimum_size.y = 46; var h := Estilo.linha(8); h.add_child(Estilo.cresce(Estilo.texto("Computador" if S.bots and not (jogo.id == "pimpa" and q.times and q.semBots.has(i)) else "Lugar livre", 19, Estilo.FRACO))); Estilo.dentro(b, h, 12, 0); c.add_child(b)
 			if g.nome and not eu: h.add_child(Estilo.texto("Entrar", 18, Estilo.AZUL)); b.tooltip_text = "Entrar: " + g.nome; b.pressed.connect(_entrar.bind(i))
 			else: b.disabled = true; b.add_theme_stylebox_override("disabled", Estilo.placa("vaga")); b.mouse_default_cursor_shape = CURSOR_ARROW
 	lado.add_child(c)

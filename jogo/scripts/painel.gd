@@ -19,6 +19,7 @@ var soltos := Estilo.linha(6)
 var cartas := PanelContainer.new()
 var balao := PanelContainer.new()
 var placar := PanelContainer.new()
+var lista_placar := ScrollContainer.new()
 var ficha := PanelContainer.new()
 var fim := PanelContainer.new()
 var pausa := PanelContainer.new()
@@ -134,7 +135,7 @@ func _corpo(q: Array) -> VBoxContainer:
 	return c
 
 func _balao(q) -> void:
-	if pausa.visible: q = null
+	if pausa.visible or placar.visible or fim.visible: q = null
 	balao.visible = q != null; if q == null: assina.erase("balao"); return
 	if _mudou("balao", q): Estilo.limpar(balao); balao.add_child(_corpo(q)); balao.reset_size()
 	_segue()
@@ -143,13 +144,19 @@ func _segue() -> void:
 	if not balao.visible: return
 	var m := get_local_mouse_position(); var t := balao.size; balao.position = Vector2(clampf(m.x + 22, 8, size.x - t.x - 8), clampf(m.y - t.y - 16 if m.y > size.y * .5 else m.y + 26, 8, size.y - t.y - 8))
 
-func _grade_tabela(q: Dictionary) -> VBoxContainer:
-	var v := Estilo.coluna(3); var n: int = q.cab.size(); var ls: Array = [{"c": q.cab, "cab": 1}]; ls.append_array(q.l); var larg_cores := 76.0; for l in q.l: for k in l.c: if k is Array: larg_cores = maxf(larg_cores, k.size() * 19.0)
+func _grade_tabela(q: Dictionary, cabecalho := true) -> VBoxContainer:
+	var v := Estilo.coluna(3); var n: int = q.cab.size(); var ls: Array = [{"c": q.cab, "cab": 1}] if cabecalho else []; ls.append_array(q.l); var larg_cores := 76.0; for l in q.l: for k in l.c: if k is Array: larg_cores = maxf(larg_cores, k.size() * 19.0)
 	for l in ls:
+		if n == 3 and l.get("time") and v.get_child_count():
+			var espaco := Control.new(); espaco.custom_minimum_size.y = 4; v.add_child(espaco)
 		var h := Estilo.linha(12); var k := ColorRect.new(); k.custom_minimum_size = Vector2(12, 22); k.color = Color(l.cor) if l.has("cor") else Color(0, 0, 0, 0); k.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(k)
 		for i in n:
 			if i < l.c.size() and l.c[i] is Array: h.add_child(_cores(l.c[i], larg_cores)); continue
 			var x := Estilo.texto(str(l.c[i]) if i < l.c.size() else "", 20 if l.get("time") else 18, Estilo.FRACO if l.has("cab") or l.get("fora", 0) else Estilo.AZUL if l.get("eu", 0) else Estilo.TINTA); x.custom_minimum_size.x = larg_cores if q.l.size() and q.l[0].c[i] is Array else 210 if i == 0 else 130 if i == 1 and n > 4 else maxf(76, Estilo.fonte().get_string_size(str(q.cab[i]), 0, -1, 18).x + 8) if i > 1 or n > 4 else 190.0
+			if n == 3:
+				x.custom_minimum_size.x = [220, 245, 100][i]
+				x.clip_text = true; x.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				if l.get("time"): x.add_theme_color_override("font_color", Estilo.AZUL if not l.get("fora", 0) else Estilo.FRACO)
 			if i > 1 or n > 4 and i > 0: x.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 			h.add_child(x)
 		v.add_child(h)
@@ -161,9 +168,58 @@ func _cores(l: Array, larg: float) -> HBoxContainer:
 	for c in l: var k := Panel.new(); var s := StyleBoxFlat.new(); s.bg_color = Color(c); s.border_color = Color("#3a2a18"); s.set_border_width_all(2); k.add_theme_stylebox_override("panel", s); k.custom_minimum_size = Vector2(15, 21); k.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(k)
 	return h
 
+## Divide a lista perto da metade sem separar o título do time dos jogadores.
+func _colunas_placar(q: Dictionary) -> Array:
+	var linhas: Array = q.l
+	if q.cab.size() != 3 or linhas.size() < 14: return [linhas]
+	var meio := floori(linhas.size() / 2.0)
+	if linhas[0].get("time"):
+		var corte := 0
+		for i in range(1, linhas.size()):
+			if linhas[i].get("time") and (not corte or absi(i - meio) < absi(corte - meio)): corte = i
+		if not corte: return [linhas]
+		meio = corte
+	return [linhas.slice(0, meio), linhas.slice(meio)]
+
+func _preenche_lista(lista: ScrollContainer, q: Dictionary, altura: float) -> void:
+	var pos := lista.scroll_vertical
+	Estilo.limpar(lista)
+	lista.mouse_force_pass_scroll_events = false
+	lista.get_v_scroll_bar().custom_minimum_size.x = 20
+	var colunas := Estilo.linha(24)
+	lista.add_child(colunas)
+	for linhas in _colunas_placar(q):
+		if colunas.get_child_count(): colunas.add_child(VSeparator.new())
+		colunas.add_child(_grade_tabela({"cab": q.cab, "l": linhas}, q.cab.size() != 3))
+	var dimensoes := colunas.get_combined_minimum_size()
+	var largura := minf(dimensoes.x + (24 if dimensoes.y > altura else 0), 1480)
+	lista.custom_minimum_size = Vector2(largura, minf(altura, dimensoes.y + (22 if dimensoes.x > largura else 0)))
+	lista.set_deferred("scroll_vertical", pos)
+
+func _titulos_placar(q: Dictionary) -> HBoxContainer:
+	var h := Estilo.linha(24)
+	for linhas in _colunas_placar(q):
+		if h.get_child_count(): h.add_child(VSeparator.new())
+		h.add_child(_grade_tabela({"cab": q.cab, "l": []}))
+	return h
+
 func _tabela(p: PanelContainer, q) -> void:
-	p.visible = q != null; if q == null: return
-	if _mudou("placar", q): Estilo.limpar(p); var c := Estilo.coluna(8); c.add_child(Estilo.texto("Placar", 27)); c.add_child(_grade_tabela(q)); p.add_child(c); p.reset_size()
+	p.visible = q != null
+	if q == null:
+		lista_placar.scroll_vertical = 0
+		return
+	if not _mudou("placar", q): return
+	# O botão e a rolagem sobrevivem às atualizações de pontuação.
+	if not p.get_child_count():
+		var corpo := Estilo.coluna(8); p.add_child(corpo)
+		var topo := Estilo.linha(); corpo.add_child(topo)
+		topo.add_child(Estilo.cresce(Estilo.texto("Placar", 27)))
+		var fechar := Estilo.botao("Fechar", func(): pediu.emit("fechar_placar"), "cinza", 19)
+		fechar.custom_minimum_size = Vector2(122, 46); fechar.focus_mode = FOCUS_NONE; topo.add_child(fechar)
+		if q.cab.size() == 3: corpo.add_child(_titulos_placar(q))
+		corpo.add_child(lista_placar)
+	_preenche_lista(lista_placar, q, 650)
+	p.reset_size()
 
 ## A ficha de uma construção escolhida: {t, x, l, bt}
 func _ficha(q) -> void:
@@ -177,7 +233,9 @@ func _ficha(q) -> void:
 func _fim(q) -> void:
 	fim.visible = q != null; if q == null or not _mudou("fim", q): return
 	Estilo.limpar(fim); var c := Estilo.coluna(12); fim.add_child(c); var t := Estilo.texto(q.t, 44); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(t); if q.x: var x := Estilo.texto(q.x, 20, Estilo.FRACO, true); x.custom_minimum_size.x = 560; x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(x)
-	c.add_child(_grade_tabela(q.tab)); var h := Estilo.linha(); h.alignment = BoxContainer.ALIGNMENT_CENTER; c.add_child(h)
+	if q.tab.cab.size() == 3: c.add_child(_titulos_placar(q.tab))
+	var lista := ScrollContainer.new(); c.add_child(lista); _preenche_lista(lista, q.tab, 504)
+	var h := Estilo.linha(); h.alignment = BoxContainer.ALIGNMENT_CENTER; c.add_child(h)
 	for b in [["Voltar para a sala", "sair", "verde"]] if online else [["Jogar de novo", "de_novo", "verde"], ["Voltar para a sala", "sair", "cinza"]]: h.add_child(Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 22))
 	if q.get("ver"): h.add_child(Estilo.botao("Assistir ao resto", func(): pediu.emit("ver"), "cinza", 22))
 

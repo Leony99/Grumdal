@@ -15,9 +15,22 @@
       s.n = Math.min(MAX, s.n);
     }
     if (!s.unificado && typeof m.times === 'boolean') s.equipes = m.times ? s.equipes || [Math.ceil(s.n / 2), Math.max(1, Math.floor(s.n / 2))] : null;
-    if (typeof m.bots === 'boolean') s.bots = m.bots; if (!s.equipes) return; const E = s.equipes, livre = s.unificado ? 4 : MAX - soma(E);
-    if (m.cria === true && livre > 0 && E.length < MAX) E.push(Math.min(E[0], livre));
-    if (vale(s, m.tira) && E.length > 2) { E.splice(m.tira, 1); for (const q of s.gente) if (q.time === m.tira) q.time = null; else if (q.time > m.tira) q.time--; }
+    if (typeof m.bots === 'boolean') { s.bots = m.bots; s.semBots = []; }
+    if (!s.equipes) { s.semBots = []; s.padrao = null; return; }
+    const E = s.equipes;
+    s.semBots ||= [];
+    s.padrao = Math.min(s.padrao || E[0], s.unificado ? 4 : MAX);
+    if (Number.isInteger(m.tamanho) && m.tamanho >= 1 && m.tamanho <= (s.unificado ? 4 : Math.floor(MAX / E.length))
+        && E.every((_, i) => dentro(s, i) <= m.tamanho)) {
+      s.padrao = m.tamanho; E.fill(m.tamanho);
+    }
+    if (s.bots && vale(s, m.botTime) && typeof m.completa === 'boolean') {
+      s.semBots = s.semBots.filter(i => i !== m.botTime);
+      if (!m.completa) s.semBots.push(m.botTime);
+    }
+    const livre = s.unificado ? 4 : MAX - soma(E);
+    if (m.cria === true && livre > 0 && E.length < MAX) E.push(Math.min(s.padrao, livre));
+    if (vale(s, m.tira) && E.length > 2) { E.splice(m.tira, 1); s.semBots = s.semBots.filter(i => i !== m.tira).map(i => i > m.tira ? i - 1 : i); for (const q of s.gente) if (q.time === m.tira) q.time = null; else if (q.time > m.tira) q.time--; }
     if (Array.isArray(m.lugares) && vale(s, m.lugares[0]) && Number.isInteger(m.lugares[1])) { const [t, n] = m.lugares; E[t] = Math.max(1, dentro(s, t), Math.min(n, s.unificado ? 4 : E[t] + livre)); }
     if (m.mistura === true) misturar(s);
   }
@@ -39,7 +52,7 @@
       } q.time = t; tem[t]++; }
   }
   // o time de cada jogador da partida: primeiro as pessoas, na ordem da sala, depois o computador nos lugares que sobraram
-  const escalar = s => { const l = s.gente.map(q => q.time); if (s.bots) s.equipes.forEach((n, t) => { for (let k = dentro(s, t); k < n; k++) l.push(t); }); return l; };
+  const escalar = s => { const l = s.gente.map(q => q.time); if (s.bots) s.equipes.forEach((n, t) => { if (s.semBots?.includes(t)) return; for (let k = dentro(s, t); k < n; k++) l.push(t); }); return l; };
   const pode = s => !s.equipes || new Set(escalar(s)).size > 1;   // sem adversário não há partida
   const Equipes = { MAX, soma, serve, dentro, editar, entrar, ajustar, escalar, pode };
   if (typeof module !== 'undefined') module.exports = Equipes; else g.Equipes = Equipes;

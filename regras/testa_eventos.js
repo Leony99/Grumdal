@@ -129,4 +129,19 @@ for (const nivel of [0, S.MAX_TAL]) {
   assert.equal(cheio.bases.length, 16); assert.equal(cheio.un.length, 384);
   assert(cheio.js.every(p => p.nome && p.K && p.R && p.grupo.length === 4));
 }
-console.log('OK: Unificado, Invocador, Arqueiro, Guardião, Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');
+// Diagonais nas quinas das estacas. O destino efetivo é o quadrado livre escolhido pela ordem.
+for (const nivel of [5, 10, 20]) {
+  const j = S.novo({ mapa: '2x2', n: 2, unificado: true, times: [0, 1], semente: 4, jogadores: [{ raca: 'mino', classe: 'guerreiro' }, { raca: 'orc', classe: 'guerreiro' }] });
+  const p = j.js[0], u = j.tropa(p)[0];
+  j.un = [u]; p.up.torre = nivel; j.recalc(p);
+  for (const q of j.js) q.nasc = 1000;
+  j.passo(.05);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    u.x = p.x + sx * 5 / Math.SQRT2; u.z = p.z + sz * 5 / Math.SQRT2;
+    j.ordenar([u], p.x + sx * 18 / Math.SQRT2, p.z + sz * 18 / Math.SQRT2, 'mov');
+    const alvo = u.ordem;
+    for (let i = 0; i < 240 && u.ordem; i++) j.passo(.05);
+    assert(Math.hypot(u.x - alvo.x, u.z - alvo.z) < 1.5, 'Minotauro contorna as estacas de nível ' + nivel);
+  }
+}
+console.log('OK: caminhos, Unificado, Invocador, Arqueiro, Guardião, Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');

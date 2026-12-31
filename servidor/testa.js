@@ -23,6 +23,22 @@ function salas() {
   for (const [n, q] of [[2, '2x2'], [3, '2x2'], [9, '3x3'], [16, '4x4'], [99, '4x4'], [1, '4x4']]) { manda(m, A, { t: 'cfg', n }); assert.equal(m.sala.n, Math.max(2, Math.min(16, n))); assert.equal(m.sala.mapa, q); }
   for (const [mapa, q, n] of [['3x3', '3x3', 9], ['x1', 'x1', 2], ['__proto__', 'x1', 2], ['2x2', '2x2', 4]]) { manda(m, A, { t: 'cfg', mapa }); assert.equal(m.sala.mapa, q); assert.equal(m.sala.n, n); }
   manda(m, A, { t: 'cfg', times: true }); manda(m, A, { t: 'cfg', mapa: 'x1' }); assert.equal(m.sala.mapa, '2x2', 'os times não cabem'); manda(m, A, { t: 'cfg', mapa: '4x4' }); assert.equal(m.sala.mapa, '4x4'); assert.equal(m.sala.n, 4); manda(m, A, { t: 'cfg', times: false }); manda(m, A, { t: 'cfg', n: 2 }); ok('mapa do Pimp My Peon')
+  {
+    const { SalaPimpa, Regras: { Equipes } } = require('./salas');
+    const s = new SalaPimpa();
+    const cfg = m => { s.configurar(m); s.ajustar(); };
+    cfg({ unificado: true, tamanho: 3 }); cfg({ lugares: [0, 2] }); cfg({ cria: true });
+    assert.deepEqual(s.equipes, [2, 3, 3]);
+    cfg({ botTime: 1, completa: false }); cfg({ tamanho: 4 });
+    assert.deepEqual(Equipes.escalar(s), [0, 0, 0, 0, 2, 2, 2, 2]);
+    s.gente = [{ time: 1 }, { time: 1 }]; cfg({ tamanho: 1 });
+    assert.deepEqual(s.equipes, [4, 4, 4], 'preserva quem já está no time');
+    cfg({ tira: 0 }); assert.deepEqual(Equipes.escalar(s), [0, 0, 1, 1, 1, 1]);
+    cfg({ botTime: 0, completa: true }); assert.equal(Equipes.escalar(s).length, 8);
+    cfg({ unificado: false, tamanho: 6 }); assert.deepEqual(s.equipes, [6, 6]);
+    cfg({ tamanho: 9 }); assert.deepEqual(s.equipes, [6, 6]);
+    ok('tamanho geral, ajustes individuais e bots por time');
+  }
   manda(m, A, { t: 'cfg', times: true, dif: 2 }); assert.deepEqual(m.gente.map(g => g.time), [0, 1]); manda(m, B, { t: 'perfil', time: 0 }); manda(m, A, { t: 'cfg', lugares: [0, 2], bots: false }); assert.equal(manda(m, B, { t: 'perfil', time: 0 }), true); assert.equal(B.time, 0); assert.equal(a.ult('sala').pode, false, 'todos no mesmo time, sem computador'); manda(m, B, { t: 'pronto', v: true }); assert.equal(manda(m, A, { t: 'comecar' }), false); manda(m, A, { t: 'cfg', times: false }); assert.equal(a.ult('sala').pode, true); ok('times, mapa e quantidade');
   for (const jogo of ['constructor', '', null, 7]) assert.equal(manda(m, A, { t: 'jogo', jogo }), false); assert.equal(manda(m, A, { t: 'jogo', jogo: 'castelo' }), true); assert.equal(b.ult('sala').jogo, 'castelo'); assert.equal(m.gente.length, 2); assert.equal(A.raca, 'troll'); assert.equal(m.sala.dif, 2); assert.deepEqual(m.gente.map(g => g.lado), [0, 1]); assert.equal(B.pronto, false);
   assert.equal(manda(m, A, { t: 'jogo', jogo: 'elfos' }), true); assert.equal(a.ult('sala').pode, true, 'Troll and Elves disponível'); assert.equal(manda(m, A, { t: 'jogo', jogo: 'pimpa' }), true); assert.equal(A.raca, 'troll'); assert.equal(A.classe, 'mago'); ok('trocar de jogo não tira ninguém da sala');
@@ -56,8 +72,13 @@ async function rede() {
       await a.espera(() => a.ult('sala').lista[1].lado === 'troll', 'escolha do Troll');
     }
     if (jogo === 'pimpa') {
-      a.manda({ t: 'cfg', unificado: true, mapa: 'x1', lugares: [0, 3] });
-      a.manda({ t: 'cfg', lugares: [1, 3] });
+      a.manda({ t: 'cfg', unificado: true, mapa: 'x1', tamanho: 4 });
+      await a.espera(() => a.ult('sala').n === 8, 'quatro lugares por time');
+      a.manda({ t: 'cfg', tamanho: 3 });
+      await b.espera(() => b.ult('sala').equipes.join() === '3,3', 'tamanho para todos');
+      a.manda({ t: 'cfg', lugares: [0, 2] });
+      await b.espera(() => b.ult('sala').equipes.join() === '2,3', 'ajuste de um só time');
+      a.manda({ t: 'cfg', tamanho: 3 });
       await a.espera(() => a.ult('sala').unificado && a.ult('sala').n === 6, 'seis jogadores em duas bases');
     }
     const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', dif: 3, n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });

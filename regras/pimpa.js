@@ -252,8 +252,8 @@
       us = us.filter(u => !u.morto); let cx = 0, cz = 0; us.forEach(u => { cx += u.x; cz += u.z; }); cx /= us.length || 1; cz /= us.length || 1;
       us.sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z)).forEach((u, k) => {
         const a = k * 2.4, r = us.length > 1 ? .8 * Math.sqrt(k) * Math.max(1, u.p.R.raio) : 0;
-        let ox = Math.max(-LX, Math.min(LX, x + Math.cos(a) * r)), oz = Math.max(-LZ, Math.min(LZ, z + Math.sin(a) * r)); const g = u.r > .8 ? 1 : 0; if (fechado[g][qz(oz) * QX + qx(ox)]) { const [i, j] = aberto(g, ox, oz, cx, cz); ox = noX(i); oz = noZ(j); }   // lugar tapado: vai para o livre mais perto
-        u.ordem = { t: tipo, x: ox, z: oz, r: tipo === 'mov' && u.p.humano ? GUARDA : PERSEGUE }; u.foco = foco; u.trava = 0;
+        let ox = Math.max(-LX, Math.min(LX, x + Math.cos(a) * r)), oz = Math.max(-LZ, Math.min(LZ, z + Math.sin(a) * r)); const g = porte(u); if (fechado[g][qz(oz) * QX + qx(ox)]) { const [i, j] = aberto(g, ox, oz, cx, cz); ox = noX(i); oz = noZ(j); }   // lugar tapado: vai para o livre mais perto
+        u.ordem = { t: tipo, x: ox, z: oz, r: tipo === 'mov' && u.p.humano ? GUARDA : PERSEGUE }; u.foco = foco; u.trava = 0; if (unificado) u.cam = null;
         if (tipo === 'mov') { u.alvo = null; u.golpe = 0; } else u.busca = 0;
       });
     };
@@ -364,9 +364,10 @@
     };
 
     /* ---- caminho: quando há algo no meio, a tropa dá a volta pelo lado mais curto (A* numa grade) ----
-       Duas grades: a do peão comum e a de quem é grande (Super Peão e chefe). Garagem ou torre que cai abre passagem. */
+       A grade reserva o espaço do corpo e uma margem para as curvas. Garagem ou torre que cai abre passagem. */
     const LQ = .8, QX = Math.ceil((LX * 2 + 2) / LQ), QZ = Math.ceil((LZ * 2 + 2) / LQ), qx = x => Math.max(0, Math.min(QX - 1, Math.floor((x + LX + 1) / LQ))), qz = z => Math.max(0, Math.min(QZ - 1, Math.floor((z + LZ + 1) / LQ))), noX = i => (i + .5) * LQ - LX - 1, noZ = i => (i + .5) * LQ - LZ - 1;
-    const FOLGA = [.42, .95], ROTAS = 3, fechado = [new Uint8Array(QX * QZ), new Uint8Array(QX * QZ)], custo = new Float32Array(QX * QZ), veio = new Int32Array(QX * QZ), visto = new Int32Array(QX * QZ), feito = new Int32Array(QX * QZ); let vez = 0, obras = 0, cerca = 0, rotas = 0;   // ROTAS: quantas se calculam por passo; o resto espera o próximo
+    const porte = u => u.r <= .8 ? 0 : !unificado || u.r <= 1.41 ? 1 : 2;
+    const FOLGA = unificado ? [.84, 1.33, 1.55] : [.42, .95], ROTAS = 3, fechado = FOLGA.map(() => new Uint8Array(QX * QZ)), custo = new Float32Array(QX * QZ), veio = new Int32Array(QX * QZ), visto = new Int32Array(QX * QZ), feito = new Int32Array(QX * QZ); let vez = 0, obras = 0, cerca = 0, rotas = 0, limiteRotas = ROTAS;   // ROTAS: quantas se calculam por passo; o resto espera o próximo
     function cercar() {
       fechado.forEach((g, t) => { g.fill(0); const tapa = o => { const R = o.r + FOLGA[t], k = Math.ceil(R / LQ) + 1, a = qx(o.x), b = qz(o.z); for (let j = Math.max(0, b - k); j <= Math.min(QZ - 1, b + k); j++) for (let i = Math.max(0, a - k); i <= Math.min(QX - 1, a + k); i++) if (Math.hypot(noX(i) - o.x, noZ(j) - o.z) < R) g[j * QX + i] = 1; }; J.ob.forEach(tapa); for (const p of J.bases) p.muro.forEach(tapa); for (const p of J.bases) if (p.vivo) p.predios.forEach(b => b.vivo && tapa(b));
         for (const p of J.bases) if (p.estaca) { const R = p.estaca + FOLGA[t]; for (let j = qz(p.z - R); j <= qz(p.z + R); j++) for (let i = qx(p.x - R); i <= qx(p.x + R); i++) if (naEstaca(p, noX(i), noZ(j), FOLGA[t])) g[j * QX + i] = 1; } });
@@ -393,15 +394,35 @@
     }
     // para onde pisar agora: a próxima virada, ou nada se dá para ir direto
     function rumo(u, x, z, para) {
-      const t = u.r > .8 ? 1 : 0; let c = u.cam; const outro = !c || c.obra !== obras || Math.hypot(c.x - x, c.z - z) > 1.5;
-      if (outro || J.t >= c.ate) { if (reta(t, u.x, u.z, x, z, para + .3)) c = u.cam = { x, z, obra: obras, l: null, ate: J.t + .4 + u.id % 7 * .05 }; else if (rotas < ROTAS) { rotas++; c = u.cam = { x, z, obra: obras, l: rota(t, u.x, u.z, x, z, para), ate: J.t + 2 + u.id % 7 * .1 }; } else if (outro) return null; }
-      const l = c.l; while (l && l.length && (Math.hypot(l[0][0] - u.x, l[0][1] - u.z) < .7 || l.length > 1 && Math.hypot(l[0][0] - u.x, l[0][1] - u.z) < 2 && reta(t, u.x, u.z, l[1][0], l[1][1]))) l.shift(); return l && l.length ? l[0] : null;
+      const t = porte(u);
+      let c = u.cam;
+      const outro = !c || c.obra !== obras || (unificado && c.para !== para) || Math.hypot(c.x - x, c.z - z) > 1.5;
+      if (outro || J.t >= c.ate) {
+        if (reta(t, u.x, u.z, x, z, unificado ? para : para + .3)) c = u.cam = { x, z, para, obra: obras, l: null, ate: J.t + .4 + u.id % 7 * .05 };
+        else if (rotas < limiteRotas) {
+          rotas++;
+          c = u.cam = { x, z, para, obra: obras, l: rota(t, u.x, u.z, x, z, para), ate: J.t + 2 + u.id % 7 * .1 };
+        } else if (outro) {
+          if (!unificado) return null;
+          // Enquanto espera o A*, só avança pelo trecho visível.
+          const f = Math.min(1, 1.2 / Math.hypot(x - u.x, z - u.z));
+          return reta(t, u.x, u.z, u.x + f * (x - u.x), u.z + f * (z - u.z)) ? null : false;
+        }
+      }
+      const l = c.l;
+      while (l && l.length) {
+        const d = Math.hypot(l[0][0] - u.x, l[0][1] - u.z);
+        // Só corta a curva se já couber no próximo trecho.
+        if ((unificado ? d > .16 : d >= .7) && !(d < 2 && l.length > 1 && reta(t, u.x, u.z, l[1][0], l[1][1]))) break;
+        l.shift();
+      }
+      return l && l.length ? l[0] : null;
     }
 
     /* ---- peões ---- */
     function andar(u, x, z, dt, para) {
       let dx = x - u.x, dz = z - u.z, d = Math.hypot(dx, dz); if (d <= para) return true;
-      const vira = rumo(u, x, z, para); if (vira) { dx = vira[0] - u.x; dz = vira[1] - u.z; d = Math.hypot(dx, dz) || .01; para = 0; }
+      const vira = rumo(u, x, z, para); if (vira === false) return false; if (vira) { dx = vira[0] - u.x; dz = vira[1] - u.z; d = Math.hypot(dx, dz) || .01; para = 0; }
       let v = u.p.st.vel * dt * (u.super ? .92 : 1); const nx = dx / d, nz = dz / d; u.mx = nx; u.mz = nz;
       if (v > d - para) v = d - para;
       u.x += nx * v; u.z += nz * v; u.quer = Math.atan2(nx, nz); u.anda = 1; return false;
@@ -452,7 +473,7 @@
     }
     const saindo = u => u.p.humano && u.ordem && u.ordem.t === 'mov';   // a tropa de quem joga passa entre os inimigos quando recebe ordem de ir
     function empurrar(dt) {
-      rotas = 0; if (murou) { murou = false; obras++; } if (cerca !== obras) { cerca = obras; cercar(); }
+      rotas = 0; if (unificado) limiteRotas = Math.max(ROTAS, Math.min(12, Math.ceil(J.un.length / 48))); if (murou) { murou = false; obras++; } if (cerca !== obras) { cerca = obras; cercar(); }
       unG.forEach(c => c.length = 0); for (const u of J.un) if (!u.morto) unG[cel(u.x, u.z)].push(u);
       for (const u of J.un) { if (u.morto) continue;
         perto(unG, u.x, u.z, 2.2, o => { if (o.id <= u.id) return; let dx = o.x - u.x, dz = o.z - u.z, d = Math.hypot(dx, dz), m = u.r + o.r; if (d >= m) return; if (d < .01) { dx = rnd() - .5; dz = rnd() - .5; d = Math.hypot(dx, dz) || 1; }
