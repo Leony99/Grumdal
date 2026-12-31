@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1439" width="1320" height="1439" font-family="Segoe UI, Arial, sans-serif"><style>.m{font-family:Consolas,Menlo,monospace;font-variant-ligatures:none}</style><defs><marker id="s8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><marker id="s58a6ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker><marker id="s3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker><marker id="sf0883e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker><marker id="sbc8cff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bc8cff"/></marker><marker id="sf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f85149"/></marker></defs><rect width="1320" height="1439" fill="#0d1117"/><text x="30" y="42" font-size="22" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Fluxo do código: comprar a Arma no Pimp My Peon</text>
+<rect x="30" y="62" width="14" height="14" rx="3" fill="#58a6ff" stroke="#58a6ff" stroke-width="1"/>
+<text x="52" y="74" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Godot (desenha e recebe cliques)</text>
+<rect x="328.8" y="62" width="14" height="14" rx="3" fill="#3fb950" stroke="#3fb950" stroke-width="1"/>
+<text x="350.8" y="74" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Motor e ponte (Node.js)</text>
+<rect x="561.0" y="62" width="14" height="14" rx="3" fill="#bc8cff" stroke="#bc8cff" stroke-width="1"/>
+<text x="583.0" y="74" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Regras</text>
+<rect x="667.4" y="62" width="14" height="14" rx="3" fill="#f85149" stroke="#f85149" stroke-width="1"/>
+<text x="689.4" y="74" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Quando dá errado</text>
+<text x="30" y="104" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">O caminho se repete em toda ordem: botão ou tecla → tela_partida.gd → motor.gd → motor.js → ponte → regra → painel.</text>
+<rect x="30" y="126" width="1260" height="122" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.4"/>
+<circle cx="58" cy="153" r="14" fill="#58a6ff"/>
+<text x="58" y="158" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">1</text>
+<text x="82" y="158" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">O botão foi apertado</text>
+<text x="850" y="158" font-size="12.5" fill="#58a6ff" font-weight="600" text-anchor="end" class="m" xml:space="preserve">jogo/scripts/comando.gd</text>
+<rect x="46" y="170" width="810" height="66" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="190" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">if</tspan> e is InputEventMouseButton <tspan fill="#ff7b72">and</tspan> e.button_index == MOUSE_BUTTON_LEFT <tspan fill="#ff7b72">and</tspan> e.pressed: aperta = .<tspan fill="#79c0ff">1</tspan>;</text>
+<text x="58" y="209" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">    clicou.<tspan fill="#d2a8ff">emit</tspan>(id) …</text>
+<text x="880" y="158" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Cada botão sabe o próprio id: aqui, "arma".</text>
+<text x="880" y="180" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">O painel repassa o sinal para a tela da partida.</text>
+<polyline points="58,248 58,272" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<rect x="30" y="274" width="1260" height="146" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.4"/>
+<circle cx="58" cy="301" r="14" fill="#58a6ff"/>
+<text x="58" y="306" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">2</text>
+<text x="82" y="306" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">A tela monta o pedido</text>
+<text x="850" y="306" font-size="12.5" fill="#58a6ff" font-weight="600" text-anchor="end" class="m" xml:space="preserve">jogo/scripts/tela_partida.gd</text>
+<rect x="46" y="318" width="810" height="90" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="338" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">func</tspan> <tspan fill="#d2a8ff">_comando</tspan>(k: String) -&gt; <tspan fill="#ff7b72">void</tspan>: <tspan fill="#d2a8ff">_pede</tspan>({<tspan fill="#a5d6ff">"t"</tspan>: <tspan fill="#a5d6ff">"cmd"</tspan>, <tspan fill="#a5d6ff">"k"</tspan>: k})</text>
+<text x="58" y="357" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"></text>
+<text x="58" y="376" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">m.r = [<tspan fill="#d2a8ff">snappedf</tspan>(c.x, .<tspan fill="#79c0ff">01</tspan>), <tspan fill="#d2a8ff">snappedf</tspan>(c.y, .<tspan fill="#79c0ff">01</tspan>)] <tspan fill="#ff7b72">if</tspan> livre <tspan fill="#ff7b72">else</tspan> <tspan fill="#ff7b72">null</tspan>; m.sob = mundo.<tspan fill="#d2a8ff">sob</tspan>(p) <tspan fill="#ff7b72">if</tspan> livre</text>
+<text x="58" y="395" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">    <tspan fill="#ff7b72">else</tspan> []; motor.<tspan fill="#d2a8ff">pede</tspan>(m)</text>
+<text x="880" y="306" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Junta a câmera e o que está embaixo do mouse.</text>
+<text x="880" y="328" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Vira { "t": "cmd", "k": "arma", … }.</text>
+<polyline points="58,420 58,444" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<rect x="30" y="446" width="1260" height="122" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.4"/>
+<circle cx="58" cy="473" r="14" fill="#58a6ff"/>
+<text x="58" y="478" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">3</text>
+<text x="82" y="478" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">O pedido sai do Godot</text>
+<text x="850" y="478" font-size="12.5" fill="#58a6ff" font-weight="600" text-anchor="end" class="m" xml:space="preserve">jogo/scripts/motor.gd</text>
+<rect x="46" y="490" width="810" height="66" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="510" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">_cano.<tspan fill="#d2a8ff">store_buffer</tspan>((JSON.<tspan fill="#d2a8ff">stringify</tspan>(m) + <tspan fill="#a5d6ff">"\n"</tspan>).<tspan fill="#d2a8ff">to_utf8_buffer</tspan>()); _cano.<tspan fill="#d2a8ff">flush</tspan>()</text>
+<text x="58" y="529" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">var</tspan> t := <tspan fill="#d2a8ff">_le</tspan>(<tspan fill="#79c0ff">8</tspan>) …</text>
+<text x="880" y="478" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Numa linha à parte, para a tela não travar.</text>
+<text x="880" y="500" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A resposta começa com o tamanho, em 8 caracteres.</text>
+<rect x="880" y="522" width="390" height="30" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1.2"/>
+<text x="894" y="542" font-size="13" fill="#f85149" font-weight="600" text-anchor="start" xml:space="preserve">Processo parado → t = "erro"</text>
+<polyline points="58,568 58,592" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<rect x="30" y="594" width="1260" height="122" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.4"/>
+<circle cx="58" cy="621" r="14" fill="#3fb950"/>
+<text x="58" y="626" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">4</text>
+<text x="82" y="626" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">O motor entrega à ponte</text>
+<text x="850" y="626" font-size="12.5" fill="#3fb950" font-weight="600" text-anchor="end" class="m" xml:space="preserve">regras/motor.js</text>
+<rect x="46" y="638" width="810" height="66" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="658" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">P.req = m; <tspan fill="#ff7b72">const</tspan> r = G.<tspan fill="#d2a8ff">pedido</tspan>(m) || {}; r.fx = P.fx.<tspan fill="#d2a8ff">splice</tspan>(<tspan fill="#79c0ff">0</tspan>); r.m = P.<tspan fill="#d2a8ff">novos</tspan>(); <tspan fill="#ff7b72">return</tspan> r;</text>
+<text x="880" y="626" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A ponte é a do jogo aberto: ponte_pimpa.js.</text>
+<text x="880" y="648" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Leva junto os efeitos e avisos (P.fx).</text>
+<rect x="880" y="670" width="390" height="30" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1.2"/>
+<text x="894" y="690" font-size="13" fill="#f85149" font-weight="600" text-anchor="start" xml:space="preserve">Exceção → t = "erro" com a mensagem</text>
+<polyline points="58,716 58,740" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<rect x="30" y="742" width="1260" height="127" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.4"/>
+<circle cx="58" cy="769" r="14" fill="#3fb950"/>
+<text x="58" y="774" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">5</text>
+<text x="82" y="774" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">A ponte lê o comando</text>
+<text x="850" y="774" font-size="12.5" fill="#3fb950" font-weight="600" text-anchor="end" class="m" xml:space="preserve">regras/ponte_pimpa.js</text>
+<rect x="46" y="786" width="810" height="71" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="806" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">case</tspan> <tspan fill="#a5d6ff">'cmd'</tspan>: <tspan fill="#d2a8ff">comando</tspan>(m.k); <tspan fill="#ff7b72">break</tspan>;</text>
+<text x="58" y="825" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"></text>
+<text x="58" y="844" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">if</tspan> (LOJA[k]) { <tspan fill="#ff7b72">if</tspan> (!J.<tspan fill="#d2a8ff">comprar</tspan>(eu, k)) { <tspan fill="#ff7b72">const</tspan> n = eu.up[k]; <tspan fill="#d2a8ff">som</tspan>(<tspan fill="#a5d6ff">'nao'</tspan>); <tspan fill="#d2a8ff">msg</tspan>(…) } }</text>
+<text x="880" y="774" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">"arma" está na loja: tenta comprar.</text>
+<text x="880" y="796" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">É a mesma função do jogo no navegador.</text>
+<rect x="880" y="823" width="390" height="30" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1.2"/>
+<text x="894" y="843" font-size="13" fill="#f85149" font-weight="600" text-anchor="start" xml:space="preserve">Sem ouro → som e aviso "Falta ouro."</text>
+<polyline points="58,869 58,893" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<rect x="30" y="895" width="1260" height="127" rx="8" fill="#161b22" stroke="#bc8cff" stroke-width="1.4"/>
+<circle cx="58" cy="922" r="14" fill="#bc8cff"/>
+<text x="58" y="927" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">6</text>
+<text x="82" y="927" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">A regra decide</text>
+<text x="850" y="927" font-size="12.5" fill="#bc8cff" font-weight="600" text-anchor="end" class="m" xml:space="preserve">regras/pimpa.js</text>
+<rect x="46" y="939" width="810" height="71" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="959" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">J.comprar = (p, k) =&gt; { <tspan fill="#ff7b72">if</tspan> (!J.<tspan fill="#d2a8ff">podeComprar</tspan>(p, k)) <tspan fill="#ff7b72">return</tspan> <tspan fill="#ff7b72">false</tspan>;</text>
+<text x="58" y="978" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">  <tspan fill="#ff7b72">const</tspan> [o, m] = LOJA[k].<tspan fill="#d2a8ff">custo</tspan>(p.up[k]); p.ouro -= o; p.madeira -= m; p.up[k]++; <tspan fill="#d2a8ff">recalc</tspan>(p);</text>
+<text x="58" y="997" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">  J.ev.<tspan fill="#d2a8ff">push</tspan>({ t: <tspan fill="#a5d6ff">'compra'</tspan>, p, k }); <tspan fill="#ff7b72">return</tspan> <tspan fill="#ff7b72">true</tspan>; };</text>
+<text x="880" y="927" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Confere de novo se pode, cobra e sobe o nível.</text>
+<text x="880" y="949" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Anota o acontecimento "compra".</text>
+<rect x="880" y="976" width="390" height="30" rx="6" fill="#0d1117" stroke="#f85149" stroke-width="1.2"/>
+<text x="894" y="996" font-size="13" fill="#f85149" font-weight="600" text-anchor="start" xml:space="preserve">Não pode → false, e nada muda</text>
+<polyline points="58,1022 58,1046" fill="none" stroke="#bc8cff" stroke-width="2" marker-end="url(#sbc8cff)"/>
+<rect x="30" y="1048" width="1260" height="122" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.4"/>
+<circle cx="58" cy="1075" r="14" fill="#3fb950"/>
+<text x="58" y="1080" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">7</text>
+<text x="82" y="1080" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">A resposta é montada</text>
+<text x="850" y="1080" font-size="12.5" fill="#3fb950" font-weight="600" text-anchor="end" class="m" xml:space="preserve">regras/ponte_pimpa.js</text>
+<rect x="46" y="1092" width="810" height="66" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="1112" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#ff7b72">if</tspan> (m.t !== <tspan fill="#a5d6ff">'q'</tspan>) r.hud = <tspan fill="#d2a8ff">painelHud</tspan>(); …</text>
+<text x="880" y="1080" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">O painel inteiro, já com o preço novo.</text>
+<text x="880" y="1102" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">O som sai no próximo passo, ao ler "compra".</text>
+<polyline points="58,1170 58,1194" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<rect x="30" y="1196" width="1260" height="127" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.4"/>
+<circle cx="58" cy="1223" r="14" fill="#58a6ff"/>
+<text x="58" y="1228" font-size="14" fill="#0d1117" font-weight="700" text-anchor="middle" xml:space="preserve">8</text>
+<text x="82" y="1228" font-size="16" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">A tela mostra</text>
+<text x="850" y="1228" font-size="12.5" fill="#58a6ff" font-weight="600" text-anchor="end" class="m" xml:space="preserve">jogo/scripts/tela_partida.gd</text>
+<rect x="46" y="1240" width="810" height="71" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+<text x="58" y="1260" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">mundo.<tspan fill="#d2a8ff">novos</tspan>(r.m); <tspan fill="#ff7b72">if</tspan> r.<tspan fill="#d2a8ff">has</tspan>(<tspan fill="#a5d6ff">"hud"</tspan>): painel.<tspan fill="#d2a8ff">poe</tspan>(r.hud)</text>
+<text x="58" y="1279" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve">…</text>
+<text x="58" y="1298" font-size="12.5" fill="#e6edf3" class="m" xml:space="preserve"><tspan fill="#d2a8ff">_efeitos</tspan>(r.fx)</text>
+<text x="880" y="1228" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Só o que mudou é redesenhado.</text>
+<text x="880" y="1250" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A tropa troca de modelo no próximo passo.</text>
+<rect x="30" y="1349" width="1260" height="64" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.2"/>
+<text x="46" y="1376" font-size="15" fill="#f85149" font-weight="700" text-anchor="start" xml:space="preserve">Caminho do erro</text>
+<text x="200" y="1376" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">Compra recusada: a regra devolve false, a ponte escolhe a frase, e o painel mostra o aviso em vermelho com o som de "não".</text>
+<text x="200" y="1398" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">Falha no motor: a resposta vem com t = "erro"; a tela anota o erro e continua pedindo os próximos passos.</text></svg>

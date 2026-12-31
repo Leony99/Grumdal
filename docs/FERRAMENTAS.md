@@ -1,0 +1,56 @@
+# Ferramentas externas
+
+Os programas de que o projeto precisa e como usá-los sem deixar nada instalado.
+
+| Parte | Ferramentas externas |
+|---|---|
+| [Jogo e atualizador](#jogo-e-atualizador) | Godot 4.8 |
+| [Regras](#regras) | Node.js |
+| [Cubos e scripts](#cubos-e-scripts) | Python 3.11, com numpy e Pillow |
+| [Modelos antigos](#modelos-antigos) | Blender 5.2 (não faz falta para o jogo) |
+
+Quem só joga não precisa de nada disso: vai tudo junto na versão.
+
+## Jogo e atualizador
+
+### Godot 4.8
+
+- **Para quê:** abrir o projeto, desenvolver e gerar os pacotes. O executável dele também é o que vai para o jogador.
+- **Onde está:** em `ferramentas/godot/`, sem instalação.
+- **Se faltar:** baixe o `Godot_v4.8-stable_win64.exe.zip` em [godotengine.org](https://godotengine.org/download/archive/) e descompacte nessa pasta.
+- **Remover:** apague a pasta.
+
+## Regras
+
+### Node.js
+
+- **Para quê:** calcular as partidas (`motor.js`) e gerar os textos da enciclopédia. O `monta.py` põe o `node.exe` no `node.pck`.
+- **Versão usada:** 24. Precisa estar no `PATH` ao montar a versão.
+- **Se faltar:** baixe o `.zip` para Windows em [nodejs.org](https://nodejs.org/), descompacte numa pasta temporária e ponha-a no `PATH` só daquele terminal.
+- **Remover:** apague a pasta.
+
+## Cubos e scripts
+
+### Python 3.11, numpy e Pillow
+
+- **Para quê:** gerar modelos, miniaturas e sons, montar a versão e testar o launcher.
+- **Só durante o uso**, num ambiente separado:
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.venv\Scripts\pip install numpy Pillow
+```
+
+- **Remover:** apague a pasta `.venv`.
+
+O `monta.py` usa também o compilador de C# do .NET Framework (`csc.exe`), que já vem no Windows, para fazer o `Grumdal.exe` da raiz.
+
+## Modelos antigos
+
+### Blender 5.2
+
+- **Para quê:** os modelos esculpidos da pasta `modelos/`, trocados pelos em blocos. Só serve para reabrir aquele trabalho.
+- **Onde está:** em `ferramentas/blender/`, sem instalação. Fica guardado a pedido do dono do projeto.

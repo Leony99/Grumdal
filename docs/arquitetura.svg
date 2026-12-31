@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" font-family="Segoe UI, Arial, sans-serif"><style>.m{font-family:Consolas,Menlo,monospace;font-variant-ligatures:none}</style><defs><marker id="s8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><marker id="s58a6ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker><marker id="s3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker><marker id="sf0883e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker><marker id="sbc8cff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bc8cff"/></marker><marker id="sf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f85149"/></marker></defs><rect width="1400" height="820" fill="#0d1117"/><text x="30" y="40" font-size="22" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Grumdal: arquitetura</text>
+<line x1="520" y1="35" x2="554" y2="35" stroke="#58a6ff" stroke-width="2.5"/>
+<text x="562" y="40" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">uso</text>
+<line x1="635.5" y1="35" x2="669.5" y2="35" stroke="#3fb950" stroke-width="2.5"/>
+<text x="677.5" y="40" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">dados</text>
+<line x1="768.0" y1="35" x2="802.0" y2="35" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="5 5"/>
+<text x="810.0" y="40" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">roda em</text>
+<line x1="917.5" y1="35" x2="951.5" y2="35" stroke="#f0883e" stroke-width="2.5"/>
+<text x="959.5" y="40" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">montar versão</text>
+<rect x="30" y="70" width="200" height="430" rx="12" fill="#0d1117" stroke="#e6edf3" stroke-width="1.4"/>
+<text x="46" y="96" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Pessoas</text>
+<rect x="45" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(114.0,172) scale(1.35)"><path d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-5 3.500-7 8-7s8 2 8 7z" fill="#e6edf3" fill-rule="evenodd"/></g>
+<text x="130.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Jogador</text>
+<text x="130.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">joga</text>
+<rect x="45" y="370" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(114.0,382) scale(1.35)"><path d="M8 7l-5 5 5 5 1.500-1.500L6 12l3.500-3.500zM16 7l5 5-5 5-1.500-1.500L18 12l-3.500-3.500z" fill="#e6edf3" fill-rule="evenodd"/></g>
+<text x="130.0" y="438" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Desenvolvedor</text>
+<text x="130.0" y="458" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">cria e monta</text>
+<rect x="280" y="70" width="790" height="250" rx="12" fill="#0d1117" stroke="#f0883e" stroke-width="2.6"/>
+<text x="296" y="96" font-size="14" fill="#f0883e" font-weight="700" text-anchor="start" xml:space="preserve">Estrutura própria</text>
+<rect x="310" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(379.0,172) scale(1.35)"><path d="M10.500 3h3v9h4L12 18 6.500 12h4zM4 19h16v2.500H4z" fill="#f0883e" fill-rule="evenodd"/></g>
+<text x="395.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Launcher</text>
+<text x="395.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">atualiza</text>
+<rect x="590" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(659.0,172) scale(1.35)"><path d="M7 7h10a5 5 0 0 1 5 5v4a3 3 0 0 1-5.500 1.500L15 15H9l-1.500 2.500A3 3 0 0 1 2 16v-4a5 5 0 0 1 5-5z" fill="#f0883e" fill-rule="evenodd"/></g>
+<text x="675.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Jogo</text>
+<text x="675.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">telas e partida</text>
+<rect x="870" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(939.0,172) scale(1.35)"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 5L6 8.300 12 11.600 18 8.300z" fill="#f0883e" fill-rule="evenodd"/></g>
+<text x="955.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Motor</text>
+<text x="955.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">regras dos jogos</text>
+<rect x="1120" y="70" width="250" height="460" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="1.4"/>
+<text x="1136" y="96" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" xml:space="preserve">Distribuição</text>
+<rect x="1160" y="160" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(1229.0,172) scale(1.35)"><path d="M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 9.500 4.800 4.800 0 0 1 17.500 19z" fill="#bc8cff" fill-rule="evenodd"/></g>
+<text x="1245.0" y="228" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">VPS</text>
+<text x="1245.0" y="248" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">entrega versões</text>
+<rect x="280" y="380" width="790" height="150" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="1.4"/>
+<text x="296" y="406" font-size="14" fill="#58a6ff" font-weight="700" text-anchor="start" xml:space="preserve">Onde roda</text>
+<text x="410" y="406" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">computador do jogador</text>
+<rect x="310" y="412" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(379.0,424) scale(1.35)"><path d="M3 4h18v16H3zM5 9v9h14V9z" fill="#58a6ff" fill-rule="evenodd"/></g>
+<text x="395.0" y="480" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Godot</text>
+<text x="395.0" y="500" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">programa</text>
+<rect x="590" y="412" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(659.0,424) scale(1.35)"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM11 11v8l-6-2.700V8.500zM13 11v8l6-2.700V8.500z" fill="#58a6ff" fill-rule="evenodd"/></g>
+<text x="675.0" y="480" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Pacotes</text>
+<text x="675.0" y="500" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">dados/*.pck</text>
+<rect x="870" y="412" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(939.0,424) scale(1.35)"><path d="M8 7l-5 5 5 5 1.500-1.500L6 12l3.500-3.500zM16 7l5 5-5 5-1.500-1.500L18 12l-3.500-3.500z" fill="#58a6ff" fill-rule="evenodd"/></g>
+<text x="955.0" y="480" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Node.js</text>
+<text x="955.0" y="500" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">processo à parte</text>
+<rect x="280" y="590" width="1090" height="200" rx="12" fill="#0d1117" stroke="#bc8cff" stroke-width="1.4"/>
+<text x="296" y="616" font-size="14" fill="#bc8cff" font-weight="700" text-anchor="start" xml:space="preserve">Ferramentas</text>
+<rect x="310" y="630" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(379.0,642) scale(1.35)"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM11 11v8l-6-2.700V8.500zM13 11v8l6-2.700V8.500z" fill="#bc8cff" fill-rule="evenodd"/></g>
+<text x="395.0" y="698" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">monta.py</text>
+<text x="395.0" y="718" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">gera a versão</text>
+<rect x="590" y="630" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(659.0,642) scale(1.35)"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="#bc8cff" fill-rule="evenodd"/></g>
+<text x="675.0" y="698" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Cubos</text>
+<text x="675.0" y="718" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">modelos · Python</text>
+<rect x="870" y="630" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(939.0,642) scale(1.35)"><path d="M6 2h9l4 4v16H6zM8 10h9v2H8zM8 14h9v2H8z" fill="#bc8cff" fill-rule="evenodd"/></g>
+<text x="955.0" y="698" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Scripts</text>
+<text x="955.0" y="718" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">textos · ícones · sons</text>
+<rect x="1160" y="630" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(1229.0,642) scale(1.35)"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 5L6 8.300 12 11.600 18 8.300z" fill="#bc8cff" fill-rule="evenodd"/></g>
+<text x="1245.0" y="698" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">Struplay</text>
+<text x="1245.0" y="718" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">regras originais</text>
+<polyline points="215,212 308,212" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<text x="255" y="202" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">abre</text>
+<polyline points="480,212 588,212" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<text x="534" y="202" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">Jogar</text>
+<polyline points="760,200 868,200" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<text x="814" y="190" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">ordens</text>
+<polyline points="870,228 762,228" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<text x="816" y="248" font-size="13" fill="#3fb950" font-weight="600" text-anchor="middle" xml:space="preserve">cena</text>
+<polyline points="395,264 395,410" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#s8b949e)"/>
+<polyline points="675,264 675,410" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<text x="687" y="355" font-size="13" fill="#3fb950" font-weight="600" text-anchor="start" xml:space="preserve">modelos</text>
+<polyline points="955,264 955,410" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#s8b949e)"/>
+<polyline points="1245,160 1245,112 395,112 395,158" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
+<text x="820" y="104" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">versão nova</text>
+<polyline points="130,474 130,682 308,682" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
+<text x="142" y="672" font-size="13" fill="#f0883e" font-weight="600" text-anchor="start" xml:space="preserve">versão</text>
+<polyline points="395,630 395,560 640,560 640,518" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
+<text x="516" y="552" font-size="13" fill="#f0883e" font-weight="600" text-anchor="middle" xml:space="preserve">grava</text>
+<polyline points="590,682 482,682" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<text x="536" y="672" font-size="13" fill="#3fb950" font-weight="600" text-anchor="middle" xml:space="preserve">.blo</text>
+<polyline points="870,700 820,700 820,768 395,768 395,736" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<text x="610" y="760" font-size="13" fill="#3fb950" font-weight="600" text-anchor="middle" xml:space="preserve">dados</text>
+<polyline points="1160,682 1042,682" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
+<text x="1101" y="672" font-size="13" fill="#3fb950" font-weight="600" text-anchor="middle" xml:space="preserve">textos</text><rect x="1160" y="412" width="170" height="104" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.4"/>
+<g transform="translate(1229.0,424) scale(1.35)" fill="none" stroke="#e6edf3" stroke-width="2"><circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="8" r="2.500"/><path d="M6 7.500v9M18 10.500c0 4-6 4-10.500 6.500"/></g>
+<text x="1245.0" y="480" font-size="14.5" fill="#e6edf3" font-weight="700" text-anchor="middle" xml:space="preserve">GitHub</text>
+<text x="1245.0" y="500" font-size="12.5" fill="#8b949e" font-weight="400" text-anchor="middle" xml:space="preserve">código · monta versão</text>
+<polyline points="1245,412 1245,266" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
+<text x="1257" y="345" font-size="13" fill="#f0883e" font-weight="600" text-anchor="start" xml:space="preserve">versão</text>
+<polyline points="1245,590 1245,518" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
+<text x="1257" y="560" font-size="13" fill="#f0883e" font-weight="600" text-anchor="start" xml:space="preserve">envio</text>
+</svg>

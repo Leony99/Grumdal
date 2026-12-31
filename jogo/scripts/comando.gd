@@ -1,0 +1,62 @@
+class_name Comando
+extends Control
+## Um botão da partida: ícone em pixels, tecla, preço, nível e espera. É desenhado à mão para poder mudar a toda hora sem custo.
+signal clicou(id: String)
+static var icones := {}
+static var fotos := {}
+static var letra: Font
+var d := {}
+var id := ""
+var em_cima := false
+var aperta := 0.0
+
+static func icone(jogo: String, k: String) -> Texture2D:
+	var c := jogo + ":" + k
+	if not fotos.has(c):
+		if icones.is_empty(): icones = JSON.parse_string(FileAccess.get_file_as_string("res://dados/icones.json"))
+		var s: String = icones.get(jogo, {}).get(k, icones.comum.get(k, "")); fotos[c] = null
+		if s:
+			var i := Image.new(); i.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22"><g fill="#fff">%s</g></svg>' % s); fotos[c] = ImageTexture.create_from_image(i)
+	return fotos[c]
+
+func _init(tam := Vector2(66, 72)) -> void:
+	custom_minimum_size = tam; mouse_default_cursor_shape = CURSOR_POINTING_HAND; texture_filter = TEXTURE_FILTER_NEAREST; if not letra: letra = Estilo.fonte()
+	mouse_entered.connect(func(): em_cima = true; queue_redraw()); mouse_exited.connect(func(): em_cima = false; queue_redraw())
+
+func poe(n: Dictionary) -> void:
+	if n.hash() != d.hash(): d = n; id = n.id; queue_redraw()
+
+func _gui_input(e: InputEvent) -> void:
+	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed: aperta = .1; clicou.emit(id); queue_redraw(); accept_event()
+
+func _process(t: float) -> void:
+	if aperta > 0: aperta -= t; if aperta <= 0: queue_redraw()
+
+func _txt(s: String, x: float, y: float, tam: int, cor: Color, al := HORIZONTAL_ALIGNMENT_LEFT, larg := -1.0) -> void:
+	draw_string(letra, Vector2(x, y), s, al, larg, tam, cor)
+
+func _draw() -> void:
+	if d.is_empty(): return
+	var ok: bool = d.ok == 1; var on: bool = d.get("on", 0) == 1; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
+	var t := Estilo.TINTA if ok else Color("#8a7c64"); var y0 := r.position.y; var img: String = d.get("img", "") if d.get("img") else ""; var ic: Texture2D = null; var cor := Color.WHITE
+	if img:   # fica guardada: solta, a placa de vídeo a perde antes de desenhar
+		if not fotos.has(img): fotos[img] = Dados.mini([img.get_slice("@", 0), int(img.get_slice("@", 1)) if "@" in img else 0])
+		ic = fotos[img]
+	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").darkened(.28)
+	if ic:
+		var l := 52.0 if img else 33.0; var q := Rect2(Vector2((size.x - l) / 2, y0 + (4 if img else 12)), Vector2(l, l)); if not ok: cor = cor.lerp(Color("#9a917f"), .65)
+		if not img: draw_texture_rect(ic, Rect2(q.position + Vector2(0, 2), q.size), false, Color(0, 0, 0, .22))
+		draw_texture_rect(ic, q, false, cor)
+	if d.get("t"): _txt(str(d.t), 7, y0 + 18, 15, Estilo.FRACO)
+	if d.get("nv"): _txt(str(d.nv), 0, y0 + 18, 15, Estilo.AZUL, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 7)
+	if d.has("pip"):
+		var n := int(d.pip[1]); var w := (size.x - 16) / n
+		for i in n: draw_rect(Rect2(8 + i * w, y0 + size.y - 15, w - 2, 6), Color("#2f78b8") if i < d.pip[0] else Color("#cdbd98"))
+	else:
+		var a: String = d.get("a", ""); var m: String = d.get("m", ""); var pago := a != "" and a[0].is_valid_int()
+		if a or m:
+			var ta := 16 if (a + m).length() < 8 else 14; var wa := letra.get_string_size(a, 0, -1, ta).x; var wm := letra.get_string_size(m, 0, -1, ta).x if m else 0.0; var x := (size.x - wa - (wm + 6 if m else 0.0)) / 2
+			_txt(a, x, y0 + size.y - 8, ta, (Color("#9a6a00") if pago else t) if ok else Color("#a08a5c"))
+			if m: _txt(m, x + wa + 6, y0 + size.y - 8, ta, Color("#4c7a24") if ok else Color("#8a9470"))
+	var h: float = d.get("h", 0.0)
+	if h > 0: draw_rect(Rect2(5, y0 + 5 + (size.y - 10) * (1.0 - h), size.x - 10, (size.y - 10) * h), Color(.16, .12, .06, .5))

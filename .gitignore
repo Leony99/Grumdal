@@ -1,0 +1,20 @@
+# gerado ou baixado: não vai para o GitHub
+.godot/
+__pycache__/
+*.log
+*.tmp
+/Grumdal.exe
+/pronto/
+/provas/
+/ferramentas/blender/
+/ferramentas/godot/
+/ferramentas/cor/
+# tentativas antigas e malhas intermediárias dos modelos
+/modelos/
+/cubos/cena/
+/cubos/real/
+/cubos/antes/
+# segredos nunca entram
+.env*
+*.key
+*.pem

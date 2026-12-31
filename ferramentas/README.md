@@ -1,0 +1,27 @@
+# Ferramentas
+
+Os scripts que montam, testam e alimentam o jogo.
+
+| Script | O que faz | Como usar |
+|---|---|---|
+| `monta.py` | Gera a versão: `pronto/Grumdal` (jogador), `pronto/servidor` (atualizações, página e o `.zip` do launcher) e o `Grumdal.exe` da raiz | `python ferramentas\monta.py 0.4.1 "O que mudou"` |
+| `testa_atualizador.py` | Confere o launcher com um servidor falso | `python ferramentas\testa_atualizador.py` |
+| `catalogo.cjs` | Textos e números das raças → `jogo/dados/catalogo.json` | `node ferramentas\catalogo.cjs ..\Struplay\site` |
+| `jogos.cjs` | A enciclopédia de cada jogo → `jogo/dados/jogos.json` | `node ferramentas\jogos.cjs` |
+| `icones.cjs` | Os ícones dos botões → `jogo/dados/icones.json` | `node ferramentas\icones.cjs ..\Struplay\site` |
+| `sons.py` | Os efeitos sonoros → `jogo/sons/` | `python ferramentas\sons.py` |
+| `empacota.gd`, `abre.cs` | Usados pelo `monta.py`: gravam os pacotes e viram o `Grumdal.exe` da raiz | (automático) |
+
+As pastas `godot/` e `blender/` são os programas, sem instalação: veja [FERRAMENTAS.md](../docs/FERRAMENTAS.md).
+
+## O que o `monta.py` gera
+
+| Pacote | Conteúdo |
+|---|---|
+| `Grumdal.pck` | O launcher |
+| `dados/base.pck` | Telas, textos, miniaturas, sons e cenário |
+| `dados/unidades-<raça>.pck`, `construcoes-<raça>.pck` | Os modelos de cada raça |
+| `dados/construcoes-pm.pck`, `construcoes-te.pck` | Os modelos próprios do Pimp My Peon e do Troll and Elves |
+| `dados/motor.pck` | As regras dos jogos |
+| `dados/node.pck` | O Node.js (94 MB, quase nunca muda) |
+| `dados/versao.json` | A versão, as notas e a soma SHA-256 de cada pacote |

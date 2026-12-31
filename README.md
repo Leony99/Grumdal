@@ -1,0 +1,64 @@
+# Grumdal
+
+Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a versão de computador dos jogos da Struplay: as mesmas regras, com unidades, construções, mapas e telas novos.
+
+**Para jogar:** abra o `Grumdal.exe` desta pasta. Ele abre o launcher, que confere se há versão nova; clique em **Jogar**. (`Grumdal` é o nome em uso, ainda não é o definitivo.)
+
+## O que funciona
+
+| Parte | Situação |
+|---|---|
+| Launcher e atualização | Funciona: um envio ao GitHub vira versão nova para todos (ver [vps](vps/README.md)) |
+| Enciclopédia (a base e uma por jogo) | Funciona |
+| Sala (jogo, raça, times, computador) | Funciona, só neste computador |
+| Pimp My Peon | Funciona contra o computador |
+| Castle Wars | Funciona contra o computador |
+| Troll and Elves | Em andamento: ainda não abre |
+| Jogar pela internet | A fazer |
+
+## As partes
+
+| Pasta | O que é | Feito com |
+|---|---|---|
+| [`jogo/`](jogo/README.md) | O jogo: telas, desenho das partidas, enciclopédia e sons | Godot 4.8 (GDScript) |
+| [`regras/`](regras/README.md) | As regras dos três jogos e o motor que calcula a partida num processo à parte | JavaScript (Node.js) |
+| [`atualizador/`](atualizador/README.md) | O launcher: baixa o que mudou e abre o jogo | Godot 4.8 (GDScript) |
+| [`cubos/`](cubos/README.md) | O código que desenha os modelos, as miniaturas e as peças de interface | Python |
+| [`ferramentas/`](ferramentas/README.md) | Montar a versão, testar o launcher, gerar textos, ícones e sons | Python e Node.js |
+| [`vps/`](vps/README.md) | O servidor que entrega o launcher e as atualizações | Caddy e Python |
+
+**Atualização automática:** a cada envio para a `main` que mexa no jogo, o GitHub monta a versão, publica em *Releases* e a VPS a entrega aos launchers.
+
+O resto, que não vai para o GitHub (menos `imagens/`): `pronto/` é o que o jogador recebe (gerado), `provas/` são fotos de conferência, `imagens/` são as artes aprovadas e `modelos/` é a primeira leva de modelos, feita no Blender e fora de uso.
+
+## Como rodar
+
+```powershell
+# o projeto, sem montar a versão
+ferramentas\godot\Godot_v4.8-stable_win64.exe --path jogo
+```
+
+```powershell
+# montar uma versão nova: atualiza pronto\ e o Grumdal.exe
+python ferramentas\monta.py 0.4.1 "O que mudou"
+```
+
+## Documentos
+
+| Documento | O que explica |
+|---|---|
+| [arquitetura.svg](docs/arquitetura.svg) | O projeto inteiro numa imagem |
+| [SEGURANCA.md](docs/SEGURANCA.md) | O que está protegido e o que ainda não está |
+| [FERRAMENTAS.md](docs/FERRAMENTAS.md) | Os programas externos que cada parte usa |
+| [Pastas](docs/jogo/estrutura-pastas.svg) | O que fica em cada pasta |
+| [Fluxo do código](docs/jogo/fluxo.svg) | Uma compra na partida, do clique até a tela |
+| [Telas](docs/jogo/telas.svg) | As telas do jogo e como se vai de uma a outra |
+| [Pedidos do motor](docs/regras/pedidos.svg) | O que o jogo pede ao motor e o que recebe |
+| [AGENTS.md](AGENTS.md) | O contexto para uma IA continuar o trabalho |
+
+## Próximos passos
+
+1. Fazer o Troll and Elves abrir.
+2. Escolher o nome definitivo.
+3. Jogar pela internet.
+4. Jogar pela internet.

@@ -1,0 +1,35 @@
+# Regras
+
+As regras dos três jogos, iguais às do navegador, e o motor que as liga ao Godot. JavaScript puro, sem dependências; roda no Node.js.
+
+| Arquivo | O que faz |
+|---|---|
+| `pimpa.js`, `castelo.js`, `elfos.js` | As regras e o computador de cada jogo, sem nada de tela |
+| `racas.js`, `equipes.js` | O catálogo das raças e a divisão em times |
+| `motor.js` | Lê um pedido por linha (JSON) e devolve uma resposta, na mesma ordem |
+| `ponte.js` | Faz o papel da página: guarda botões, avisos e balões, e junta o que o Godot vai desenhar |
+| `ponte_pimpa.js`, `ponte_castelo.js` | A lógica da partida de cada jogo (painel, ordens, avisos). A do Troll and Elves ainda falta |
+| `prova.js` | Roda uma partida no terminal, sem o Godot |
+| `testa_castelo.js` | Confere o Castle Wars: território, construção, votação e fim |
+
+## Como testar
+
+```powershell
+node regras\prova.js pimpa 60
+```
+
+Mostra o painel no fim de 60 segundos de partida, o tempo por passo e os últimos avisos.
+
+## Como funciona
+
+1. O Godot abre `node motor.js` e manda `abrir`, com o jogo, a raça e os times.
+2. A cada passo, ele pede `q`: a ponte avança a partida e devolve tropas, tiros, efeitos e painel.
+3. Cliques e teclas vão na hora, como pedidos próprios. Todos estão em [pedidos.svg](../docs/regras/pedidos.svg).
+
+A resposta traz o tamanho nos 8 primeiros caracteres, para o Godot ler de uma vez.
+
+## Cuidados
+
+- Mudou uma regra? Rode `node ferramentas/jogos.cjs`, para a enciclopédia acompanhar.
+- `castelo.js` e `elfos.js` usam só o sorteio da partida (`rnd`), para dar sempre o mesmo resultado com a mesma semente.
+- **Castle Wars, novidade daqui:** cada raça tem um diferencial de castelo (vale para o time) e um de torres (vale para elas), em `BONUS`. Em time com mais de uma raça, há votação de 15 segundos, e o empate vai para sorteio.

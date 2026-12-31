@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 726" width="1240" height="726" font-family="Segoe UI, Arial, sans-serif"><style>.m{font-family:Consolas,Menlo,monospace;font-variant-ligatures:none}</style><defs><marker id="s8b949e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b949e"/></marker><marker id="s58a6ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#58a6ff"/></marker><marker id="s3fb950" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker><marker id="sf0883e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker><marker id="sbc8cff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bc8cff"/></marker><marker id="sf85149" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f85149"/></marker></defs><rect width="1240" height="726" fill="#0d1117"/><text x="30" y="42" font-size="22" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Pedidos do jogo ao motor</text>
+<text x="30" y="66" font-size="14" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">motor.gd (Godot) escreve uma linha de JSON; motor.js (Node.js) responde na mesma ordem. Quem atende é a ponte de cada jogo.</text>
+<text x="42" y="108" font-size="13" fill="#8b949e" font-weight="700" text-anchor="start" xml:space="preserve">Pedido</text>
+<text x="232" y="108" font-size="13" fill="#8b949e" font-weight="700" text-anchor="start" xml:space="preserve">Leva</text>
+<text x="612" y="108" font-size="13" fill="#8b949e" font-weight="700" text-anchor="start" xml:space="preserve">Traz</text>
+<text x="972" y="108" font-size="13" fill="#8b949e" font-weight="700" text-anchor="start" xml:space="preserve">Quando</text>
+<rect x="30" y="122" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="146" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">abrir</text>
+<text x="232" y="146" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">jogo, raça, times, força do computador, semente</text>
+<text x="612" y="146" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">mapa, cores, construções, painel</text>
+<text x="972" y="146" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">ao entrar na partida</text>
+<rect x="30" y="168" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="192" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">q</text>
+<text x="232" y="192" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">tempo e quantos passos andar</text>
+<text x="612" y="192" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">tropas, tiros, efeitos; painel a cada 0,16 s</text>
+<text x="972" y="192" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">30 ou 10 vezes por segundo</text>
+<rect x="30" y="214" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="238" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">cmd</text>
+<text x="232" y="238" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">o botão apertado</text>
+<text x="612" y="238" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">painel novo e avisos</text>
+<text x="972" y="238" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">ao apertar um botão</text>
+<rect x="30" y="260" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="284" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">tecla</text>
+<text x="232" y="284" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">a tecla</text>
+<text x="612" y="284" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">igual ao cmd</text>
+<text x="972" y="284" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">atalhos</text>
+<rect x="30" y="306" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="330" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">clique</text>
+<text x="232" y="330" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">botão do mouse e ponto do mapa</text>
+<text x="612" y="330" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">marca no chão, painel</text>
+<text x="972" y="330" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">clique no mapa ou no minimapa</text>
+<rect x="30" y="352" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="376" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">caixa</text>
+<text x="232" y="376" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">quem ficou dentro da caixa</text>
+<text x="612" y="376" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">quem está selecionado</text>
+<text x="972" y="376" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">arrastar no mapa (Pimp My Peon)</text>
+<rect x="30" y="398" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="422" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">carta</text>
+<text x="232" y="422" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">qual das três, ou "depois"</text>
+<text x="612" y="422" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">painel sem a cartinha</text>
+<text x="972" y="422" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">escolha da cartinha</text>
+<rect x="30" y="444" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="468" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">olha</text>
+<text x="232" y="468" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">o botão embaixo do mouse</text>
+<text x="612" y="468" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">o balão com a explicação</text>
+<text x="972" y="468" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">passar o mouse</text>
+<rect x="30" y="490" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="514" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">placar · pausa · ver</text>
+<text x="232" y="514" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">liga ou desliga</text>
+<text x="612" y="514" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">painel</text>
+<text x="972" y="514" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Tab, Esc e assistir ao resto</text>
+<rect x="30" y="536" width="1180" height="38" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.2"/>
+<text x="42" y="560" font-size="14" fill="#3fb950" font-weight="700" text-anchor="start" class="m" xml:space="preserve">esc</text>
+<text x="232" y="560" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve"></text>
+<text x="612" y="560" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" xml:space="preserve">fecha o que está aberto ou pede a pausa</text>
+<text x="972" y="560" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">tecla Esc</text>
+<rect x="30" y="600" width="1180" height="84" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.2"/>
+<text x="46" y="626" font-size="13.5" fill="#e6edf3" font-weight="600" text-anchor="start" xml:space="preserve">Vai em todo pedido durante a partida:</text>
+<text x="320" y="626" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">a câmera, o ponto do mapa e quem está embaixo do mouse.</text>
+<text x="46" y="648" font-size="13.5" fill="#e6edf3" font-weight="600" text-anchor="start" xml:space="preserve">Vem em toda resposta:</text>
+<text x="320" y="648" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">efeitos, avisos, sons e nomes de modelos novos.</text>
+<text x="46" y="670" font-size="13.5" fill="#f85149" font-weight="600" text-anchor="start" xml:space="preserve">Se der errado:</text>
+<text x="320" y="670" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">a resposta vem com t = "erro" e a mensagem; o próximo pedido segue normal.</text></svg>

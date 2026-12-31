@@ -1,0 +1,36 @@
+// Confere o Castle Wars sem tela: ordens do painel, votação e o efeito dos diferenciais de cada raça: node regras/testa_castelo.js
+const motor = require('./motor.js'), C = require('./castelo.js'), ponte = require('./ponte_castelo.js'); let ruim = 0;
+const ok = (n, v, d = '') => { if (!v) ruim++; console.log(v ? 'ok  ' : 'RUIM', n, d); };
+const base = { t: 'abrir', jogo: 'castelo', nome: 'Eu', raca: 'orc', n: 1, dif: 1, semente: 7, lado: 0 };
+let v, a; const abre = o => { a = motor({ ...base, ...o }); if (a.t === 'erro') throw Error(a.erro); v = a.mapa.vista; return a; };
+const q = (m, x = v[0], z = 0) => { const r = motor({ v, r: [x, z], sob: [], sobre: '', ...m }); if (r.t === 'erro') throw Error(r.erro); return r; };
+const anda = s => { let r; for (let t = 0; t < s; t += a.dt) r = q({ t: 'q', dt: a.dt, n: 1 }); return r; };
+// ---- ordens
+abre({}); const eu = () => ponte.eu, J = () => ponte.J; const casas = () => eu().casas.filter(Boolean);
+eu().ouro = 20000; eu().madeira = 5000; let r = q({ t: 'cmd', k: 'bruto' }); ok('escolher a tropa mostra onde construir', r.guia && r.guia.livres && r.guia.livres.t.includes('1'), r.guia.livres.t.split('1').length - 1 + ' quadradinhos');
+const [lx, lz] = eu().lugares[J().lugarPara(eu(), 'bruto')[0]]; r = q({ t: 'olha' }, lx, lz); ok('o alvo cobre 2x2 debaixo do mouse', r.guia && r.guia.ok === 1 && r.guia.alvo[2] - r.guia.alvo[0] === 2 && Math.abs(r.guia.x - lx) < .01 && Math.abs(r.guia.z - lz) < .01); q({ t: 'clique', b: 0, x: lx, z: lz }, lx, lz); const feito = casas().length; ok('clique constrói', feito === 1);
+q({ t: 'cmd', k: 'bruto' }); r = q({ t: 'olha' }, lx + 1.6, lz); ok('meio quadrado em cima de outra fica vermelho', r.guia.ok === 0); q({ t: 'clique', b: 0 }, lx + 1.6, lz); ok('e não constrói', casas().length === 1);
+const c0 = casas()[0]; q({ t: 'esc' }); anda(8); ok('a tropa sai da casa', J().tropas ? J().tropas.length : anda(8).u.length > 0);
+r = q({ t: 'clique', b: 0, x: c0.x, z: c0.z }, c0.x, c0.z); ok('clicar na casa abre a ficha', !!r.hud.fi, r.hud.fi && r.hud.fi.t); q({ t: 'cmd', k: 'evoluir' }); anda(1); ok('evoluir', c0.nv === 2, 'nível ' + c0.nv);
+const ouro = eu().ouro; q({ t: 'cmd', k: 'vender' }); ok('vender pede confirmação', casas().includes(c0)); q({ t: 'cmd', k: 'vender' }); ok('vender devolve ouro', !casas().includes(c0) && eu().ouro > ouro);
+const p0 = eu().pesq.armas; q({ t: 'cmd', k: 'armas' }); ok('pesquisa', eu().pesq.armas === p0 + 1); q({ t: 'cmd', k: 'wisp' }); anda(1); ok('wisp', eu().wisps === 2);
+eu().ouro = 0; q({ t: 'cmd', k: 'armas' }); ok('sem ouro não compra', eu().pesq.armas === p0 + 1);
+r = q({ t: 'tecla', k: 'F' }); ok('todo botão tem balão', a.hud.gr.every(g => g.bt.every(b => { const h = q({ t: 'olha', sobre: 'c:' + b.id }); return h.hud.ba && h.hud.ba[0]; })));
+J().castelos[1].hp = 1; eu().ouro = 1e5; eu().madeira = 1e5; for (let k = 0; k < 40; k++) { q({ t: 'cmd', k: 'bruto' }); const [x, z] = eu().lugares[J().lugarPara(eu(), 'bruto')[0]]; q({ t: 'clique', b: 0 }, x, z); q({ t: 'esc' }); } r = null; for (let i = 0; i < 6000 && !(r && r.hud && r.hud.fim); i++) r = q({ t: 'q', dt: a.dt, n: 1 }); ok('o castelo cai e aparece o fim', r.hud && r.hud.fim, r.hud && r.hud.fim ? r.hud.fim.t : '');
+// ---- votação
+abre({ n: 2 }); const c = J().castelos[0]; ok('2x2 abre a votação', c.falta > 0 || c.racas.length < 2, c.racas.join(' ou ')); r = anda(.4); const vo = q({ t: 'olha' }).hud.vo; ok('só as raças do time aparecem', vo && vo.c.length === c.racas.length && vo.t.length === c.racas.length);
+q({ t: 'cmd', k: 'voto:castelo:mino' }); ok('raça de fora é recusada', !c.voto.castelo[eu().i]); q({ t: 'cmd', k: 'voto:castelo:' + c.racas[1] }); ok('voto entra', c.voto.castelo[eu().i] === c.racas[1]);
+anda(16); ok('votação termina', c.falta === 0 && c.raca.castelo && c.raca.torres, JSON.stringify(c.raca));
+{ const n = { [c.racas[0]]: 0, [c.racas[1]]: 0 }; let maioria = 0; for (let s = 1; s <= 60; s++) { const j = C.novo({ jogadores: [{ nome: 'a', raca: 'orc', lado: 0 }, { nome: 'b', raca: 'elfo', lado: 0 }, { nome: 'c', raca: 'orc', lado: 0 }], n: 3, dif: 1, semente: s }), k = j.castelos[0]; k.voto.castelo = { 0: 'orc', 1: 'elfo' }; k.voto.torres = { 0: 'elfo', 1: 'elfo', 2: 'orc' }; k.voto.castelo[2] = s % 2 ? 'elfo' : 'orc'; for (let t = 0; t < 3; t += C.DT) j.passo(); if (k.falta === 0 && k.raca.torres === 'elfo' && k.raca.castelo === (s % 2 ? 'elfo' : 'orc')) maioria++; } ok('a maioria ganha', maioria === 60, maioria + ' de 60');
+  let o = 0; for (let s = 1; s <= 200; s++) { const j = C.novo({ jogadores: [{ nome: 'a', raca: 'orc', lado: 0 }, { nome: 'b', raca: 'elfo', lado: 0 }], n: 2, dif: 1, semente: s }), k = j.castelos[0]; k.voto.castelo = { 0: 'orc', 1: 'elfo' }; k.voto.torres = { 0: 'orc', 1: 'orc' }; for (let t = 0; t < 3; t += C.DT) j.passo(); if (k.raca.castelo === 'orc') o++; } ok('empate vai para o sorteio', o > 70 && o < 130, `orc ${o}, elfo ${200 - o}`); }
+// ---- diferenciais, no 1x1
+for (const raca of Object.keys(C.BONUS)) { const B = C.BONUS[raca], j = C.novo({ jogadores: [{ nome: 'a', raca, lado: 0 }], n: 1, dif: 1, semente: 3 }), k = j.castelos[0]; const g = j.guardas.find(g => g.lado === 0); ok(raca, k.falta === 0 && k.raca.castelo === raca && k.raca.torres === raca && Object.entries(B.torres.d).every(([x, y]) => g.D[x] === y) && Object.keys(B.castelo.b).every(x => x in B.castelo.b && B.castelo.b[x] > 0), `${B.castelo.nome}: ${B.castelo.curto} | ${B.torres.nome}: ${B.torres.curto}`); }
+// ---- território: encher tudo, dos dois lados, sem uma pisar na outra nem sair dele
+for (const n of [1, 2, 3]) for (const lado of [0, 1]) {
+  const j = C.novo({ jogadores: [{ nome: 'a', raca: 'orc', lado }], n, dif: 1, semente: 5, bots: false }), p = j.js[j.meu], T = j.terra; let k = 0; while (!j.cheia(lado) && k++ < 900) { p.ouro = p.madeira = 1e6; if (!j.ordem(j.meu, { t: 'constroi', k: 'bruto', c: j.lugarPara(p, 'bruto')[0] })) break; }
+  const b = j.predios.filter(b => b.lado === lado), junto = b.some((a, i) => b.some((d, m) => m > i && Math.abs(a.x - d.x) < 3.19 && Math.abs(a.z - d.z) < 3.19)); ok(`${n}x${n} lado ${lado}: enche sem sobrepor`, j.cheia(lado) && !junto && b.length >= T.tropa.length, `${b.length} construções em ${T.cel.reduce((a, b) => a + b)} quadradinhos`);
+  const u = b[3]; j.ordem(j.meu, { t: 'vende', c: u.c }); ok('  vender libera o lugar', !j.cheia(lado) && j.livreEm(lado, u.c));
+}
+{ const j = C.novo({ n: 1, dif: 1, semente: 8 }); while (j.t < 150) j.passo(); ok('o computador constrói', j.predios.filter(b => b.lado !== j.js[j.meu].lado).length > 2, j.predios.length + ''); }
+{ abre({ n: 1, raca: 'demonio' }); ok('1x1 já abre com o chão da raça', a.mapa.tons[2][5] === 3); let s = 1, tem = null; for (; s < 9 && !tem; s++) { abre({ n: 2, semente: s }); if (J().castelos[0].falta > 0) for (let t = 0; t < 17; t += a.dt) { const r = q({ t: 'q', dt: a.dt, n: 1 }); if (r.tema) tem = r.tema; } } ok('depois da votação o chão muda', tem && tem.tons.length === 6 && tem.itens.length > 10, tem && tem.itens.length + ' enfeites'); }
+console.log('RUINS:', ruim); process.exit(ruim ? 1 : 0);
