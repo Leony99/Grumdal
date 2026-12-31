@@ -9,6 +9,44 @@
     "frase": "Nada de especial sozinhos. Lado a lado, dão trabalho a qualquer um.",
     "cor": "#5b8fd6",
     "rosto": "humano",
+    "muda": [
+     [
+      "Vida",
+      "+2%",
+      1
+     ],
+     [
+      "Dano",
+      "+1%",
+      1
+     ],
+     [
+      "Nasce mais rápido",
+      "3%",
+      1
+     ],
+     [
+      "Peões na tropa",
+      "+1",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Disciplina",
+      "x": "Com dois companheiros por perto, bate 8% mais forte.",
+      "c": "Com pontos de skill, chega a 33%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Escudo sagrado",
+      "x": "Por 8 s, cada um ganha um escudo que segura 35% da vida dele.",
+      "c": "Com pontos de skill, chega a 65%",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -1474,6 +1512,34 @@
     "frase": "Equilibrados e teimosos. Quanto mais apanham, mais forte batem.",
     "cor": "#6f9a35",
     "rosto": "orc",
+    "muda": [
+     [
+      "Vida",
+      "+11%",
+      1
+     ],
+     [
+      "Dano",
+      "+6%",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Fúria",
+      "x": "Ferido, bate até 25% mais forte.",
+      "c": "Com pontos de skill, chega a 100%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Grito de guerra",
+      "x": "Por 8 s a tropa bate 35% mais forte e 25% mais rápido.",
+      "c": "Com pontos de skill, chega a 13 s",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -2939,6 +3005,44 @@
     "frase": "Quebram fácil, mas nascem rápido e nem sempre ficam no chão.",
     "cor": "#e2dcc0",
     "rosto": "morto",
+    "muda": [
+     [
+      "Vida",
+      "−14%",
+      0
+     ],
+     [
+      "Dano",
+      "−3%",
+      0
+     ],
+     [
+      "Nasce mais rápido",
+      "22%",
+      1
+     ],
+     [
+      "Peões na tropa",
+      "+1",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Levanta, preguiçoso",
+      "x": "10% de chance de se levantar com meia vida ao morrer.",
+      "c": "Com pontos de skill, chega a 40%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Erguer os mortos",
+      "x": "5 esqueletos saem da terra junto da tropa e lutam por 25 s.",
+      "c": "Com pontos de skill, chega a 10 esqueletos",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -4404,6 +4508,49 @@
     "frase": "Leves, rápidos e difíceis de acertar. E eles sabem disso.",
     "cor": "#eebb45",
     "rosto": "elfo",
+    "muda": [
+     [
+      "Vida",
+      "−5%",
+      0
+     ],
+     [
+      "Dano",
+      "−2%",
+      0
+     ],
+     [
+      "Ritmo do golpe",
+      "+10%",
+      1
+     ],
+     [
+      "Velocidade",
+      "+8%",
+      1
+     ],
+     [
+      "Nasce mais rápido",
+      "3%",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Esquiva",
+      "x": "8% de chance de não levar o golpe.",
+      "c": "Com pontos de skill, chega a 33%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Véu da floresta",
+      "x": "Por 4 s ninguém consegue mirar na tropa, que bate 40% mais forte.",
+      "c": "Com pontos de skill, chega a 7 s",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -5869,6 +6016,49 @@
     "frase": "Lentos, blindados e mal-humorados. Difíceis de derrubar.",
     "cor": "#d9681d",
     "rosto": "anao",
+    "muda": [
+     [
+      "Vida",
+      "+8%",
+      1
+     ],
+     [
+      "Ritmo do golpe",
+      "−4%",
+      0
+     ],
+     [
+      "Velocidade",
+      "−12%",
+      0
+     ],
+     [
+      "Nasce mais devagar",
+      "4%",
+      0
+     ],
+     [
+      "Armadura",
+      "+2",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Couro de pedra",
+      "x": "Todo dano recebido cai 5%.",
+      "c": "Com pontos de skill, chega a 25%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Virar pedra",
+      "x": "Por 6 s a tropa recebe só 30% do dano.",
+      "c": "Com pontos de skill, chega a 10 s",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -7334,6 +7524,44 @@
     "frase": "Dano de sobra, paciência nenhuma. Tudo em volta pega fogo.",
     "cor": "#c4352c",
     "rosto": "demonio",
+    "muda": [
+     [
+      "Vida",
+      "−3%",
+      0
+     ],
+     [
+      "Dano",
+      "+16%",
+      1
+     ],
+     [
+      "Velocidade",
+      "+3%",
+      1
+     ],
+     [
+      "Nasce mais devagar",
+      "3%",
+      0
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Brasa",
+      "x": "O golpe queima o alvo: mais 14% do dano em 3 s.",
+      "c": "Com pontos de skill, chega a 59%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Chuva de meteoros",
+      "x": "Seis meteoros caem nos inimigos perto da tropa, com 100% da força. No mesmo alvo, só o primeiro pega em cheio.",
+      "c": "Com pontos de skill, chega a 160%",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -8799,6 +9027,54 @@
     "frase": "Baixinhos, rápidos e ladrões. Ficam ricos antes de todo mundo.",
     "cor": "#b9c43c",
     "rosto": "goblin",
+    "muda": [
+     [
+      "Vida",
+      "−13%",
+      0
+     ],
+     [
+      "Dano",
+      "−5%",
+      0
+     ],
+     [
+      "Ritmo do golpe",
+      "+8%",
+      1
+     ],
+     [
+      "Velocidade",
+      "+14%",
+      1
+     ],
+     [
+      "Nasce mais rápido",
+      "9%",
+      1
+     ],
+     [
+      "Peões na tropa",
+      "+2",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Mão-leve",
+      "x": "Cada morte rende 15% mais ouro.",
+      "c": "Com pontos de skill, chega a 65%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Chuva de bombas",
+      "x": "Cada goblin em combate arremessa uma bomba, com 100% da força. No mesmo alvo, só a primeira pega em cheio.",
+      "c": "Com pontos de skill, chega a 160%",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -10264,6 +10540,44 @@
     "frase": "Compridos e pacientes. Se a briga demora, eles ganham.",
     "cor": "#3f86ad",
     "rosto": "troll",
+    "muda": [
+     [
+      "Vida",
+      "+10%",
+      1
+     ],
+     [
+      "Dano",
+      "+9%",
+      1
+     ],
+     [
+      "Ritmo do golpe",
+      "+3%",
+      1
+     ],
+     [
+      "Velocidade",
+      "+5%",
+      1
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Regeneração",
+      "x": "Cada troll recupera 1% da vida por segundo.",
+      "c": "Com pontos de skill, chega a 4%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Cura vodu",
+      "x": "A tropa inteira recupera 45% da vida na hora.",
+      "c": "Com pontos de skill, chega a 75%",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -11729,6 +12043,59 @@
     "frase": "Poucos, enormes e sem freio. Um golpe acerta vários.",
     "cor": "#8a5533",
     "rosto": "mino",
+    "muda": [
+     [
+      "Vida",
+      "+49%",
+      1
+     ],
+     [
+      "Dano",
+      "+25%",
+      1
+     ],
+     [
+      "Ritmo do golpe",
+      "−16%",
+      0
+     ],
+     [
+      "Velocidade",
+      "−5%",
+      0
+     ],
+     [
+      "Nasce mais devagar",
+      "23%",
+      0
+     ],
+     [
+      "Armadura",
+      "+1",
+      1
+     ],
+     [
+      "Peões na tropa",
+      "−3",
+      0
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Pancadão",
+      "x": "O golpe também dá 15% do dano em quem está em volta.",
+      "c": "Com pontos de skill, chega a 55%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Pisão",
+      "x": "Atordoa e machuca os inimigos perto da tropa, com 100% da força.",
+      "c": "Com pontos de skill, chega a 160%",
+      "ic": "poder"
+     }
+    ],
     "grupos": [
      {
       "nome": "Classes",
@@ -13339,6 +13706,35 @@
     "frase": "Equilibrados, com cura e cavalaria.",
     "cor": "#5b8fd6",
     "rosto": "humano",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Muralha Real",
+      "c": "+7% de vida",
+      "x": "A tropa do time nasce com 7% mais vida.",
+      "mod": [
+       "humano_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres de Vigia",
+      "c": "+3 de alcance",
+      "x": "As torres atiram mais longe.",
+      "mod": [
+       "humano_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Luz Divina",
+      "c": "",
+      "x": "Cura 60% da vida de toda a tropa do time, que por 5 s não sofre dano nenhum.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -15005,6 +15401,35 @@
     "frase": "Força bruta. Quanto mais feridos, mais rápido batem.",
     "cor": "#6f9a35",
     "rosto": "orc",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Fortaleza da Horda",
+      "c": "+7% de dano",
+      "x": "A tropa do time nasce com 7% mais dano.",
+      "mod": [
+       "orc_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres de Machados",
+      "c": "atiram 28% mais rápido",
+      "x": "As torres não param de jogar machado.",
+      "mod": [
+       "orc_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Fúria Sangrenta",
+      "c": "",
+      "x": "Por 10 s, toda a tropa do time bate 60% mais forte e 60% mais rápido.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -16651,6 +17076,35 @@
     "frase": "Muitos, baratos e teimosos: caem e levantam.",
     "cor": "#e2dcc0",
     "rosto": "morto",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Necrópole",
+      "c": "8% levantam",
+      "x": "8% da tropa do time levanta uma vez, com metade da vida.",
+      "mod": [
+       "morto_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Obeliscos Gelados",
+      "c": "inimigo 30% mais lento",
+      "x": "O tiro das torres deixa o inimigo mais lento por 2 s.",
+      "mod": [
+       "morto_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Erguer os Mortos",
+      "c": "",
+      "x": "As últimas 17 tropas suas que caíram revivem juntas no seu castelo, com a vida cheia, e partem em grupo. Por 20 s, batem 30% mais forte e mais rápido.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -18297,6 +18751,35 @@
     "frase": "Rápidos e de longo alcance, mas frágeis.",
     "cor": "#eebb45",
     "rosto": "elfo",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Árvore-Mãe",
+      "c": "+1 de madeira/s",
+      "x": "Cada jogador do time ganha 1 de madeira por segundo.",
+      "mod": [
+       "elfo_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres dos Arqueiros",
+      "c": "dois alvos por vez",
+      "x": "Cada tiro acerta mais um inimigo, com 60% do dano.",
+      "mod": [
+       "elfo_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Ira da Floresta",
+      "c": "",
+      "x": "Raízes prendem todos os inimigos do campo por 5 s e tiram 20% da vida deles. Herói fica preso metade do tempo.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -19963,6 +20446,35 @@
     "frase": "Armadura pesada, pólvora e máquinas.",
     "cor": "#d9681d",
     "rosto": "anao",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Salão do Tesouro",
+      "c": "+0,8 de ouro/s",
+      "x": "Cada jogador do time ganha 0,8 de ouro por segundo.",
+      "mod": [
+       "anao_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres de Canhão",
+      "c": "+70% de dano, mais lentas",
+      "x": "Tiro bem mais forte, um pouco mais devagar.",
+      "mod": [
+       "anao_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Barragem",
+      "c": "",
+      "x": "16 obuses caem em cima dos inimigos mais avançados. Cada um tira 32% da vida de quem estiver embaixo.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -21609,6 +22121,35 @@
     "frase": "Fogo e dano em área.",
     "cor": "#c4352c",
     "rosto": "demonio",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Cidadela do Abismo",
+      "c": "golpes queimam",
+      "x": "Os golpes da tropa do time queimam: 3 de dano por segundo, por 4 s.",
+      "mod": [
+       "demonio_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres de Fogo",
+      "c": "explodem em área",
+      "x": "O tiro explode e pega em quem está em volta, com metade do dano.",
+      "mod": [
+       "demonio_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Queda dos Infernais",
+      "c": "",
+      "x": "Três Infernais caem do céu em cima dos inimigos: tiram 27% da vida, atordoam por 1,5 s e ficam para lutar.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -23255,6 +23796,35 @@
     "frase": "Baratos, ladrões e barulhentos. O que não roubam, explodem.",
     "cor": "#b9c43c",
     "rosto": "goblin",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Banco dos Goblins",
+      "c": "+15% de ouro por abate",
+      "x": "Cada abate do time paga 15% mais ouro.",
+      "mod": [
+       "goblin_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres Gananciosas",
+      "c": "+50% de ouro nos abates",
+      "x": "O que as torres derrubam paga 50% mais ouro.",
+      "mod": [
+       "goblin_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Bomba no Bolso",
+      "c": "",
+      "x": "Põe uma bomba em até 18 inimigos. Em 2 s ela tira 48% da vida de quem a carrega e 7% de quem estiver perto. Juntos, explodem juntos.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -24921,6 +25491,35 @@
     "frase": "Pacientes: a ferida fecha sozinha enquanto a briga demora.",
     "cor": "#3f86ad",
     "rosto": "troll",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Toca do Rei Troll",
+      "c": "recupera 0,9% de vida/s",
+      "x": "A tropa do time recupera 0,9% da vida por segundo.",
+      "mod": [
+       "troll_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Totens da Serpente",
+      "c": "envenenam",
+      "x": "O tiro das torres envenena: 8 de dano por segundo, por 4 s.",
+      "mod": [
+       "troll_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Sangue Ancestral",
+      "c": "",
+      "x": "Por 9 s, toda a tropa do time recupera 10% da vida por segundo e bate 30% mais forte e mais rápido.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -26567,6 +27166,35 @@
     "frase": "Poucos, enormes e caros. Um golpe acerta vários.",
     "cor": "#8a5533",
     "rosto": "mino",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Labirinto Ancestral",
+      "c": "+6% de golpe dobrado",
+      "x": "A tropa do time tem mais 6% de chance de bater dobrado.",
+      "mod": [
+       "mino_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres da entrada",
+      "n": "Torres de Pedra",
+      "c": "1 em 4 atordoa",
+      "x": "Um em cada 4 tiros das torres atordoa por 0,8 s.",
+      "mod": [
+       "mino_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Estouro da Manada",
+      "c": "",
+      "x": "Uma manada atravessa o campo: tira 38% da vida de todo inimigo no caminho, joga para trás e atordoa por 2,3 s.",
+      "ic": "estrela"
+     }
+    ],
     "grupos": [
      {
       "nome": "Tropa",
@@ -30529,6 +31157,28 @@
        }
       ]
      }
+    ],
+    "bonus": [
+     {
+      "t": "Quem você controla",
+      "n": "Elfo",
+      "c": "",
+      "x": "Constrói, conserta e usa magia. Quem cai escolhe se volta como Fada ou como Hiena.",
+      "mod": [
+       "ent",
+       0
+      ]
+     },
+     {
+      "t": "Quem já caiu",
+      "n": "Fada",
+      "c": "",
+      "x": "O Elfo que caiu e escolheu ficar do lado dos Elfos. Voa e ajuda quem sobrou.",
+      "mod": [
+       "fada",
+       0
+      ]
+     }
     ]
    },
    {
@@ -30748,6 +31398,28 @@
         ],
         "veio": "Veio da base Trolls: é a construção Totem da Serpente."
        }
+      ]
+     }
+    ],
+    "bonus": [
+     {
+      "t": "O caçador",
+      "n": "Troll",
+      "c": "",
+      "x": "Sozinho contra todos. O dano que causa nas construções vira ouro para os itens.",
+      "mod": [
+       "brigao",
+       0
+      ]
+     },
+     {
+      "t": "Quem já caiu",
+      "n": "Hiena",
+      "c": "",
+      "x": "O Elfo que caiu e escolheu ir para o lado do Troll. Caça junto dele.",
+      "mod": [
+       "hiena",
+       0
       ]
      }
     ]
