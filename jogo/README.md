@@ -14,7 +14,7 @@ Para conferir uma tela sem jogar, o jogo abre, tira a foto e fecha:
 ferramentas\godot\Godot_v4.8-stable_win64_console.exe --path jogo --windowed -- --tela partida:pimpa:6 ../provas/foto.png
 ```
 
-No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` ou `enciclopedia:raca:item:nivel:jogo`. Os detalhes estão no `principal.gd`.
+No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` (com `:0:mapas`, clica nos mapas e lados), `salarede:jogo` (a mesma sala, num servidor de teste) ou `enciclopedia:raca:item:nivel:jogo`. Os detalhes estão no `principal.gd`. Nada do que o teste escolhe fica salvo nas preferências.
 
 Para conferir os cliques e as teclas, `mouse:pimpa` e `mouse:castelo` jogam com eventos de verdade e dizem `ok` ou `FALHA`. Rode depois de mexer em telas: uma camada por cima do mapa engole os cliques sem dar erro.
 
@@ -25,7 +25,7 @@ Para conferir os cliques e as teclas, `mouse:pimpa` e `mouse:castelo` jogam com 
 | `scripts/` | O código (tabela abaixo) |
 | `blocos/` | Os modelos (`.blo`), feitos em [`cubos/`](../cubos/README.md) |
 | `miniaturas/`, `interface/` | Fotos dos modelos e molduras em pixels |
-| `dados/` | Textos e números da enciclopédia e os ícones, gerados em [`ferramentas/`](../ferramentas/README.md) |
+| `dados/` | Textos e números da enciclopédia e dos bônus da sala, e os ícones, gerados em [`ferramentas/`](../ferramentas/README.md) |
 | `shaders/`, `sons/` | O desenho dos blocos, do chão e das barras; os efeitos sonoros |
 
 ## Scripts

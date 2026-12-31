@@ -18,7 +18,7 @@
 <rect x="770" y="110" width="250" height="116" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
 <text x="786" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Sala</text>
 <text x="786" y="158" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_sala.gd</text>
-<text x="786" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Jogo, raça, times, computador</text>
+<text x="786" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Jogo, mapa, raça ou lado, times</text>
 <text x="786" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Online: rede.gd</text>
 <rect x="770" y="370" width="250" height="116" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
 <text x="786" y="398" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Partida</text>
@@ -39,6 +39,4 @@
 <text x="858" y="322" font-size="13" fill="#3fb950" font-weight="600" text-anchor="end" xml:space="preserve">Começar</text>
 <polyline points="930,370 930,228" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#s8b949e)"/>
 <text x="942" y="300" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Sair</text>
-<polyline points="790,226 790,262 630,262 630,368" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
-<text x="710" y="252" font-size="13" fill="#58a6ff" font-weight="600" text-anchor="middle" xml:space="preserve">Enciclopédia</text>
-<text x="30" y="530" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A enciclopédia volta para a tela de onde foi aberta. Na partida, Esc abre a pausa; nas outras telas, volta ao menu.</text></svg>
+<text x="30" y="530" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A enciclopédia só abre pelo menu. Na partida, Esc abre a pausa; nas outras telas, volta ao menu.</text></svg>

@@ -10,7 +10,7 @@ Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a ver
 |---|---|
 | Launcher e atualização | Funciona: um envio ao GitHub vira versão nova para todos (ver [vps](vps/README.md)) |
 | Enciclopédia (a base e uma por jogo) | Funciona |
-| Sala (jogo, raça, times, computador) | Funciona pela internet, com código; sem conexão, só neste computador |
+| Sala (jogo, mapa, raça ou lado, times, computador) | Funciona pela internet, com código; sem conexão, só neste computador |
 | Pimp My Peon | Funciona com amigos (até 16) e contra o computador |
 | Castle Wars | Funciona com amigos (até 6) e contra o computador |
 | Troll and Elves | Em andamento: ainda não abre |

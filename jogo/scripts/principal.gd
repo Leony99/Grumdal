@@ -55,7 +55,7 @@ func _comecou(m: Dictionary) -> void: net = {"jogo": Rede.sala.jogo, "net": m}; 
 func _saiu(q: String) -> void:
 	if tela is TelaMenu: return
 	if tela is TelaPartida and not tela.online: Dados.sem_rede = q; return
-	volta = "menu"; TelaMenu.recado = q; abrir("menu")
+	TelaMenu.recado = q; abrir("menu")
 
 ## mouse:jogo — joga com eventos de mouse e teclado de verdade, pelo mesmo caminho dos do Windows, e diz se cada um fez efeito
 func _mouse(p: PackedStringArray, saida: String) -> void:
@@ -132,11 +132,8 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	get_viewport().get_texture().get_image().save_png(saida); Dados.pref.jogo = antes
 
 var net := {}         # a partida online que acabou de começar
-var volta := "menu"   # para onde a enciclopédia volta: a sala, quando foi aberta de lá
 
 func abrir(nome: String) -> void:
-	if tela is TelaEnciclopedia and nome == "menu": nome = volta
-	if nome == "enciclopedia": volta = "sala" if tela is TelaSala else "menu"
 	if nome == "menu": Rede.sair()
 	if tela: remove_child(tela); tela.queue_free()
 	tela = {"menu": TelaMenu, "sala": TelaSala, "enciclopedia": TelaEnciclopedia, "partida": TelaPartida}[nome].new(); if tela is TelaPartida: tela.opcoes = net if net else Dados.partida(); net = {}
