@@ -13,7 +13,7 @@ Jogos de estratégia para Windows, com nove raças em blocos pixelados. É a ver
 | Sala (jogo, mapa, raça ou lado, times, computador) | Funciona pela internet, com código; sem conexão, só neste computador |
 | Pimp My Peon | Funciona com amigos (até 16) e contra o computador |
 | Castle Wars | Funciona com amigos (até 6) e contra o computador |
-| Troll and Elves | Em andamento: ainda não abre |
+| Troll and Elves | Funciona com amigos (até 12) e contra o computador |
 
 ## As partes
 
@@ -58,5 +58,5 @@ python ferramentas\monta.py 0.4.1 "O que mudou"
 
 ## Próximos passos
 
-1. Fazer o Troll and Elves abrir.
+1. Mostrar os bônus do castelo e das torres na enciclopédia.
 2. Escolher o nome definitivo e um domínio próprio.

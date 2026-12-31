@@ -23,7 +23,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 | Um pacote por raça e por tipo | Quem já tem o jogo baixa só o que mudou |
 | O jogo é escolhido dentro da sala, e não no menu | Pedido do usuário |
 | O GitHub monta a versão e a VPS a busca (ninguém entra na VPS) | Nenhuma chave da VPS fica no GitHub, e o repositório é público |
-| Online: no Castle Wars viajam só as ordens; no Pimp My Peon, o retrato da partida | Como no Struplay. O primeiro tem conta exata em qualquer máquina; o segundo usa `Math.random` |
+| Online: no Castle Wars e no Troll and Elves viajam só as ordens; no Pimp My Peon, o retrato da partida | Como no Struplay. Os dois primeiros têm conta exata em qualquer máquina. O Pimp My Peon usa `Math.random` |
 | A ligação é do Godot (`rede.gd`), e o motor só recebe o que chegou | A sala continua viva entre uma partida e outra, e o motor abre só para jogar |
 | Sozinho na sala, a partida roda no computador da pessoa | Não gasta o servidor e funciona sem internet |
 | `node.pck` separado do `motor.pck` | Uma mudança de regra baixa 0,4 MB, e não 94 |
@@ -42,20 +42,19 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - `atualizador/estilo.gd` e `atualizador/interface/` são cópias feitas pelo `monta.py`: mexer só nos originais, em `jogo/`.
 - O `Grumdal.exe` da raiz só abre o de `pronto/Grumdal/`, que depende dos arquivos ao lado dele.
 - Jogo que ainda não abre partida fica fora de `PRONTOS`, em `jogo/scripts/tela_sala.gd` e em `servidor/salas.js`.
-- Todo `Control` de tela cheia precisa de `MOUSE_FILTER_IGNORE`, ou engole os cliques da partida sem dar erro. Conferir com `--tela mouse:pimpa` e `mouse:castelo`.
+- Todo `Control` de tela cheia precisa de `MOUSE_FILTER_IGNORE`, ou engole os cliques da partida sem dar erro. Conferir com `--tela mouse:pimpa`, `mouse:castelo` e `mouse:elfos`.
 - A marca das regras é calculada em dois lugares iguais: `rede.gd` e `servidor/salas.js`.
 - Mudou `vps/`? Precisa copiar e rodar o `montar.sh` na VPS.
 
 ## Estado atual
 
-- **Pronto:** nove raças, enciclopédia, sala, launcher, Pimp My Peon e Castle Wars online e contra o computador; montagem automática, VPS e salas no ar.
-- **Troll and Elves:** só as regras. A ponte está começada em `ferramentas/ponte_elfos.partes.js` (gerada por `faz_ponte_elfos.py`), mas ainda não roda. Falta também testar relevo e neblina, que o `mundo.gd` já prevê.
+- **Pronto:** nove raças, enciclopédia, sala, launcher, Pimp My Peon, Castle Wars e Troll and Elves online e contra o computador; montagem automática, VPS e salas no ar.
+- **Troll and Elves:** edite `ferramentas/ponte_elfos.partes.js`, gere `regras/ponte_elfos.js` com `python ferramentas/faz_ponte_elfos.py` e confira com `node regras/testa_elfos.js` e `node servidor/testa.js`.
 
 ## Próximos passos
 
-1. Terminar `regras/ponte_elfos.js`, com `P.passos` para o online, e pôr `elfos` nos dois `PRONTOS`.
-2. Mostrar os diferenciais de castelo e torres (`BONUS`) na enciclopédia.
-3. Com o usuário: nome definitivo e domínio.
+1. Mostrar os diferenciais de castelo e torres (`BONUS`) na enciclopédia.
+2. Com o usuário: nome definitivo e domínio.
 
 ## Mudanças recentes
 

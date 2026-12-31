@@ -18,7 +18,7 @@ O jogo usa o servidor local com `-- --servidor=http://localhost:8787` no fim do 
 node servidor\testa.js
 ```
 
-Confere as permissões da sala e joga os dois jogos pela rede, com três pessoas, pausa, queda e volta. Com um endereço no fim, testa um servidor que já está no ar.
+Confere as permissões da sala e joga os três jogos pela rede, com três pessoas, pausa, queda e volta. Com um endereço no fim, testa um servidor que já está no ar.
 
 ## Arquivos
 
@@ -34,11 +34,13 @@ Confere as permissões da sala e joga os dois jogos pela rede, com três pessoas
 2. Quem criou escolhe o jogo, os lugares e o computador; os outros dão o **pronto**. Trocar de jogo não tira ninguém.
 3. Quem cai vira computador e retoma o lugar ao voltar. Qualquer um pausa e continua.
 
-| | Pimp My Peon | Castle Wars |
+| | Pimp My Peon | Castle Wars e Troll and Elves |
 |---|---|---|
-| Pessoas | 16 | 6 |
+| Pessoas | 16 | 6 no Castle Wars e 12 no Troll and Elves |
 | O que viaja | O retrato da partida, 15 vezes por segundo | Só as ordens aceitas, 10 vezes por segundo |
 | Quem calcula | O servidor | O servidor e todas as telas, conferindo a conta a cada 5 s |
+
+Em Troll and Elves, escolha Elfo, Troll ou Tanto faz. Sem computador, a sala exige pelo menos duas pessoas e reserva uma vaga para cada lado no sorteio.
 
 ## Cuidados
 

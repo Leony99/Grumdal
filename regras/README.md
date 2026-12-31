@@ -9,13 +9,16 @@ As regras dos três jogos, iguais às do navegador, e o motor que as liga ao God
 | `protocolo.js` | O formato dos pacotes do Pimp My Peon online |
 | `motor.js` | Lê um pedido por linha (JSON) e devolve uma resposta, na mesma ordem |
 | `ponte.js` | Faz o papel da página: guarda botões, avisos e balões, e junta o que o Godot vai desenhar |
-| `ponte_pimpa.js`, `ponte_castelo.js` | A lógica da partida de cada jogo (painel, ordens, avisos). A do Troll and Elves ainda falta |
+| `ponte_pimpa.js`, `ponte_castelo.js`, `ponte_elfos.js` | Painel, ordens e avisos de cada jogo |
 | `prova.js` | Roda uma partida no terminal, sem o Godot |
 | `testa_castelo.js` | Confere o Castle Wars: território, construção, votação e fim |
+
+A ponte de Troll and Elves é gerada. Edite `ferramentas/ponte_elfos.partes.js` e rode `python ferramentas/faz_ponte_elfos.py` na raiz. Inclua a ponte gerada no Git. Só a geração precisa do Struplay ao lado.
 
 ## Como testar
 
 ```powershell
+node regras\testa_elfos.js
 node regras\prova.js pimpa 60
 ```
 

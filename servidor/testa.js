@@ -7,6 +7,17 @@ const con = () => { const c = { l: [], enviar: d => { if (typeof d === 'string')
 let hora = 0; const manda = (s, g, m) => s.receber(g, JSON.stringify(m), hora += 1000);
 function salas() {
   assert.equal(limparNome('<img src=x>\u0000\u202e'), 'img src=x'); assert.equal(limparNome('  '), 'Peão'); assert.ok(limparNome('a'.repeat(99)).length <= 14);
+  const sala = new Mesa('elfos', 'TESTE4'), dono = sala.entrar(con(), { nome: 'Dono' });
+  manda(sala, dono, { t: 'cfg', bots: false });
+  assert.equal(sala.sala.pode(), false);
+  const amigo = sala.entrar(con(), { nome: 'Amigo' });
+  for (const g of [dono, amigo]) manda(sala, g, { t: 'perfil', lado: 'elfo' });
+  assert.equal(sala.sala.pode(), false);
+  manda(sala, amigo, { t: 'perfil', lado: 'sorte' });
+  manda(sala, amigo, { t: 'pronto', v: true });
+  assert.ok(manda(sala, dono, { t: 'comecar' }));
+  assert.deepEqual(sala.sala.J.js.map(p => p.papel), ['elfo', 'troll']);
+  ok('Troll and Elves sem computador, sorteio e lados completos');
   const m = new Mesa('pimpa', 'TESTE2'), a = con(), b = con(), A = m.entrar(a, { nome: 'Ana', raca: 'troll', classe: 'mago' }), B = m.entrar(b, { nome: 'Ana', raca: '__proto__' }); assert.equal(B.nome, 'Ana 2'); assert.equal(B.raca, 'orc');
   for (const q of [{ t: 'cfg', n: 8 }, { t: 'comecar' }, { t: 'jogo', jogo: 'castelo' }, { t: 'ordem', x: 1, z: 1 }, { t: 'pausa', v: true }]) assert.equal(manda(m, B, q), false); assert.equal(m.receber(B, '{', hora), false); assert.equal(m.receber(B, 'x'.repeat(3000), hora), false); ok('só quem criou a sala mexe nela');
   for (const [n, q] of [[2, '2x2'], [3, '2x2'], [9, '3x3'], [16, '4x4'], [99, '4x4'], [1, '4x4']]) { manda(m, A, { t: 'cfg', n }); assert.equal(m.sala.n, Math.max(2, Math.min(16, n))); assert.equal(m.sala.mapa, q); }
@@ -14,7 +25,7 @@ function salas() {
   manda(m, A, { t: 'cfg', times: true }); manda(m, A, { t: 'cfg', mapa: 'x1' }); assert.equal(m.sala.mapa, '2x2', 'os times não cabem'); manda(m, A, { t: 'cfg', mapa: '4x4' }); assert.equal(m.sala.mapa, '4x4'); assert.equal(m.sala.n, 4); manda(m, A, { t: 'cfg', times: false }); manda(m, A, { t: 'cfg', n: 2 }); ok('mapa do Pimp My Peon')
   manda(m, A, { t: 'cfg', times: true, dif: 2 }); assert.deepEqual(m.gente.map(g => g.time), [0, 1]); manda(m, B, { t: 'perfil', time: 0 }); manda(m, A, { t: 'cfg', lugares: [0, 2], bots: false }); assert.equal(manda(m, B, { t: 'perfil', time: 0 }), true); assert.equal(B.time, 0); assert.equal(a.ult('sala').pode, false, 'todos no mesmo time, sem computador'); manda(m, B, { t: 'pronto', v: true }); assert.equal(manda(m, A, { t: 'comecar' }), false); manda(m, A, { t: 'cfg', times: false }); assert.equal(a.ult('sala').pode, true); ok('times, mapa e quantidade');
   for (const jogo of ['constructor', '', null, 7]) assert.equal(manda(m, A, { t: 'jogo', jogo }), false); assert.equal(manda(m, A, { t: 'jogo', jogo: 'castelo' }), true); assert.equal(b.ult('sala').jogo, 'castelo'); assert.equal(m.gente.length, 2); assert.equal(A.raca, 'troll'); assert.equal(m.sala.dif, 2); assert.deepEqual(m.gente.map(g => g.lado), [0, 1]); assert.equal(B.pronto, false);
-  assert.equal(manda(m, A, { t: 'jogo', jogo: 'elfos' }), true); assert.equal(a.ult('sala').pode, false, 'ainda não abre'); assert.equal(manda(m, A, { t: 'jogo', jogo: 'pimpa' }), true); assert.equal(A.raca, 'troll'); assert.equal(A.classe, 'mago'); ok('trocar de jogo não tira ninguém da sala');
+  assert.equal(manda(m, A, { t: 'jogo', jogo: 'elfos' }), true); assert.equal(a.ult('sala').pode, true, 'Troll and Elves disponível'); assert.equal(manda(m, A, { t: 'jogo', jogo: 'pimpa' }), true); assert.equal(A.raca, 'troll'); assert.equal(A.classe, 'mago'); ok('trocar de jogo não tira ninguém da sala');
   const g = Array.from({ length: 6 }, (_, i) => m.entrar(con(), { nome: 'P' + i })); assert.equal(manda(m, A, { t: 'jogo', jogo: 'castelo' }), false); assert.equal(a.ult('nao').q, 'cheia'); g.forEach(q => m.sair(q, q.con)); assert.equal(m.gente.length, 2);
   manda(m, B, { t: 'pronto', v: true }); manda(m, A, { t: 'longe', v: true }); assert.equal(manda(m, A, { t: 'comecar' }), false); manda(m, A, { t: 'longe', v: false }); assert.equal(manda(m, A, { t: 'comecar' }), true); assert.ok(b.ult('inicio')); const c = con(); assert.equal(m.entrar(c, { nome: 'C' }), null); assert.equal(c.ult('erro').q, 'andamento');
   const z = new Mesa('castelo', 'TESTE3'), z1 = z.entrar(con(), { nome: 'Ana' }), z2 = z.entrar(con(), { nome: 'Beto', chave: z1.chave, nova: true }); assert.notEqual(z1, z2); assert.equal(z.gente.length, 2); z.sair(z1, z1.con); assert.equal(z.entrar(con(), { chave: z1.chave, nova: true }).chave === z1.chave, z.gente.includes(z1)); ok('duas janelas no mesmo computador são duas pessoas');
@@ -38,15 +49,25 @@ async function rede() {
   const cria = async j => { const r = await fetch(base + '/api/sala?jogo=' + j, { method: 'POST' }); assert.equal(r.status, 200); return (await r.json()).codigo; };
   assert.equal((await fetch(base + '/api/sala', { method: 'POST', headers: { origin: 'https://outro.site' } })).status, 403); assert.equal((await fetch(base + '/api/outra')).status, 404);
   const velho = new Pessoa(await cria('pimpa'), 'Velho', { marca: 'antiga' }); await velho.espera(() => velho.ult('erro'), 'recusa'); assert.equal(velho.ult('erro').q, 'versao'); const nada = new Pessoa('AAAAAA', 'Nada'); await nada.espera(() => nada.ult('erro'), 'recusa'); assert.equal(nada.ult('erro').q, 'nao-existe'); await nada.espera(() => nada.fechou && velho.fechou, 'fecho'); assert.deepEqual([velho.motivo, nada.motivo], ['4000versao', '4000nao-existe']); ok('versão antiga e código errado são recusados');
-  await Promise.all(['pimpa', 'castelo'].map(async jogo => {   // os dois ao mesmo tempo: também confere que uma sala não atrapalha a outra
+  await Promise.all(['pimpa', 'castelo', 'elfos'].map(async jogo => {   // os três ao mesmo tempo: também confere que uma sala não atrapalha a outra
     const cod = await cria(jogo), a = new Pessoa(cod, 'Ana', { raca: 'humano', classe: 'mago' }); await a.espera(() => a.ult('sala'), 'sala'); const b = new Pessoa(cod, 'Beto', { raca: 'orc', classe: 'arqueiro' }); await b.espera(() => b.ult('sala'), 'sala'); const c = new Pessoa(cod, 'Caio', { raca: 'elfo' }), T = [a, b, c]; await a.espera(() => a.ult('sala').lista.length === 3, 'três na sala');
+    if (jogo === 'elfos') {
+      a.manda({ t: 'perfil', lado: 'elfo' }); b.manda({ t: 'perfil', lado: 'troll' });
+      await a.espera(() => a.ult('sala').lista[1].lado === 'troll', 'escolha do Troll');
+    }
     const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
-    for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); assert.equal(a.abriu.cores.length, jogo === 'pimpa' ? 6 : 6);
+    for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, 6);
     if (jogo === 'castelo') { const votou = c.hud.vo; assert.ok(votou, 'Ana e Caio têm raças diferentes e votam'); for (const p of [a, c]) { p.pede({ t: 'cmd', k: 'voto:castelo:elfo' }); p.pede({ t: 'cmd', k: 'voto:torres:humano' }); } await a.espera(() => !a.hud.vo && !c.hud.vo, 'fim da votação'); a.pede({ t: 'cmd', k: 'wisp' }); await c.espera(() => a.hud.rec[2][1] !== '1' || a.hud.rec[1], 'wisp'); }
+    else if (jogo === 'elfos') {
+      assert.ok(a.abriu.nev && b.abriu.nev && a.abriu.nev.t !== b.abriu.nev.t);
+      const [x,z] = a.abriu.mapa.vista;
+      a.pede({ t: 'clique', b: 2, r: [x + 8, z + 8], sob: [] });
+      await a.espera(() => a.u.some(u => u[0] === a.abriu.segue && u[7] === 1), 'Elfo andando');
+    }
     else { const antes = a.u.length; a.pede({ t: 'cmd', k: 's-raca' }); a.pede({ t: 'clique', b: 2, x: 0, z: 0 }); assert.ok(antes > 0); await a.espera(() => a.u.some(u => u[7] === 1), 'tropa andando'); }
     a.manda({ t: 'pausa', v: true }); await b.espera(() => b.ult('pausa') && b.ult('pausa').v, 'pausa'); await dorme(300); const p0 = b.passos; await dorme(700); assert.equal(b.passos, p0); c.manda({ t: 'pausa', v: false }); await b.espera(() => b.passos > p0 + 5, 'volta da pausa');
     b.ws.close(); await a.espera(() => a.ult('sala').lista.find(q => q.nome === 'Beto').on === false, 'queda'); await dorme(1500); b.passos = 0; b.fechou = false; b.ligar(); await b.espera(() => b.l.filter(m => m.t === 'inicio').length === 2 && b.passos > 25, 'volta de quem caiu'); await dorme(6000);
-    if (jogo === 'castelo') for (const p of T) assert.ok(!p.torto, p.nome + ' ficou com a conta diferente'); assert.ok(b.hud.mm.length && a.ob.length); T.forEach(p => p.manda({ t: 'desistir' })); await a.espera(() => a.ult('sala').jogando === false, 'volta à sala'); assert.equal(a.ult('sala').lista.length, 3); clearInterval(relogio); T.forEach(p => p.fim()); ok(jogo + ': três pessoas, pausa, queda e volta pela rede');
+    if (jogo !== 'pimpa') for (const p of T) assert.ok(!p.torto, p.nome + ' ficou com a conta diferente'); assert.ok(b.hud.mm.length && a.ob.length); T.forEach(p => p.manda({ t: 'desistir' })); await a.espera(() => a.ult('sala').jogando === false, 'volta à sala'); assert.equal(a.ult('sala').lista.length, 3); clearInterval(relogio); T.forEach(p => p.fim()); ok(jogo + ': três pessoas, pausa, queda e volta pela rede');
   }));
 }
 (async () => {

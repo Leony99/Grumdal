@@ -16,7 +16,7 @@ ferramentas\godot\Godot_v4.8-stable_win64_console.exe --path jogo --windowed -- 
 
 No lugar de `partida:jogo:segundos` podem entrar `menu`, `sala:jogo` (com `:0:mapas`, clica nos mapas e lados), `salarede:jogo` (a mesma sala, num servidor de teste) ou `enciclopedia:raca:item:nivel:jogo`. Os detalhes estão no `principal.gd`. Nada do que o teste escolhe fica salvo nas preferências.
 
-Para conferir os cliques e as teclas, `mouse:pimpa` e `mouse:castelo` jogam com eventos de verdade e dizem `ok` ou `FALHA`. Rode depois de mexer em telas: uma camada por cima do mapa engole os cliques sem dar erro.
+Para conferir os cliques e as teclas, `mouse:pimpa`, `mouse:castelo` e `mouse:elfos` jogam com eventos de verdade e dizem `ok` ou `FALHA`. Rode depois de mexer em telas: uma camada por cima do mapa engole os cliques sem dar erro.
 
 ## Pastas
 

@@ -19,7 +19,7 @@ V={
 'LEMBRA':pega('// o Troll lembra no minimapa','function mini() {'),
 'CANTO':pega('const canto = g','function alvoEm('),
 'ARVORE':pega('// a árvore livre mais perto','let cx = null',('M.chao(...nd(x, y))','M.chao()')),
-'EVENTOS':pega('let ultAtaque = -99;',"$('f-denovo').onclick",("$('f-denovo').focus(); ",'')),
+'EVENTOS':pega('let ultAtaque = -99;',"$('f-denovo').onclick",("$('f-denovo').focus(); ",''),('não tiver uma Mina de Ouro','não tiver uma Casa')),
 }
 V['DICAS']=re.sub(r'const cartao = .*\n','',V['DICAS'])
 for k,v in V.items():

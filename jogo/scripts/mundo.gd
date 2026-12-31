@@ -117,7 +117,7 @@ func ponto(m: Vector2) -> Vector2:
 func sob(m: Vector2) -> Array:
 	var r := []
 	for u in ordem:
-		var p := cam.unproject_position(Vector3(u[2], u[3] + 1.0 * u[6], u[4])); var d := p.distance_to(m); if d < 90: r.append([int(u[0]), snappedf(d, .1)])
+		var p := cam.unproject_position(Vector3(u[2], altura(u[2], u[4]) + u[3] + 1.0 * u[6], u[4])); var d := p.distance_to(m); if d < 90: r.append([int(u[0]), snappedf(d, .1)])
 	r.sort_custom(func(a, b): return a[1] < b[1]); return r.slice(0, 12)
 
 func caixa(r: Rect2) -> Array:

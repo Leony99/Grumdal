@@ -58,7 +58,7 @@ func criar(jogo: String) -> String:
 
 func entrar(c: String) -> void:
 	sair(); codigo = c; _vez = 0; _chave = ""; _nova = false
-	if FileAccess.file_exists(GUARDA):
+	if not OS.get_cmdline_user_args().has("--tela") and FileAccess.file_exists(GUARDA):
 		var g = JSON.parse_string(FileAccess.get_file_as_string(GUARDA)); if g is Dictionary and g.get("codigo") == c and g.get("chave") is String: _chave = g.chave; _nova = true   # fechou o jogo no meio: volta para o mesmo lugar
 	_ligar()
 
@@ -102,7 +102,10 @@ func _mensagem(m) -> void:
 	if not m is Dictionary: return
 	match m.get("t"):
 		"voce":
-			_chave = m.chave; _nova = false; _vez = 0; ligado = true; var f := FileAccess.open(GUARDA, FileAccess.WRITE); if f: f.store_string(JSON.stringify({"codigo": codigo, "chave": _chave}))
+			_chave = m.chave; _nova = false; _vez = 0; ligado = true
+			if not OS.get_cmdline_user_args().has("--tela"):
+				var f := FileAccess.open(GUARDA, FileAccess.WRITE)
+				if f: f.store_string(JSON.stringify({"codigo": codigo, "chave": _chave}))
 		"sala": sala = m; mudou.emit()
 		"inicio": ativa = true; acabou = false; fila.clear(); pausada = {}; comecou.emit(m)
 		"q": if ativa: fila.append(m)

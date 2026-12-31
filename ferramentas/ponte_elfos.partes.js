@@ -3,7 +3,7 @@
 const C = require('./elfos.js'), P = require('./ponte.js'), { $, som, msg, flutua, performance, setTimeout, Rede, toque, esc, cartao, c2, c3 } = P, { OBRAS, WISPS, TIPOS, ITENS, MAGIAS, MAPAS, L: LADO, MATA, ESTRADA, CLAREIRA, TOCA, ARVORE } = C, L = LADO;
 const dec = (n, c = 0) => n.toLocaleString('pt-BR', { maximumFractionDigits: c }), fmt = n => n >= 1e6 ? dec(n / 1e6, 1) + ' mi' : n >= 1e4 ? dec(n / 1e3, n >= 1e5 ? 0 : 1) + 'k' : dec(Math.floor(n)), relogio = s => Math.floor(s / 60) + ':' + String(Math.floor(s) % 60).padStart(2, '0');
 const icone = () => '', retrato = () => '';
-let J = null, M = null, eu = null, pausa = false, uiT = 0, seguir = true, placar = false, CMD = [], papel = '';
+let anda = null, J = null, M = null, eu = null, pausa = false, uiT = 0, seguir = true, placar = false, CMD = [], papel = '';
 let plano = null, sel = null, selU = null, selW = null, tpTorre = 0, vender = 0, soltar = 0;
 //@PAINEL
 //@ALVO
@@ -145,13 +145,13 @@ function plantar() {   // árvores, paredões, pedras e o tronco mais perto de c
   M.arvore = (i, j) => { let r = null, md = 1e9; const x = (i + .5) * L, z = (j + .5) * L; for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const q = plantada.get((j + b) * G + i + a), d = q ? (q[0] - x) ** 2 + (q[1] - z) ** 2 : 1e9; if (d < md) { md = d; r = q; } } return r || [x, z]; }; return itens;
 }
 function abrir(o) {
-  J = C.novo({ mapa: o.mapa, elfos: o.elfos, trolls: o.trolls, dif: o.dif, bots: true, jogadores: [{ nome: o.nome, lado: o.lado ? 'troll' : 'elfo' }], semente: o.semente }); eu = J.js[J.meu]; const m = J.M, { W, H, LX, LZ } = m, tema = m.D.tema;
+  J = C.novo(o.net || { mapa: o.mapa, elfos: o.elfos, trolls: o.trolls, dif: o.dif, bots: true, jogadores: [{ nome: o.nome, lado: o.lado ? 'troll' : 'elfo' }], semente: o.semente }); anda = o.net ? P.passos(J, o.net) : null; eu = J.js[J.meu]; const m = J.M, { W, H, LX, LZ } = m, tema = m.D.tema;
   M = P.mundo(); M.vista = { x: eu.u.x, z: eu.u.z, d: 39, vd: 39 }; M.chao = () => P.req.r ? { x: P.req.r[0], z: P.req.r[1] } : null; const raio = M.raio; M.raio = (a, b) => raio([a.x, a.z], [b.x, b.z]); M.neblina = (i, j) => i < 0 || j < 0 || i >= W || j >= H ? 0 : alvo[j * W + i];
   M.ondeWisp = w => { const [x, z] = M.arvore(w.i, w.j), k = prende((J.t - w.sai) / Math.max(.1, w.chega - w.sai)), a = hora * 1.4 + w.id * 2.4; return [w.dx + (x + Math.sin(a) * 1.15 - w.dx) * k, 1.7 + Math.sin(a * 1.7) * .3 + (1 - k) * 1.6, w.dz + (z + Math.cos(a) * 1.15 - w.dz) * k, k]; };
   alvo = new Uint8Array(W * H); visto = new Uint8Array(W * H).fill(eu.lado === 'elfo' ? 1 : 0); if (eu.lado === 'troll') for (let i = 0; i < visto.length; i++) if (m.t[i] === ESTRADA || m.t[i] === TOCA) visto[i] = 1;
   agora = new Set(); olhou = -9; nevVelha = ''; hora = 0; pausa = false; seguir = true; plano = sel = selU = selW = null; tpTorre = 0; vender = soltar = 0; ultAtaque = -99; escolheu = false; placar = false; alvoB = null; ultObra = ultGuia = ''; ultSegue = -2; livCache = ['', null]; uiT = 0; topo.length = 0; lembraDe = null;
   cores = [...J.js.map(p => p.cor), ...C.COR_TROLL, ...C.CORES, '#9dffd0', ...COR_WISP]; w0 = cores.length - 8; cor = p => { const i = cores.indexOf(p.cor); return i < 0 ? p.i : i; };
-  papel = ''; montarPainel(); msg(eu.lado === 'troll' ? 'Você é o Troll. Pegue todos os Elfos antes do amanhecer.' : 'Você é um Elfo. Esconda-se antes que o Troll seja solto.', 'bom');
+  papel = ''; montarPainel(); if (J.fim) acabou(); else if (!o.net?.passo) msg(eu.lado === 'troll' ? 'Você é o Troll. Pegue todos os Elfos antes do amanhecer.' : 'Você é um Elfo. Esconda-se antes que o Troll seja solto.', 'bom');
   const cel = W * H > 15000 ? .8 : .4, B = 8, terra = (x, z) => { const t = tipo(x + (n3(Math.floor(x * 1.6), 1, Math.floor(z * 1.6)) - .5) * .9, z + (n3(Math.floor(z * 1.6), 2, Math.floor(x * 1.6)) - .5) * .9); return t === ARVORE ? CLAREIRA : t; }, itens = plantar(), nev = olhar();
   return { dt: DT, cores, meu: eu.i, mapa: { chao: P.grade(-B, -B, LX + B, LZ + B, cel, terra), tons: VIVO[tema], barranco: BARRANCO[tema], ceu: CEU[tema], itens, vista: [c2(eu.u.x), c2(eu.u.z), 39, 20, 56], lim: [6, 6, LX - 6, LZ - 2], mini: [0, 0, LX, LZ], alto: { w: W + 1, h: H + 1, cel: L, v: Array.from(m.alto, c2) } }, hud: painelHud(), nev, segue: segueQuem(), ob: obras(false), u: gente(false), p: [] };
 }
@@ -162,14 +162,14 @@ function tecla(m) {
   if (/^\d$/.test(k)) { if (papel !== 'elfo') return; const n = +k || 10; if (!plano && escolhendo(sel)) comando('m' + n); else if (!plano && sel && sel.p === eu && J.ramos(sel)[n - 1] !== undefined) comando('r' + J.ramos(sel)[n - 1]); else if (plano === 'torre') { if (TIPOS[n - 1] && TIPOS[n - 1].de === undefined) comando('t' + n); } else if (sel && sel.k === 'bosque' && sel.p === eu) { if (WISPS[n - 1]) comando('w' + n); } return; }
   const c = CMD.find(c => c.t === k), q = c ? c.id : { F: 'reforcar', G: 'evoluir' }[k]; if (q) comando(q);
 }
-function pedido(m) {
+function atender(m) {
   if (m.v) { M.vista.x = m.v[0]; M.vista.z = m.v[1]; M.vista.vd = m.v[2]; } if (m.solta) seguir = false; if (m.sobre !== undefined) alvoB = m.sobre ? { dataset: { [m.sobre[0] === 'c' ? 'c' : 'dica']: m.sobre.slice(2) } } : null; const r = { t: m.t };
   switch (m.t) {
-    case 'q': { P.passa(m.dt); hora += m.dt; for (let i = 0; i < m.n; i++) J.passo(); const n = olhar(); if (n) r.nev = n; eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .15) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
+    case 'q': { P.passa(m.dt); hora += m.dt; if (anda) anda(m.net || []); else for (let i = 0; i < m.n; i++) J.passo(); const n = olhar(); if (n) r.nev = n; eventos(); uiT += m.dt; r.u = gente(true); r.p = tiros(true); if (uiT > .15) { uiT = 0; r.hud = painelHud(); } const s = obras(true), h = JSON.stringify(s); if (h !== ultObra) { ultObra = h; r.ob = s; } break; }
     case 'cmd': comando(m.k); break; case 'carta': if (m.i >= 0) escolherPapel(m.i ? 'fada' : 'hiena'); break;
     case 'clique': if (m.b === 2) { if (m.mini) { if (!J.fim) ir({ x: m.x, z: m.z }); } else if (plano) plano = null; else agir(); } else clicou(0, 0, false, m.shift); break;
     case 'tecla': if (m.k === 'L') r.menu = 1; else tecla(m); break; case 'esc': if (!cancela()) r.menu = 1; break; case 'placar': placar = !!m.liga; break; case 'pausa': pausa = !!m.liga; break;
   }
   if (m.t !== 'q') r.hud = painelHud(); { const g = guiaMapa(), h = JSON.stringify(g); if (h !== ultGuia) { ultGuia = h; r.guia = g; } } { const a = ultSegue, b = segueQuem(); if (a !== b) r.segue = b; } r.cur = plano ? 'mira' : ''; return r;
 }
-module.exports = { abrir, pedido, get J() { return J; }, get eu() { return eu; }, get plano() { return plano; }, get sel() { return sel; } };
+module.exports = { abrir, pedido: atender, get J() { return J; }, get eu() { return eu; }, get plano() { return plano; }, get sel() { return sel; } };

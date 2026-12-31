@@ -2,7 +2,7 @@
 // Veio do servidor do Struplay. Nada que chega de fora é confiável: toda mensagem confere tipo, dono e limites.
 const R = '../regras/', fs = require('node:fs'), path = require('node:path'); globalThis.Racas = require(R + 'racas.js');
 const Sim = require(R + 'pimpa.js'), Equipes = require(R + 'equipes.js'), Protocolo = require(R + 'protocolo.js'), Castelo = require(R + 'castelo.js'), Elfos = require(R + 'elfos.js');
-const PRONTOS = ['pimpa', 'castelo'];   // jogos que já abrem partida
+const PRONTOS = ['pimpa', 'castelo', 'elfos'];   // jogos que já abrem partida
 // a marca das regras: quem está com outra versão calcularia uma partida diferente, e não entra. O jogo faz a mesma conta em jogo/scripts/rede.gd
 const MARCA = ['castelo', 'elfos', 'equipes', 'pimpa', 'protocolo', 'racas'].reduce((h, n) => h.update(fs.readFileSync(path.join(__dirname, R, n + '.js'))), require('node:crypto').createHash('sha256')).digest('hex').slice(0, 16);
 
@@ -202,7 +202,12 @@ class SalaCastelo extends SalaPassos {
 const idVale = v => Number.isInteger(v) && v > 0, quadro = v => Number.isInteger(v) && v >= 0 && v < 400, nivel = v => Number.isInteger(v) && v >= 1 && v <= 8, MADEIRA = [10, 50, -10, -50];
 
 class SalaElfos extends SalaPassos {
-  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = 12; this.mapa = 'clareira'; this.elfos = 3; this.trolls = 1; this.bots = true; }
+  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = Elfos.MAX_JOGADORES; this.mapa = 'clareira'; this.elfos = 3; this.trolls = 1; this.bots = true; }
+  pode() {
+    if (!super.pode()) return false;
+    if (this.bots) return true;
+    return this.gente.length >= 2 && ['elfo', 'troll'].every(l => this.gente.some(g => g.lado === l || g.lado === 'sorte'));
+  }
   // lado: 'elfo', 'troll' ou 'sorte'. Pedir o Troll só vale se ainda houver lugar
   perfil(g, m, novo) {
     if (novo) g.lado = 'sorte'; if (!['elfo', 'troll', 'sorte'].includes(m.lado) || novo) return;
@@ -220,7 +225,16 @@ class SalaElfos extends SalaPassos {
     this.elfos = Math.max(this.elfos, quer, this.gente.length - this.trolls); const nomes = Object.keys(Elfos.MAPAS), i = nomes.indexOf(this.mapa); if (this.elfos > Elfos.MAPAS[this.mapa].elfos) this.mapa = nomes.find((k, j) => j > i && Elfos.MAPAS[k].elfos >= this.elfos) || nomes.at(-1);
     this.elfos = Math.min(this.elfos, Elfos.MAPAS[this.mapa].elfos);
   }
-  opcoes() { return this.dadosDaSala(); }
+  opcoes() {
+    const o = this.dadosDaSala();
+    // Sem bots, distribui os indecisos entre os lugares restantes sem deixar um lado vazio.
+    if (!o.bots) {
+      const n = this.gente.length;
+      o.trolls = Math.max(1, n - o.elfos, this.gente.filter(g => g.lado === 'troll').length);
+      o.elfos = n - o.trolls;
+    }
+    return o;
+  }
   jogador(g) { return { nome: g.nome, lado: g.lado }; }
   ler(m) {
     const tipo = v => Number.isInteger(v) && v >= 0 && v < Elfos.TIPOS.length;

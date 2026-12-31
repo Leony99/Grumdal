@@ -4,7 +4,7 @@ extends Control
 ## Ligada ao servidor (Rede.sala), quem criou mexe nas opções e os outros dão o pronto; sem internet, tudo fica neste computador.
 signal ir(tela: String)
 const MAX := 16
-const PRONTOS := ["pimpa", "castelo"]   # jogos que já abrem a partida
+const PRONTOS := ["pimpa", "castelo", "elfos"]   # jogos que já abrem a partida
 var S: Dictionary = Dados.sala
 var palco := Palco.new()
 var lado := Estilo.coluna(10)      # as opções da partida e os lugares
@@ -178,6 +178,12 @@ func _estado(vale: bool) -> bool:
 	if not jogo.id in PRONTOS: return false
 	if not eu.dono:
 		var d: Array = m.lista.filter(func(g): return g.dono); aviso.text = "Dê o pronto quando escolher tudo." if not eu.pronto else "Esperando %s começar." % (d[0].nome if d else "quem criou a sala"); return true
+	if jogo.id == "elfos" and m.lista.size() == 1 and S.bots:
+		aviso.text = "Mande o código para os amigos, ou comece contra o computador."
+		return true
+	if jogo.id == "elfos" and not m.pode and not S.bots:
+		aviso.text = "Sem computador, precisa de gente nos dois lados. Também vale escolher Tanto faz."
+		return false
 	if not m.pode: aviso.text = "Falta adversário: chame um amigo com o código ou deixe o computador completar."; return false
 	var faltam: Array = m.lista.filter(func(g): return not g.pronto or g.longe or not g.on).map(func(g): return g.nome); aviso.text = "Falta o pronto de " + ", ".join(faltam) + "." if faltam else "Mande o código para os amigos, ou comece contra o computador." if m.lista.size() == 1 else ""; return faltam.is_empty()
 

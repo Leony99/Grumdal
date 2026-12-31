@@ -14,6 +14,7 @@ var assina := {}
 var esq := Estilo.coluna(6)
 var topo := PanelContainer.new()
 var baixo := Estilo.linha(6)
+var guia := PanelContainer.new()
 var soltos := Estilo.linha(6)
 var cartas := PanelContainer.new()
 var balao := PanelContainer.new()
@@ -40,6 +41,13 @@ func _ready() -> void:
 	for q in [["Placar", "placar"], ["Menu", "pausa"]]: var b := Estilo.botao(q[0], func(): pediu.emit(q[1]), "cinza", 19); b.custom_minimum_size.y = 50; b.focus_mode = FOCUS_NONE; h.add_child(b)
 	mapa.clicou.connect(func(p, b): no_mapa.emit(p, b)); var pm := PanelContainer.new(); pm.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); pm.add_child(mapa); add_child(pm); pm.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); pm.grow_vertical = GROW_DIRECTION_BEGIN; pm.offset_left = 12; pm.offset_bottom = -12
 	var col := Estilo.coluna(8); add_child(col); col.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM); col.grow_horizontal = GROW_DIRECTION_BOTH; col.grow_vertical = GROW_DIRECTION_BEGIN; col.offset_bottom = -12; col.alignment = BoxContainer.ALIGNMENT_END; soltos.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(soltos); baixo.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(baixo)
+	guia.visible = false
+	guia.mouse_filter = MOUSE_FILTER_IGNORE
+	guia.add_theme_stylebox_override("panel", Estilo.placa("vaga", 8))
+	add_child(guia)
+	guia.set_anchors_and_offsets_preset(PRESET_CENTER_TOP)
+	guia.grow_horizontal = GROW_DIRECTION_BOTH
+	guia.offset_top = 130
 	add_child(avisos); avisos.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); avisos.grow_vertical = GROW_DIRECTION_BEGIN; avisos.offset_left = 16; avisos.offset_bottom = -290; avisos.alignment = BoxContainer.ALIGNMENT_END
 	for p in [ficha, cartas, voto, placar, pausa, fim]: p.visible = false; add_child(p); p.set_anchors_and_offsets_preset(PRESET_CENTER); p.grow_horizontal = GROW_DIRECTION_BOTH; p.grow_vertical = GROW_DIRECTION_BOTH
 	voto.set_anchors_and_offsets_preset(PRESET_TOP_LEFT); voto.grow_horizontal = GROW_DIRECTION_END; voto.grow_vertical = GROW_DIRECTION_END; voto.position = Vector2(12, 112)   # ao lado, para não cobrir a base
@@ -93,6 +101,14 @@ func poe(d: Dictionary) -> void:
 		for q in d.mi:
 			var b := PanelContainer.new(); b.add_theme_stylebox_override("panel", Estilo.placa("vaga", 6)); var h := Estilo.linha(3); h.add_child(icone(q[1], q[2], 22)); if q[3] > 1: h.add_child(Estilo.texto(str(int(q[3])), 15))
 			b.add_child(h); m.add_child(_solto(b, q[0]))
+	if _mudou("guia", d.get("gu")):
+		guia.visible = d.get("gu") != null
+		Estilo.limpar(guia)
+		if guia.visible:
+			var texto := _rico("[center]" + d.gu[0] + "[/center]", 18, 530)
+			if d.gu[1]: texto.add_theme_color_override("default_color", Color("#a02c1c"))
+			guia.add_child(texto)
+			guia.reset_size()
 	_cartas(d.get("ca")); _tabela(placar, d.get("pl")); _ficha(d.get("fi")); _balao(d.get("ba")); _fim(d.get("fim")); _voto(d.get("vo")); mapa.pontos = d.mm; mapa.queue_redraw()
 
 func _cartas(q) -> void:
@@ -154,7 +170,7 @@ func _ficha(q) -> void:
 	ficha.visible = q != null; if q == null: assina.erase("ficha"); return
 	if _mudou("ficha", [q.t, q.x, q.l, q.bt.map(func(b): return b.id)]):
 		Estilo.limpar(ficha); var c := _corpo([q.t, q.get("k", ""), q.x, q.l, ""]); ficha.add_child(c)
-		if q.bt.size(): var g := GridContainer.new(); g.columns = mini(q.bt.size(), 5); g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g); for b in q.bt: _bt(b, g, Vector2(q.get("larg", 80), 76))
+		if q.bt.size(): var g := GridContainer.new(); g.columns = mini(q.bt.size(), int(q.get("col", 0)) if q.get("col") else 5); g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g); for b in q.bt: _bt(b, g, Vector2(q.get("larg", 80), 76))
 		ficha.reset_size()
 	for b in q.bt: bts[b.id].poe(b)
 

@@ -11,6 +11,8 @@ var al := 0.0
 var espera := false        # já pediu o próximo passo
 var prox = null            # o passo que já chegou e ainda não entrou
 var pronto := false
+var seguir := -1
+var moveu_mouse := false
 var pausado := false
 var veloc := 1
 var sobre := ""
@@ -27,7 +29,7 @@ var acabou := false
 var mouse := Vector2(200, 200)   # vem dos próprios eventos: o ponto exato do clique, mesmo com a janela engasgada
 var online := false       # opcoes.net traz o começo da partida vindo do servidor
 var menu := false
-var queda := Estilo.texto("", 30, Estilo.CLARO)
+var queda: Label
 var mapa := {}
 static var ultima := {}
 
@@ -38,6 +40,7 @@ func _ready() -> void:
 	if not motor.ligar(): carrega.text = motor.caiu; return
 	online = opcoes.has("net"); painel.online = online
 	if online:
+		queda = Estilo.texto("", 30, Estilo.CLARO); add_child(queda)
 		ultima = {}; if int(opcoes.net.get("passo", 0)) > 50: carrega.text = "Refazendo a partida…"
 		Rede.parou.connect(_parou); Rede.mudou.connect(_ligacao); motor.pede({"t": "abrir", "jogo": opcoes.jogo, "net": opcoes.net}); return
 	var o := opcoes.duplicate(true); o.t = "abrir"; if not o.has("semente"): o.semente = randi() % 1000000000
@@ -49,8 +52,10 @@ func _exit_tree() -> void:
 func _monta(r: Dictionary) -> void:
 	mapa = r.mapa; dt = r.dt; mundo = Mundo.new(); add_child(mundo); mundo.novos(r.m); mundo.montar(r.mapa, r.cores, dt); add_child(painel); painel.mundo = mundo; painel.mapa.poe(r.mapa); painel.comando.connect(_comando); painel.sobre.connect(func(q): sobre = q; _pede({"t": "olha"})); painel.carta.connect(func(i): _pede({"t": "carta", "i": i})); painel.pediu.connect(_pediu)
 	painel.no_mapa.connect(_no_mapa)
+	seguir = int(r.get("segue", -1))
+	if r.has("nev"): mundo.neblina(r.nev, painel.mapa)
 	mundo.recebe(r); painel.poe(r.hud); carrega.queue_free(); pronto = true
-	if online: queda.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 130); queda.grow_horizontal = GROW_DIRECTION_BOTH; add_child(queda); _ligacao(); _parou()
+	if online: queda.set_anchors_and_offsets_preset(PRESET_CENTER_TOP, PRESET_MODE_MINSIZE, 130); queda.grow_horizontal = GROW_DIRECTION_BOTH; move_child(queda, -1); _ligacao(); _parou()
 
 ## Alguém pôs ou tirou a pausa.
 func _parou() -> void:
@@ -61,7 +66,7 @@ func _parou() -> void:
 func _ligacao() -> void: queda.text = "" if Rede.ligado or not Rede.ativa else "A conexão caiu. Tentando voltar…"
 
 func _no_mapa(p: Vector2, b: int) -> void:
-	if b == 1: mundo.vista.x = p.x; mundo.vista.y = p.y
+	if b == 1: _soltar(); mundo.vista.x = p.x; mundo.vista.y = p.y
 	else: _pede({"t": "clique", "b": 2, "x": p.x, "z": p.y, "mini": true})
 
 func _pede(m: Dictionary) -> void:
@@ -96,6 +101,7 @@ func _chegou(r: Dictionary) -> void:
 	if r.t == "erro": espera = false; return
 	if r.t == "abriu": _monta(r); _efeitos(r.fx); return
 	mundo.novos(r.m); if r.has("hud"): painel.poe(r.hud)
+	if r.has("segue"): seguir = int(r.segue)
 	if r.has("cam"): mundo.vista.x = r.cam[0]; mundo.vista.y = r.cam[1]
 	if r.has("nev"): mundo.neblina(r.nev, painel.mapa)
 	if r.has("guia"): mundo.guia(r.guia)
@@ -120,14 +126,26 @@ func _som(q: String, v: float) -> void:
 	if sons[q] == null: return
 	for a in tocam: if not a.playing: a.stream = sons[q]; a.volume_db = linear_to_db(v * .55); a.pitch_scale = randf_range(.95, 1.06); a.play(); return
 
+func _soltar() -> void:
+	if seguir < 0: return
+	seguir = -1
+	_pede({"t": "olha", "solta": true})
+
 func _camera(d: float) -> void:
 	var v := Vector2.ZERO; var m := mouse
 	if puxa != null: var v2: Vector2 = puxa - mundo.plano(m); mundo.vista.x += v2.x; mundo.vista.y += v2.y
 	elif get_window().has_focus() and not pausado:
-		if m.x < 5 or Input.is_physical_key_pressed(KEY_LEFT): v.x -= 1
-		if m.x > size.x - 6 or Input.is_physical_key_pressed(KEY_RIGHT): v.x += 1
-		if m.y < 5 or Input.is_physical_key_pressed(KEY_UP): v.y -= 1
-		if m.y > size.y - 6 or Input.is_physical_key_pressed(KEY_DOWN): v.y += 1
+		var borda := moveu_mouse and Rect2(Vector2.ZERO, size).has_point(m)
+		if borda and m.x < 5 or Input.is_physical_key_pressed(KEY_LEFT): v.x -= 1
+		if borda and m.x > size.x - 6 or Input.is_physical_key_pressed(KEY_RIGHT): v.x += 1
+		if borda and m.y < 5 or Input.is_physical_key_pressed(KEY_UP): v.y -= 1
+		if borda and m.y > size.y - 6 or Input.is_physical_key_pressed(KEY_DOWN): v.y += 1
+	if puxa != null or v != Vector2.ZERO: _soltar()
+	elif seguir >= 0 and mundo.agora.has(seguir):
+		var u: Array = mundo.agora[seguir]
+		var a: Array = mundo.antes.get(seguir, u)
+		mundo.vista.x = lerpf(a[2], u[2], al)
+		mundo.vista.y = lerpf(a[4], u[4], al)
 	mundo.vista.x += v.x * mundo.vista.z * d * .95; mundo.vista.y += v.y * mundo.vista.z * d * .95; mundo.camera(d); painel.mapa.visao = PackedVector2Array([mundo.ponto(Vector2.ZERO), mundo.ponto(Vector2(size.x, 0)), mundo.ponto(size), mundo.ponto(Vector2(0, size.y))])
 
 func _pediu(q: String) -> void:
@@ -146,6 +164,7 @@ func _pediu(q: String) -> void:
 		"de_novo": ir.emit("partida")
 
 func _input(e: InputEvent) -> void:
+	if pronto and e is InputEventMouseMotion: moveu_mouse = true
 	if e is InputEventMouse: mouse = make_input_local(e).position
 	if puxa != null and (e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_MIDDLE and not e.pressed or e is InputEventMouseMotion and not e.button_mask & MOUSE_BUTTON_MASK_MIDDLE): puxa = null
 
@@ -183,6 +202,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 static func _nome(e: InputEventKey) -> String:
 	if e.keycode == KEY_SPACE: return " "
+	if e.keycode == KEY_DELETE: return "Delete"
 	return OS.get_keycode_string(e.keycode) if e.keycode < 128 or e.keycode >= KEY_F1 and e.keycode <= KEY_F12 else ""
 
 func _draw() -> void:

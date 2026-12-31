@@ -59,7 +59,9 @@ func _saiu(q: String) -> void:
 
 ## mouse:jogo — joga com eventos de mouse e teclado de verdade, pelo mesmo caminho dos do Windows, e diz se cada um fez efeito
 func _mouse(p: PackedStringArray, saida: String) -> void:
-	var antes: Dictionary = Dados.pref.duplicate(); Dados.pref.jogo = p[1]; Dados.pref.raca = "humano"; Dados.pref.nome = "Teste"; abrir("partida")
+	var antes: Dictionary = Dados.pref.duplicate(); Dados.pref.jogo = p[1]; Dados.pref.raca = "humano"; Dados.pref.nome = "Teste"
+	if p[1] == "elfos": net = Dados.partida(); net.semente = 7
+	abrir("partida")
 	while not tela.pronto: await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout; var t: TelaPartida = tela; var escala := get_viewport().get_screen_transform()
 	var ev := func(e: InputEvent): Input.parse_input_event(e); Input.flush_buffered_events()
@@ -69,7 +71,17 @@ func _mouse(p: PackedStringArray, saida: String) -> void:
 	var tecla := func(k: Key): var e := InputEventKey.new(); e.keycode = k; e.physical_keycode = k; e.pressed = true; ev.call(e); e = e.duplicate(); e.pressed = false; ev.call(e); await get_tree().create_timer(.4).timeout
 	var diz := func(n: String, ok: bool): print("ok    " if ok else "FALHA ", n)
 	var meio := t.size * Vector2(.5, .42); var alvo := func(id: String): return t.painel.bts[id].get_global_rect().get_center()
-	if p[1] == "pimpa":
+	if p[1] == "elfos":
+		diz.call("neblina ao abrir", t.painel.mapa.nevoa != null)
+		await clica.call(alvo.call("casa")); await move.call(meio)
+		diz.call("escolheu a casa", float(t.mundo.chao.get_shader_parameter("grade")) > .5)
+		await clica.call(meio, 2)
+		diz.call("cancelou", float(t.mundo.chao.get_shader_parameter("grade")) < .5)
+		await tecla.call(KEY_SPACE); await tecla.call(KEY_W); await clica.call(t.size * Vector2(.5, .5))
+		diz.call("construiu", t.mundo.obras.any(func(b): return int(b[9]) == 0))
+		await tecla.call(KEY_SPACE); diz.call("segue o Elfo", t.seguir >= 0)
+		t._soltar()
+	elif p[1] == "pimpa":
 		t.mundo.vista.z = 34; var m0 := t.mundo.ponto(meio); var minhas := func(): return t.mundo.ordem.filter(func(u): return int(u[13]) == 0 and int(u[7]) != 3)
 		var c0: Vector2 = Vector2.ZERO; var us: Array = minhas.call(); for u in us: c0 += Vector2(u[2], u[4]) / us.size()
 		await clica.call(t.size * Vector2(.5, .15), 2); await get_tree().create_timer(1.5).timeout; us = minhas.call(); var c1 := Vector2.ZERO; for u in us: c1 += Vector2(u[2], u[4]) / us.size()

@@ -577,6 +577,6 @@
     J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const p of J.js) { m(p.u.x); m(p.u.z); m(p.u.hp % 1e6); m(p.ouro % 1e6); m(p.madeira % 1e6); } for (const b of J.obras) { m(b.hp % 1e6); m(b.nv + b.tp / 100); } for (const p of J.js) for (const w of p.wisps) { m(w.i * 1000 + w.j + w.nv / 10); m(w.hp); } m(J.preco); return h; };
     return J;
   }
-  const Elfos = { novo, MAPAS, OBRAS, ELENCO, FORMATOS, WISPS, WISP, ITENS, MAGIAS, TROLL, ENT, HIENA, FADA, TORRE, TIPOS, RAMO, ramosDe, faixaDe, alcDe, PORTE, MADEIRA, VENDA, CORES, DT, L, MATA, ESTRADA, CLAREIRA, TOCA, ARVORE, VE_OBRA, VE_OLHO, VE_BASE, DEGRAU, COR_TROLL, montarMapa };
+  const Elfos = { novo, MAX_JOGADORES: 12, MAPAS, OBRAS, ELENCO, FORMATOS, WISPS, WISP, ITENS, MAGIAS, TROLL, ENT, HIENA, FADA, TORRE, TIPOS, RAMO, ramosDe, faixaDe, alcDe, PORTE, MADEIRA, VENDA, CORES, DT, L, MATA, ESTRADA, CLAREIRA, TOCA, ARVORE, VE_OBRA, VE_OLHO, VE_BASE, DEGRAU, COR_TROLL, montarMapa };
   if (typeof module !== 'undefined' && module.exports) module.exports = Elfos; else g.Elfos = Elfos;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
