@@ -6,11 +6,12 @@ MOD=dict(orc=('r_orcs','ORCS','bruto'),morto=('r_mortos','MORTOS','esqueleto'),e
 GUE=dict(humano='espada_g',orc='machadao',morto='machado_d',elfo='glaive',anao='machado_d',demonio='espada_fogo',goblin='clava',troll='machado_rei',mino='machado_mino')
 CAJ=dict(humano=('cajado_sol','estrela_mao'),orc=('cajado_osso','raio_v'),morto=('cajado_gelo','raio_g'),elfo=('cajado_galho','luz_folha'),anao=('cajado_runa','runas_mao'),demonio=('cajado_brasa','fogo_mao'),goblin=('cajado_vodu','raio_v'),troll=('cajado_vodu','raio_v'),mino=('cajado_estrela','estrela_mao'))
 ESC=dict(humano='escudo_t',orc='escudo_caveira',morto='escudo_caveira',elfo='escudo_o',anao='escudo_redondo',demonio='escudo_demonio',goblin='escudo_redondo',troll='escudo_caveira',mino='escudo_mino')
-CLASSES=('guerreiro','arqueiro','mago','invocador','ladino','sacerdote','guardiao','engenheiro')
+CLASSES=('guerreiro','arqueiro','mago','invocador','ladino','sacerdote','guardiao','engenheiro','bombardeiro')
 def ficha(r,c,k):
     m,d,n=MOD[r];o=copy.copy(getattr(importlib.import_module(m),d)[n]);o['c']=dict(o.get('c') or {});H=r=='humano';[o.pop(q,None) for q in('q','golpe','omE','omD','om','Dz','E')];o['c'].pop('ch',None)
     D,E,t,ch,tr={'guerreiro':(GUE[r],None,'haste',('elmo','ferro'),None),'arqueiro':('flecha','arco' if H else 'arco_e' if r=='elfo' else 'arco_o','arco',('bandana','verdeesc'),'verdeesc'),'mago':(*CAJ[r],'magia',('pontudo','azul'),'marinho'),'invocador':('cajado_cav','raio_v','magia',('capuz','roxo'),'roxo'),
-        'ladino':('faca','faca','duas',('capuz','preto'),'preto'),'sacerdote':('martelo_r' if r=='anao' else 'martelo',None,'lamina',('tiara',),'creme'),'guardiao':('lanca_o' if r in('orc','morto','goblin') else 'lanca_a','%s'%ESC[r],'haste',('elmo','aco'),'malha' if r in('anao','humano') else None),'engenheiro':('chave',None,'lamina',('minerador',),None)}[c]
+        'ladino':('faca','faca','duas',('capuz','preto'),'preto'),'sacerdote':('martelo_r' if r=='anao' else 'martelo',None,'lamina',('tiara',),'creme'),'guardiao':('lanca_o' if r in('orc','morto','goblin') else 'lanca_a','%s'%ESC[r],'haste',('elmo','aco'),'malha' if r in('anao','humano') else None),'engenheiro':('chave',None,'lamina',('minerador',),None),
+        'bombardeiro':('bombag' if k==3 else 'bomba','dinamite','magia',('elmo','ferro'),'vermelho')}[c]
     if r=='goblin' and c=='mago':E='raio_v'
     if c=='sacerdote':o['golpe']='corte'
     o.update(D=D,tipo=t)
@@ -24,7 +25,8 @@ def ficha(r,c,k):
     chs=[]
     if k==1:chs=[('capuz',ch[1])] if c in('ladino','invocador') else [('bandana','azul')] if c=='engenheiro' else []
     if k==2:chs=[ch]
-    if k==3:chs=[{'guerreiro':('elmo','latao'),'guardiao':('elmo','latao'),'arqueiro':('asas',),'mago':('pontudo','roxo'),'sacerdote':('coroa',),'invocador':ch,'ladino':ch,'engenheiro':('aviador',)}[c]]+([('asas',)] if c in('guardiao',) else [('oculos_t',)] if c=='engenheiro' else [('tiara',)] if c=='mago' and 0 else [])
+    if k==3:chs=[{'guerreiro':('elmo','latao'),'guardiao':('elmo','latao'),'arqueiro':('asas',),'mago':('pontudo','roxo'),'sacerdote':('coroa',),'invocador':ch,'ladino':ch,'engenheiro':('aviador',),'bombardeiro':('elmo','latao')}[c]]+([('asas',)] if c in('guardiao',) else [('oculos_t',)] if c=='engenheiro' else [('tiara',)] if c=='mago' and 0 else [])
+    if c=='bombardeiro':chs+= [('oculos_t',)]
     if H:
         o['chapeu']='capuz' if chs and chs[0][0]=='capuz' else None;o['cab']=o.get('cab') or ('castanho','curto');o['_ch']=[q for q in chs if q[0]!='capuz']
     else:

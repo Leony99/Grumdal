@@ -349,7 +349,7 @@ func _centro() -> void:
 	var ks: Array = []; var k := {}
 	for o in Dados.lados("pimpa"): if o.id == r.id: ks = o.grupos[0].itens
 	for i in ks: if i.id == S.classe: k = i
-	c.add_child(_titulo("Classe · " + k.nome, k.texto)); var l2 := _grade(8); c.add_child(l2); var g2 := ButtonGroup.new()
+	c.add_child(_titulo("Classe · " + k.nome, k.texto)); var l2 := _grade(ks.size()); c.add_child(l2); var g2 := ButtonGroup.new()
 	for i in ks: var b := Estilo.bloco("vaga", "sel"); b.button_group = g2; b.custom_minimum_size.y = 62; b.tooltip_text = i.nome; b.set_pressed_no_signal(i.id == S.classe); b.pressed.connect(func(): S.classe = i.id; Rede.manda({"t": "perfil", "classe": i.id}); _centro(); _bonus(); _modelo()); Estilo.dentro(b, Estilo.foto(Dados.mini(i.mods[1])), 4, 2); l2.add_child(Estilo.cresce(b))
 
 func _grade(colunas: int) -> GridContainer:

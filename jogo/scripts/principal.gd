@@ -20,7 +20,10 @@ func _ready() -> void:
 				for j in Dados.JOGOS: if p.size() > 1 and j.id == p[1]: tela._jogo(j)
 				if p.size() > 3 and p[3] == "troca": await _troca(p[4], a[i + 1]); continue   # sala:jogo:0:troca:outro jogo, com cliques de verdade
 				if p.size() > 3 and p[3] == "mapas": await _mapas_sala(a[i + 1]); continue   # sala:jogo:0:mapas, clica em cada mapa e em cada lado
-				if p.size() > 4 and p[3] == "raca": Dados.pref.raca = p[4]; tela._tudo()
+				if p.size() > 4 and p[3] == "raca":
+					Dados.pref.raca = p[4]
+					if p.size() > 5: Dados.sala.classe = p[5]
+					tela._tudo()
 				elif p.size() > 3: Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
 				if p.size() > 2: tela._entrar(int(p[2]))
 			elif p.size() > 1: tela.abrir(p[1], p[2] if p.size() > 2 else "", p[4] if p.size() > 4 else "base")

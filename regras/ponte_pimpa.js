@@ -4,7 +4,7 @@ const Sim = require('./pimpa.js'), Equipes = require('./equipes.js'), Protocolo 
 const { RACAS, CLASSES, LOJA, TALENTOS, MAX_TAL, SUPER, ESPERA_PODER, CARTAS } = Sim, dec = n => Math.round(n).toLocaleString('pt-BR');
 let J = null, M = null, eu = null, sel = new Set(), pausa = false, veloc = 1, uiT = 0, modoClique = null, placar = false;
 const I = new Proxy({}, { get: (_, k) => k }), innerWidth = 1600, matchMedia = () => ({ matches: false }), Pausa = { rever() { } };
-const ICL = { guerreiro: 'arma', arqueiro: 'arco', mago: 'cajado', invocador: 'alma', ladino: 'adaga', sacerdote: 'maca', guardiao: 'escudo', engenheiro: 'chave' };
+const ICL = { guerreiro: 'arma', arqueiro: 'arco', mago: 'cajado', invocador: 'alma', ladino: 'adaga', sacerdote: 'maca', guardiao: 'escudo', engenheiro: 'chave', bombardeiro: 'bomba' };
 const poe = (t, v) => t.replace('{}', String(v).replace('.', ','));
 const GRUPOS = { peao: ['Peão', '#7fd05a'], base: ['Base', '#f0a04a'], skills: ['Skills', '#c6a5ff'], acoes: ['Ações', '#ff8a6b'] };
 const CMD = [

@@ -169,7 +169,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -301,7 +301,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -438,7 +438,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -700,7 +700,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -810,7 +810,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -935,7 +935,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -1050,7 +1050,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Humano bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "57"
+          ],
+          [
+           "Dano",
+           "9,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "140"
+          ],
+          [
+           "Dano",
+           "32,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "224"
+          ],
+          [
+           "Dano",
+           "54,8"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_humano_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_humano_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_humano_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -1843,7 +1980,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -1975,7 +2112,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -2112,7 +2249,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -2374,7 +2511,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -2484,7 +2621,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -2609,7 +2746,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -2724,7 +2861,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Orc bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "62"
+          ],
+          [
+           "Dano",
+           "9,8"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "153"
+          ],
+          [
+           "Dano",
+           "33,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "244"
+          ],
+          [
+           "Dano",
+           "57,5"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_orc_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_orc_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_orc_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -3527,7 +3801,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -3659,7 +3933,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -3796,7 +4070,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -4058,7 +4332,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -4168,7 +4442,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -4293,7 +4567,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -4408,7 +4682,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Morto-vivo bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "48"
+          ],
+          [
+           "Dano",
+           "8,9"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "118"
+          ],
+          [
+           "Dano",
+           "30,8"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "189"
+          ],
+          [
+           "Dano",
+           "52,7"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_morto_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_morto_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_morto_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -5216,7 +5627,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -5348,7 +5759,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -5485,7 +5896,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -5747,7 +6158,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -5857,7 +6268,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -5982,7 +6393,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -6097,7 +6508,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Elfo bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "53"
+          ],
+          [
+           "Dano",
+           "9"
+          ],
+          [
+           "Golpe a cada",
+           "1,45 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,2"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "131"
+          ],
+          [
+           "Dano",
+           "31,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,45 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,2"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "209"
+          ],
+          [
+           "Dano",
+           "53,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,45 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,2"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_elfo_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_elfo_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_elfo_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -6905,7 +7453,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -7037,7 +7585,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -7174,7 +7722,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -7436,7 +7984,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -7546,7 +8094,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -7671,7 +8219,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -7786,7 +8334,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Anão bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "60"
+          ],
+          [
+           "Dano",
+           "9,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "149"
+          ],
+          [
+           "Dano",
+           "31,7"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "237"
+          ],
+          [
+           "Dano",
+           "54,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anao_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_anao_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_anao_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -8589,7 +9274,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -8721,7 +9406,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -8858,7 +9543,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -9120,7 +9805,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -9230,7 +9915,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -9355,7 +10040,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -9470,7 +10155,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Demônio bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "54"
+          ],
+          [
+           "Dano",
+           "10,7"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "134"
+          ],
+          [
+           "Dano",
+           "36,8"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "213"
+          ],
+          [
+           "Dano",
+           "63"
+          ],
+          [
+           "Golpe a cada",
+           "1,6 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_demonio_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_demonio_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_demonio_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -10283,7 +11105,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -10415,7 +11237,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -10552,7 +11374,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -10814,7 +11636,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -10924,7 +11746,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -11049,7 +11871,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -11164,7 +11986,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Goblin bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "49"
+          ],
+          [
+           "Dano",
+           "8,7"
+          ],
+          [
+           "Golpe a cada",
+           "1,48 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "120"
+          ],
+          [
+           "Dano",
+           "30,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,48 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "191"
+          ],
+          [
+           "Dano",
+           "51,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,48 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_goblin_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_goblin_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_goblin_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -11967,7 +12926,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -12099,7 +13058,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -12236,7 +13195,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -12498,7 +13457,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -12608,7 +13567,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -12733,7 +13692,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -12848,7 +13807,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Troll bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "61"
+          ],
+          [
+           "Dano",
+           "10"
+          ],
+          [
+           "Golpe a cada",
+           "1,55 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "151"
+          ],
+          [
+           "Dano",
+           "34,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,55 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "242"
+          ],
+          [
+           "Dano",
+           "59,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,55 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_troll_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_troll_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_troll_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]
@@ -13666,7 +14762,7 @@
         ],
         "magia": {
          "nome": "Investida",
-         "texto": "O primeiro golpe em cada inimigo bate 60% mais forte."
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
         }
        },
        {
@@ -13798,7 +14894,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "16% de chance de atirar duas flechas de uma vez."
+         "texto": "10% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -13935,7 +15031,7 @@
         ],
         "magia": {
          "nome": "Explosão",
-         "texto": "A magia também dá 36% do dano em quem está em volta do alvo."
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
         }
        },
        {
@@ -14197,7 +15293,7 @@
         ],
         "magia": {
          "nome": "Golpe sujo",
-         "texto": "Bate 44% mais forte em quem está com menos da metade da vida."
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
         }
        },
        {
@@ -14307,7 +15403,7 @@
         ],
         "magia": {
          "nome": "Bênção",
-         "texto": "Cada golpe devolve 6 de vida ao aliado mais ferido por perto."
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
         }
        },
        {
@@ -14432,7 +15528,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 32% menos vida."
+         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
         }
        },
        {
@@ -14547,7 +15643,144 @@
         ],
         "magia": {
          "nome": "Oficina",
-         "texto": "As torres atiram 42% mais forte, e garagem e torres ganham metade disso em vida."
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Minotauro bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "83"
+          ],
+          [
+           "Dano",
+           "11,5"
+          ],
+          [
+           "Golpe a cada",
+           "1,9 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,7"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "205"
+          ],
+          [
+           "Dano",
+           "39,7"
+          ],
+          [
+           "Golpe a cada",
+           "1,9 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,7"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "327"
+          ],
+          [
+           "Dano",
+           "67,8"
+          ],
+          [
+           "Golpe a cada",
+           "1,9 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,7"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_mino_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_mino_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_mino_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
         }
        }
       ]

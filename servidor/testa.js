@@ -50,13 +50,14 @@ async function rede() {
   assert.equal((await fetch(base + '/api/sala', { method: 'POST', headers: { origin: 'https://outro.site' } })).status, 403); assert.equal((await fetch(base + '/api/outra')).status, 404);
   const velho = new Pessoa(await cria('pimpa'), 'Velho', { marca: 'antiga' }); await velho.espera(() => velho.ult('erro'), 'recusa'); assert.equal(velho.ult('erro').q, 'versao'); const nada = new Pessoa('AAAAAA', 'Nada'); await nada.espera(() => nada.ult('erro'), 'recusa'); assert.equal(nada.ult('erro').q, 'nao-existe'); await nada.espera(() => nada.fechou && velho.fechou, 'fecho'); assert.deepEqual([velho.motivo, nada.motivo], ['4000versao', '4000nao-existe']); ok('versão antiga e código errado são recusados');
   await Promise.all(['pimpa', 'castelo', 'elfos'].map(async jogo => {   // os três ao mesmo tempo: também confere que uma sala não atrapalha a outra
-    const cod = await cria(jogo), a = new Pessoa(cod, 'Ana', { raca: 'humano', classe: 'mago' }); await a.espera(() => a.ult('sala'), 'sala'); const b = new Pessoa(cod, 'Beto', { raca: 'orc', classe: 'arqueiro' }); await b.espera(() => b.ult('sala'), 'sala'); const c = new Pessoa(cod, 'Caio', { raca: 'elfo' }), T = [a, b, c]; await a.espera(() => a.ult('sala').lista.length === 3, 'três na sala');
+    const cod = await cria(jogo), a = new Pessoa(cod, 'Ana', { raca: 'humano', classe: 'mago' }); await a.espera(() => a.ult('sala'), 'sala'); const b = new Pessoa(cod, 'Beto', { raca: 'orc', classe: 'bombardeiro' }); await b.espera(() => b.ult('sala'), 'sala'); const c = new Pessoa(cod, 'Caio', { raca: 'elfo' }), T = [a, b, c]; await a.espera(() => a.ult('sala').lista.length === 3, 'três na sala');
     if (jogo === 'elfos') {
       a.manda({ t: 'perfil', lado: 'elfo' }); b.manda({ t: 'perfil', lado: 'troll' });
       await a.espera(() => a.ult('sala').lista[1].lado === 'troll', 'escolha do Troll');
     }
     const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
     for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, 6);
+    if (jogo === 'pimpa') for (const p of T) assert.equal(p.ult('inicio').jogadores[b.ult('inicio').meu].classe, 'bombardeiro');
     if (jogo === 'castelo') { const votou = c.hud.vo; assert.ok(votou, 'Ana e Caio têm raças diferentes e votam'); for (const p of [a, c]) { p.pede({ t: 'cmd', k: 'voto:castelo:elfo' }); p.pede({ t: 'cmd', k: 'voto:torres:humano' }); } await a.espera(() => !a.hud.vo && !c.hud.vo, 'fim da votação'); a.pede({ t: 'cmd', k: 'wisp' }); await c.espera(() => a.hud.rec[2][1] !== '1' || a.hud.rec[1], 'wisp'); }
     else if (jogo === 'elfos') {
       assert.ok(a.abriu.nev && b.abriu.nev && a.abriu.nev.t !== b.abriu.nev.t);

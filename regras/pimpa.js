@@ -47,7 +47,9 @@
     guardiao: { nome: 'Guardião', frase: 'Escudo grande e lança. Lento, mas não arreda o pé.', vida: 1.2, dano: 1.04, vel: .96, atk: 1, arm: 1.5, alc: 0,
       talento: ['Muro de escudos', 'Tiros de torre, flechas e magias tiram {}% menos vida.', n => 25 + n * 7] },
     engenheiro: { nome: 'Engenheiro', frase: 'Cuida da base: torres melhores e um extra de ouro.', vida: 1.13, dano: 1.12, vel: 1, atk: 1, arm: 0, alc: 0, renda: 1.2,
-      talento: ['Oficina', 'As torres atiram {}% mais forte, e garagem e torres ganham metade disso em vida.', n => 30 + n * 12] }
+      talento: ['Oficina', 'As torres atiram {}% mais forte, e garagem e torres ganham metade disso em vida.', n => 30 + n * 12] },
+    bombardeiro: { nome: 'Bombardeiro', frase: 'Bombas lentas, fortes no cerco.', vida: .9, dano: 1.15, vel: .9, atk: .72, arm: 0, alc: 5.5, tiro: 'bomba',
+      talento: ['Carga de cerco', 'As bombas causam {}% mais dano a torres e garagens.', n => 70 + n * 15] }
   };
   /* Melhorias da loja, sem nível máximo. O equilíbrio vem de duas contas:
      - preço: base + a·nível + b·nível², então cada nível custa mais que o anterior;
@@ -194,11 +196,12 @@
     /* ---- atributos ---- */
     function recalc(p) {
       const u = p.up, R = p.R, K = p.K, C = p.cartas, v0 = p.st ? p.st.vida : 0;
-      const oficina = p.classe === 'engenheiro' ? K.talento[2](p.tal.classe) / 100 : 0;
+      const tc = K.talento[2](p.tal.classe);
+      const oficina = p.classe === 'engenheiro' ? tc / 100 : 0;
       p.st = { vida: Math.round((62 + u.elmo * 13) * R.vida * K.vida * (1 + C.casca * .2)), dano: (8 + u.arma * 2.8) * R.dano * K.dano * (1 + C.afiado * .15 + C.furia * .25), arm: 1 + R.arm + K.arm + u.escudo * 1.5, vel: 4.3 * R.vel * K.vel * (1 + VEL(u.costas)) * (1 + C.pressa * .1), alc: K.alc, atk: 1.15 / (R.atk * K.atk * (1 + GOLPES(u.luvas)) * (1 + (C.maos + C.furia) * .12)),
-        cap: 10 + R.tropa + u.comida + C.casa * 4, nasce: 6.2 * R.nasce * NASCE(u.comida), tr: R.talento[2](p.tal.raca), tc: K.talento[2](p.tal.classe), crit: p.tal.critico * .06 + C.golpe * .08, roubo: p.tal.roubo * .05 + C.sangria * .06,
+        cap: 10 + R.tropa + u.comida + C.casa * 4, nasce: 6.2 * R.nasce * NASCE(u.comida), tr: R.talento[2](p.tal.raca), tc, crit: p.tal.critico * .06 + C.golpe * .08, roubo: p.tal.roubo * .05 + C.sangria * .06,
         pod: R.poder[2](p.tal.poder), espera: ESPERA_PODER(p.tal.poder) * .8 ** C.folego, sVida: SUPER.vida(p.tal.super) * (1 + C.gigante * .5), sDano: SUPER.dano(p.tal.super) * (1 + C.gigante * .5), sDura: SUPER.dura(p.tal.super) + C.gigante * 20, cura: CURA(u.fogueira), tiro: (1 + u.torre * TORRE.forca) * (1 + oficina), cad: 1 + CADENCIA(u.torre),
-        renda: RENDA(u.mina) + C.veio + (K.renda || 0), rendaM: MADEIRA(u.mina), regen: C.regen * .012, espinhos: C.espinhos * .2, premio: 1 + C.cacador * .3, demo: 1 + C.demolidor * .35, volta: C.redemoinho * .25, alvos: ALVOS(u.torre, C) };
+        renda: RENDA(u.mina) + C.veio + (K.renda || 0), rendaM: MADEIRA(u.mina), regen: C.regen * .012, espinhos: C.espinhos * .2, premio: 1 + C.cacador * .3, demo: 1 + C.demolidor * .35 + (p.classe === 'bombardeiro' ? tc / 100 : 0), volta: C.redemoinho * .25, alvos: ALVOS(u.torre, C) };
       p.reforco = Object.values(u).reduce((a, b) => a + b, 0); p.def = DEFESA_BASE(p.reforco); const forte = VIDA_BASE(p.reforco) * (1 + C.muralha * .35) * (1 + oficina / 2);
       for (const b of p.predios) { const m = Math.round((b.tipo === 'torre' ? VIDA_TORRE * (1 + u.torre * TORRE.vida) : VIDA_GARAGEM) * forte); if (b.vivo && m > b.max) b.hp += m - b.max; b.max = m; }
       if (p.vivo && p.murado !== u.torre) murar(p);

@@ -45,4 +45,29 @@ const hud = M({ t: 'q', dt: .2, n: 0, v: inicio.mapa.vista, sob: [], sobre: '' }
 assert.equal(hud.ca.l.length, 3); assert(hud.ca.l.every(a => a.ic && a.n));
 assert(!j.escolher(p, 'gigante')); assert(j.escolher(p, k)); assert(!j.escolher(p, k));
 assert.deepEqual([p.ouro, p.madeira], antes); assert.equal(p.up[item], 1);
-console.log('OK: grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');
+// Mede o primeiro impacto com a mesma semente e sem interferência das outras tropas.
+function bomba(tipo, nivel, cartas = 0) {
+  const cfg = { n: 2, semente: 42, jogadores: [{ raca: 'humano', classe: 'bombardeiro' }, { raca: 'humano', classe: 'arqueiro' }] };
+  const j = S.novo(cfg), [p, q] = j.js, u = j.un.find(o => o.p === p);
+  const alvo = tipo ? q.predios.find(o => o.tipo === tipo) : j.un.find(o => o.p === q);
+  for (const o of [...j.un, ...p.predios, ...q.predios]) o.cd = 10;
+  p.pontos = nivel; p.cartas.demolidor = cartas; j.recalc(p);
+  while (p.pontos) assert(j.talento(p, 'classe'));
+  Object.assign(u, { x: alvo.x + 4, z: alvo.z, foco: alvo, cd: 0 });
+  const hp = alvo.hp;
+  for (let i = 0; i < 30 && !j.voo.some(f => f.u === u); i++) j.passo(.05);
+  const f = j.voo.find(f => f.u === u);
+  assert.equal(f.t, 'bomba'); assert.equal(f.v, alvo);
+  const cliente = S.novo(cfg); enviar(j, cliente, true);
+  assert(cliente.voo.some(f => f.t === 'bomba'));
+  for (let i = 0; i < 15 && hp === alvo.hp; i++) j.passo(.05);
+  assert(hp > alvo.hp);
+  return (hp - alvo.hp) / f.d * (tipo ? q.def / .9 : 1);
+}
+for (const tipo of ['torre', 'garagem']) {
+  assert(Math.abs(bomba(tipo, 0) - 1.70) < 1e-6);
+  assert(Math.abs(bomba(tipo, S.MAX_TAL) - 2.45) < 1e-6);
+  assert(Math.abs(bomba(tipo, 0, 1) - 2.05) < 1e-6);
+}
+assert.equal(bomba(null, 0), bomba(null, S.MAX_TAL, 1));
+console.log('OK: Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');
