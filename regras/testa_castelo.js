@@ -79,6 +79,19 @@ for (const n of [1,2,3]) {
       torres.slice(i+1).every(h => Math.hypot(g.x-h.x,g.z-h.z) > 4.3)), [n,c.lado]);
   }
 }
+// O inicial conta para o limite individual, os prêmios das cartas não.
+for (const n of [1,2,3]) {
+  const j = C.novo({ n, semente: 14 });
+  for (const p of j.js) {
+    p.ouro = 50000;
+    p.ofertas.push(['wisp','bolsa','lenha']);
+    let certo = j.ordem(p.i, { t: 'carta', i: 0, q: 0 });
+    for (let i = 1; i < C.WISP.max; i++) certo &&= j.ordem(p.i, { t: 'wisp' });
+    const saldo = p.ouro;
+    certo &&= !j.ordem(p.i, { t: 'wisp' }) && p.ouro === saldo && p.wisps === C.WISP.max + 3;
+    ok('limite individual de wisps e extras das cartas', certo, [n, p.i]);
+  }
+}
 // As duas enciclopédias e os dois motores devem usar o mesmo modelo.
 {
   const fs = require('node:fs'), jogos = require('../jogo/dados/jogos.json');

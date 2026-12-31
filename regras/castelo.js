@@ -25,7 +25,7 @@
   };
   const RENDA = { base: 3.4, mercado: 2, wisp: .8 };   // por segundo
   const PREMIO = .05;   // parte do preço da construção que cada tropa morta paga a quem a derrubou
-  const WISP = { nome: 'Wisp', texto: 'Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.', max: 12, custo: n => [70 + (n - 1) * 25, 0] };
+  const WISP = { nome: 'Wisp', texto: 'Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.', max: 24, custo: n => [70 + (n - 1) * 25, 0] };
   // níveis das construções. vida e dano: quanto a tropa ganha ao passar de um para o outro; torre: vezes o dano; efeito: vezes o que as outras fazem
   const NIVEL = { max: 5, vida: [1.4, 1.4, 1.25, 1.25], dano: [1.3, 1.3, 1.2, 1.2], torre: [1, 1.6, 2.4, 3.1, 3.9], efeito: [1, 1.25, 1.5, 1.75, 2], ouro: .55, madeira: .8 }, VENDA = .5;
   const passoNv = (l, nv) => l[Math.min(l.length, nv) - 1], vezes = (l, nv) => { let v = 1; for (let i = 1; i < nv; i++) v *= passoNv(l, i); return v; }, efeito = b => NIVEL.efeito[b.nv - 1];
