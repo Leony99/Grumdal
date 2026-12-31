@@ -55,9 +55,19 @@ async function rede() {
       a.manda({ t: 'perfil', lado: 'elfo' }); b.manda({ t: 'perfil', lado: 'troll' });
       await a.espera(() => a.ult('sala').lista[1].lado === 'troll', 'escolha do Troll');
     }
-    const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
+    if (jogo === 'pimpa') {
+      a.manda({ t: 'cfg', unificado: true, mapa: 'x1', lugares: [0, 3] });
+      a.manda({ t: 'cfg', lugares: [1, 3] });
+      await a.espera(() => a.ult('sala').unificado && a.ult('sala').n === 6, 'seis jogadores em duas bases');
+    }
+    const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', dif: 3, n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
     for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, 6);
-    if (jogo === 'pimpa') for (const p of T) assert.equal(p.ult('inicio').jogadores[b.ult('inicio').meu].classe, 'bombardeiro');
+    for (const p of T) assert.equal(p.ult('inicio').dif, 3);
+    if (jogo === 'pimpa') for (const p of T) {
+      const cfg = p.ult('inicio');
+      assert.equal(cfg.jogadores[b.ult('inicio').meu].classe, 'bombardeiro');
+      assert(cfg.unificado); assert.equal(cfg.mapa, 'x1'); assert.equal(new Set(cfg.times).size, 2);
+    }
     if (jogo === 'castelo') { const votou = c.hud.vo; assert.ok(votou, 'Ana e Caio têm raças diferentes e votam'); for (const p of [a, c]) { p.pede({ t: 'cmd', k: 'voto:castelo:elfo' }); p.pede({ t: 'cmd', k: 'voto:torres:humano' }); } await a.espera(() => !a.hud.vo && !c.hud.vo, 'fim da votação'); a.pede({ t: 'cmd', k: 'wisp' }); await c.espera(() => a.hud.rec[2][1] !== '1' || a.hud.rec[1], 'wisp'); }
     else if (jogo === 'elfos') {
       assert.ok(a.abriu.nev && b.abriu.nev && a.abriu.nev.t !== b.abriu.nev.t);

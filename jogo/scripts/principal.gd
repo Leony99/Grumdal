@@ -23,6 +23,9 @@ func _ready() -> void:
 				if p.size() > 4 and p[3] == "raca":
 					Dados.pref.raca = p[4]
 					if p.size() > 5: Dados.sala.classe = p[5]
+					if p.size() > 6: Dados.sala.dif = int(p[6])
+					if p.size() > 7 and p[7] == "unificado":
+						Dados.sala.pimpa.merge({"times": true, "unificado": true, "equipes": [4, 4], "mapa": "x1"}, true)
 					tela._tudo()
 				elif p.size() > 3: Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
 				if p.size() > 2: tela._entrar(int(p[2]))

@@ -248,7 +248,7 @@
     J.meu = J.js.findIndex(p => p.humano); if (J.meu < 0) J.meu = 0;
     // a dificuldade mexe só com o computador do outro lado: o aliado joga sempre no normal. Sem ninguém jogando, ela vale para o Troll
     // o Elfo adversário pensa no ritmo de uma pessoa, que é contra quem a força do Troll foi acertada
-    const contra = p => { const g = J.js.filter(q => q.humano), lado = q => q.eraElfo ? 'elfo' : q.lado; return !(p.humano && !p.bot) && (g.length ? !g.some(q => lado(q) === lado(p)) : p.lado === 'troll'); }, folga = p => contra(p) ? [.7, 1, 1.8][dif] : 1;
+    const contra = p => { const g = J.js.filter(q => q.humano), lado = q => q.eraElfo ? 'elfo' : q.lado; return !(p.humano && !p.bot) && (g.length ? !g.some(q => lado(q) === lado(p)) : p.lado === 'troll'); }, folga = p => contra(p) ? [.7, 1, 1.8, 2.75][dif] : 1;
     // o ouro do Troll por golpe cai com o tempo: sem isso, quem abre uma base cedo vira bola de neve
     // a vida do Troll quase não cresce com o mapa: cada base enfrenta ele sozinha. O que cresce é o ouro
     const vigor = J.forca > 1 ? 1 + (J.forca - 1) * .12 : J.forca;
@@ -571,7 +571,7 @@
       for (const f of J.voo) { f.k += DT / f.dur; f.ax = f.v.x; f.az = f.v.z; if (f.k >= 1) { const T = TIPOS[f.q], d = f.d * (.92 + rnd() * .16); l = T.area ? J.js.filter(p => p.lado === 'troll' && vivo(p) && p.u !== f.v && perto(p.u, f.v, T.area)).map(p => p.u) : []; l.unshift(f.v);
         for (const v of l) { ferir(v, d, f.b.p, !!T.veneno); if (T.veneno) v.veneno = T.veneno; if (T.racha) v.racha = 3; const n = T.cad + .3; if (T.lento && !(v.furia > 0) && !(v.lento > n && v.lentoV > T.lento)) { v.lentoV = Math.max(v.lento > 0 ? v.lentoV : 0, T.lento); v.lento = n; } } J.ev.push({ t: 'acerto', x: f.ax, z: f.az, nv: f.nv, q: f.q }); if (J.fim) break; } } J.voo = J.voo.filter(f => f.k < 1 && !f.v.morto);
       if (J.passos === Math.round(TROLL.solta / DT)) J.ev.push({ t: 'solta' }); if (J.passos === Math.round((J.manha - 60) / DT)) J.ev.push({ t: 'quase' }); if (J.t >= J.manha) acabou();
-      for (const p of vz) if (!p.humano || p.bot) if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = (!contra(p) ? .7 : p.papel === 'elfo' ? [5, 2.8, .7][dif] : [1.3, .7, .45][dif]) * (.7 + rnd() * .6); pensar(p); }
+      for (const p of vz) if (!p.humano || p.bot) if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = (!contra(p) ? .7 : p.papel === 'elfo' ? [5, 2.8, .7, .3][dif] : [1.3, .7, .45, .2][dif]) * (.7 + rnd() * .6); pensar(p); }
     };
     // resumo da partida num número: duas telas certas dão sempre o mesmo
     J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const p of J.js) { m(p.u.x); m(p.u.z); m(p.u.hp % 1e6); m(p.ouro % 1e6); m(p.madeira % 1e6); } for (const b of J.obras) { m(b.hp % 1e6); m(b.nv + b.tp / 100); } for (const p of J.js) for (const w of p.wisps) { m(w.i * 1000 + w.j + w.nv / 10); m(w.hp); } m(J.preco); return h; };

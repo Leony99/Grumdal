@@ -70,4 +70,63 @@ for (const tipo of ['torre', 'garagem']) {
   assert(Math.abs(bomba(tipo, 0, 1) - 2.05) < 1e-6);
 }
 assert.equal(bomba(null, 0), bomba(null, S.MAX_TAL, 1));
-console.log('OK: Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');
+// Os espíritos valem ouro apenas se o inimigo os abater.
+{
+  const j = S.novo({ n: 2, semente: 9, jogadores: [{ raca: 'humano', classe: 'invocador' }, { raca: 'humano', classe: 'arqueiro' }] });
+  const [p, q] = j.js, u = j.un.find(a => a.p === p);
+  assert.equal(q.st.tc, 15);
+  u.alvo = q.gar; p.cdChama = 0; j.passo(.05);
+  const [a, b] = j.un.filter(a => a.alma);
+  assert.equal(a.max, u.max / 2);
+  function premio(v, expirar) {
+    const ouro = q.ouro;
+    if (expirar) v.vive = .01;
+    else j.voo.push({ t: 'tiro', p: q, v, d: 1000, k: 0, dur: .01 });
+    j.passo(.05); assert(v.morto);
+    return q.ouro - ouro - .05 * q.st.renda;
+  }
+  assert(Math.abs(premio(b, true)) < 1e-6);
+  const metade = premio(a), inteiro = premio(u);
+  assert(inteiro > 0 && Math.abs(metade * 2 - inteiro) < 1e-6);
+}
+for (const nivel of [0, S.MAX_TAL]) {
+  const j = S.novo({ n: 2, semente: 5, jogadores: [{ raca: 'humano', classe: 'guardiao' }, { raca: 'humano', classe: 'ladino' }] });
+  const [p, q] = j.js, v = j.un.find(a => a.p === p), u = j.un.find(a => a.p === q);
+  p.tal.classe = nivel; j.recalc(p); p.st.cura = 0; // isola os golpes da cura na base
+  const fator = nivel ? .57 : .82, dano = 10 * fator / (1 + p.st.arm * .06);
+  const hp = v.hp;
+  j.voo.push({ t: 'tiro', p: q, v, d: 10, k: 0, dur: .01 });
+  j.passo(.05); assert(Math.abs(hp - v.hp - dano) < 1e-6);
+  Object.assign(u, { x: v.x + .5, z: v.z, foco: v, alvo: v, golpe: .01 });
+  j.passo(.05);
+  const golpe = j.ev.find(e => e.t === 'golpe' && e.u === u);
+  assert(Math.abs(hp - v.hp - dano * (1 + golpe.d / 10)) < 1e-6);
+}
+// Dois times dividem o mapa de duas bases, inclusive quando a ordem da sala intercala os times.
+{
+  const cfg = { n: 8, mapa: 'x1', unificado: true, times: [1, 0, 1, 0, 1, 0, 1, 0], semente: 24 };
+  const j = S.novo(cfg), [a, inimigo, b] = j.js;
+  assert.equal(j.bases.length, 2); assert.equal(a.gar, b.gar); assert.notEqual(a.gar, inimigo.gar);
+  assert.equal(a.predios.length, 5); assert.equal(a.grupo.length, 4);
+  b.ouro = b.madeira = 500;
+  for (const k of ['mina', 'torre', 'comida', 'fogueira', 'arma', 'elmo', 'luvas', 'escudo', 'costas']) {
+    assert(j.comprar(b, k)); assert.equal(inimigo.up[k], 0);
+    for (const q of a.grupo) assert.equal(q.up[k], q === b || S.LOJA[k].grupo === 'base' ? 1 : 0);
+  }
+  assert.equal(a.ouro, 50); assert.equal(a.madeira, 25); assert(b.ouro < 500);
+  b.ofertas.push(['up:torre']); assert(j.escolher(b, 'up:torre')); assert.equal(a.up.torre, 2);
+  const t = a.predios[1]; t.cd = 1; j.passo(.05); assert.equal(t.cd, .95);
+  const cliente = S.novo(cfg); enviar(j, cliente, true);
+  assert.equal(cliente.js[2].gar, cliente.js[0].gar); assert.equal(cliente.js[0].up.torre, 2);
+  assert.equal(cliente.js[2].up.arma, 1); assert.equal(cliente.js[0].up.arma, 0);
+  j.voo.push({ t: 'tiro', p: inimigo, v: a.gar, d: 1e6, k: 0, dur: .01 });
+  j.passo(.05); assert(a.grupo.every(q => !q.vivo && q.lugar === 2));
+  assert(j.un.every(u => u.p.time !== a.time || u.morto)); assert.equal(j.fim.time, inimigo.time);
+  const normal = S.novo({ ...cfg, mapa: '3x3', unificado: false });
+  assert.equal(normal.bases.length, 8); assert(normal.comprar(normal.js[2], 'mina')); assert.equal(normal.js[0].up.mina, 0);
+  assert.throws(() => S.novo({ ...cfg, times: [0, 0, 0, 0, 0, 1, 1, 1] }), /Times inválidos/);
+  const cheio = S.novo({ n: 64, mapa: '4x4', unificado: true, times: Array.from({ length: 64 }, (_, i) => i % 16), semente: 7 });
+  assert.equal(cheio.bases.length, 16); assert.equal(cheio.un.length, 384);
+  assert(cheio.js.every(p => p.nome && p.K && p.R && p.grupo.length === 4));
+}
+console.log('OK: Unificado, Invocador, Arqueiro, Guardião, Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');

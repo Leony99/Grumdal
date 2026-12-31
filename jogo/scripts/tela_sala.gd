@@ -36,7 +36,7 @@ func _copia() -> void:
 	var m := Rede.sala; var eu := Rede.eu(); Dados.pref.jogo = m.jogo; S.dif = int(m.dif); S.bots = bool(m.get("bots", true)); var q: Dictionary = S[m.jogo]
 	match m.jogo:
 		"pimpa":
-			q.n = int(m.n); q.mapa = m.mapa; q.times = m.equipes != null; q.meu = 0
+			q.n = int(m.n); q.mapa = m.mapa; q.unificado = m.get("unificado", false); q.times = m.equipes != null; q.meu = 0
 			if q.times: q.equipes = m.equipes.map(func(v): return int(v)); q.meu = int(eu.time) if eu.time != null else 0
 		"castelo": q.n = int(m.n); q.meu = int(eu.lado)
 		"elfos": q.mapa = m.mapa; q.elfos = int(m.elfos); q.trolls = int(m.trolls); q.meu = ["elfo", "troll", "sorte"].find(eu.lado)
@@ -97,10 +97,10 @@ func _marcado() -> void:
 		b.custom_minimum_size.x = 146
 		h.add_child(b)
 	var im := Estilo.foto(load("res://interface/capa_%s.webp" % jogo.id), true)
-	im.custom_minimum_size.y = 220
+	im.custom_minimum_size.y = 192 if jogo.id == "pimpa" else 220
 	im.clip_contents = true
 	quadro.add_child(im)
-	quadro.add_child(Estilo.texto(jogo.frase,18,Estilo.MEL,true))
+	if jogo.id != "pimpa": quadro.add_child(Estilo.texto(jogo.frase,18,Estilo.MEL,true))
 
 ## A janela com os três jogos. Fecha ao escolher, no Cancelar, no Esc ou clicando fora.
 func _escolhe_jogo() -> void:
@@ -191,22 +191,42 @@ func _entrar(i: int) -> void:
 	if rede: Rede.manda({"t": "perfil", "time": i} if jogo.id == "pimpa" else {"t": "perfil", "lado": i if jogo.id == "castelo" else Dados.LADOS[i][0]}); return
 	S[jogo.id].meu = i; _bonus(); _centro(); _lado(); _modelo()
 
+func _modo_unificado(v: bool) -> void:
+	_muda({"unificado": v}, func():
+		var q: Dictionary = S.pimpa
+		q.unificado = v
+		if v:
+			if not q.times: q.equipes = [2, 2]; q.meu = 0
+			q.times = true
+			q.equipes = q.equipes.map(func(n): return mini(n, 4))
+		elif q.equipes.reduce(func(a, b): return a + b, 0) > MAX:
+			q.times = false; q.meu = 0; q.equipes = [2, 2]; q.n = _bases(q.mapa)
+	)
+
 func _lado() -> void:
-	Estilo.limpar(mapas); mapas.add_child(Estilo.texto("Tamanho dos times" if jogo.id == "castelo" else "Mapa", 26)); Estilo.limpar(lado); var q: Dictionary = S[jogo.id]; var gs := _grupos(); var total := 0
+	Estilo.limpar(mapas); Estilo.limpar(lado); var q: Dictionary = S[jogo.id]; var gs := _grupos(); var total := 0
 	for g in gs: total += int(g.n)
 	conta.text = "%d de %d" % [Rede.sala.lista.size(), total] if rede else "%d lugares" % total
 	if jogo.id == "pimpa":
-		if not rede and total > _bases(q.mapa): for b in Dados.BASES: if b[2] >= total: q.mapa = b[0]; break
-		_mapas(Dados.BASES.map(func(b): return [b[0], b[1], "%d bases" % b[2], b[2] >= (total if q.times else Rede.sala.lista.size() if rede else 1)]), q.mapa, 2, func(k): _muda({"mapa": k}, func(): q.mapa = k; q.n = _bases(k)))
-		lado.add_child(_livre(_escolha([[false, "Cada um por si"], [true, "Times"]], q.times, func(v): _muda({"times": v}, func(): q.times = v))))
+		var modos := _escolha([[false, "Normal"], [true, "Unificado"]], q.unificado, _modo_unificado)
+		mapas.add_child(Estilo.texto("Modos", 24))
+		mapas.add_child(_livre(modos))
+		if rede and Rede.sala.lista.size() > MAX: Estilo.desliga(modos.get_child(0))
+		mapas.add_child(Estilo.texto("Base e melhorias em comum. Até 4 por time." if q.unificado else "Uma base por jogador.", 17, Estilo.MEL, true))
+		var bases: int = gs.size() if q.unificado else total
+		if not rede and bases > _bases(q.mapa): for b in Dados.BASES: if b[2] >= bases: q.mapa = b[0]; break
+	mapas.add_child(Estilo.texto("Tamanho dos times" if jogo.id == "castelo" else "Mapa", 24))
+	if jogo.id == "pimpa":
+		_mapas(Dados.BASES.map(func(b): return [b[0], b[1], "%d bases" % b[2], b[2] >= (gs.size() if q.unificado else total if q.times else Rede.sala.lista.size() if rede else 1)]), q.mapa, 2, func(k): _muda({"mapa": k}, func(): q.mapa = k; q.n = _bases(k)))
+		if not q.unificado: lado.add_child(_livre(_escolha([[false, "Cada um por si"], [true, "Times"]], q.times, func(v): _muda({"times": v}, func(): q.times = v))))
 		if q.times:
-			var h := Estilo.linha(8); lado.add_child(h); var cria := _botao("Criar time", func(): _muda({"cria": true}, func(): q.equipes.append(mini(q.equipes[0], MAX - total))), "Mais um time na partida"); h.add_child(Estilo.cresce(cria)); h.add_child(Estilo.cresce(_botao("Sortear", _sortear, "Põe cada pessoa num time sorteado")))
-			_livre(h); if total >= MAX: Estilo.desliga(cria)
+			var h := Estilo.linha(8); lado.add_child(h); var cria := _botao("Criar time", func(): _muda({"cria": true}, func(): q.equipes.append(q.equipes[0] if q.unificado else mini(q.equipes[0], MAX - total))), "Mais um time na partida"); h.add_child(Estilo.cresce(cria)); h.add_child(Estilo.cresce(_botao("Sortear", _sortear, "Põe cada pessoa num time sorteado")))
+			_livre(h); if (gs.size() if q.unificado else total) >= MAX: Estilo.desliga(cria)
 		else: lado.add_child(_linha("Quantos jogam", _livre(_passo(q.n, maxi(2, Rede.sala.lista.size() if rede else 0), MAX, func(v): _muda({"n": v}, func(): q.n = v)))))
 	elif jogo.id == "castelo": mapas.add_child(_livre(_escolha([[1, "1 x 1"], [2, "2 x 2"], [3, "3 x 3"]], q.n, func(v): _muda({"n": v}, func(): q.n = v))))
 	else: _mapas(Dados.MAPAS.map(func(m): return [m[0], m[1], "%s, até %d Elfos" % [m[2], m[3]], true]), q.mapa, 2, func(k): _muda({"mapa": k}, func(): q.mapa = k; q.elfos = _mapa()[4]))
 	lado.add_child(_linha("Computador completa", _livre(_escolha([[true, "Sim"], [false, "Não"]], S.bots, func(v): _muda({"bots": v}, func(): S.bots = v)))))
-	var forca := _escolha([[0, "Manso"], [1, "Normal"], [2, "Bravo"]], S.dif, func(v): _muda({"dif": v}, func(): S.dif = v)); for b in forca.get_children(): b.custom_minimum_size.x = 88
+	var forca := _escolha([[0, "Manso"], [1, "Normal"], [2, "Bravo"], [3, "Mogador"]], S.dif, func(v): _muda({"dif": v}, func(): S.dif = v)); for b in forca.get_children(): b.custom_minimum_size.x = 82
 	lado.add_child(_linha("Dificuldade", _livre(forca)))
 	lado.get_child(-1).visible = S.bots
 	lado.add_child(Estilo.risco())
@@ -252,7 +272,7 @@ func _time(gs: Array, i: int, total: int) -> void:
 		var h := Estilo.linha(10); var cor := ColorRect.new(); cor.color = Color(g.cor); cor.custom_minimum_size = Vector2(12, 34); cor.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(cor); h.add_child(Estilo.cresce(Estilo.texto(g.nome, 23)))
 		var piso := 1
 		if jogo.id == "pimpa":
-			h.add_child(_livre(_passo(g.n, maxi(piso, _gente(i).size()), g.n + MAX - total, func(v): _muda({"lugares": [i, v]}, func(): q.equipes[i] = v))))
+			h.add_child(_livre(_passo(g.n, maxi(piso, _gente(i).size()), 4 if q.unificado else g.n + MAX - total, func(v): _muda({"lugares": [i, v]}, func(): q.equipes[i] = v))))
 			if gs.size() > 2: var x := _botao("×", func(): _muda({"tira": i}, func(): q.equipes.remove_at(i); q.meu = maxi(0, q.meu - 1) if q.meu >= i and q.meu > 0 else q.meu), "Tirar o " + g.nome); x.custom_minimum_size.x = 48; h.add_child(_livre(x))
 		elif jogo.id == "elfos":
 			if i == 0: h.add_child(_livre(_passo(g.n, piso, _mapa()[3], func(v): _muda({"elfos": v}, func(): q.elfos = v))))
@@ -285,7 +305,7 @@ func _duvida(tam: int) -> Label:
 func _mapas(l: Array, atual: String, colunas: int, acao: Callable) -> void:
 	var g := _grade(colunas); var bg := ButtonGroup.new()
 	for m in l:
-		var b := Estilo.bloco("vaga", "sel"); b.button_group = bg; b.set_pressed_no_signal(m[0] == atual); b.pressed.connect(func(): acao.call(m[0])); b.tooltip_text = "%s: %s" % [m[1], m[2]]; var im := Estilo.foto(load("res://interface/mapa_%s.png" % m[0])); im.texture_filter = TEXTURE_FILTER_NEAREST; b.custom_minimum_size.y = 144 if jogo.id == "pimpa" else 124
+		var b := Estilo.bloco("vaga", "sel"); b.button_group = bg; b.set_pressed_no_signal(m[0] == atual); b.pressed.connect(func(): acao.call(m[0])); b.tooltip_text = "%s: %s" % [m[1], m[2]]; var im := Estilo.foto(load("res://interface/mapa_%s.png" % m[0])); im.texture_filter = TEXTURE_FILTER_NEAREST; b.custom_minimum_size.y = 128 if jogo.id == "pimpa" else 124
 		if jogo.id == "pimpa":
 			var c := Estilo.coluna(2); c.add_child(Estilo.cresce(im)); var n := Estilo.texto(m[1], 19); n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(n); Estilo.dentro(b, c, 8, 2)
 		else:

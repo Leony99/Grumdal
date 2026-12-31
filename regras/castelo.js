@@ -324,7 +324,8 @@
       p.renda = (RENDA.base + RENDA.mercado * qe + .8 * c('mineiro') + B.ouro) * ouro; p.rendaM = RENDA.wisp * p.wisps + B.madeira;
       p.fDano = (1 + .08 * p.pesq.armas) * (1 + B.dano) * (1 + .1 * c('lamina') + .15 * c('gelo') + .06 * c('marreta') + .17 * c('treino') + .32 * c('ferro')); p.fVida = (1 + .08 * p.pesq.couraca) * (1 + B.vida) * (1 + .1 * c('pele') + .05 * c('botas') + .08 * c('pedreiro') + .17 * c('treino') + .32 * c('ferro') + .3 * c('reserva'));
     }
-    const folga = p => p.humano && !p.bot || !J.js.some(q => q.humano) ? 1 : [.72, 1, 1.18][dif];   // quanto o computador ganha, pela dificuldade
+    const dificuldade = p => dif === 3 && J.js.some(q => q.humano && q.lado === p.lado) ? 1 : dif;
+    const folga = p => p.humano && !p.bot || !J.js.some(q => q.humano) ? 1 : [.72, 1, 1.18, 1.75][dificuldade(p)];   // quanto o computador ganha, pela dificuldade
     // quem derruba uma tropa recebe por ela; em time, metade é de quem matou e metade é dividida. Castelo e explosão dividem tudo
     let achado = 0, ladrao = 0;   // quanto a mais o golpe de agora rende, se derrubar alguém
     function premiar(v, p) {
@@ -594,7 +595,7 @@
     function pensar(p) {
       const I = p.ia, R = RACAS[p.raca], tem = p.casas.filter(b => b && b.p === p), livre = !J.cheia(p.lado), outros = J.predios.filter(b => b.lado !== p.lado && !b.D.casa), c = tempo(p);
       const eu = J.un.filter(u => !u.morto && u.lado === p.lado).length, eles = J.un.filter(u => !u.morto && u.lado !== p.lado && dist2(u, c) < 900);
-      if (p.skill <= 0 && rnd() < [.12, .5, 1][p.humano ? 1 : dif]) { const l = J.un.filter(u => !u.morto && u.alvo && (u.lado === p.lado) === !!SKILLS[p.raca].nossa).length; if ((p.raca === 'morto' ? p.caidos.length >= 8 : l >= 4 + J.n * 2) && ordem(p.i, { t: 'skill' })) return; }
+      if (p.skill <= 0 && rnd() < [.12, .5, 1, 1][p.humano ? 1 : dificuldade(p)]) { const l = J.un.filter(u => !u.morto && u.alvo && (u.lado === p.lado) === !!SKILLS[p.raca].nossa).length; if ((p.raca === 'morto' ? p.caidos.length >= 8 : l >= 4 + J.n * 2) && ordem(p.i, { t: 'skill' })) return; }
       if (p.ofertas.length) { const o = p.ofertas[0], v = o.map(k => CARTAS[k].r + rnd() * 1.6); return ordem(p.i, { t: 'carta', i: v.indexOf(Math.max(...v)), q: p.pegas + p.revisao }); }
       if (!I.plano) {
         const mil = tem.filter(b => !b.D.casa), op = [], poe = (o, v) => { if (v > 0) op.push([o, v * (.7 + rnd() * .6)]); };
@@ -640,7 +641,7 @@
       J.voo = J.voo.filter(f => f.k < 1); J.un = J.un.filter(u => u.morto < 2.4);
       if (J.t > FIM && !J.fim) for (const c of J.castelos) { c.hp -= c.vida * .004 * DT * (1 + (J.t - FIM) / 60); if (c.hp <= 0 && !J.fim) { const o = J.castelos[1 - c.lado]; if (o.hp / o.vida < c.hp / c.vida) continue; ferir(c, 1, null, null, true); } }
       if (J.passos === FURIA / DT) J.ev.push({ t: 'furia' }); if (J.passos === FIM / DT) J.ev.push({ t: 'ruina' });
-      for (const p of J.passos % 2 ? J.js.slice().reverse() : J.js) if (!p.humano || p.bot) { if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = [2.2, 1, .6][dif] * (.7 + rnd() * .6); pensar(p); } }
+      for (const p of J.passos % 2 ? J.js.slice().reverse() : J.js) if (!p.humano || p.bot) { if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = [2.2, 1, .6, .3][dificuldade(p)] * (.7 + rnd() * .6); pensar(p); } }
     };
     // resumo da partida num número: duas telas certas dão sempre o mesmo
     J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const u of J.un) { m(u.x); m(u.z); m(u.hp); } for (const p of J.js) { m(p.ouro); m(p.madeira); m(p.pegas); m(p.revisao); m(p.skill); } for (const c of J.castelos) { m(c.hp); m(c.torres); m(c.muralha); } return h; };

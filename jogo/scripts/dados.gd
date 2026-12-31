@@ -8,7 +8,7 @@ const JOGOS := [
 const ROSTOS := {"humano": ["paladino", 93, 0, 94], "orc": ["bruto", 85, 38, 98], "morto": ["lich", 77, 36, 102], "elfo": ["cacadora", 90, 0, 100], "anao": ["guardiao", 72, 61, 105], "demonio": ["guarda", 88, 40, 90], "goblin": ["estilingue", 80, 28, 128], "troll": ["brigao", 77, 13, 109], "mino": ["machadeiro", 100, 5, 110], "trog": ["pm_troglodita", 60, 0, 90]}
 const GUARDA := "user://preferencias.json"
 ## Como a sala está montada em cada jogo. Vale enquanto o jogo está aberto.
-var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"mapa": "2x2", "times": false, "n": 4, "equipes": [2, 2], "meu": 0}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "clareira", "elfos": 3, "trolls": 1, "meu": 0}}
+var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"mapa": "2x2", "unificado": false, "times": false, "n": 4, "equipes": [2, 2], "meu": 0}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "clareira", "elfos": 3, "trolls": 1, "meu": 0}}
 var sem_rede := ""      # por que a sala é só deste computador
 const CORES := ["#d42a1f", "#2563eb", "#12a594", "#7c3aed", "#f2c511", "#f07818", "#1f9d3a", "#ec5fa8", "#8b949e", "#6fc3ea", "#0f5c46", "#6b4423", "#b8f03a", "#ff9a8c", "#3a2a78", "#f4ecd8"]
 ## Mapas do Troll and Elves: chave, nome, tamanho, quantos Elfos cabem, quantos entram ao escolher.
@@ -44,7 +44,7 @@ func partida() -> Dictionary:
 	var q: Dictionary = sala[pref.jogo]; var o := {"jogo": pref.jogo, "nome": pref.nome if pref.nome else "Peão", "raca": pref.raca, "dif": sala.dif}
 	match pref.jogo:
 		"pimpa":
-			o.classe = sala.classe; o.n = q.n; o.mapa = q.mapa
+			o.unificado = q.unificado; o.classe = sala.classe; o.n = q.n; o.mapa = q.mapa
 			if q.times: o.equipes = q.equipes; o.meu = q.meu; o.n = q.equipes.reduce(func(a, b): return a + b, 0)
 		"castelo": o.n = q.n; o.lado = q.meu
 		"elfos": o.mapa = q.mapa; o.elfos = q.elfos; o.trolls = q.trolls; o.lado = q.meu if q.meu < 2 else int(randi() % (q.elfos + q.trolls) >= q.elfos)

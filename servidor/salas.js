@@ -73,7 +73,7 @@ class SalaBase {
     const J = this.J, p = g.p, dono = g === this.dono;
     switch (m.t) {
       case 'perfil': if (J) return false; if (m.nome !== undefined) g.nome = this.nomeLivre(m.nome, g); this.perfil(g, m, false); this.avisar(); return true;
-      case 'cfg': if (J || !dono) return false; this.configurar(m); if ([0, 1, 2].includes(m.dif)) this.dif = m.dif; this.avisar(); return true;
+      case 'cfg': if (J || !dono) return false; this.configurar(m); if ([0, 1, 2, 3].includes(m.dif)) this.dif = m.dif; this.avisar(); return true;
       case 'jogo': if (J || !dono) return false; if (this.trocar(m.jogo)) return true; this.para(g, { t: 'nao', q: 'cheia' }); return false;
       case 'longe': if (J) return false; g.longe = m.v === true; this.avisar(); return true;   // jogando sozinho, sem sair da sala
       case 'pronto': if (J || dono) return false; g.pronto = m.v === true; this.avisar(); return true;
@@ -91,22 +91,22 @@ class SalaBase {
 const A_CADA = 2, COMPLETO = 6;      // ouro e placar vão 5 vezes por segundo
 
 class SalaPimpa extends SalaBase {
-  constructor(codigo) { super(codigo); this.jogo = 'pimpa'; this.maximo = 16; this.mapa = '2x2'; this.n = 4; this.equipes = null; this.bots = true; }
+  constructor(codigo) { super(codigo); this.jogo = 'pimpa'; this.unificado = false; this.maximo = 16; this.mapa = '2x2'; this.n = 4; this.equipes = null; this.bots = true; }
   perfil(g, m, novo) { if (novo) { g.raca = 'orc'; g.classe = 'guerreiro'; g.time = null; } if (tem(Sim.RACAS, m.raca)) g.raca = m.raca; if (tem(Sim.CLASSES, m.classe)) g.classe = m.classe; if (m.time !== undefined) Equipes.entrar(this, g, m.time); }
   cartao(g) { return { raca: g.raca, classe: g.classe, time: this.equipes ? g.time : null }; }
-  dadosDaSala() { return { mapa: this.mapa, n: this.n, equipes: this.equipes, bots: this.bots }; }
+  dadosDaSala() { return { mapa: this.mapa, unificado: this.unificado, n: this.n, equipes: this.equipes, bots: this.bots }; }
   // com times, precisa de gente ou computador em pelo menos dois; sem times e sem computador, de duas pessoas
   pode() { return super.pode() && (this.equipes ? Equipes.pode(this) : this.bots || this.gente.length > 1); }
   configurar(m) {
-    Equipes.editar(this, m); if (Number.isInteger(m.n)) this.n = m.n;
+    Equipes.editar(this, m); this.maximo = this.unificado ? 64 : 16; if (Number.isInteger(m.n)) this.n = m.n;
     // escolher o mapa enche as bases dele; com times, só vale um em que todos eles cabem
-    if (tem(Sim.MAPAS, m.mapa) && Sim.BASES(m.mapa) >= (this.equipes ? Equipes.soma(this.equipes) : this.gente.length)) { this.mapa = m.mapa; this.n = Sim.BASES(m.mapa); }
+    if (tem(Sim.MAPAS, m.mapa) && Sim.BASES(m.mapa) >= (this.unificado ? this.equipes.length : this.equipes ? Equipes.soma(this.equipes) : this.gente.length)) { this.mapa = m.mapa; this.n = Sim.BASES(m.mapa); }
   }
   // a quantidade acompanha quem está na sala, e o mapa cresce quando falta base
-  ajustar() { Equipes.ajustar(this); const g = this.equipes ? this.n = Equipes.soma(this.equipes) : Math.max(2, this.gente.length); this.n = Math.max(g, Math.min(this.n, this.maximo)); if (Sim.BASES(this.mapa) < this.n) this.mapa = Sim.mapaPara(this.n); }
+  ajustar() { Equipes.ajustar(this); const g = this.equipes ? this.n = Equipes.soma(this.equipes) : Math.max(2, this.gente.length); this.n = Math.max(g, Math.min(this.n, this.maximo)); const bases = this.unificado ? this.equipes.length : this.n; if (Sim.BASES(this.mapa) < bases) this.mapa = Sim.mapaPara(bases); }
   montar(semente) {
     const times = this.equipes ? Equipes.escalar(this) : undefined;
-    this.cfg = { semente, mapa: this.mapa, n: times ? times.length : this.bots ? this.n : this.gente.length, times, dif: this.dif, jogadores: this.gente.map(g => ({ nome: g.nome, raca: g.raca, classe: g.classe })) };
+    this.cfg = { semente, mapa: this.mapa, unificado: this.unificado, n: times ? times.length : this.bots ? this.n : this.gente.length, times, dif: this.dif, jogadores: this.gente.map(g => ({ nome: g.nome, raca: g.raca, classe: g.classe })) };
     this.J = Sim.novo(this.cfg); this.gente.forEach((g, i) => { g.p = this.J.js[i]; });
   }
   // quem volta no meio da pausa precisa de um pacote para ter o que desenhar

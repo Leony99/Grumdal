@@ -35,17 +35,17 @@
     guerreiro: { nome: 'Guerreiro', frase: 'Machado na mão e linha de frente. Simples e forte.', vida: 1.13, dano: 1.1, vel: 1, atk: 1, arm: .5, alc: 0,
       talento: ['Investida', 'O primeiro golpe em cada inimigo bate {}% mais forte.', n => 40 + n * 20] },
     arqueiro: { nome: 'Arqueiro', frase: 'Atira de longe. Precisa de espaço, porque aguenta pouco.', vida: .84, dano: .82, vel: .96, atk: 1, arm: 0, alc: 6, tiro: 'flecha',
-      talento: ['Flecha dupla', '{}% de chance de atirar duas flechas de uma vez.', n => 10 + n * 6] },
+      talento: ['Flecha dupla', '{}% de chance de atirar duas flechas de uma vez.', n => 15 + n * 6] },
     mago: { nome: 'Mago', frase: 'Magia de longe que explode e pega o grupo todo.', vida: .81, dano: .91, vel: .93, atk: .82, arm: 0, alc: 5, tiro: 'magia',
       talento: ['Explosão', 'A magia também dá {}% do dano em quem está em volta do alvo.', n => 28 + n * 8] },
-    invocador: { nome: 'Invocador', frase: 'Nunca luta sozinho: os espíritos chegam sem parar.', vida: .9, dano: .83, vel: .94, atk: .92, arm: 0, alc: 4.5, tiro: 'alma',
-      talento: ['Chamado', 'A cada 9 s de luta chegam {} espíritos, com 55% da força, que somem depois de 14 s.', n => 3 + Math.round(n * .4)] },
+    invocador: { nome: 'Invocador', frase: 'Chama espíritos para lutar.', vida: .9, dano: .83, vel: .94, atk: .92, arm: 0, alc: 4.5, tiro: 'alma',
+      talento: ['Chamado', 'A cada 9 s de luta chegam {} espíritos, com 50% da força por 14 s. Valem metade do ouro.', n => 3 + Math.round(n * .4)] },
     ladino: { nome: 'Ladino', frase: 'Duas adagas e pressa. Procura quem já está ferido.', vida: 1.04, dano: 1.07, vel: 1.1, atk: 1.12, arm: 0, alc: 0,
       talento: ['Golpe sujo', 'Bate {}% mais forte em quem está com menos da metade da vida.', n => 30 + n * 14] },
     sacerdote: { nome: 'Sacerdote', frase: 'Bate com a maça e cura os amigos com o mesmo golpe.', vida: 1, dano: .94, vel: 1, atk: 1, arm: 0, alc: 0,
       talento: ['Bênção', 'Cada golpe devolve {} de vida ao aliado mais ferido por perto.', n => Math.round(4 + n * 1.6)] },
-    guardiao: { nome: 'Guardião', frase: 'Escudo grande e lança. Lento, mas não arreda o pé.', vida: 1.2, dano: 1.04, vel: .96, atk: 1, arm: 1.5, alc: 0,
-      talento: ['Muro de escudos', 'Tiros de torre, flechas e magias tiram {}% menos vida.', n => 25 + n * 7] },
+    guardiao: { nome: 'Guardião', frase: 'Resiste a qualquer ataque.', vida: 1.2, dano: 1.04, vel: .96, atk: 1, arm: 1.5, alc: 0,
+      talento: ['Muro de escudos', 'Recebe {}% menos dano de todos os ataques.', n => 18 + n * 5] },
     engenheiro: { nome: 'Engenheiro', frase: 'Cuida da base: torres melhores e um extra de ouro.', vida: 1.13, dano: 1.12, vel: 1, atk: 1, arm: 0, alc: 0, renda: 1.2,
       talento: ['Oficina', 'As torres atiram {}% mais forte, e garagem e torres ganham metade disso em vida.', n => 30 + n * 12] },
     bombardeiro: { nome: 'Bombardeiro', frase: 'Bombas lentas, fortes no cerco.', vida: .9, dano: 1.15, vel: .9, atk: .72, arm: 0, alc: 5.5, tiro: 'bomba',
@@ -102,7 +102,7 @@
   const SELVAGENS = { troglodita: { nome: 'Trogloditas', um: 'Troglodita', raio: .95 }, brutamontes: { nome: 'Brutamontes', um: 'Brutamontes', raio: 1.05 } };
   // skills: custam pontos de nível. As com null usam os números da raça, da classe ou do Super Peão
   const TALENTOS = { raca: null, classe: null, poder: null, critico: ['Olho clínico', '{}% de chance de golpe duplo.', n => n * 6], roubo: ['Sede de sangue', 'Cura {}% do dano causado.', n => n * 5], super: null };
-  const MAX_TAL = 5, SUPER = { ouro: 100, espera: 90, dura: n => 40 + n * 5, vida: n => 7 + n * 1.2, dano: n => 2.4 + n * .25 }, ESPERA_PODER = n => 45 - n * 3, VIDA_GARAGEM = 2600, VIDA_TORRE = 1400, CHAMADO = { cada: 9, vive: 14, forca: .55 }, XP = n => 5 + n * 2, XP_SOZINHO = .2, PERTO = 1.2, DX = 43, DZ = 40, RUINA = n => n > 9 ? 1200 : n > 4 ? 1020 : 900;
+  const MAX_TAL = 5, SUPER = { ouro: 100, espera: 90, dura: n => 40 + n * 5, vida: n => 7 + n * 1.2, dano: n => 2.4 + n * .25 }, ESPERA_PODER = n => 45 - n * 3, VIDA_GARAGEM = 2600, VIDA_TORRE = 1400, CHAMADO = { cada: 9, vive: 14, forca: .5, ouro: .5 }, XP = n => 5 + n * 2, XP_SOZINHO = .2, PERTO = 1.2, DX = 43, DZ = 40, RUINA = n => n > 9 ? 1200 : n > 4 ? 1020 : 900;
   const MAPAS = { x1: [2, 1], '2x2': [2, 2], '3x3': [3, 3], '4x4': [4, 4] }, BASES = m => MAPAS[m][0] * MAPAS[m][1], mapaPara = n => Object.keys(MAPAS).find(m => BASES(m) >= n) || '4x4';
   const MOBS = { primeiro: [30, 70], cada: [40, 100], grupos: [3, 5, 7] }, CHEFE = { primeiro: [110, 187], cada: [99, 220] };
   const AURAS = [
@@ -122,11 +122,15 @@
   // mapa: quantas bases cabem; n: quantos jogam, em bases sorteadas (as outras ficam vazias)
   // jogadores: os humanos, na ordem [{ nome, raca, classe }]; a IA completa até n
   // times: o time de cada jogador, na ordem deles; sem isso é cada um por si
-  function novo({ raca = 'orc', classe = 'guerreiro', n = 4, mapa = mapaPara(n), dif = 1, semente = Date.now() % 1e9, humano = true, jogadores = humano ? [{ nome: 'Você', raca, classe }] : [], racas, classes, times } = {}) {
+  function novo({ raca = 'orc', classe = 'guerreiro', n = 4, mapa = mapaPara(n), dif = 1, semente = Date.now() % 1e9, humano = true, jogadores = humano ? [{ nome: 'Você', raca, classe }] : [], racas, classes, times, unificado = false } = {}) {
     let sd = semente >>> 0;
     const rnd = () => { sd = sd + 0x6D2B79F5 | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    n = Math.max(2, Math.min(n, BASES(mapa))); const [GX, GZ] = MAPAS[mapa], LX = GX * DX / 2 + 3, LZ = GZ * DZ / 2 + 3;
-    const J = { t: 0, n, terreno: mapa, dif, ruinaEm: RUINA(n), js: [], un: [], ob: [], baus: [], ev: [], voo: [], LX, LZ, GX, GZ, fim: null, ruina: false, rnd };
+    const timesAtivos = unificado && times ? [...new Set(times)] : null;
+    if (unificado && (!timesAtivos || times.length !== n || timesAtivos.length < 2 || timesAtivos.length > 16 || timesAtivos.some(t => times.filter(v => v === t).length > 4))) throw Error('Times inválidos no modo Unificado');
+    if (unificado && BASES(mapa) < timesAtivos.length) mapa = mapaPara(timesAtivos.length);
+    if (!unificado) n = Math.max(2, Math.min(n, BASES(mapa)));
+    const [GX, GZ] = MAPAS[mapa], LX = GX * DX / 2 + 3, LZ = GZ * DZ / 2 + 3;
+    const J = { t: 0, n, unificado, bases: [], terreno: mapa, dif, ruinaEm: RUINA(n), js: [], un: [], ob: [], baus: [], ev: [], voo: [], LX, LZ, GX, GZ, fim: null, ruina: false, rnd };
     const mistura = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(rnd() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
     let ids = 1;
 
@@ -149,26 +153,38 @@
 
     // (x, z) está nas estacas de p? folga: o corpo de quem passa
     const naEstaca = (p, x, z, folga) => { const a = Math.abs(x - p.x), b = Math.abs(z - p.z), M = Math.max(a, b); return p.estaca > 0 && M > MURO && M < p.estaca + folga && Math.min(a, b) > ABERTURA(p.murado) - folga; };
-    J.naEstaca = (x, z, folga = 0) => J.js.some(p => naEstaca(p, x, z, folga));
+    J.naEstaca = (x, z, folga = 0) => J.bases.some(p => naEstaca(p, x, z, folga));
 
     /* ---- mapa ---- */
     const linX = Array.from({ length: GX }, (_, i) => (i - (GX - 1) / 2) * DX), linZ = Array.from({ length: GZ }, (_, i) => (i - (GZ - 1) / 2) * DZ); J.linX = linX; J.linZ = linZ;
     const vagas = mistura(Array.from({ length: GX * GZ }, (_, i) => [(i % GX - (GX - 1) / 2) * DX, (Math.floor(i / GX) - (GZ - 1) / 2) * DZ]));
-    if (times) juntar(vagas);
+    if (times && !unificado) juntar(vagas);
     const outras = mistura(Object.keys(RACAS).concat(Object.keys(RACAS))), nomes = mistura(NOMES.slice()), oficios = mistura(Object.keys(CLASSES).concat(Object.keys(CLASSES)));
     for (let i = 0; i < n; i++) {
-      const [x, z] = vagas[i], hum = jogadores[i];
-      const p = { i, humano: !!hum, x, z, raca: racas ? racas[i] : hum ? hum.raca : outras[i], classe: classes ? classes[i] : hum ? hum.classe || 'guerreiro' : oficios[i], cdChama: 4, nome: hum ? hum.nome : nomes[i], time: times ? times[i] : i, cor: times ? tom(CORES[times[i] % 16], times.slice(0, i).filter(t => t === times[i]).length) : CORES[i], ouro: 50, madeira: 25, vivo: true, mortes: 0, baixas: 0, xp: 0, nivel: 1, pontos: 1,
+      const [x, z] = vagas[unificado ? timesAtivos.indexOf(times[i]) : i], hum = jogadores[i];
+      const p = { i, humano: !!hum, x, z, raca: racas ? racas[i] : hum ? hum.raca : outras[i % outras.length], classe: classes ? classes[i] : hum ? hum.classe || 'guerreiro' : oficios[i % oficios.length], cdChama: 4, nome: hum ? hum.nome : nomes[i] || 'Computador ' + (i + 1), time: times ? times[i] : i, cor: times ? tom(CORES[times[i] % 16], times.slice(0, i).filter(t => t === times[i]).length) : CORES[i], ouro: 50, madeira: 25, vivo: true, mortes: 0, baixas: 0, xp: 0, nivel: 1, pontos: 1,
         up: Object.fromEntries(Object.keys(LOJA).map(k => [k, 0])), tal: Object.fromEntries(Object.keys(TALENTOS).map(k => [k, 0])), nasc: 4, cdPoder: 20, cdSuper: 45, fx: {}, predios: [], lugar: 0, ultimoAviso: -99, cartas: Object.fromEntries(Object.keys(CARTAS).map(k => [k, 0])), ofertas: [],
         ia: { pensa: rnd() * 1.5, modo: 'junta', alvo: null, quer: null, espera: 14 + rnd() * 26, caca: null } };
       p.R = RACAS[p.raca]; p.K = CLASSES[p.classe];
       const dx = Math.sign(-x || 1), dz = Math.sign(-z || 1); p.dx = dx; p.dz = dz;
-      p.enc = { x: x + dx * 4.6, z: z + dz * 4.6 };
+      const sede = unificado && J.bases.find(q => q.time === p.time);
+      p.base = sede || p; p.grupo = sede ? sede.grupo : [];
+      const pos = p.grupo.length;
+      p.saidaX = dx * (pos % 2 ? -1 : 1); p.saidaZ = dz * (pos > 1 ? -1 : 1);
+      p.enc = { x: x + p.saidaX * 4.6, z: z + p.saidaZ * 4.6 };
+      p.grupo.push(p); J.js.push(p);
+      if (sede) {
+        p.gar = sede.gar; p.predios = sede.predios;
+        for (const k in LOJA) if (LOJA[k].grupo === 'base') Object.defineProperty(p.up, k, {
+          enumerable: true, get: () => sede.up[k], set: v => { sede.up[k] = v; }
+        });
+        continue;
+      }
+      J.bases.push(p);
       p.gar = { tipo: 'garagem', p, x, z, r: 2.7, hp: VIDA_GARAGEM, max: VIDA_GARAGEM, vivo: true };
       p.predios.push(p.gar);
       for (const [a, b] of [[dx * 7, dz * 7], [dx * 7, -dz * 7], [-dx * 7, dz * 7], [-dx * 7, -dz * 7]]) p.predios.push({ tipo: 'torre', p, x: x + a, z: z + b, r: .9, hp: VIDA_TORRE, max: VIDA_TORRE, vivo: true, cd: 0 });
       murar(p);
-      J.js.push(p);
     }
     // selvagens: donos de mentira, só para as tropas do mapa seguirem as mesmas regras das outras
     const selvagem = (k, raca, cor, tam, kit) => ({ i: n + k, time: -1, selvagem: true, chefe: raca === 'brutamontes', raca, R: SELVAGENS[raca], K: {}, nome: SELVAGENS[raca].nome, cor, tam, kit, dx: 0, dz: 1, x: 1e6, z: 1e6, vivo: false, mortes: 0, xp: 0, fx: {}, predios: [], nv: 0 });
@@ -180,8 +196,8 @@
     // chão aberto, sem mato: os cruzamentos e as bases que ficaram vazias
     const cruz = [];
     for (let a = 0; a < GX; a++) for (let b = 0; b < GZ; b++) { if (a + 1 < GX && b + 1 < GZ) cruz.push([linX[a] + DX / 2, linZ[b] + DZ / 2]); }
-    J.clareiras = [...cruz, ...vagas.slice(n)];
-    const longe = (x, z, d) => J.js.every(p => Math.max(Math.abs(p.x - x), Math.abs(p.z - z)) > d);
+    J.clareiras = [...cruz, ...vagas.slice(J.bases.length)];
+    const longe = (x, z, d) => J.bases.every(p => Math.max(Math.abs(p.x - x), Math.abs(p.z - z)) > d);
     for (let k = 0; k < GX * GZ * 70; k++) { // matinhos nos cruzamentos, longe das estradas
       const x = (rnd() * 2 - 1) * LX, z = (rnd() * 2 - 1) * LZ;
       const ex = Math.min(...linX.map(q => Math.abs(q - x))), ez = Math.min(...linZ.map(q => Math.abs(q - z)));
@@ -194,17 +210,21 @@
       for (let j = Math.max(0, cz - a); j <= Math.min(KZ - 1, cz + a); j++) for (let i = Math.max(0, cx - a); i <= Math.min(KX - 1, cx + a); i++) for (const o of G[j * KX + i]) f(o); };
 
     /* ---- atributos ---- */
+    // A base aplica o melhor bônus de cada tipo sem transferir talentos ou cartas entre jogadores.
     function recalc(p) {
+      for (const q of p.grupo) atributos(q);
+    }
+    function atributos(p) {
       const u = p.up, R = p.R, K = p.K, C = p.cartas, v0 = p.st ? p.st.vida : 0;
       const tc = K.talento[2](p.tal.classe);
-      const oficina = p.classe === 'engenheiro' ? tc / 100 : 0;
+      const oficina = Math.max(...p.grupo.map(q => q.classe === 'engenheiro' ? q.K.talento[2](q.tal.classe) / 100 : 0));
       p.st = { vida: Math.round((62 + u.elmo * 13) * R.vida * K.vida * (1 + C.casca * .2)), dano: (8 + u.arma * 2.8) * R.dano * K.dano * (1 + C.afiado * .15 + C.furia * .25), arm: 1 + R.arm + K.arm + u.escudo * 1.5, vel: 4.3 * R.vel * K.vel * (1 + VEL(u.costas)) * (1 + C.pressa * .1), alc: K.alc, atk: 1.15 / (R.atk * K.atk * (1 + GOLPES(u.luvas)) * (1 + (C.maos + C.furia) * .12)),
         cap: 10 + R.tropa + u.comida + C.casa * 4, nasce: 6.2 * R.nasce * NASCE(u.comida), tr: R.talento[2](p.tal.raca), tc, crit: p.tal.critico * .06 + C.golpe * .08, roubo: p.tal.roubo * .05 + C.sangria * .06,
         pod: R.poder[2](p.tal.poder), espera: ESPERA_PODER(p.tal.poder) * .8 ** C.folego, sVida: SUPER.vida(p.tal.super) * (1 + C.gigante * .5), sDano: SUPER.dano(p.tal.super) * (1 + C.gigante * .5), sDura: SUPER.dura(p.tal.super) + C.gigante * 20, cura: CURA(u.fogueira), tiro: (1 + u.torre * TORRE.forca) * (1 + oficina), cad: 1 + CADENCIA(u.torre),
-        renda: RENDA(u.mina) + C.veio + (K.renda || 0), rendaM: MADEIRA(u.mina), regen: C.regen * .012, espinhos: C.espinhos * .2, premio: 1 + C.cacador * .3, demo: 1 + C.demolidor * .35 + (p.classe === 'bombardeiro' ? tc / 100 : 0), volta: C.redemoinho * .25, alvos: ALVOS(u.torre, C) };
-      p.reforco = Object.values(u).reduce((a, b) => a + b, 0); p.def = DEFESA_BASE(p.reforco); const forte = VIDA_BASE(p.reforco) * (1 + C.muralha * .35) * (1 + oficina / 2);
-      for (const b of p.predios) { const m = Math.round((b.tipo === 'torre' ? VIDA_TORRE * (1 + u.torre * TORRE.vida) : VIDA_GARAGEM) * forte); if (b.vivo && m > b.max) b.hp += m - b.max; b.max = m; }
-      if (p.vivo && p.murado !== u.torre) murar(p);
+        renda: RENDA(u.mina) + C.veio + (K.renda || 0), rendaM: MADEIRA(u.mina), regen: C.regen * .012, espinhos: C.espinhos * .2, premio: 1 + C.cacador * .3, demo: 1 + C.demolidor * .35 + (p.classe === 'bombardeiro' ? tc / 100 : 0), volta: C.redemoinho * .25, alvos: TORRE.alvos(u.torre) + Math.max(...p.grupo.map(q => q.cartas.vigia)) };
+      p.reforco = Object.keys(u).reduce((a, k) => a + (unificado && LOJA[k].grupo !== 'base' ? 0 : u[k]), 0); p.def = DEFESA_BASE(p.reforco); const forte = VIDA_BASE(p.reforco) * (1 + Math.max(...p.grupo.map(q => q.cartas.muralha)) * .35) * (1 + oficina / 2);
+      if (p === p.base) for (const b of p.predios) { const m = Math.round((b.tipo === 'torre' ? VIDA_TORRE * (1 + u.torre * TORRE.vida) : VIDA_GARAGEM) * forte); if (b.vivo && m > b.max) b.hp += m - b.max; b.max = m; }
+      if (p === p.base && p.vivo && p.murado !== u.torre) murar(p);
       p.poderio = u.arma + u.elmo + u.escudo + u.costas + u.luvas;
       if (v0) for (const k of J.un) if (k.p === p && !k.morto) { const m = p.st.vida * (k.super ? p.st.sVida : k.alma ? CHAMADO.forca : 1); if (m > k.max) { k.hp += m - k.max; k.max = m; } }
     }
@@ -219,7 +239,7 @@
       const u = { id: ids++, p, x, z, px: x, pz: z, rot: Math.atan2(p.dx, p.dz), hp: max, max, r: .64 * p.R.raio * s, s, super: !!o.super, vive: o.vive || 0, extra: !!(o.vive), alma: !!o.alma, cd: rnd() * .4, golpe: 0, alvo: null, foco: null, ordem: null, casa: { x, z }, busca: rnd() * .3, anim: 0, at: rnd() * 6, trava: 0, morto: 0, ult: -99, flash: 0, atord: 0, fogo: 0, fogoD: 0, nasc: .35 };
       J.un.push(u); return u;
     }
-    J.js.forEach(p => { recalc(p); for (let k = 0; k < 6; k++) nascer(p, p.enc.x + (k % 3 - 1) * 1.2, p.enc.z + (Math.floor(k / 3) - .5) * 1.2); });
+    J.js.forEach(p => { if (p === p.base) recalc(p); for (let k = 0; k < 6; k++) nascer(p, p.enc.x + (k % 3 - 1) * 1.2, p.enc.z + (Math.floor(k / 3) - .5) * 1.2); });
     J.tropa = p => J.un.filter(u => u.p === p && !u.morto);
     const conta = p => { let c = 0; for (const u of J.un) if (u.p === p && !u.morto && !u.extra) c++; return c; };
     J.conta = conta;
@@ -269,23 +289,24 @@
 
     /* ---- dano ---- */
     const escondido = u => u.p && u.p.fx.fumaca > 0 && !u.tipo;
+    const escudoGuardiao = p => p.classe === 'guardiao' ? 1 - p.st.tc / 100 : 1;
     function ferir(v, d, de, por, longe) {
       if (v.tipo ? !v.vivo : v.morto) return;
       const p = v.p, S = p.st; if (de && de !== p && amigo(p, de)) return;
       if (v.tipo) d *= .9 / p.def * (por ? de.st.demo : 1);
       else {
         if (p.raca === 'elfo' && por && rnd() * 100 < S.tr) { J.ev.push({ t: 'esquiva', x: v.x, z: v.z }); return; }
-        d /= 1 + S.arm * .06; if (p.raca === 'anao') d *= 1 - S.tr / 100; if (p.fx.pedra > 0) d *= .3; if (p.fx.bencao > 0 && v.escudo > 0) { const k = Math.min(d, v.escudo); v.escudo -= k; d -= k; } if (longe && p.classe === 'guardiao') d *= 1 - S.tc / 100;
+        d /= 1 + S.arm * .06; if (p.raca === 'anao') d *= 1 - S.tr / 100; if (p.fx.pedra > 0) d *= .3; if (p.fx.bencao > 0 && v.escudo > 0) { const k = Math.min(d, v.escudo); v.escudo -= k; d -= k; } d *= escudoGuardiao(p);
       }
       v.hp -= d; v.flash = 1; v.ult = J.t; if (p.chefe && de && !de.selvagem) v.conta[de.i] = (v.conta[de.i] || 0) + d;
       if (por && !por.morto && de.st.roubo) por.hp = Math.min(por.max, por.hp + d * de.st.roubo);
       if (v.tipo) { if (J.t - p.ultimoAviso > 12) { p.ultimoAviso = J.t; J.ev.push({ t: 'ataque', p, x: v.x, z: v.z }); } if (v.hp <= 0) derrubar(v, de); return; }
       if (p.selvagem && por && v.ordem && Math.hypot(v.x - v.casa.x, v.z - v.casa.z) < 6) v.ordem = null;   // apanhou voltando: vira e briga
       if (por && !v.alvo && !(v.ordem && v.ordem.t === 'mov')) v.alvo = por;
-      if (por && S.espinhos && !longe && !por.morto && !por.tipo) { por.hp -= d * S.espinhos; if (por.hp <= 0) morrer(por, p); }
+      if (por && S.espinhos && !longe && !por.morto && !por.tipo) { por.hp -= d * S.espinhos * escudoGuardiao(de); if (por.hp <= 0) morrer(por, p); }
       if (v.hp <= 0) morrer(v, de);
     }
-    function ganhar(p, o, m, x, z) { const f = p.humano || !jogadores.length || !J.contra[p.i] ? 1 : [.7, 1, 1.1][dif]; p.ouro += o * f; p.madeira += m * f; if (x !== undefined) J.ev.push({ t: 'ouro', p, x, z, v: Math.round(o) }); }
+    function ganhar(p, o, m, x, z) { const f = p.humano || !jogadores.length || !J.contra[p.i] ? 1 : [.7, 1, 1.1, 1.65][dif]; p.ouro += o * f; p.madeira += m * f; if (x !== undefined) J.ev.push({ t: 'ouro', p, x, z, v: Math.round(o) }); }
     const subir = (de, xp) => { de.xp += xp; while (de.vivo && de.xp >= XP(de.nivel)) { de.xp -= XP(de.nivel); de.nivel++; de.pontos++; J.ev.push({ t: 'nivel', p: de }); } };
     // o ouro do chefe é dividido pelo dano de cada um; a cartinha vai para quem bateu mais
     function premiar(v) {
@@ -299,16 +320,19 @@
       v.morto = .001; v.hp = 0; v.alvo = null; p.baixas++; J.ev.push({ t: 'morte', x: v.x, z: v.z, p, de, super: v.super });
       if (!de || amigo(de, p) || de.selvagem) return;
       de.mortes++;
-      if (de.vivo) { if (!v.extra || v.super) ganhar(de, (9 + p.poderio * .45) * (v.super ? 4 : 1) * (de.raca === 'goblin' ? 1 + de.st.tr / 100 : 1) * de.st.premio, 2.2 + p.poderio * .06, v.x, v.z);
-        if (!v.extra || v.super) subir(de, v.super ? 6 : 1); }   // espírito e esqueleto não dão ouro nem experiência
+      if (!de.vivo || (v.extra && !v.super && !v.alma)) return;
+      const ouro = (9 + p.poderio * .45) * (de.raca === 'goblin' ? 1 + de.st.tr / 100 : 1) * de.st.premio;
+      ganhar(de, ouro * (v.super ? 4 : v.alma ? CHAMADO.ouro : 1), v.alma ? 0 : 2.2 + p.poderio * .06, v.x, v.z);
+      if (!v.alma) subir(de, v.super ? 6 : 1);
     }
     function derrubar(b, de) {
       b.vivo = false; b.hp = 0; obras++; J.ev.push({ t: 'queda', b, x: b.x, z: b.z });
       if (de && de.vivo && !amigo(de, b.p)) ganhar(de, b.tipo === 'torre' ? 24 : 160, b.tipo === 'torre' ? 8 : 50, b.x, b.z);
       if (b.tipo !== 'garagem') return;
-      const p = b.p; p.vivo = false; p.muro = []; p.estaca = 0; p.quem = de; p.caiuEm = J.t;
+      const p = b.p; p.muro = []; p.estaca = 0;
+      for (const q of p.grupo) { q.vivo = false; q.quem = de; q.caiuEm = J.t; }
       p.predios.forEach(q => { if (q.vivo) { q.vivo = false; J.ev.push({ t: 'queda', b: q, x: q.x, z: q.z }); } });
-      J.un.forEach(u => { if (u.p === p && !u.morto) { u.morto = .001; u.hp = 0; } });
+      J.un.forEach(u => { if (u.p.base === p && !u.morto) { u.morto = .001; u.hp = 0; } });
       // o lugar é do time, e só sai quando a última garagem dele cai
       const v = J.js.filter(q => q.vivo), sobram = new Set(v.map(q => q.time)); if (!sobram.has(p.time)) J.js.forEach(q => { if (amigo(q, p)) q.lugar = sobram.size + 1; });
       J.ev.push({ t: 'fora', p, de });
@@ -316,12 +340,12 @@
     }
     // ja: quem esta mesma chuva (meteoros ou bombas) já acertou; do segundo golpe em diante, só 30% do dano
     const area = (x, z, R, d, de, f, ja) => { perto(unG, x, z, R, u => { if (!amigo(u.p, de) && !u.morto && Math.hypot(u.x - x, u.z - z) < R + u.r) { ferir(u, ja && ja.has(u) ? d * .3 : d, de); if (ja) ja.add(u); if (f) f(u); } });
-      for (const p of J.js) if (!amigo(p, de) && p.vivo && Math.abs(p.x - x) < 14 && Math.abs(p.z - z) < 14) for (const b of p.predios) if (b.vivo && Math.hypot(b.x - x, b.z - z) < R + b.r) ferir(b, d * .5, de); };
+      for (const p of J.bases) if (!amigo(p, de) && p.vivo && Math.abs(p.x - x) < 14 && Math.abs(p.z - z) < 14) for (const b of p.predios) if (b.vivo && Math.hypot(b.x - x, b.z - z) < R + b.r) ferir(b, d * .5, de); };
 
     /* ---- poderes ---- */
     const inimigoPerto = (x, z, p, R, predio) => { let m = null, md = R;
       perto(unG, x, z, R, u => { if (!amigo(u.p, p) && !u.morto && !escondido(u)) { const d = Math.hypot(u.x - x, u.z - z) - u.r; if (d < md) { md = d; m = u; } } });
-      if (!m && predio) for (const q of J.js) if (!amigo(q, p) && q.vivo && Math.abs(q.x - x) < 9 + R && Math.abs(q.z - z) < 9 + R) for (const b of q.predios) if (b.vivo) { const d = Math.hypot(b.x - x, b.z - z) - b.r - (b.tipo === 'torre' ? 1 : 0); if (d < md) { md = d; m = b; } }
+      if (!m && predio) for (const q of J.bases) if (!amigo(q, p) && q.vivo && Math.abs(q.x - x) < 9 + R && Math.abs(q.z - z) < 9 + R) for (const b of q.predios) if (b.vivo) { const d = Math.hypot(b.x - x, b.z - z) - b.r - (b.tipo === 'torre' ? 1 : 0); if (d < md) { md = d; m = b; } }
       return m; };
     J.poder = p => {
       if (!p.vivo || p.cdPoder > 0) return false; const us = J.tropa(p); if (!us.length) return false;
@@ -344,8 +368,8 @@
     const LQ = .8, QX = Math.ceil((LX * 2 + 2) / LQ), QZ = Math.ceil((LZ * 2 + 2) / LQ), qx = x => Math.max(0, Math.min(QX - 1, Math.floor((x + LX + 1) / LQ))), qz = z => Math.max(0, Math.min(QZ - 1, Math.floor((z + LZ + 1) / LQ))), noX = i => (i + .5) * LQ - LX - 1, noZ = i => (i + .5) * LQ - LZ - 1;
     const FOLGA = [.42, .95], ROTAS = 3, fechado = [new Uint8Array(QX * QZ), new Uint8Array(QX * QZ)], custo = new Float32Array(QX * QZ), veio = new Int32Array(QX * QZ), visto = new Int32Array(QX * QZ), feito = new Int32Array(QX * QZ); let vez = 0, obras = 0, cerca = 0, rotas = 0;   // ROTAS: quantas se calculam por passo; o resto espera o próximo
     function cercar() {
-      fechado.forEach((g, t) => { g.fill(0); const tapa = o => { const R = o.r + FOLGA[t], k = Math.ceil(R / LQ) + 1, a = qx(o.x), b = qz(o.z); for (let j = Math.max(0, b - k); j <= Math.min(QZ - 1, b + k); j++) for (let i = Math.max(0, a - k); i <= Math.min(QX - 1, a + k); i++) if (Math.hypot(noX(i) - o.x, noZ(j) - o.z) < R) g[j * QX + i] = 1; }; J.ob.forEach(tapa); for (const p of J.js) p.muro.forEach(tapa); for (const p of J.js) if (p.vivo) p.predios.forEach(b => b.vivo && tapa(b));
-        for (const p of J.js) if (p.estaca) { const R = p.estaca + FOLGA[t]; for (let j = qz(p.z - R); j <= qz(p.z + R); j++) for (let i = qx(p.x - R); i <= qx(p.x + R); i++) if (naEstaca(p, noX(i), noZ(j), FOLGA[t])) g[j * QX + i] = 1; } });
+      fechado.forEach((g, t) => { g.fill(0); const tapa = o => { const R = o.r + FOLGA[t], k = Math.ceil(R / LQ) + 1, a = qx(o.x), b = qz(o.z); for (let j = Math.max(0, b - k); j <= Math.min(QZ - 1, b + k); j++) for (let i = Math.max(0, a - k); i <= Math.min(QX - 1, a + k); i++) if (Math.hypot(noX(i) - o.x, noZ(j) - o.z) < R) g[j * QX + i] = 1; }; J.ob.forEach(tapa); for (const p of J.bases) p.muro.forEach(tapa); for (const p of J.bases) if (p.vivo) p.predios.forEach(b => b.vivo && tapa(b));
+        for (const p of J.bases) if (p.estaca) { const R = p.estaca + FOLGA[t]; for (let j = qz(p.z - R); j <= qz(p.z + R); j++) for (let i = qx(p.x - R); i <= qx(p.x + R); i++) if (naEstaca(p, noX(i), noZ(j), FOLGA[t])) g[j * QX + i] = 1; } });
     }
     cercar();
     // dá para ir em linha reta? Quem já está encostado em algo pode sair; a menos de 'para' do destino, não importa o que há
@@ -386,7 +410,7 @@
       const p = u.p, S = p.st; u.px = u.x; u.pz = u.z; u.anda = 0; u.flash = Math.max(0, u.flash - dt * 6); u.nasc = Math.max(0, u.nasc - dt);
       if (u.morto) { u.morto += dt; return; }
       if (u.vive && (u.vive -= dt) <= 0) { u.morto = .001; u.hp = 0; J.ev.push({ t: 'some', x: u.x, z: u.z }); return; }
-      if (u.fogo > 0) { u.ult = J.t; u.fogo -= dt; u.hp -= u.fogoD * dt; if (u.hp <= 0) { morrer(u, u.fogoP); if (u.morto) return; } }
+      if (u.fogo > 0) { u.ult = J.t; u.fogo -= dt; u.hp -= u.fogoD * dt * escudoGuardiao(p); if (u.hp <= 0) { morrer(u, u.fogoP); if (u.morto) return; } }
       let cura = (p.raca === 'troll' ? S.tr / 100 : 0) + S.regen; if (p.selvagem && !u.alvo && J.t - u.ult > CALMA) cura += .08; if (p.vivo && Math.abs(u.x - p.x) < 7 && Math.abs(u.z - p.z) < 7) cura += S.cura;
       if (cura && u.hp < u.max) u.hp = Math.min(u.max, u.hp + u.max * cura * dt * (u.super ? .3 : 1));
       if (u.atord > 0) { u.atord -= dt; u.golpe = 0; return; }
@@ -437,9 +461,9 @@
         const bate = o => { const dx = u.x - o.x, dz = u.z - o.z, d = Math.hypot(dx, dz) || .01, m = u.r * .8 + o.r; if (d >= m) return; const nx = dx / d, nz = dz / d; u.x = o.x + nx * m; u.z = o.z + nz * m;
           if (u.anda) { let s = -nz * u.mx + nx * u.mz; s = Math.abs(s) < .05 ? (u.id % 2 ? 1 : -1) : Math.sign(s); u.x += -nz * s * u.p.st.vel * dt * .8; u.z += nx * s * u.p.st.vel * dt * .8; } };
         perto(obG, u.x, u.z, 1.6, bate);
-        for (const p of J.js) if (p.vivo && Math.abs(p.x - u.x) < 11 && Math.abs(p.z - u.z) < 11) { for (const b of p.predios) if (b.vivo) bate(b); if (Math.max(Math.abs(p.x - u.x), Math.abs(p.z - u.z)) > 7.5) p.muro.forEach(bate); }
+        for (const p of J.bases) if (p.vivo && Math.abs(p.x - u.x) < 11 && Math.abs(p.z - u.z) < 11) { for (const b of p.predios) if (b.vivo) bate(b); if (Math.max(Math.abs(p.x - u.x), Math.abs(p.z - u.z)) > 7.5) p.muro.forEach(bate); }
         // estacas: empurra para fora ou para a entrada, o que estiver mais perto
-        for (const p of J.js) if (p.estaca && naEstaca(p, u.x, u.z, u.r * .8)) { const a = u.x - p.x, b = u.z - p.z, deitado = Math.abs(a) > Math.abs(b), M = Math.max(Math.abs(a), Math.abs(b)), k = Math.min(Math.abs(a), Math.abs(b)), fora = p.estaca + u.r, vao = Math.max(0, ABERTURA(p.murado) - u.r * .8), sinal = v => v < 0 ? -1 : 1;
+        for (const p of J.bases) if (p.estaca && naEstaca(p, u.x, u.z, u.r * .8)) { const a = u.x - p.x, b = u.z - p.z, deitado = Math.abs(a) > Math.abs(b), M = Math.max(Math.abs(a), Math.abs(b)), k = Math.min(Math.abs(a), Math.abs(b)), fora = p.estaca + u.r, vao = Math.max(0, ABERTURA(p.murado) - u.r * .8), sinal = v => v < 0 ? -1 : 1;
           if (fora - M <= k - vao) { if (deitado) u.x = p.x + sinal(a) * fora; else u.z = p.z + sinal(b) * fora; } else if (deitado) u.z = p.z + sinal(b) * vao; else u.x = p.x + sinal(a) * vao; }
         u.x = Math.max(-LX, Math.min(LX, u.x)); u.z = Math.max(-LZ, Math.min(LZ, u.z));
         if (u.ordem) { const O = u.ordem, d = Math.hypot(O.x - u.x, O.z - u.z); if (u.meta !== O || d < u.menos - .15) { u.meta = O; u.menos = d; u.trava = 0; } else if (u.anda && (u.trava += dt) > (u.cam && u.cam.l && u.cam.l.length ? 4 : .9) && d < 4) { u.ordem = null; u.casa = { x: u.x, z: u.z, r: O.r }; } }   // perto e sem avançar: o lugar está ocupado, fica por aqui
@@ -457,12 +481,12 @@
         if (!J.temVaga(p, I.quer) || J.comprar(p, I.quer)) I.quer = null; else { if (LOJA[I.quer].custo(p.up[I.quer])[1] > p.madeira && rnd() < .3) I.quer = null; break; } }
       let nIni = 0, ix = 0, iz = 0; perto(unG, p.x, p.z, 13, u => { if (!amigo(u.p, p) && !u.morto && Math.hypot(u.x - p.x, u.z - p.z) < 13) { nIni++; ix += u.x; iz += u.z; } });
       const lutando = us.filter(u => u.alvo && !u.alvo.tipo).length;
-      if (lutando >= 4 && p.cdPoder <= 0 && rnd() < [.15, .4, .6][J.contra[p.i] ? dif : 1] && (p.raca !== 'troll' || us.reduce((a, u) => a + u.hp / u.max, 0) / us.length < .65)) J.poder(p);
+      if (lutando >= 4 && p.cdPoder <= 0 && rnd() < [.15, .4, .6, 1][J.contra[p.i] ? dif : 1] && (p.raca !== 'troll' || us.reduce((a, u) => a + u.hp / u.max, 0) / us.length < .65)) J.poder(p);
       if (nIni >= 2) { I.caca = null; ix /= nIni; iz /= nIni; const def = nIni > casa.length ? us : casa; J.ordenar(def.filter(u => !u.alvo), ix, iz); if (nIni > us.length * .8 && p.gar.hp < p.gar.max * .8) J.chamarSuper(p); return; }
       if (onda.length) {
         if (!I.alvo || !I.alvo.vivo) I.alvo = null;
         if (onda.length < I.tam * .3 || !I.alvo) { onda.forEach(u => u.onda = false); J.ordenar(onda, p.enc.x, p.enc.z, I.alvo ? 'mov' : 'atk'); I.espera = 5 + rnd() * 10; }
-        else { const par = onda.filter(u => !u.ordem && !u.alvo); if (par.length) { const b = I.alvo.predios.find(q => q.vivo && q.tipo === 'torre' && rnd() < .5) || I.alvo.gar; J.ordenar(par, b.x + (rnd() - .5), b.z + (rnd() - .5)); } if (p.ouro > 260 && p.cdSuper <= 0 && rnd() < .2) { const s = J.chamarSuper(p); if (s) { s.onda = true; J.ordenar([s], I.alvo.x, I.alvo.z); } } }
+        else { const par = onda.filter(u => !u.ordem && !u.alvo); if (par.length) { const b = I.alvo.predios.find(q => q.vivo && q.tipo === 'torre' && rnd() < .5) || I.alvo.gar; J.ordenar(par, b.x + (rnd() - .5), b.z + (rnd() - .5)); } if (p.ouro > 260 && p.cdSuper <= 0 && rnd() < (dif === 3 && J.contra[p.i] ? 1 : .2)) { const s = J.chamarSuper(p); if (s) { s.onda = true; J.ordenar([s], I.alvo.x, I.alvo.z); } } }
       } else {
         // caçar selvagens por perto: o ouro e a cartinha valem a saída
         if (I.caca) { if (I.caca.morto) I.caca = J.un.find(u => u.p === I.caca.p && u.grupo === I.caca.grupo && !u.morto) || null; const fora = casa.filter(u => Math.hypot(u.x - p.x, u.z - p.z) > 8);
@@ -471,7 +495,7 @@
           if (v) { I.caca = v; I.cacaFim = J.t + 50; J.ordenar(casa, v.x, v.z); return; } }
         const b = J.baus.find(b => Math.hypot(b.x - p.x, b.z - p.z) < 27); if (b && casa.length > 4 && !I.bau) { I.bau = b; J.ordenar(casa.slice(0, 3), b.x, b.z); } if (I.bau && !J.baus.includes(I.bau)) { I.bau = null; J.ordenar(casa.filter(u => Math.hypot(u.x - p.x, u.z - p.z) > 8), p.enc.x, p.enc.z); }
         if ((I.espera -= 1) <= 0 && casa.length >= p.st.cap * (.75 + rnd() * .2)) {
-          let m = null, mv = 1e9; for (const q of J.js) if (!amigo(q, p) && q.vivo) { const v = Math.hypot(q.x - p.x, q.z - p.z) - (J.js.some(o => o !== p && amigo(o, p) && o.ia.alvo === q) ? 18 : 0) + q.gar.hp / 110 + conta(q) * .7 + rnd() * 16 + (q.humano ? [16, 5, 0][dif] : 0); if (v < mv) { mv = v; m = q; } }
+          let m = null, mv = 1e9; for (const q of J.js) if (!amigo(q, p) && q.vivo) { const v = Math.hypot(q.x - p.x, q.z - p.z) - (J.js.some(o => o !== p && amigo(o, p) && o.ia.alvo === q) ? 18 : 0) + q.gar.hp / 110 + conta(q) * .7 + rnd() * 16 + (q.humano ? [16, 5, 0, -8][dif] : 0); if (v < mv) { mv = v; m = q; } }
           if (m) { I.alvo = m; const vai = J.t > 420 ? casa : casa.slice(0, Math.ceil(casa.length * .85)); vai.forEach(u => u.onda = true); I.tam = vai.length; J.ordenar(vai, m.x + (rnd() - .5) * 6, m.z + (rnd() - .5) * 6); }
         }
       }
@@ -512,11 +536,11 @@
       if (!J.ruina && J.t > J.ruinaEm) { J.ruina = true; J.ev.push({ t: 'ruina' }); } if (!J.ruina) surgir();
       for (const p of J.js) { if (!p.vivo) continue;
         ganhar(p, dt * p.st.renda, dt * p.st.rendaM); subir(p, dt * XP_SOZINHO); p.cdPoder = Math.max(0, p.cdPoder - dt); p.cdSuper = Math.max(0, p.cdSuper - dt); for (const k in p.fx) p.fx[k] = Math.max(0, p.fx[k] - dt);
-        if (conta(p) < p.st.cap) { if ((p.nasc -= dt) <= 0) { p.nasc = p.st.nasce; const u = nascer(p, p.x + p.dx * 3.2, p.z + p.dz * 3.2); J.ordenar([u], p.enc.x + (rnd() - .5) * 4, p.enc.z + (rnd() - .5) * 4); J.ev.push({ t: 'nasce', p, x: u.x, z: u.z }); } } else p.nasc = p.st.nasce;
+        if (conta(p) < p.st.cap) { if ((p.nasc -= dt) <= 0) { p.nasc = p.st.nasce; const u = nascer(p, p.x + p.saidaX * 3.2, p.z + p.saidaZ * 3.2); J.ordenar([u], p.enc.x + (rnd() - .5) * 4, p.enc.z + (rnd() - .5) * 4); J.ev.push({ t: 'nasce', p, x: u.x, z: u.z }); } } else p.nasc = p.st.nasce;
         if (p.classe === 'invocador' && (p.cdChama -= dt) <= 0) { p.cdChama = .5; const g = J.un.filter(u => u.p === p && !u.morto && u.alvo && !u.extra); if (g.length) { p.cdChama = CHAMADO.cada; const c = g[Math.floor(rnd() * g.length)]; for (let k = 0; k < p.st.tc; k++) { const a = k * 6.283 / p.st.tc, u = nascer(p, c.x + Math.cos(a) * 1.3, c.z + Math.sin(a) * 1.3, { vive: CHAMADO.vive, alma: true }); u.ordem = c.ordem && { ...c.ordem }; u.onda = c.onda; u.alvo = c.alvo; } J.ev.push({ t: 'chamado', p, x: c.x, z: c.z }); } }
-        for (const b of p.predios) { if (!b.vivo) continue; b.flash = Math.max(0, (b.flash || 0) - dt * 6); if (p.up.fogueira && !J.ruina && b.hp < b.max) b.hp = Math.min(b.max, b.hp + b.max * .04 * (p.st.cura - .04) * dt); if (J.ruina) { b.hp -= b.max * .0042 * dt; if (b.hp <= 0) { derrubar(b, null); if (J.fim) return; continue; } }
+        if (p === p.base) for (const b of p.predios) { if (!b.vivo) continue; b.flash = Math.max(0, (b.flash || 0) - dt * 6); if (p.up.fogueira && !J.ruina && b.hp < b.max) b.hp = Math.min(b.max, b.hp + b.max * .04 * (p.st.cura - .04) * dt); if (J.ruina) { b.hp -= b.max * .0042 * dt; if (b.hp <= 0) { derrubar(b, null); if (J.fim) return; continue; } }
           if (b.tipo === 'torre' && (b.cd -= dt) <= 0) { const al = naMira(b); if (al.length) { b.cd = TORRE.cad / p.st.cad; for (const v of al) J.voo.push({ t: 'tiro', x: b.x, z: b.z, v, k: 0, dur: .25 + Math.hypot(v.x - b.x, v.z - b.z) * .012, p, d: TORRE.dano(J.t) * p.st.tiro }); } else b.cd = .2; } }
-        if ((!p.humano || p.bot) && (p.ia.pensa -= dt) <= 0) { p.ia.pensa = 1; pensar(p); if (J.fim) return; }
+        if ((!p.humano || p.bot) && (p.ia.pensa -= dt) <= 0) { p.ia.pensa = dif === 3 && J.contra[p.i] ? .4 : 1; pensar(p); if (J.fim) return; }
       }
       for (const u of J.un) peao(u, dt);
       if (J.un.some(u => u.morto > 2.4)) J.un = J.un.filter(u => u.morto <= 2.4);

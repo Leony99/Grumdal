@@ -45,7 +45,9 @@
     J.t = c.t; J.ruina = !!c.r; J.mapa = J.mapa || new Map();
     if (c.j) {
       c.j.forEach((v, i) => { const p = J.js[i]; [p.ouro, p.madeira] = v; p.vivo = !!v[2]; p.mortes = v[3]; p.xp = v[4]; p.nivel = v[5]; p.pontos = v[6]; UP.forEach((k, a) => p.up[k] = v[7][a]); TAL.forEach((k, a) => p.tal[k] = v[8][a]);
-        p.cdPoder = v[9]; p.cdSuper = v[10]; p.lugar = v[11]; FX.forEach((k, a) => p.fx[k] = v[13] >> a & 1); p.enc = { x: v[14][0], z: v[14][1] }; p.bot = !!v[15]; for (const k in p.cartas) p.cartas[k] = 0; for (const [k, n] of v[16]) p.cartas[k] = n; p.ofertas = v[17]; J.recalc(p); p.predios.forEach((b, a) => { b.hp = v[12][a]; b.vivo = b.hp > 0; }); });
+        p.cdPoder = v[9]; p.cdSuper = v[10]; p.lugar = v[11]; FX.forEach((k, a) => p.fx[k] = v[13] >> a & 1); p.enc = { x: v[14][0], z: v[14][1] }; p.bot = !!v[15]; for (const k in p.cartas) p.cartas[k] = 0; for (const [k, n] of v[16]) p.cartas[k] = n; p.ofertas = v[17]; });
+      // Só recalcula depois de receber os talentos e cartas de todos os aliados.
+      J.bases.forEach(p => { const v = c.j[p.i]; J.recalc(p); p.predios.forEach((b, a) => { b.hp = v[12][a]; b.vivo = b.hp > 0; }); });
       J.forca(J.selva, c.w[0]); J.forca(J.chefao, c.w[1]);
 
     }
@@ -66,14 +68,14 @@
     for (const e of c.e) {
       const o = { ...e }; if ('p' in e) o.p = J.times[e.p]; o.de = 'de' in e ? J.times[e.de] : null; if ('u' in e) o.u = { p: J.times[e.u] };
       if (e.b) o.b = e.b.length === 2 ? J.js[e.b[0]].predios[e.b[1]] : { id: e.b[0], x: e.b[1], z: e.b[2], o: e.b[3], m: e.b[4], raro: e.b[5] };
-      if (e.t === 'golpe' && e.pr) for (const p of J.js) for (const b of p.predios) if (Math.hypot(b.x - e.x, b.z - e.z) < .1) b.flash = 1;
+      if (e.t === 'golpe' && e.pr) for (const p of J.bases) for (const b of p.predios) if (Math.hypot(b.x - e.x, b.z - e.z) < .1) b.flash = 1;
       if (e.t === 'fim') J.fim = o.p; J.ev.push(o);
     }
   }
   // o que anda sozinho na tela entre um pacote e outro
   function enfeitar(J, dt) {
     for (const u of J.un) { u.cd -= dt; u.flash = Math.max(0, u.flash - dt * 6); u.nasc = Math.max(0, u.nasc - dt); if (u.morto) u.morto += dt; let q = u.quer - u.rot; q = Math.atan2(Math.sin(q), Math.cos(q)); u.rot += q * Math.min(1, dt * 14); }
-    for (const p of J.js) { p.cdPoder = Math.max(0, p.cdPoder - dt); p.cdSuper = Math.max(0, p.cdSuper - dt); for (const b of p.predios) b.flash = Math.max(0, (b.flash || 0) - dt * 6); }
+    for (const p of J.js) { p.cdPoder = Math.max(0, p.cdPoder - dt); p.cdSuper = Math.max(0, p.cdSuper - dt); if (p.base === p) for (const b of p.predios) b.flash = Math.max(0, (b.flash || 0) - dt * 6); }
     for (const f of J.voo) f.k += dt / f.dur; J.voo = J.voo.filter(f => f.k < 1);
   }
   const Protocolo = { empacotar, abrir, aplicar, enfeitar };

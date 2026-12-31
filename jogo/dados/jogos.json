@@ -291,8 +291,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -301,7 +301,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -446,7 +446,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Humano invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -565,7 +565,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -575,7 +575,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -818,7 +818,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Humano guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -925,8 +925,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -935,7 +935,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -2102,8 +2102,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -2112,7 +2112,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -2257,7 +2257,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Orc invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -2376,7 +2376,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -2386,7 +2386,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -2629,7 +2629,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Orc guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -2736,8 +2736,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -2746,7 +2746,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -3923,8 +3923,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -3933,7 +3933,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -4078,7 +4078,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Morto-vivo invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -4197,7 +4197,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -4207,7 +4207,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -4450,7 +4450,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Morto-vivo guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -4557,8 +4557,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -4567,7 +4567,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -5749,8 +5749,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -5759,7 +5759,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -5904,7 +5904,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Elfo invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -6023,7 +6023,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -6033,7 +6033,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -6276,7 +6276,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Elfo guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -6383,8 +6383,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -6393,7 +6393,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -7575,8 +7575,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -7585,7 +7585,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -7730,7 +7730,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Anão invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -7849,7 +7849,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -7859,7 +7859,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -8102,7 +8102,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Anão guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -8209,8 +8209,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -8219,7 +8219,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -9396,8 +9396,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -9406,7 +9406,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -9551,7 +9551,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Demônio invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -9670,7 +9670,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -9680,7 +9680,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -9923,7 +9923,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Demônio guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -10030,8 +10030,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -10040,7 +10040,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -11227,8 +11227,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -11237,7 +11237,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -11382,7 +11382,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Goblin invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -11501,7 +11501,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -11511,7 +11511,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -11754,7 +11754,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Goblin guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -11861,8 +11861,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -11871,7 +11871,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -13048,8 +13048,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -13058,7 +13058,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -13203,7 +13203,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Troll invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -13322,7 +13322,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -13332,7 +13332,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -13575,7 +13575,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Troll guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -13682,8 +13682,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -13692,7 +13692,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -14884,8 +14884,8 @@
         ],
         "bonus": {
          "n": "Flecha dupla",
-         "x": "10% de chance de atirar duas flechas de uma vez.",
-         "c": "Com pontos de skill, chega a 40%"
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
         },
         "rotulo": [
          "No começo",
@@ -14894,7 +14894,7 @@
         ],
         "magia": {
          "nome": "Flecha dupla",
-         "texto": "10% de chance de atirar duas flechas de uma vez."
+         "texto": "15% de chance de atirar duas flechas de uma vez."
         }
        },
        {
@@ -15039,7 +15039,7 @@
         "nome": "Invocador",
         "niveis": 3,
         "papel": "Minotauro invocador",
-        "texto": "Nunca luta sozinho: os espíritos chegam sem parar.",
+        "texto": "Chama espíritos para lutar.",
         "dados": [
          [
           [
@@ -15158,7 +15158,7 @@
         ],
         "bonus": {
          "n": "Chamado",
-         "x": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s.",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
          "c": "Com pontos de skill, chega a 5"
         },
         "rotulo": [
@@ -15168,7 +15168,7 @@
         ],
         "magia": {
          "nome": "Chamado",
-         "texto": "A cada 9 s de luta chegam 3 espíritos, com 55% da força, que somem depois de 14 s."
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
         }
        },
        {
@@ -15411,7 +15411,7 @@
         "nome": "Guardião",
         "niveis": 3,
         "papel": "Minotauro guardião",
-        "texto": "Escudo grande e lança. Lento, mas não arreda o pé.",
+        "texto": "Resiste a qualquer ataque.",
         "dados": [
          [
           [
@@ -15518,8 +15518,8 @@
         ],
         "bonus": {
          "n": "Muro de escudos",
-         "x": "Tiros de torre, flechas e magias tiram 25% menos vida.",
-         "c": "Com pontos de skill, chega a 60%"
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
         },
         "rotulo": [
          "No começo",
@@ -15528,7 +15528,7 @@
         ],
         "magia": {
          "nome": "Muro de escudos",
-         "texto": "Tiros de torre, flechas e magias tiram 25% menos vida."
+         "texto": "Recebe 18% menos dano de todos os ataques."
         }
        },
        {
@@ -16506,7 +16506,11 @@
           ],
           [
            "Força",
-           "55%"
+           "50%"
+          ],
+          [
+           "Ouro ao morrer",
+           "50% de um peão"
           ]
          ]
         ],

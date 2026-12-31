@@ -22,6 +22,7 @@ V={
 'EVENTOS':pega('let ultAtaque = -99;',"$('f-denovo').onclick",("$('f-denovo').focus(); ",''),('não tiver uma Mina de Ouro','não tiver uma Casa')),
 }
 V['DICAS']=re.sub(r'const cartao = .*\n','',V['DICAS'])
+V['DICAS']=V['DICAS'].replace("'Normal', 'Bravo'][v]", "'Normal', 'Bravo', 'Mogador'][v]").replace("decide rápido. Os aliados jogam normal.'];", "decide rápido. Os aliados jogam normal.', 'Os adversários recebem 2,75 vezes os recursos e reagem em frações de segundo.'];")
 for k,v in V.items():
     assert p.count('//@'+k+'\n')==1,k;p=p.replace('//@'+k+'\n',v)
 open(os.path.join(R,'regras/ponte_elfos.js'),'w',encoding='utf8',newline='\n').write(p);print('ponte_elfos.js',len(p)//1000,'KB')

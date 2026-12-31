@@ -6,11 +6,19 @@
 
   // o que o dono pede: { times: liga ou desliga, cria: true, tira: time, lugares: [time, quantos], mistura: true, bots }
   function editar(s, m) {
-    if (typeof m.times === 'boolean') s.equipes = m.times ? s.equipes || [Math.ceil(s.n / 2), Math.max(1, Math.floor(s.n / 2))] : null;
-    if (typeof m.bots === 'boolean') s.bots = m.bots; if (!s.equipes) return; const E = s.equipes, livre = MAX - soma(E);
-    if (m.cria === true && livre > 0) E.push(Math.min(E[0], livre));
+    if (m.unificado === true && !s.unificado) {
+      s.unificado = true;
+      s.equipes = (s.equipes || [2, 2]).map(n => Math.min(n, 4));
+    } else if (m.unificado === false && s.unificado && s.gente.length <= MAX) {
+      s.unificado = false;
+      if (soma(s.equipes) > MAX) s.equipes = null;
+      s.n = Math.min(MAX, s.n);
+    }
+    if (!s.unificado && typeof m.times === 'boolean') s.equipes = m.times ? s.equipes || [Math.ceil(s.n / 2), Math.max(1, Math.floor(s.n / 2))] : null;
+    if (typeof m.bots === 'boolean') s.bots = m.bots; if (!s.equipes) return; const E = s.equipes, livre = s.unificado ? 4 : MAX - soma(E);
+    if (m.cria === true && livre > 0 && E.length < MAX) E.push(Math.min(E[0], livre));
     if (vale(s, m.tira) && E.length > 2) { E.splice(m.tira, 1); for (const q of s.gente) if (q.time === m.tira) q.time = null; else if (q.time > m.tira) q.time--; }
-    if (Array.isArray(m.lugares) && vale(s, m.lugares[0]) && Number.isInteger(m.lugares[1])) { const [t, n] = m.lugares; E[t] = Math.max(1, dentro(s, t), Math.min(n, E[t] + livre)); }
+    if (Array.isArray(m.lugares) && vale(s, m.lugares[0]) && Number.isInteger(m.lugares[1])) { const [t, n] = m.lugares; E[t] = Math.max(1, dentro(s, t), Math.min(n, s.unificado ? 4 : E[t] + livre)); }
     if (m.mistura === true) misturar(s);
   }
   // sorteia as pessoas entre os times, com quantidade parecida em cada um. Tenta de novo quando a divisão sai igual à de antes
@@ -24,7 +32,11 @@
   function ajustar(s) {
     if (!s.equipes) return; const E = s.equipes, tem = E.map(() => 0), sem = [];
     for (const q of s.gente) if (vale(s, q.time) && tem[q.time] < E[q.time]) tem[q.time]++; else sem.push(q);
-    for (const q of sem) { let t = -1; E.forEach((n, i) => { if (tem[i] < n && (t < 0 || tem[i] < tem[t])) t = i; }); if (t < 0) { t = E.indexOf(Math.min(...E)); E[t]++; } q.time = t; tem[t]++; }
+    for (const q of sem) { let t = -1; E.forEach((n, i) => { if (tem[i] < n && (t < 0 || tem[i] < tem[t])) t = i; }); if (t < 0) {
+        t = E.indexOf(Math.min(...E));
+        if (s.unificado && E[t] === 4) { t = E.length; E.push(1); tem.push(0); }
+        else E[t]++;
+      } q.time = t; tem[t]++; }
   }
   // o time de cada jogador da partida: primeiro as pessoas, na ordem da sala, depois o computador nos lugares que sobraram
   const escalar = s => { const l = s.gente.map(q => q.time); if (s.bots) s.equipes.forEach((n, t) => { for (let k = dentro(s, t); k < n; k++) l.push(t); }); return l; };
