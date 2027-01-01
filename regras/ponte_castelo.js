@@ -18,6 +18,7 @@ function escolher(c) { if (c === null) return nega('A base está cheia.'); marca
 const semWisp = () => (eu.compras || 1) >= WISP.max ? 'Você já comprou todos os wisps.' : falta(J.custo(eu, 'wisp'));
 function constroi(k, c) { const p = c === null ? 'A base está cheia.' : porque(k); if (p) { nega(p); return false; } ordena({ t: 'constroi', k, c }); if (Rede.ativa) ocupa.set(c, performance.now() + 1200); return true; }
 function comando(k) {
+  if (J && J.votando()) return nega('Aguarde a votação dos dois times.');
   if (!J || pausa || J.fim || Rede.refazendo) return;
   if (k === 'skill') { const p = J.semSkill(eu); if (p) return nega(p === 'espera' ? `${C.SKILLS[eu.raca].nome} recarrega em ${Math.ceil(faltaSkill())} s.` : p === 'caidos' ? 'Nenhuma tropa sua caiu ainda.' : C.SKILLS[eu.raca].nossa ? 'Seu time não tem tropa em campo.' : 'Não há inimigo em campo.'); ordena({ t: 'skill' }); }
   else if (k === 'carta') { adiada = !adiada; cartaAte = 0; }
@@ -106,7 +107,7 @@ function alvoEm() {
   for (const c of J.castelos) if (Math.hypot(c.x - g.x, c.z - g.z) < c.r + .6) return c; for (const b of [...J.predios, ...J.guardas]) if (Math.max(Math.abs(b.x - g.x), Math.abs(b.z - g.z)) < 1.6) return b; const c = casaEm(g); return c === null ? null : { casa: c };
 }
 function clicou(x, y, mais) {
-  if (Rede.refazendo) return; const g = M.chao(...nd(x, y)); if (!g) return;
+  if (Rede.refazendo || J.votando()) return; const g = M.chao(...nd(x, y)); if (!g) return;
   if (plano) { const q = cantoEm(g), c = q && q[2]; if (!q) { plano = null; hud(); return; } if (c < 0) return nega('Não cabe aqui: a construção ocupa 2x2, dentro do território.'); if (!livre(c)) return nega('Já tem construção aqui.'); if (plano === 'heroi') { escolher(c); hud(); return; } if (constroi(plano, c) && !mais) plano = null; hud(); return; }
   const a = alvoEm(x, y); selB = selU = null; marcada = null; escolhe = false; vender = 0; if (!a) { hud(); return; } if (a.casa !== undefined) { if (livre(a.casa)) { marcada = a.casa; som('ordem'); msg('Agora escolha no painel o que construir aqui.'); } } else if (a.guarda) som('ordem'); else if (a.castelo || a.gasto !== undefined) { selB = a; som('ordem'); } else { selU = a; som('ordem'); } hud();
 }
@@ -256,7 +257,9 @@ function enfeites(l) {   // pedras, flores e mato do tema, só na faixa de fora,
 }
 const TIPO = { tropas: 'Tropas', base: 'Base', pesq: 'Time' };
 function voto() {
-  const c = J.castelos[eu.lado]; if (!(c.falta > 0) || J.fim) return null; const g = (q, casa) => c.racas.map(r => { const B = C.BONUS[r][q], v = J.js.filter(p => p.lado === eu.lado && c.voto[q][p.i] === r).map(p => p === eu ? 'você' : p.nome); return { r, mod: r + casa, n: B.nome, b: B.curto, d: `${RACAS[r].nome}. ${B.texto}`, v: v.length ? `${v.length} voto${v.length > 1 ? 's' : ''}: ${v.join(', ')}` : 'sem votos', meu: c.voto[q][eu.i] === r ? 1 : 0 }; });
+  const c = J.castelos[eu.lado]; if (!J.votando() || J.fim) return null;
+  if (!c.falta) return { espera: true, c: [], t: [], falta: Math.ceil(J.castelos[1 - eu.lado].falta) };
+  const g = (q, casa) => c.racas.map(r => { const B = C.BONUS[r][q], v = J.js.filter(p => p.lado === eu.lado && c.voto[q][p.i] === r).map(p => p === eu ? 'você' : p.nome); return { r, mod: r + casa, n: B.nome, b: B.curto, d: `${RACAS[r].nome}. ${B.texto}`, v: v.length ? `${v.length} voto${v.length > 1 ? 's' : ''}: ${v.join(', ')}` : 'sem votos', meu: c.voto[q][eu.i] === r ? 1 : 0 }; });
   return { falta: Math.ceil(c.falta), c: g('castelo', '_sede'), t: g('torres', '_torre') };
 }
 function painelHud() {

@@ -51,7 +51,7 @@ function salas() {
 class Pessoa {
   constructor(codigo, nome, mais = {}) { this.l = []; this.fila = []; this.nome = nome; this.codigo = codigo; this.mais = mais; this.r = []; this.falta = 0; this.abriu = null; this.ligar(); }
   ligar() { const w = this.ws = new WebSocket(base.replace('http', 'ws') + '/api/sala/' + this.codigo); w.binaryType = 'arraybuffer'; w.onopen = () => this.manda({ t: 'entrar', marca: MARCA, nome: this.nome, chave: this.chave, ...this.mais }); w.onclose = e => { if (w === this.ws) { this.fechou = true; this.motivo = e.code + e.reason; } }; w.onerror = () => { };
-    w.onmessage = e => { if (typeof e.data !== 'string') { this.fila.push({ t: 'p', b: Buffer.from(e.data).toString('base64') }); return; } const m = JSON.parse(e.data); if (m.t === 'q' || m.t === 'nao') { this.fila.push(m); return; } this.l.push(m); if (m.t === 'voce') this.chave = m.chave; if (m.t === 'inicio') { this.fila = []; this.abrir(m); } }; }
+    w.onmessage = e => { if (typeof e.data !== 'string') { this.fila.push({ t: 'p', b: Buffer.from(e.data).toString('base64') }); return; } const m = JSON.parse(e.data); if (m.t === 'q' || m.t === 'nao') { if (m.o) (this.ordens ||= []).push(...m.o); this.fila.push(m); return; } this.l.push(m); if (m.t === 'voce') this.chave = m.chave; if (m.t === 'inicio') { this.fila = []; this.abrir(m); } }; }
   ult(t) { return this.l.findLast(m => m.t === t); } manda(m) { this.ws.send(JSON.stringify(m)); }
   abrir(net) { if (this.motor) this.motor.kill(); this.abriu = null; this.falta = 0; const p = this.motor = spawn(process.execPath, [path.join(__dirname, '../regras/motor.js')]); let b = Buffer.alloc(0); this.r = []; p.stderr.on('data', d => console.error(String(d)));
     p.stdout.on('data', d => { b = Buffer.concat([b, d]); while (b.length > 8) { const n = +b.subarray(0, 8); if (b.length < 8 + n) break; const r = JSON.parse(b.subarray(8, 8 + n)); b = b.subarray(8 + n); this.falta--; if (r.t === 'erro') throw new Error(r.erro); if (r.t === 'abriu') this.abriu = r; if (r.hud) this.hud = r.hud; if (r.u) this.u = r.u; if (r.ob) this.ob = r.ob; for (const q of r.sai || []) { if (q.t === 'repetir') this.torto = (this.torto || 0) + 1; this.manda(q); } this.r.push(r.t); } });
@@ -81,15 +81,24 @@ async function rede() {
       a.manda({ t: 'cfg', tamanho: 3 });
       await a.espera(() => a.ult('sala').unificado && a.ult('sala').n === 6, 'seis jogadores em duas bases');
     }
-    const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', dif: 3, n: jogo === 'pimpa' ? 6 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
-    for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, 6);
+    const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', dif: 3, n: jogo === 'pimpa' ? 6 : jogo === 'castelo' ? 3 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
+    for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, jogo === 'castelo' ? 8 : 6);
     for (const p of T) assert.equal(p.ult('inicio').dif, 3);
     if (jogo === 'pimpa') for (const p of T) {
       const cfg = p.ult('inicio');
       assert.equal(cfg.jogadores[b.ult('inicio').meu].classe, 'bombardeiro');
       assert(cfg.unificado); assert.equal(cfg.mapa, 'x1'); assert.equal(new Set(cfg.times).size, 2);
     }
-    if (jogo === 'castelo') { const votou = c.hud.vo; assert.ok(votou, 'Ana e Caio têm raças diferentes e votam'); for (const p of [a, c]) { p.pede({ t: 'cmd', k: 'voto:castelo:elfo' }); p.pede({ t: 'cmd', k: 'voto:torres:humano' }); } await a.espera(() => !a.hud.vo && !c.hud.vo, 'fim da votação'); a.pede({ t: 'cmd', k: 'wisp' }); await c.espera(() => a.hud.rec[2][1] !== '1' || a.hud.rec[1], 'wisp'); }
+    if (jogo === 'castelo') {
+      assert.ok(c.hud.vo, 'Ana e Caio têm raças diferentes e votam');
+      for (const p of T) for (const q of ['castelo', 'torres']) p.pede({ t: 'cmd', k: 'voto:' + q + ':' + p.mais.raca });
+      await a.espera(() => T.every(p => !p.hud.vo), 'fim da votação');
+      for (const [p,k] of [[a,'recruta'],[b,'bruto']]) {
+        p.pede({ t: 'cmd', k }); p.pede({ t: 'cmd', k });
+        await c.espera(() => c.ordens?.some(([i,o]) => i === p.ult('inicio').meu && o.t === 'constroi' && o.k === k), 'construção de ' + k + ' no 3x3');
+      }
+      ok('3x3 aceita construções humanas de ambos os lados');
+    }
     else if (jogo === 'elfos') {
       assert.ok(a.abriu.nev && b.abriu.nev && a.abriu.nev.t !== b.abriu.nev.t);
       const [x,z] = a.abriu.mapa.vista;

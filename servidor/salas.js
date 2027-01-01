@@ -163,7 +163,7 @@ class SalaPassos extends SalaBase {
 }
 
 /* ======== Castle Wars ======== */
-const inteiro = v => Number.isInteger(v) && v >= 0 && v < Castelo.MAX_QUADROS;
+const casaValida = (p, c) => Number.isInteger(c) && c >= 0 && c < p.casas.length;
 
 class SalaCastelo extends SalaPassos {
   constructor(codigo) { super(codigo, Castelo); this.jogo = 'castelo'; this.maximo = 6; this.n = 1; this.bots = true; }
@@ -188,8 +188,8 @@ class SalaCastelo extends SalaPassos {
   jogador(g) { return { nome: g.nome, raca: g.raca, lado: g.lado }; }
   ler(m, g) {
     const raca = Castelo.RACAS[g.p.raca];
-    if (m.t === 'constroi' && inteiro(m.c) && (tem(Castelo.COMUNS, m.k) || tem(raca.todas, m.k) || tem(raca.casas, m.k))) return { t: m.t, k: m.k, c: m.c };
-    if ((m.t === 'evolui' || m.t === 'vende') && inteiro(m.c)) return { t: m.t, c: m.c };
+    if (m.t === 'constroi' && casaValida(g.p, m.c) && (tem(Castelo.COMUNS, m.k) || tem(raca.todas, m.k) || tem(raca.casas, m.k))) return { t: m.t, k: m.k, c: m.c };
+    if ((m.t === 'evolui' || m.t === 'vende') && casaValida(g.p, m.c)) return { t: m.t, c: m.c };
     if (m.t === 'pesquisa' && tem(Castelo.PESQUISAS, m.k)) return { t: m.t, k: m.k };
     if (m.t === 'voto') return (m.q === 'castelo' || m.q === 'torres') && tem(Castelo.RACAS, m.raca) ? { t: m.t, q: m.q, raca: m.raca } : null;
     if (m.t === 'skill' || m.t === 'wisp') return { t: m.t };

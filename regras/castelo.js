@@ -257,8 +257,9 @@
       for (const q of ['castelo', 'torres']) { const n = c.racas.map(r => Object.values(c.voto[q]).filter(v => v === r).length), m = Math.max(...n), l = c.racas.filter((r, i) => n[i] === m), raca = l[l.length > 1 ? Math.floor(rnd() * l.length) : 0]; escolher(c, q, raca); J.ev.push({ t: 'votou', lado: c.lado, q, raca, sorteio: l.length > 1 }); }
       for (const p of J.js) if (p.lado === c.lado) contas(p);
     }
+    J.votando = () => J.castelos.some(c => c.falta > 0);
     function votar(c) {
-      const time = J.js.filter(p => p.lado === c.lado); for (const p of time) if ((!p.humano || p.bot) && c.falta < VOTO - 2) for (const q of ['castelo', 'torres']) if (!c.voto[q][p.i] && rnd() < .03) c.voto[q][p.i] = c.racas[Math.floor(rnd() * c.racas.length)];
+      const time = J.js.filter(p => p.lado === c.lado); for (const p of time) if ((!p.humano || p.bot) && c.falta < VOTO - 2) for (const q of ['castelo', 'torres']) if (!c.voto[q][p.i] && (rnd() < .03 || c.falta <= VOTO - 4)) c.voto[q][p.i] = c.racas[Math.floor(rnd() * c.racas.length)];
       if (c.falta > 1.5 && time.every(p => c.voto.castelo[p.i] && c.voto.torres[p.i])) c.falta = 1.5; c.falta -= DT; if (c.falta <= 0) { c.falta = 0; apurar(c); }
     }
     // Tangentes às células da base. Cada ala contorna a última fileira
@@ -361,6 +362,7 @@
     /* ---- ordens: a única porta de entrada, conferida aqui dentro. Quem trapaceia no navegador só estraga a própria tela ---- */
     const ordem = J.ordem = (i, m) => {
       const p = J.js[i]; if (!p || J.fim || !m) return false;
+      if (J.votando() && m.t !== 'voto' && m.t !== 'bot') return false;
       switch (m.t) {
         case 'constroi': {
           if (typeof m.k !== 'string' || !Number.isInteger(m.c) || m.c < 0 || m.c >= p.casas.length || !livreEm(p.lado, m.c) || !defDe(p.raca, m.k) || !J.pode(p, m.k)) return false;
@@ -618,10 +620,16 @@
     }
 
     let proxCarta = CARTA_1, espera = CARTA_1;
+    let jogados = 0;
     J.passo = () => {
+      // O diário de rede continua contando passos enquanto os dois times votam.
+      if (J.votando()) {
+        J.passos++;
+        for (const c of J.castelos) if (c.falta > 0) votar(c);
+        return;
+      }
       if (J.fim) { J.t += DT; J.passos++; for (const u of J.un) { u.px = u.x; u.pz = u.z; if (u.morto) u.morto += DT; } return; }
-      J.t = (J.passos + 1) * DT; J.passos++; for (const c of grade) c.length = 0; for (const u of J.un) if (!u.morto) grade[cz(u.z) * GX + cx(u.x)].push(u);
-      for (const c of J.castelos) if (c.falta > 0) votar(c);
+      J.t = ++jogados * DT; J.passos++; for (const c of grade) c.length = 0; for (const u of J.un) if (!u.morto) grade[cz(u.z) * GX + cx(u.x)].push(u);
       for (const p of J.js) { const f = folga(p) * DT; p.ouro += p.renda * f; p.madeira += p.rendaM * f; }
       if (J.t >= proxCarta) { espera += CARTA_MAIS; proxCarta += espera; J.js.forEach(oferecer); } J.proxCarta = proxCarta;
       for (const b of J.predios.slice()) {
@@ -631,8 +639,8 @@
         else if ((b.cd -= DT) <= 0) { b.cd += b.D.t / b.p.m.nasce; const Q = b.D.q + (b.p.m.leva && rnd() < b.p.m.leva ? b.D.q : 0); for (let q = 0; q < Q; q++) nascer(b.p, b.D, b.x + b.p.dir * 1.9, b.z + (q - (Q - 1) / 2) * 1.1, b.nv + b.p.m.nv); J.ev.push({ t: 'nasce', b }); }
       }
       for (const c of J.castelos) atirador(c, c.alc, c.dano, 'furo', null); for (const g of J.guardas) atirador(g, g.D.alc, g.dano, g.D.atq || 'furo', null);
-      if (J.passos % 5 === 0) { for (const u of J.un) { u.bDano = 0; u.bCad = 0; u.bVida = 0; } for (const u of J.un) if (u.D.aura && !u.morto) perto(u.x, u.z, 7, o => { if (o.lado === u.lado && o !== u && dist2(o, u) < 49) { if (u.D.aura === 'dano') o.bDano = u.D.auraV; else if (u.D.aura === 'vida') o.bVida = u.D.auraV; else o.bCad = u.D.auraV; } }); }
-      const vez = J.un.slice(); if (J.passos % 2) vez.reverse(); for (const u of vez) tropa(u); afastar();   // quem age primeiro alterna: a ordem fixa dava vantagem a um lado
+      if (jogados % 5 === 0) { for (const u of J.un) { u.bDano = 0; u.bCad = 0; u.bVida = 0; } for (const u of J.un) if (u.D.aura && !u.morto) perto(u.x, u.z, 7, o => { if (o.lado === u.lado && o !== u && dist2(o, u) < 49) { if (u.D.aura === 'dano') o.bDano = u.D.auraV; else if (u.D.aura === 'vida') o.bVida = u.D.auraV; else o.bCad = u.D.auraV; } }); }
+      const vez = J.un.slice(); if (jogados % 2) vez.reverse(); for (const u of vez) tropa(u); afastar();   // quem age primeiro alterna: a ordem fixa dava vantagem a um lado
       for (const f of J.voo) { f.k += DT / f.dur; if (f.v.x !== undefined && !f.v.morto && f.v.vivo !== false && f.atq !== 'cerco') { f.ax = f.v.x; f.az = f.v.z; }
         if (f.k >= 1) { if (f.torre) { acertarTorre(f); } else { const v = f.v, e = f.atq !== 'cerco' || (v.x - f.ax) * (v.x - f.ax) + (v.z - f.az) * (v.z - f.az) < 2.5; acertar(f.u, e ? v : null, f.ax, f.az); } J.ev.push({ t: 'acerto', x: f.ax, z: f.az, atq: f.atq }); if (J.fim) break; } }
       for (const p of J.js) p.skill = Math.max(0, p.skill - DT * (1 + (p.cartas.reserva || 0)));
@@ -640,8 +648,8 @@
       if (J.bum.length) { const l = J.bum; J.bum = []; for (const q of l) { perto(q.x, q.z, 2.6, o => { if (o.lado !== q.p.lado && !o.morto && (o.x - q.x) * (o.x - q.x) + (o.z - q.z) * (o.z - q.z) < 6.76) ferir(o, q.d, q.p, null, true); }); J.ev.push({ t: 'bum', x: q.x, z: q.z }); } }
       J.voo = J.voo.filter(f => f.k < 1); J.un = J.un.filter(u => u.morto < 2.4);
       if (J.t > FIM && !J.fim) for (const c of J.castelos) { c.hp -= c.vida * .004 * DT * (1 + (J.t - FIM) / 60); if (c.hp <= 0 && !J.fim) { const o = J.castelos[1 - c.lado]; if (o.hp / o.vida < c.hp / c.vida) continue; ferir(c, 1, null, null, true); } }
-      if (J.passos === FURIA / DT) J.ev.push({ t: 'furia' }); if (J.passos === FIM / DT) J.ev.push({ t: 'ruina' });
-      for (const p of J.passos % 2 ? J.js.slice().reverse() : J.js) if (!p.humano || p.bot) { if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = [2.2, 1, .6, .3][dificuldade(p)] * (.7 + rnd() * .6); pensar(p); } }
+      if (jogados === FURIA / DT) J.ev.push({ t: 'furia' }); if (jogados === FIM / DT) J.ev.push({ t: 'ruina' });
+      for (const p of jogados % 2 ? J.js.slice().reverse() : J.js) if (!p.humano || p.bot) { if ((p.ia.pensa -= DT) <= 0) { p.ia.pensa = [2.2, 1, .6, .3][dificuldade(p)] * (.7 + rnd() * .6); pensar(p); } }
     };
     // resumo da partida num número: duas telas certas dão sempre o mesmo
     J.marca = () => { let h = 7; const m = v => { h = Math.imul(h ^ Math.floor(v * 1000), 16777619) >>> 0; }; for (const u of J.un) { m(u.x); m(u.z); m(u.hp); } for (const p of J.js) { m(p.ouro); m(p.madeira); m(p.pegas); m(p.revisao); m(p.skill); } for (const c of J.castelos) { m(c.hp); m(c.torres); m(c.muralha); } return h; };

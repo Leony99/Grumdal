@@ -18,6 +18,24 @@ eu().ouro = 0; q({ t: 'cmd', k: 'armas' }); ok('sem ouro não compra', eu().pesq
 r = q({ t: 'tecla', k: 'F' }); ok('todo botão tem balão', a.hud.gr.every(g => g.bt.every(b => { const h = q({ t: 'olha', sobre: 'c:' + b.id }); return h.hud.ba && h.hud.ba[0]; })));
 J().castelos[1].hp = 1; eu().ouro = 1e5; eu().madeira = 1e5; for (let k = 0; k < 40; k++) { q({ t: 'cmd', k: 'bruto' }); const [x, z] = eu().lugares[J().lugarPara(eu(), 'bruto')[0]]; q({ t: 'clique', b: 0 }, x, z); q({ t: 'esc' }); } r = null; for (let i = 0; i < 6000 && !(r && r.hud && r.hud.fim); i++) r = q({ t: 'q', dt: a.dt, n: 1 }); ok('o castelo cai e aparece o fim', r.hud && r.hud.fim, r.hud && r.hud.fim ? r.hud.fim.t : '');
 // ---- votação
+function aposVotos(cfg) {
+  const j = C.novo(cfg);
+  for (let i = 0; j.votando() && i < C.VOTO / C.DT + 2; i++) j.passo();
+  if (j.votando()) throw Error('votação sem fim');
+  return j;
+}
+{
+  const j = C.novo({ n: 3, semente: 5, jogadores: [{ nome: 'a', raca: 'orc', lado: 0 }, { nome: 'b', raca: 'elfo', lado: 0 }] });
+  const saldo = j.js.map(p => [p.ouro, p.madeira]), cmd = { t: 'constroi', k: 'bruto', c: j.lugarPara(j.js[0], 'bruto')[0] };
+  let parado = j.votando() && !j.ordem(0, cmd) && !j.ordem(0, { t: 'wisp' });
+  for (let k = 0; k < C.VOTO / C.DT + 2 && j.votando(); k++) {
+    j.passo();
+    parado &&= !j.t && !j.predios.length && !j.un.length && j.js.every((p, i) => p.ouro === saldo[i][0] && p.madeira === saldo[i][1]);
+  }
+  ok('3x3 aguarda ambas as votações, sem tropas, construções ou renda', parado && !j.votando() && j.passos > 0);
+  ok('3x3 libera a construção humana ao terminar', j.ordem(0, cmd));
+  j.passo(); ok('o relógio começa no primeiro passo jogável', j.t === C.DT);
+}
 abre({ n: 2 }); const c = J().castelos[0]; ok('2x2 abre a votação', c.falta > 0 || c.racas.length < 2, c.racas.join(' ou ')); r = anda(.4); const vo = q({ t: 'olha' }).hud.vo; ok('só as raças do time aparecem', vo && vo.c.length === c.racas.length && vo.t.length === c.racas.length);
 q({ t: 'cmd', k: 'voto:castelo:mino' }); ok('raça de fora é recusada', !c.voto.castelo[eu().i]); q({ t: 'cmd', k: 'voto:castelo:' + c.racas[1] }); ok('voto entra', c.voto.castelo[eu().i] === c.racas[1]);
 anda(C.VOTO + 1); ok('votação termina', c.falta === 0 && c.raca.castelo && c.raca.torres, JSON.stringify(c.raca));
@@ -38,7 +56,7 @@ for (const lado of [0, 1]) { const j = C.novo({ jogadores: [{ nome: 'a', raca: '
   const l = j.un.filter(u => u.lado === lado), d = Math.max(...l.map(u => Math.hypot(u.x - c.x, u.z - c.z))); ok(`lado ${lado}: os 17 revivem junto do castelo`, l.length === 17 && d < 12, `no máximo a ${d.toFixed(1)} passos`); }
 { const j = C.novo({ jogadores: [{ nome: 'a', raca: 'orc', lado: 0 }], n: 1, dif: 1, semente: 4 }); while (j.t < 200) j.passo(); ok('as cartas ficam na ordem em que foram pegas', j.js.some(p => p.pegou.length > 0) && j.js.every(p => p.pegou.length === p.pegas && p.pegou.every(k => p.cartas[k]))); }
 for (const n of [1, 2, 3]) for (const lado of [0, 1]) for (let extras = 1; extras <= 4; extras++) {
-  const j = C.novo({ n, semente: 17 }), c = j.castelos[lado], p = j.js.find(a => a.lado === lado);
+  const j = aposVotos({ n, semente: 17 }), c = j.castelos[lado], p = j.js.find(a => a.lado === lado);
   const torres = () => j.guardas.filter(g => g.lado === lado);
   let certo = torres().length === 2 && c.muros.length > 0 && c.postos.length === 8;
   p.ouro = p.madeira = 50000;
@@ -56,7 +74,7 @@ for (const n of [1, 2, 3]) for (const lado of [0, 1]) for (let extras = 1; extra
   ok('muralha e níveis', certo, [n, lado, extras]);
 }
 {
-  const j = C.novo({ n: 2, semente: 7 }), [p, q] = j.js.filter(p => !p.lado);
+  const j = aposVotos({ n: 2, semente: 7 }), [p, q] = j.js.filter(p => !p.lado);
   for (const a of [p,q]) a.ofertas.push(['sentinela4', 'sentinela2', 'bolsa']);
   j.ordem(p.i, { t: 'carta', i: 0, q: 0 });
   ok('simultâneas', !j.ordem(q.i, { t: 'carta', i: 0, q: 0 }) && q.pegas === 0 &&
@@ -65,7 +83,7 @@ for (const n of [1, 2, 3]) for (const lado of [0, 1]) for (let extras = 1; extra
   ok('limite por time', j.castelos[0].torres === 8 && j.castelos[1].torres === 2);
 }
 for (const n of [1,2,3]) {
-  const j = C.novo({ n, semente: 31 });
+  const j = aposVotos({ n, semente: 31 });
   const area = j.terra.cel.reduce((a,v) => a + v, 0);
   ok('área útil por jogador', n === 1 ? area === 648 : Math.abs(area / n - (n === 2 ? 600 : 550)) <= 10, area / n);
   for (const c of j.castelos) {
@@ -81,7 +99,7 @@ for (const n of [1,2,3]) {
 }
 // O inicial conta para o limite individual, os prêmios das cartas não.
 for (const n of [1,2,3]) {
-  const j = C.novo({ n, semente: 14 });
+  const j = aposVotos({ n, semente: 14 });
   for (const p of j.js) {
     p.ouro = 50000;
     p.ofertas.push(['wisp','bolsa','lenha']);

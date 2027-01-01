@@ -243,16 +243,26 @@ func _fim(q) -> void:
 func _voto(q) -> void:
 	voto.visible = q != null; if q == null: return
 	if _mudou("voto", [q.c, q.t]):
-		Estilo.limpar(voto); var c := Estilo.coluna(8); voto.add_child(c); var h := Estilo.linha(); h.add_child(Estilo.cresce(Estilo.texto("Votação do time", 25))); var s := Estilo.texto("", 25, Estilo.AZUL); h.add_child(s); c.add_child(h); bts["voto_s"] = s
-		var l := Estilo.linha(10); c.add_child(l)
-		for g in [["Castelo: vale para o time", q.c, "castelo"], ["Torres e muralha", q.t, "torres"]]:
-			var k := Estilo.coluna(6); l.add_child(k); k.add_child(Estilo.texto(g[0], 17, Estilo.FRACO))
-			for o in g[1]:
-				var b := Estilo.bloco("vaga", "sel"); b.focus_mode = FOCUS_NONE; b.set_pressed_no_signal(o.meu == 1); b.custom_minimum_size = Vector2(292, 100); b.tooltip_text = o.d; var v := Estilo.linha(6); var f := Estilo.foto(Dados.mini([o.mod, 3])); f.custom_minimum_size.x = 74; v.add_child(f); var d := Estilo.coluna(0); d.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(Estilo.cresce(d))
-				for t in [[o.n, 18, Estilo.TINTA], [o.b, 16, Estilo.AZUL], [o.v, 14, Estilo.MEL]]: var x := Estilo.texto(t[0], t[1], t[2]); x.clip_text = true; x.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; d.add_child(x)
-				Estilo.dentro(b, v, 6, 2); b.pressed.connect(func(): comando.emit("voto:%s:%s" % [g[2], o.r])); k.add_child(b)
-		voto.reset_size()
+		Estilo.limpar(voto)
+		if q.get("espera", false):
+			var aviso := Estilo.linha(18); voto.add_child(aviso)
+			aviso.add_child(Estilo.texto("Aguardando o voto do outro time", 21))
+			bts["voto_s"] = Estilo.texto("", 21, Estilo.AZUL); aviso.add_child(bts["voto_s"])
+			voto.reset_size()
+		else: _opcoes_voto(q)
 	bts["voto_s"].text = "%d s" % int(q.falta)
+
+func _opcoes_voto(q) -> void:
+	var c := Estilo.coluna(8); voto.add_child(c); var h := Estilo.linha(); h.add_child(Estilo.cresce(Estilo.texto("Votação do time", 25))); var s := Estilo.texto("", 25, Estilo.AZUL); h.add_child(s); c.add_child(h); bts["voto_s"] = s
+	var l := Estilo.linha(10); c.add_child(l)
+	for g in [["Castelo: vale para o time", q.c, "castelo"], ["Torres e muralha", q.t, "torres"]]:
+		var k := Estilo.coluna(6); l.add_child(k); k.add_child(Estilo.texto(g[0], 17, Estilo.FRACO))
+		for o in g[1]:
+			var b := Estilo.bloco("vaga", "sel"); b.focus_mode = FOCUS_NONE; b.set_pressed_no_signal(o.meu == 1); b.custom_minimum_size = Vector2(292, 100); b.tooltip_text = o.d; var v := Estilo.linha(6); var f := Estilo.foto(Dados.mini([o.mod, 3])); f.custom_minimum_size.x = 74; v.add_child(f); var d := Estilo.coluna(0); d.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(Estilo.cresce(d))
+			for t in [[o.n, 18, Estilo.TINTA], [o.b, 16, Estilo.AZUL], [o.v, 14, Estilo.MEL]]: var x := Estilo.texto(t[0], t[1], t[2]); x.clip_text = true; x.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; d.add_child(x)
+			Estilo.dentro(b, v, 6, 2); b.pressed.connect(func(): comando.emit("voto:%s:%s" % [g[2], o.r])); k.add_child(b)
+	voto.reset_size()
+
 
 func menu(liga: bool, titulo := "Jogo pausado") -> void:
 	pausa.visible = liga; if not liga: return
