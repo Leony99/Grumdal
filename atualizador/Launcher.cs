@@ -8,9 +8,9 @@ using System.Net;
 using System.Linq;
 
 sealed class Launcher : Form {
-    static readonly Color Tinta = Color.FromArgb(58,44,28);
-    static readonly Color Papel = Color.FromArgb(243,232,207);
-    static readonly Color Azul = Color.FromArgb(47,120,184);
+    static readonly Color Tinta = Color.FromArgb(247,246,239);
+    static readonly Color Papel = Color.FromArgb(26,29,32);
+    static readonly Color Azul = Color.FromArgb(255,196,85);
     internal readonly Button Principal = new Botao(true), Remover = new Botao(false);
     readonly Label estado, detalhe;
     readonly TextBox notas;
@@ -29,7 +29,7 @@ sealed class Launcher : Form {
             ativo = Arte(grande ? "jogar" : "remover");
             cinza = grande ? Arte("inativo") : ativo;
             Font = Fonte(grande ? 32 : 17); Cursor = Cursors.Hand;
-            ForeColor = grande ? Color.White : Tinta;
+            ForeColor = grande ? Papel : Tinta;
             DoubleBuffered = true;
         }
         protected override void OnMouseEnter(EventArgs e) { base.OnMouseEnter(e); sobre=true; Invalidate(); }
@@ -41,7 +41,7 @@ sealed class Launcher : Form {
             if (sobre && Enabled) using (var b = new SolidBrush(Color.FromArgb(32,apertado ? Color.Black : Color.White)))
                 e.Graphics.FillRectangle(b,4,4,Width-8,Height-12);
             TextRenderer.DrawText(e.Graphics,Text,Font,new Rectangle(0,apertado ? 2 : 0,Width,Height-6),
-                Enabled ? ForeColor : Color.FromArgb(115,108,96),TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                Enabled ? ForeColor : Color.FromArgb(160,166,175),TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             if (Focused && ShowFocusCues) ControlPaint.DrawFocusRectangle(e.Graphics,new Rectangle(7,5,Width-14,Height-15));
         }
     }
@@ -55,11 +55,11 @@ sealed class Launcher : Form {
         StartPosition=FormStartPosition.CenterScreen; FormBorderStyle=FormBorderStyle.FixedSingle;
         MaximizeBox=false; AutoScaleMode=AutoScaleMode.None; ClientSize=new Size(900,540);
         DoubleBuffered=true; BackgroundImage=Arte("fundo"); BackgroundImageLayout=ImageLayout.None;
-        Texto(62,161,750,36,24,Azul).Text="O que mudou";
+        Texto(62,161,750,36,24,Azul).Text="Histórico de atualizações";
         notas=new TextBox { ReadOnly=true, Multiline=true, ScrollBars=ScrollBars.Vertical, BorderStyle=BorderStyle.None,
             BackColor=Papel, ForeColor=Tinta, Font=Fonte(19), TabStop=false };
         notas.SetBounds(64,203,772,123); Controls.Add(notas);
-        estado=Texto(62,385,540,35,22,Tinta); detalhe=Texto(62,449,540,30,17,Color.FromArgb(103,79,49));
+        estado=Texto(62,385,540,35,22,Tinta); detalhe=Texto(62,449,540,30,17,Color.FromArgb(193,199,206));
         barra.SetBounds(64,425,526,16); Controls.Add(barra);
         Principal.SetBounds(625,374,210,78); Remover.SetBounds(625,458,210,40);
         Principal.TabIndex=0; Remover.TabIndex=1; Controls.AddRange(new Control[]{Principal,Remover});
@@ -105,10 +105,10 @@ sealed class Launcher : Form {
             var titulo=new Label { Text="Onde você quer instalar o jogo?", AutoSize=true, Location=new Point(20,18) };
             var campo=new TextBox { Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Grumdal") };
             campo.SetBounds(22,48,452,32);
-            var procurar=new Button { Text="Procurar…", UseVisualStyleBackColor=true }; procurar.SetBounds(482,45,114,32);
+            var procurar=new Button { Text="Procurar…", BackColor=Color.FromArgb(50,54,61), ForeColor=Tinta }; procurar.SetBounds(482,45,114,32);
             var final=new Label { AutoEllipsis=true, UseMnemonic=false, Font=Fonte(14) }; final.SetBounds(20,84,575,43);
-            var cancelar=new Button { Text="Cancelar", DialogResult=DialogResult.Cancel }; cancelar.SetBounds(334,135,125,36);
-            var instalar=new Button { Text="Instalar", DialogResult=DialogResult.OK, BackColor=Color.FromArgb(68,132,39), ForeColor=Color.White };
+            var cancelar=new Button { Text="Cancelar", BackColor=Color.FromArgb(50,54,61), ForeColor=Tinta, DialogResult=DialogResult.Cancel }; cancelar.SetBounds(334,135,125,36);
+            var instalar=new Button { Text="Instalar", DialogResult=DialogResult.OK, BackColor=Azul, ForeColor=Papel };
             instalar.SetBounds(470,135,125,36);
             string destino=null;
             EventHandler mudou=(s,e) => {

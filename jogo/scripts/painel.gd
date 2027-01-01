@@ -13,13 +13,13 @@ var bt_parar: Button
 var assina := {}
 var esq := Estilo.coluna(6)
 var topo := PanelContainer.new()
-var baixo := Estilo.linha(6)
+var baixo := Estilo.linha(4)
 var guia := PanelContainer.new()
 var soltos := Estilo.linha(6)
 var cartas := PanelContainer.new()
 var balao := PanelContainer.new()
 var placar := PanelContainer.new()
-var lista_placar := ScrollContainer.new()
+var lista_placar: ScrollContainer
 var ficha := PanelContainer.new()
 var fim := PanelContainer.new()
 var pausa := PanelContainer.new()
@@ -29,19 +29,28 @@ var voto := PanelContainer.new()
 var flut := []
 var mundo: Mundo
 var rec := []
-var tempo := Estilo.texto("", 30)
+var tempo := Estilo.texto("", 23)
 var sub := Estilo.texto("", 17, Estilo.FRACO)
 var barras := Estilo.linha(8)
 var xp: Array = []
+var perfil: PanelContainer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(Estilo.prende(esq, Vector4(0, 0, 0, 0), Vector4(12, 12, 340, 400)))
-	topo.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); add_child(topo); topo.set_anchors_and_offsets_preset(PRESET_CENTER_TOP); topo.grow_horizontal = GROW_DIRECTION_BOTH; topo.offset_top = 12; var c := Estilo.coluna(0); topo.add_child(c); var tl := Estilo.linha(12); tl.alignment = BoxContainer.ALIGNMENT_CENTER; tl.add_child(tempo); c.add_child(tl); c.add_child(barras); sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(sub)
+	topo.add_theme_stylebox_override("panel", Estilo.placa("painel", 7)); add_child(topo); topo.set_anchors_and_offsets_preset(PRESET_CENTER_TOP); topo.grow_horizontal = GROW_DIRECTION_BOTH; topo.offset_top = 12; var c := Estilo.coluna(0); topo.add_child(c); var tl := Estilo.linha(12); tl.alignment = BoxContainer.ALIGNMENT_CENTER; tl.add_child(tempo); c.add_child(tl); c.add_child(barras); sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(sub)
 	var h := Estilo.linha(8); add_child(h); h.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT); h.grow_horizontal = GROW_DIRECTION_BEGIN; h.offset_top = 12; h.offset_right = -12
-	for q in [["Placar", "placar"], ["Menu", "pausa"]]: var b := Estilo.botao(q[0], func(): pediu.emit(q[1]), "cinza", 19); b.custom_minimum_size.y = 50; b.focus_mode = FOCUS_NONE; h.add_child(b)
-	mapa.clicou.connect(func(p, b): no_mapa.emit(p, b)); var pm := PanelContainer.new(); pm.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); pm.add_child(mapa); add_child(pm); pm.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); pm.grow_vertical = GROW_DIRECTION_BEGIN; pm.offset_left = 12; pm.offset_bottom = -12
-	var col := Estilo.coluna(8); add_child(col); col.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM); col.grow_horizontal = GROW_DIRECTION_BOTH; col.grow_vertical = GROW_DIRECTION_BEGIN; col.offset_bottom = -12; col.alignment = BoxContainer.ALIGNMENT_END; soltos.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(soltos); baixo.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(baixo)
+	for q in [["Placar", "placar"], ["Menu", "pausa"]]: var b := Estilo.botao(q[0], func(): pediu.emit(q[1]), "cinza", 19); b.custom_minimum_size.y = 44; b.focus_mode = FOCUS_NONE; h.add_child(b)
+	mapa.clicou.connect(func(p, b): no_mapa.emit(p, b)); var pm := PanelContainer.new(); pm.add_theme_stylebox_override("panel", Estilo.placa("painel", 7)); pm.add_child(mapa); add_child(pm); pm.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); pm.grow_vertical = GROW_DIRECTION_BEGIN; pm.offset_left = 12; pm.offset_bottom = -12
+	var col := Estilo.coluna(8); add_child(col); col.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM); col.grow_horizontal = GROW_DIRECTION_BOTH; col.grow_vertical = GROW_DIRECTION_BEGIN; col.offset_bottom = -12; col.alignment = BoxContainer.ALIGNMENT_END; soltos.alignment = BoxContainer.ALIGNMENT_CENTER
+	if Dados.pref.jogo == "pimpa":
+		add_child(soltos)
+		soltos.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT)
+		soltos.grow_vertical = GROW_DIRECTION_BEGIN
+		soltos.offset_bottom = -128
+		soltos.offset_left = 224
+	else: col.add_child(soltos)
+	baixo.alignment = BoxContainer.ALIGNMENT_CENTER; col.add_child(baixo)
 	guia.visible = false
 	guia.mouse_filter = MOUSE_FILTER_IGNORE
 	guia.add_theme_stylebox_override("panel", Estilo.placa("vaga", 8))
@@ -64,18 +73,30 @@ func _bt(d: Dictionary, onde: Control, tam := Vector2(66, 72)) -> Comando:
 	var b := Comando.new(tam); b.id = d.id; b.poe(d); b.clicou.connect(func(i): comando.emit(i)); _solto(b, "c:" + str(d.id)); onde.add_child(b); bts[d.id] = b; return b
 
 static func icone(k: String, cor: String, tam := 26) -> TextureRect:
-	var t := Estilo.foto(Comando.icone(Dados.pref.jogo, k)); t.modulate = Color("#645d50") if cor == "#ffffff" else Color(cor).darkened(.2); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
+	var t := Estilo.foto(Comando.icone(Dados.pref.jogo, k)); t.modulate = Color("#e3e6eb") if cor == "#ffffff" else Color(cor).lightened(.18); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
 
 const RECURSO := {"ouro": ["moeda", "#d09010"], "madeira": ["lenha", "#5a8a2c"], "tropa": ["armas", "#4a78b0"], "wisps": ["wisp", "#2f9ac8"], "elfos": ["arvore", "#3a8a3a"], "mortos": ["chifres", "#b0402c"]}
 
 func poe(d: Dictionary) -> void:
 	# recursos: monta uma vez e depois só troca os números
 	if rec.size() != d.rec.size():
-		Estilo.limpar(esq); rec.clear(); var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); p.size_flags_horizontal = SIZE_SHRINK_BEGIN; esq.add_child(p); var c := Estilo.coluna(4); p.add_child(c); var h := Estilo.linha(14); c.add_child(h)
+		Estilo.limpar(esq); rec.clear(); var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("painel", 7)); p.size_flags_horizontal = SIZE_SHRINK_BEGIN; esq.add_child(p); var c := Estilo.coluna(4); p.add_child(c); var h := Estilo.linha(14); c.add_child(h)
 		for r in d.rec:
 			var g := Estilo.linha(6); _solto(g, r[3]); var q: Array = RECURSO.get(r[0], ["moeda", "#d09010"]); g.add_child(icone(q[0], q[1])); var v := Estilo.coluna(-4); var a := Estilo.texto("", 23); var b := Estilo.texto("", 14, Estilo.FRACO); a.custom_minimum_size.x = 58; v.add_child(a); v.add_child(b); g.add_child(v); h.add_child(g); rec.append([a, b])
 		if d.has("xp"):
-			var l := Estilo.linha(8); _solto(l, "d:nivel"); var n := Estilo.texto("", 16, Estilo.AZUL); var f := Barra.new(); f.cor = Color("#2f78b8"); f.custom_minimum_size = Vector2(120, 12); f.size_flags_vertical = SIZE_SHRINK_CENTER; l.add_child(n); l.add_child(Estilo.cresce(f, true, false)); c.add_child(l); xp = [n, f]
+			if perfil: perfil.queue_free()
+			perfil = PanelContainer.new()
+			perfil.add_theme_stylebox_override("panel",Estilo.placa("painel",7))
+			add_child(Estilo.prende(perfil,Vector4(0,1,0,1),Vector4(12,-274,204,-206)))
+			var ficha_xp := Estilo.coluna(3)
+			perfil.add_child(ficha_xp)
+			var classe: String = Dados.sala.classe
+			for raca in Dados.lados("pimpa"):
+				if raca.id != Dados.pref.raca: continue
+				for item in raca.grupos[0].itens:
+					if item.id == classe: ficha_xp.add_child(Estilo.texto(item.nome,19))
+
+			var l := Estilo.linha(8); _solto(l, "d:nivel"); var n := Estilo.texto("", 16, Estilo.AZUL); var f := Barra.new(); f.cor = Color("#2f78b8"); f.custom_minimum_size = Vector2(80, 10); f.size_flags_vertical = SIZE_SHRINK_CENTER; l.add_child(n); l.add_child(Estilo.cresce(f, true, false)); ficha_xp.add_child(l); xp = [n, f]
 		var mi := HFlowContainer.new(); mi.name = "minhas"; mi.mouse_filter = MOUSE_FILTER_IGNORE; mi.add_theme_constant_override("h_separation", 4); mi.add_theme_constant_override("v_separation", 4); mi.custom_minimum_size.x = 300; esq.add_child(mi)
 	for i in rec.size(): rec[i][0].text = d.rec[i][1]; rec[i][1].text = d.rec[i][2]; rec[i][1].visible = d.rec[i][2] != ""
 	if xp: xp[0].text = "Nível %d" % d.xp[0]; xp[1].v = d.xp[1]; xp[1].queue_redraw()
@@ -87,15 +108,18 @@ func poe(d: Dictionary) -> void:
 	var forma := []; for g in d.gr: forma.append([g.id, g.nome, g.bt.map(func(b): return b.id)])
 	if _mudou("grupos", forma):
 		Estilo.limpar(baixo)
+		var total := 0
+		for bloco in d.gr: total += bloco.bt.size()
+		var linha: bool = Dados.pref.jogo == "pimpa" and total <= 23
 		for g in d.gr:
 			if g.bt.is_empty(): continue
-			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("painel", 10)); p.size_flags_vertical = SIZE_SHRINK_END; baixo.add_child(p); var c := Estilo.coluna(4); p.add_child(c); var h := Estilo.linha(8); h.add_child(Estilo.texto(g.nome, 18)); var s := Estilo.texto("", 14, Estilo.FRACO); s.clip_text = true; s.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; s.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(Estilo.cresce(s)); c.add_child(h); bts["sub:" + g.id] = s; var gr := GridContainer.new(); gr.columns = int(g.get("col", ceili(g.bt.size() / 2.0))); gr.add_theme_constant_override("h_separation", 4); gr.add_theme_constant_override("v_separation", 4); c.add_child(gr)
-			for b in g.bt: _bt(b, gr, Vector2(g.get("larg", 66), 90 if b.has("rotulo") else 72))
+			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("painel", 7)); p.size_flags_vertical = SIZE_SHRINK_END; baixo.add_child(p); var c := Estilo.coluna(4); p.add_child(c); var h := Estilo.linha(8); h.add_child(Estilo.texto(g.nome, 16, Estilo.AZUL)); var s := Estilo.texto("", 14, Estilo.FRACO); s.clip_text = true; s.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; s.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(Estilo.cresce(s)); c.add_child(h); bts["sub:" + g.id] = s; var gr := GridContainer.new(); gr.columns = g.bt.size() if linha else int(g.get("col", ceili(g.bt.size() / 2.0))); gr.add_theme_constant_override("h_separation", 4); gr.add_theme_constant_override("v_separation", 4); c.add_child(gr)
+			for b in g.bt: _bt(b, gr, Vector2(48 if linha else g.get("larg", 60), 84 if b.has("rotulo") else 62))
 	for g in d.gr:
 		if bts.has("sub:" + g.id) and is_instance_valid(bts["sub:" + g.id]): bts["sub:" + g.id].text = g.sub; bts["sub:" + g.id].tooltip_text = g.sub
 		for b in g.bt: if bts.has(b.id): bts[b.id].poe(b)
 	if _mudou("soltos", d.so.map(func(b): return b.id)):
-		Estilo.limpar(soltos); for b in d.so: _bt(b, soltos, Vector2(84, 76))
+		Estilo.limpar(soltos); for b in d.so: _bt(b, soltos, Vector2(58, 62))
 	for b in d.so: bts[b.id].poe(b)
 	if d.has("mi") and _mudou("minhas", d.mi):
 		var m := esq.get_node("minhas"); Estilo.limpar(m)
@@ -107,7 +131,7 @@ func poe(d: Dictionary) -> void:
 		Estilo.limpar(guia)
 		if guia.visible:
 			var texto := _rico("[center]" + d.gu[0] + "[/center]", 18, 530)
-			if d.gu[1]: texto.add_theme_color_override("default_color", Color("#a02c1c"))
+			if d.gu[1]: texto.add_theme_color_override("default_color", Color("#ff8e80"))
 			guia.add_child(texto)
 			guia.reset_size()
 	_cartas(d.get("ca")); _tabela(placar, d.get("pl")); _ficha(d.get("fi")); _balao(d.get("ba")); _fim(d.get("fim")); _voto(d.get("vo")); mapa.pontos = d.mm; mapa.queue_redraw()
@@ -165,7 +189,7 @@ func _grade_tabela(q: Dictionary, cabecalho := true) -> VBoxContainer:
 ## As cartinhas de alguém no placar: só a cor de cada uma, da primeira à última.
 func _cores(l: Array, larg: float) -> HBoxContainer:
 	var h := Estilo.linha(4); h.custom_minimum_size.x = larg; h.alignment = BoxContainer.ALIGNMENT_END; h.size_flags_vertical = SIZE_SHRINK_CENTER
-	for c in l: var k := Panel.new(); var s := StyleBoxFlat.new(); s.bg_color = Color(c); s.border_color = Color("#3a2a18"); s.set_border_width_all(2); k.add_theme_stylebox_override("panel", s); k.custom_minimum_size = Vector2(15, 21); k.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(k)
+	for c in l: var k := Panel.new(); var s := StyleBoxFlat.new(); s.bg_color = Color(c); s.border_color = Color("#eceef1"); s.set_border_width_all(2); k.add_theme_stylebox_override("panel", s); k.custom_minimum_size = Vector2(15, 21); k.mouse_filter = MOUSE_FILTER_IGNORE; h.add_child(k)
 	return h
 
 ## Divide a lista perto da metade sem separar o título do time dos jogadores.
@@ -206,7 +230,7 @@ func _titulos_placar(q: Dictionary) -> HBoxContainer:
 func _tabela(p: PanelContainer, q) -> void:
 	p.visible = q != null
 	if q == null:
-		lista_placar.scroll_vertical = 0
+		if lista_placar: lista_placar.scroll_vertical = 0
 		return
 	if not _mudou("placar", q): return
 	# O botão e a rolagem sobrevivem às atualizações de pontuação.
@@ -217,6 +241,7 @@ func _tabela(p: PanelContainer, q) -> void:
 		var fechar := Estilo.botao("Fechar", func(): pediu.emit("fechar_placar"), "cinza", 19)
 		fechar.custom_minimum_size = Vector2(122, 46); fechar.focus_mode = FOCUS_NONE; topo.add_child(fechar)
 		if q.cab.size() == 3: corpo.add_child(_titulos_placar(q))
+		lista_placar = ScrollContainer.new()
 		corpo.add_child(lista_placar)
 	_preenche_lista(lista_placar, q, 650)
 	p.reset_size()
@@ -277,7 +302,7 @@ func menu(liga: bool, titulo := "Jogo pausado") -> void:
 	c.add_child(_rico("Mouse na borda, setas ou botão do meio: mover o mapa\nRoda do mouse: aproximar\nTab: placar · Esc: este menu · F11: tela cheia", 17))
 
 func avisa(t: String, tipo := "") -> void:
-	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vaga", 8)); p.mouse_filter = MOUSE_FILTER_IGNORE; p.size_flags_horizontal = SIZE_SHRINK_BEGIN; var l := Estilo.texto(t, 18, Color("#a02c1c") if tipo in ["ruim", "mau", "perigo"] else Color("#2f7a24") if tipo == "bom" else Estilo.TINTA, true); l.custom_minimum_size.x = minf(400, Estilo.fonte().get_string_size(t, 0, -1, 18).x + 6); p.add_child(l); avisos.add_child(p)
+	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vaga", 8)); p.mouse_filter = MOUSE_FILTER_IGNORE; p.size_flags_horizontal = SIZE_SHRINK_BEGIN; var l := Estilo.texto(t, 18, Color("#ff8e80") if tipo in ["ruim", "mau", "perigo"] else Color("#98eeb1") if tipo == "bom" else Estilo.TINTA, true); l.custom_minimum_size.x = minf(400, Estilo.fonte().get_string_size(t, 0, -1, 18).x + 6); p.add_child(l); avisos.add_child(p)
 	if avisos.get_child_count() > 5: avisos.get_child(0).free()
 	var w := p.create_tween(); w.tween_interval(5.0); w.tween_property(p, "modulate:a", 0.0, .6); w.tween_callback(p.queue_free)
 
@@ -295,7 +320,7 @@ func _draw() -> void:
 class Barra extends Control:
 	var v := 0.0
 	var cor := Color.GREEN
-	func _draw() -> void: draw_rect(Rect2(Vector2.ZERO, size), Color("#6a5638")); draw_rect(Rect2(2, 2, size.x - 4, size.y - 4), Color("#d8c8a4")); draw_rect(Rect2(2, 2, (size.x - 4) * clampf(v, 0, 1), size.y - 4), cor); draw_rect(Rect2(2, 2, (size.x - 4) * clampf(v, 0, 1), (size.y - 4) * .4), cor.lightened(.22))
+	func _draw() -> void: draw_rect(Rect2(Vector2.ZERO, size), Color("#e2e4e7")); draw_rect(Rect2(2, 2, size.x - 4, size.y - 4), Color("#464952")); draw_rect(Rect2(2, 2, (size.x - 4) * clampf(v, 0, 1), size.y - 4), cor); draw_rect(Rect2(2, 2, (size.x - 4) * clampf(v, 0, 1), (size.y - 4) * .4), cor.lightened(.22))
 
 class MiniMapa extends Control:
 	signal clicou(p: Vector2, botao: int)
@@ -307,7 +332,7 @@ class MiniMapa extends Control:
 	func poe(m: Dictionary) -> void:
 		area = Rect2(m.mini[0], m.mini[1], m.mini[2] - m.mini[0], m.mini[3] - m.mini[1]); var g: Dictionary = m.chao; var im := Image.create(int(g.w), int(g.h), false, Image.FORMAT_RGB8); var b := String(g.t).to_ascii_buffer()
 		for y in int(g.h): for x in int(g.w): im.set_pixel(x, y, Color(m.tons[b[y * int(g.w) + x] - 48][1]))
-		var r := Rect2i(roundi((area.position.x - g.x) / g.cel), roundi((area.position.y - g.z) / g.cel), roundi(area.size.x / g.cel), roundi(area.size.y / g.cel)).intersection(Rect2i(0, 0, int(g.w), int(g.h))); fundo = ImageTexture.create_from_image(im.get_region(r)); var k := minf(252 / area.size.x, 214 / area.size.y); k = minf(k, 330 / area.size.x) if area.size.x < area.size.y * 1.6 else 330 / area.size.x
+		var r := Rect2i(roundi((area.position.x - g.x) / g.cel), roundi((area.position.y - g.z) / g.cel), roundi(area.size.x / g.cel), roundi(area.size.y / g.cel)).intersection(Rect2i(0, 0, int(g.w), int(g.h))); fundo = ImageTexture.create_from_image(im.get_region(r)); var k := minf(218 / area.size.x, 168 / area.size.y)
 		custom_minimum_size = (area.size * k).round(); clip_contents = true; mouse_default_cursor_shape = CURSOR_POINTING_HAND; texture_filter = TEXTURE_FILTER_NEAREST
 	func _gui_input(e: InputEvent) -> void:
 		var b := 0

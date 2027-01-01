@@ -11,7 +11,7 @@ function demais(ip) { const t = Date.now(); if (pedidos.size > 5000) pedidos.cle
 
 class Host {
   constructor(codigo, jogo) { this.codigo = codigo; this.mesa = new Mesa(jogo, codigo); this.ligados = new Set(); this.relogio = null; this.fim = setTimeout(() => this.fechar(), SOZINHA); }
-  fechar(q) { clearTimeout(this.fim); clearInterval(this.relogio); this.relogio = null; for (const ws of this.ligados) { if (q) ws.con.enviar(JSON.stringify({ t: 'erro', q })); ws.con.fechar(); } this.ligados.clear(); salas.delete(this.codigo); }
+  fechar(q) { clearTimeout(this.selecao); clearTimeout(this.fim); clearInterval(this.relogio); this.relogio = null; for (const ws of this.ligados) { if (q) ws.con.enviar(JSON.stringify({ t: 'erro', q })); ws.con.fechar(); } this.ligados.clear(); salas.delete(this.codigo); }
   conectar(ws) {
     this.ligados.add(ws); let g = null; const espera = setTimeout(() => { if (!g) ws.con.fechar(); }, 10e3);
     ws.on('message', (d, binario) => {
@@ -25,6 +25,12 @@ class Host {
   }
   // o relógio só anda durante a partida; sala vazia ou esquecida fecha
   mexeu() {
+    clearTimeout(this.selecao);
+    const prazo = this.mesa.sala.selecao;
+    if (prazo) this.selecao = setTimeout(() => {
+      try { this.mesa.sala.concluirSelecao(); this.mexeu(); }
+      catch (e) { console.error(e); this.fechar('defeito'); }
+    }, Math.max(0, prazo - Date.now()));
     clearTimeout(this.fim); if (this.mesa.J) { this.ligar(); return; }
     if (!this.mesa.gente.length) { this.fim = setTimeout(() => this.fechar(), SOZINHA); return; } this.fim = setTimeout(() => this.fechar('parada'), PARADA);
   }

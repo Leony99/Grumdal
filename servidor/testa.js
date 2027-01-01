@@ -16,6 +16,12 @@ function salas() {
   manda(sala, amigo, { t: 'perfil', lado: 'sorte' });
   manda(sala, amigo, { t: 'pronto', v: true });
   assert.ok(manda(sala, dono, { t: 'comecar' }));
+  assert.ok(sala.sala.selecao);
+  assert.equal(manda(sala, dono, { t: 'cfg', bots: true }), false);
+  manda(sala, dono, { t: 'confirmar' });
+  assert.ok(!sala.J);
+  assert.equal(manda(sala, dono, { t: 'perfil', lado: 'troll' }), false);
+  manda(sala, amigo, { t: 'confirmar' });
   assert.deepEqual(sala.sala.J.js.map(p => p.papel), ['elfo', 'troll']);
   ok('Troll and Elves sem computador, sorteio e lados completos');
   const m = new Mesa('pimpa', 'TESTE2'), a = con(), b = con(), A = m.entrar(a, { nome: 'Ana', raca: 'troll', classe: 'mago' }), B = m.entrar(b, { nome: 'Ana', raca: '__proto__' }); assert.equal(B.nome, 'Ana 2'); assert.equal(B.raca, 'orc');
@@ -43,7 +49,7 @@ function salas() {
   for (const jogo of ['constructor', '', null, 7]) assert.equal(manda(m, A, { t: 'jogo', jogo }), false); assert.equal(manda(m, A, { t: 'jogo', jogo: 'castelo' }), true); assert.equal(b.ult('sala').jogo, 'castelo'); assert.equal(m.gente.length, 2); assert.equal(A.raca, 'troll'); assert.equal(m.sala.dif, 2); assert.deepEqual(m.gente.map(g => g.lado), [0, 1]); assert.equal(B.pronto, false);
   assert.equal(manda(m, A, { t: 'jogo', jogo: 'elfos' }), true); assert.equal(a.ult('sala').pode, true, 'Troll and Elves disponível'); assert.equal(manda(m, A, { t: 'jogo', jogo: 'pimpa' }), true); assert.equal(A.raca, 'troll'); assert.equal(A.classe, 'mago'); ok('trocar de jogo não tira ninguém da sala');
   const g = Array.from({ length: 6 }, (_, i) => m.entrar(con(), { nome: 'P' + i })); assert.equal(manda(m, A, { t: 'jogo', jogo: 'castelo' }), false); assert.equal(a.ult('nao').q, 'cheia'); g.forEach(q => m.sair(q, q.con)); assert.equal(m.gente.length, 2);
-  manda(m, B, { t: 'pronto', v: true }); manda(m, A, { t: 'longe', v: true }); assert.equal(manda(m, A, { t: 'comecar' }), false); manda(m, A, { t: 'longe', v: false }); assert.equal(manda(m, A, { t: 'comecar' }), true); assert.ok(b.ult('inicio')); const c = con(); assert.equal(m.entrar(c, { nome: 'C' }), null); assert.equal(c.ult('erro').q, 'andamento');
+  manda(m, B, { t: 'pronto', v: true }); manda(m, A, { t: 'longe', v: true }); assert.equal(manda(m, A, { t: 'comecar' }), false); manda(m, A, { t: 'longe', v: false }); assert.equal(manda(m, A, { t: 'comecar' }), true); m.sala.concluirSelecao(); assert.ok(b.ult('inicio')); const c = con(); assert.equal(m.entrar(c, { nome: 'C' }), null); assert.equal(c.ult('erro').q, 'andamento');
   const z = new Mesa('castelo', 'TESTE3'), z1 = z.entrar(con(), { nome: 'Ana' }), z2 = z.entrar(con(), { nome: 'Beto', chave: z1.chave, nova: true }); assert.notEqual(z1, z2); assert.equal(z.gente.length, 2); z.sair(z1, z1.con); assert.equal(z.entrar(con(), { chave: z1.chave, nova: true }).chave === z1.chave, z.gente.includes(z1)); ok('duas janelas no mesmo computador são duas pessoas');
   m.sair(B, b); assert.equal(B.p.bot, true); const d = con(); assert.equal(m.entrar(d, { chave: B.chave }), B); assert.equal(B.p.bot, false); assert.ok(d.ult('inicio')); manda(m, B, { t: 'desistir' }); manda(m, A, { t: 'desistir' }); m.passo(); assert.equal(m.J, null); ok('pronto, queda, volta e desistência');
 }
@@ -82,6 +88,8 @@ async function rede() {
       await a.espera(() => a.ult('sala').unificado && a.ult('sala').n === 6, 'seis jogadores em duas bases');
     }
     const relogio = setInterval(() => T.forEach(p => p.quadro()), 15); a.manda({ t: 'cfg', dif: 3, n: jogo === 'pimpa' ? 6 : jogo === 'castelo' ? 3 : 2 }); b.manda({ t: 'pronto', v: true }); c.manda({ t: 'pronto', v: true }); await a.espera(() => a.ult('sala').lista.every(q => q.pronto), 'prontos'); a.manda({ t: 'comecar' });
+    await a.espera(() => a.ult('sala').escolha > 0, 'escolha');
+    for (const pessoa of [a,b,c]) pessoa.manda({ t: 'confirmar' });
     for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, jogo === 'castelo' ? 8 : 6);
     for (const p of T) assert.equal(p.ult('inicio').dif, 3);
     if (jogo === 'pimpa') for (const p of T) {

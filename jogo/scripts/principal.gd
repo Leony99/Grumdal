@@ -6,7 +6,7 @@ var tela: Control
 var fundo := ColorRect.new()
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; fundo.mouse_filter = MOUSE_FILTER_IGNORE; theme = Estilo.tema(); var f := fundo; f.color = Color("#8fd0f0"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; fundo.mouse_filter = MOUSE_FILTER_IGNORE; theme = Estilo.tema(); var f := fundo; f.color = Color("#111315"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
 	if a.size() > 2 and a[0] == "--tela":
 		for i in range(1, a.size() - 1, 2):
 			var p := a[i].split(":"); if p[0] == "partida": await _filma(p, a[i + 1]); continue
@@ -20,10 +20,11 @@ func _ready() -> void:
 				for j in Dados.JOGOS: if p.size() > 1 and j.id == p[1]: tela._jogo(j)
 				if p.size() > 3 and p[3] == "troca": await _troca(p[4], a[i + 1]); continue   # sala:jogo:0:troca:outro jogo, com cliques de verdade
 				if p.size() > 3 and p[3] == "tamanhos":
+					tela.config.show()
 					await get_tree().create_timer(.4).timeout
 					await _clica(_letra(tela.mapas, "Unificado"))
 					await _clica(_letra(tela.lado, "3"))
-					await _clica(_letra(tela.lado, "Criar time"))
+					tela.config.hide(); await _clica(_letra(tela.acoes, "Criar time")); tela.config.show(); await get_tree().create_timer(.3).timeout
 					print("Tamanho geral: ", Dados.sala.pimpa.equipes)
 					await _clica(tela.lado.find_children("*", "Label", true, false).filter(func(l): return l.text == "−")[0])
 					await _clica(tela.lado.find_children("*", "Label", true, false).filter(func(l): return l.text == "Com bots")[0])
@@ -38,6 +39,8 @@ func _ready() -> void:
 					tela._tudo()
 				elif p.size() > 3 and p[3] != "tamanhos": Dados.sala.pimpa.times = true; Dados.sala.pimpa.equipes = [3, 2, 2]
 				if p.size() > 2: tela._entrar(int(p[2]))
+				if "raca" in p: tela._comecar()
+				if "config" in p: tela.config.show()
 			elif p.size() > 1: tela.abrir(p[1], p[2] if p.size() > 2 else "", p[4] if p.size() > 4 else "base")
 			if p[0] != "sala" and p.size() > 3 and p[3]: tela._mostrar(tela.item, int(p[3]))
 			await get_tree().create_timer(2.2).timeout; get_viewport().get_texture().get_image().save_png(a[i + 1])
@@ -45,10 +48,14 @@ func _ready() -> void:
 	Rede.comecou.connect(_comecou); Rede.erro.connect(_saiu); abrir("menu")
 
 func _mapas_sala(foto: String) -> void:
+	tela.config.show()
 	await get_tree().create_timer(.5).timeout
 	var q: Dictionary = Dados.sala[Dados.pref.jogo]; var r := []
 	for m in Dados.BASES if Dados.pref.jogo == "pimpa" else Dados.MAPAS: await _clica(_letra(tela.mapas, m[1])); r.append("%s=%s(%d)" % [m[1], q.mapa == m[0], q.n if q.has("n") else q.elfos])
-	if Dados.pref.jogo == "elfos": for i in [1, 2, 0]: await _clica(_letra(tela.centro, Dados.LADOS[i][1])); r.append("%s=%s" % [Dados.LADOS[i][1], q.meu == i])
+	tela.config.hide()
+	if Dados.pref.jogo == "elfos":
+		tela._comecar(); await get_tree().create_timer(.4).timeout
+		for i in [1, 2, 0]: await _clica(_letra(tela.centro, Dados.LADOS[i][1])); r.append("%s=%s" % [Dados.LADOS[i][1], q.meu == i])
 	print("troca: ", " ".join(r)); get_viewport().get_texture().get_image().save_png(foto)
 
 func _clica(b: Control) -> void:
@@ -63,6 +70,7 @@ func _letra(n: Node, s: String) -> Control: return n.find_children("*", "Label",
 
 ## Confere o "Alterar jogo": abre a janela, tira a foto, fecha no Esc, abre de novo e escolhe o outro jogo.
 func _troca(outro: String, foto: String) -> void:
+	tela.config.show()
 	await get_tree().create_timer(.8).timeout; await _clica(_letra(tela, "Alterar jogo")); var abriu := is_instance_valid(tela.janela); get_viewport().get_texture().get_image().save_png(foto)
 	var k := InputEventKey.new(); k.keycode = KEY_ESCAPE; k.pressed = true; Input.parse_input_event(k); await get_tree().create_timer(.3).timeout; var fechou := not is_instance_valid(tela.janela) and tela is TelaSala
 	await _clica(_letra(tela, "Alterar jogo")); var nome := ""
@@ -139,6 +147,8 @@ func _online(p: PackedStringArray, saida: String) -> void:
 	if not hospeda: tela._comecar()
 	else: while Rede.sala.lista.any(func(g): return not g.pronto): await get_tree().process_frame
 	await get_tree().create_timer(1.5).timeout; foto.call("_sala"); if hospeda: tela._comecar()
+	while tela is TelaSala and not tela.escolhendo: await get_tree().process_frame
+	if tela is TelaSala: tela._comecar()
 	while not (tela is TelaPartida and tela.pronto): await get_tree().process_frame
 	await get_tree().create_timer(float(p[2])).timeout; foto.call("_jogo"); print("quadros/s ", Engine.get_frames_per_second(), " · na fila ", Rede.fila.size())
 	if not tela.online: tela._pediu("sair"); await get_tree().create_timer(1.0).timeout; foto.call("_volta"); print("sozinho: longe=", Rede.eu().longe); Rede.sair(); Dados.pref = antes; Dados.guardar(); return

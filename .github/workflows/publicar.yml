@@ -59,11 +59,19 @@ jobs:
         env: { PYTHONUTF8: '1', LC_ALL: C.UTF-8 }
         run: |
           python -m pip install -q pillow==13.0.0
-          # versao.txt guarda os dois primeiros números; o terceiro sobe sozinho
-          V="$(tr -d '\r\n ' < versao.txt).${{ github.run_number }}"; echo "V=$V" >> "$GITHUB_ENV"
+          # A primeira publicação de cada série começa em zero.
+          serie="$(tr -d '\r\n ' < versao.txt)"
+          ultima="$(git tag -l "v$serie.*" --sort=-version:refname | head -n1)"
+          patch=0
+          if [ -n "$ultima" ]; then patch=$(( ${ultima##*.} + 1 )); fi
+          V="$serie.$patch"; echo "V=$V" >> "$GITHUB_ENV"
           # as notas: os títulos dos commits que mexeram no jogo desde a última versão
           T="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
           N="$(git log --format=%s ${T:+$T..}HEAD -- jogo regras servidor atualizador)"
+          if [ -n "$T" ]; then
+            gh release download "$T" --pattern versao.json --dir "$RUNNER_TEMP/anterior"
+            export GRUMDAL_ANTERIOR="$RUNNER_TEMP/anterior/versao.json"
+          fi
           python ferramentas/monta.py "$V" "${N:-Melhorias internas.}"
           test -s pronto/servidor/Grumdal.AppImage && test -s pronto/servidor/linux.zip || exit 1
           test "$(ls pronto/servidor/*.pck | wc -l)" -ge 20

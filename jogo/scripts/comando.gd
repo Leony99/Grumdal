@@ -39,21 +39,21 @@ func _draw() -> void:
 	if d.is_empty(): return
 	var ok: bool = d.ok == 1; var on: bool = d.get("on", 0) == 1; var aceso: bool = ok and not on; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
 	if aceso:
-		draw_rect(r.grow(-4), Color("#fff4af"), true)
-		draw_rect(r.grow(-3), Color("#ffce3c" if em_cima else "#ffac18"), false, 3)
-	var t := Estilo.TINTA if ok else Color("#8a7c64"); var y0 := r.position.y; var img: String = d.get("img", "") if d.get("img") else ""; var ic: Texture2D = null; var cor := Color.WHITE
+		draw_rect(r.grow(-2), Color("#484337" if not em_cima else "#68572f"), true)
+		draw_rect(r.grow(-1), Color("#ffce3c" if em_cima else "#ffac18"), false, 2)
+	var t := Estilo.TINTA if ok else Color("#bec3cf"); var y0 := r.position.y; var img: String = d.get("img", "") if d.get("img") else ""; var ic: Texture2D = null; var cor := Color.WHITE
 	if img:   # fica guardada: solta, a placa de vídeo a perde antes de desenhar
 		if not fotos.has(img): fotos[img] = Dados.mini([img.get_slice("@", 0), int(img.get_slice("@", 1)) if "@" in img else 0])
 		ic = fotos[img]
-	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").darkened(.28)
+	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").lightened(.3)
 	if ic:
-		if aceso and not img: cor = Color("#763900")
-		var l := 52.0 if img else 33.0; var q := Rect2(Vector2((size.x - l) / 2, y0 + (4 if img else 12)), Vector2(l, l)); if not ok: cor = cor.lerp(Color("#9a917f"), .65)
+		if aceso and not img: cor = Color("#ffda81")
+		var l := minf(48,size.y-19) if img else 26.0; var q := Rect2(Vector2((size.x - l) / 2, y0 + (3 if img else 14)), Vector2(l, l)); if not ok: cor = cor.lerp(Color("#9a917f"), .65)
 		if not img: draw_texture_rect(ic, Rect2(q.position + Vector2(0, 2), q.size), false, Color(0, 0, 0, .22))
 		draw_texture_rect(ic, q, false, cor)
 	if d.has("rotulo"): _txt(d.rotulo, 0, y0 + 60, 16, t, HORIZONTAL_ALIGNMENT_CENTER, size.x)
-	if d.get("t"): _txt(str(d.t), 7, y0 + 18, 15, Estilo.FRACO)
-	if d.get("nv"): _txt(str(d.nv), 0, y0 + 18, 15, Estilo.AZUL, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 7)
+	if d.get("t"): _txt(str(d.t), 7, y0 + 14, 13, Estilo.FRACO)
+	if d.get("nv"): _txt(str(d.nv), 0, y0 + 14, 13, Estilo.AZUL, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 7)
 	if d.has("pip"):
 		var n := int(d.pip[1]); var w := (size.x - 16) / n
 		for i in n: draw_rect(Rect2(8 + i * w, y0 + size.y - 15, w - 2, 6), Color("#2f78b8") if i < d.pip[0] else Color("#cdbd98"))
@@ -61,7 +61,7 @@ func _draw() -> void:
 		var a: String = d.get("a", ""); var m: String = d.get("m", ""); var pago := a != "" and a[0].is_valid_int()
 		if a or m:
 			var ta := 16 if (a + m).length() < 8 else 14; var wa := letra.get_string_size(a, 0, -1, ta).x; var wm := letra.get_string_size(m, 0, -1, ta).x if m else 0.0; var x := (size.x - wa - (wm + 6 if m else 0.0)) / 2
-			_txt(a, x, y0 + size.y - 8, ta, (Color("#9a6a00") if pago else t) if ok else Color("#a08a5c"))
-			if m: _txt(m, x + wa + 6, y0 + size.y - 8, ta, Color("#4c7a24") if ok else Color("#8a9470"))
+			_txt(a, x, y0 + size.y - 8, ta, (Color("#ffd06d") if pago else t) if ok else Color("#b7b8bb"))
+			if m: _txt(m, x + wa + 6, y0 + size.y - 8, ta, Color("#a8de81") if ok else Color("#8a9470"))
 	var h: float = d.get("h", 0.0)
 	if h > 0: draw_rect(Rect2(5, y0 + 5 + (size.y - 10) * (1.0 - h), size.x - 10, (size.y - 10) * h), Color(.16, .12, .06, .5))

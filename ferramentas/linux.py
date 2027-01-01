@@ -17,7 +17,7 @@ def baixar(cache):
             raise ValueError('Confira a versão e a soma de '+nome)
 
 def montar(cache,saida):
-    from launcher import imagens,A,R
+    from launcher import imagens,A,R,icone
     from PIL import Image
     saida.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -37,7 +37,7 @@ def montar(cache,saida):
         base.mkdir()
         for k,img in imagens():
             img.save(base/(k+'.png'))
-        Image.open(R/'jogo/miniaturas/guardiao.webp').crop((62,51,187,176)).resize((128,128)).save(base/'icone.png')
+        icone().resize((128,128)).save(base/'icone.png')
         shutil.copy(A/'endereco-publico.txt',base)
         subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--name','AppRun','--add-data',str(base)+':.',str(A/'linux.py')],cwd=t,check=True)
         app=t/'dist/AppRun'

@@ -4,7 +4,7 @@ const R = '../regras/', fs = require('node:fs'), path = require('node:path'); gl
 const Sim = require(R + 'pimpa.js'), Equipes = require(R + 'equipes.js'), Protocolo = require(R + 'protocolo.js'), Castelo = require(R + 'castelo.js'), Elfos = require(R + 'elfos.js');
 const PRONTOS = ['pimpa', 'castelo', 'elfos'];   // jogos que já abrem partida
 // a marca das regras: quem está com outra versão calcularia uma partida diferente, e não entra. O jogo faz a mesma conta em jogo/scripts/rede.gd
-const MARCA = ['castelo', 'elfos', 'equipes', 'pimpa', 'protocolo', 'racas'].reduce((h, n) => h.update(fs.readFileSync(path.join(__dirname, R, n + '.js'))), require('node:crypto').createHash('sha256')).digest('hex').slice(0, 16);
+const MARCA = ['castelo', 'elfos', 'equipes', 'pimpa', 'protocolo', 'racas'].reduce((h, n) => h.update(fs.readFileSync(path.join(__dirname, R, n + '.js'))), require('node:crypto').createHash('sha256').update('selecao-v1')).digest('hex').slice(0, 16);
 
 /* ======== o que toda sala tem ======== */
 const PASSO = 1 / 30, MAX_TEXTO = 2000, MAX_POR_SEGUNDO = 40;
@@ -26,7 +26,7 @@ class SalaBase {
     let g = typeof m.chave === 'string' && this.gente.find(q => q.chave === m.chave); if (g && g.con && m.nova) g = null;   // outra janela no mesmo computador: é mais uma pessoa
     if (g) { if (g.con && g.con !== con) { this.para(g, { t: 'erro', q: 'outra-aba' }); g.con.fechar(); } g.con = con; if (g.p && !g.fora) this.assumir(g, false); }
     else {
-      const erro = this.J ? 'andamento' : this.gente.length >= this.maximo ? 'cheia' : null;
+      const erro = this.J || this.selecao ? 'andamento' : this.gente.length >= this.maximo ? 'cheia' : null;
       if (erro) { con.enviar(JSON.stringify({ t: 'erro', q: erro })); con.fechar(); return null; }
       g = { chave: crypto.randomUUID(), con, nome: this.nomeLivre(m.nome), p: null, fora: false, pronto: false, longe: false, fichas: MAX_POR_SEGUNDO, marca: 0 }; this.perfil(g, m, true);
       this.gente.push(g);
@@ -34,7 +34,7 @@ class SalaBase {
     this.vazia = 0; this.para(g, { t: 'voce', chave: g.chave }); this.avisar(); if (this.J && g.p && !g.fora) { this.inicio(g); if (this.pausa) this.para(g, this.pausa.m); } return g;
   }
   sair(g, con) {
-    if (!g || g.con !== con) return; g.con = null;
+    if (!g || g.con !== con) return; g.con = null; this.selecao = 0;
     if (this.J && g.p) { if (!this.J.fim) this.assumir(g, true); } else this.gente = this.gente.filter(q => q !== g);
     this.avisar();
   }
@@ -44,7 +44,14 @@ class SalaBase {
   para(g, m) { if (g.con) g.con.enviar(m instanceof ArrayBuffer ? m : JSON.stringify(m)); }
   // quem começa é o dono, e só depois que todos chegaram e deram o pronto
   get todosProntos() { const dono = this.dono; return this.pode() && this.gente.every(g => g.con && !g.longe && (g === dono || g.pronto)); }
-  avisar() { if (!this.J) this.ajustar(); const dono = this.dono, lista = this.gente.map(g => ({ nome: g.nome, ...this.cartao(g), dono: g === dono, on: !!g.con, longe: g.longe, pronto: g === dono || g.pronto })); this.gente.forEach((g, eu) => this.para(g, { t: 'sala', codigo: this.codigo, jogo: this.jogo, pode: this.pode(), dif: this.dif, ...this.dadosDaSala(), jogando: !!this.J, lista, eu })); }
+  avisar() { if (!this.J) this.ajustar(); const dono = this.dono, lista = this.gente.map(g => ({ nome: g.nome, confirmou: !!this.selecao && !!g.confirmou, ...this.cartao(g), dono: g === dono, on: !!g.con, longe: g.longe, pronto: g === dono || g.pronto })); this.gente.forEach((g, eu) => this.para(g, { t: 'sala', escolha: this.selecao ? Math.max(1, this.selecao - Date.now()) : 0, codigo: this.codigo, jogo: this.jogo, pode: this.pode(), dif: this.dif, ...this.dadosDaSala(), jogando: !!this.J, lista, eu })); }
+
+  concluirSelecao() {
+    if (!this.selecao) return;
+    this.selecao = 0;
+    if (this.todosProntos) this.comecar();
+    else this.avisar();
+  }
 
   /* ---- partida ---- */
   comecar(semente = Math.floor(Math.random() * 1e9)) {
@@ -71,13 +78,27 @@ class SalaBase {
     g.fichas = Math.min(MAX_POR_SEGUNDO, g.fichas + (agora - g.marca) / 1000 * MAX_POR_SEGUNDO); g.marca = agora; if (g.fichas < 1) return false; g.fichas--;
     let m; try { m = JSON.parse(texto); } catch { return false; } if (!m || typeof m !== 'object') return false;
     const J = this.J, p = g.p, dono = g === this.dono;
+    if (this.selecao) {
+      if (m.t === 'cancelar' && dono) { this.selecao = 0; this.avisar(); return true; }
+      if (m.t === 'confirmar') {
+        g.confirmou = true;
+        if (this.gente.every(q => q.confirmou)) this.concluirSelecao();
+        else this.avisar();
+        return true;
+      }
+      if (m.t !== 'perfil' || g.confirmou) return false;
+      m = this.jogo === 'elfos' ? { t: 'perfil', lado: m.lado } : { t: 'perfil', raca: m.raca, classe: m.classe };
+    }
     switch (m.t) {
       case 'perfil': if (J) return false; if (m.nome !== undefined) g.nome = this.nomeLivre(m.nome, g); this.perfil(g, m, false); this.avisar(); return true;
       case 'cfg': if (J || !dono) return false; this.configurar(m); if ([0, 1, 2, 3].includes(m.dif)) this.dif = m.dif; this.avisar(); return true;
       case 'jogo': if (J || !dono) return false; if (this.trocar(m.jogo)) return true; this.para(g, { t: 'nao', q: 'cheia' }); return false;
       case 'longe': if (J) return false; g.longe = m.v === true; this.avisar(); return true;   // jogando sozinho, sem sair da sala
       case 'pronto': if (J || dono) return false; g.pronto = m.v === true; this.avisar(); return true;
-      case 'comecar': if (J || !dono || !this.todosProntos) return false; this.comecar(); return true;
+      case 'comecar': if (J || !dono || !this.todosProntos) return false;
+        this.selecao = Date.now() + 30000;
+        for (const q of this.gente) q.confirmou = false;
+        this.avisar(); return true;
       case 'voltar': if (J && p && (p.vivo === false || J.fim)) g.fora = true; return true;
       case 'desistir': if (J && p) { if (p.vivo !== false && !J.fim) this.assumir(g, true); g.fora = true; } return true;
       case 'pausa': return !!J && !!p && !g.fora && !J.fim && typeof m.v === 'boolean' && this.pausar(g, m.v);

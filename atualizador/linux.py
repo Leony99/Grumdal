@@ -216,21 +216,21 @@ class Tela:
         self.canvas=c=tk.Canvas(janela,width=900,height=540,highlightthickness=0)
         c.pack()
         c.create_image(0,0,anchor='nw',image=self.img['fundo'])
-        def label(x,y,t='',tam=16,cor='#3a2c1c'):
+        def label(x,y,t='',tam=16,cor='#faf8ef'):
             return c.create_text(x,y,text=t,anchor='nw',width=530,font=('DejaVu Sans',-tam,'bold'),fill=cor)
-        label(62,163,'O que mudou',23,'#2f78b8')
-        self.notas=tk.Text(janela,wrap='word',font=('DejaVu Sans',-17,'bold'),bg='#f3e8cf',fg='#3a2c1c',borderwidth=0,highlightthickness=0)
+        label(62,163,'Histórico de atualizações',23,'#ffc455')
+        self.notas=tk.Text(janela,wrap='word',font=('DejaVu Sans',-17,'bold'),bg='#1a1d20',fg='#faf8ef',borderwidth=0,highlightthickness=0)
         self.notas.place(x=64,y=203,width=766,height=123)
         scroll=tk.Scrollbar(janela,command=self.notas.yview)
         scroll.place(x=831,y=203,width=14,height=123)
         self.notas.configure(yscrollcommand=scroll.set,state='disabled')
         self.estado=label(62,388,'Procurando atualização…',21)
-        self.detalhe=label(62,451,'',15,'#664b33')
-        c.create_rectangle(64,425,590,441,fill='#d8c8a4',outline='')
-        self.barra=c.create_rectangle(64,425,64,441,fill='#5cb83c',outline='')
+        self.detalhe=label(62,451,'',15,'#c2c7cd')
+        c.create_rectangle(64,425,590,441,fill='#383b42',outline='')
+        self.barra=c.create_rectangle(64,425,64,441,fill='#ffc455',outline='')
         def botao(y,h,t,a,k,tam):
             b=tk.Button(janela,text=t,command=a,image=self.img[k],compound='center',borderwidth=0,highlightthickness=0,
-                        font=('DejaVu Sans',-tam,'bold'),relief='flat',activeforeground='#ffffff',disabledforeground='#786f60',cursor='hand2')
+                        font=('DejaVu Sans',-tam,'bold'),relief='flat',fg='#fffcef',activeforeground='#fffcef' if k=='remover' else '#191b1f',disabledforeground='#a0a6af',cursor='hand2')
             b.place(x=625,y=y,width=210,height=h)
             return b
         self.acao=botao(374,78,'Instalar',self.clicar,'inativo',28)
@@ -301,7 +301,7 @@ class Tela:
         else:
             nome='Jogar'
             self.mensagem('Pronto para jogar',('Versão ' if self.nova else 'Sem conexão. Versão instalada ')+v['versao'],1)
-        self.acao.config(text=nome,state='normal',image=self.img['jogar'],fg='white')
+        self.acao.config(text=nome,state='normal',image=self.img['jogar'],fg='#191b1f')
 
     def clicar(self):
         try:

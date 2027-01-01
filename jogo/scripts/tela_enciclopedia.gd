@@ -25,12 +25,12 @@ const MENUS := [["base", "Base"], ["pimpa", "Pimp My Peon"], ["castelo", "Castle
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); palco.set_anchors_and_offsets_preset(PRESET_FULL_RECT); palco.livre = Rect2(.40, .05, .335, .70); add_child(palco)
-	var e := Estilo.coluna(8); add_child(Estilo.prende(e, Vector4(0, 0, 0, 1), Vector4(20, 20, 214, -20))); e.add_child(Estilo.botao("Voltar", func(): ir.emit("menu"), "bot", 21)); (e.get_child(0) as Control).custom_minimum_size.y = 58; e.add_child(Estilo.cresce(menu))
+	var e := Estilo.coluna(8); add_child(Estilo.prende(e, Vector4(0, 0, 0, 1), Vector4(20, 20, 214, -20))); e.add_child(Estilo.botao("Voltar", func(): ir.emit("menu"), "bot", 21)); (e.get_child(0) as Control).custom_minimum_size.y = 58; e.add_child(Estilo.cresce(Estilo.rolagem(menu)))
 	var pl := PanelContainer.new(); add_child(Estilo.prende(pl, Vector4(0, 0, 0, 1), Vector4(226, 20, 630, -20))); var l := Estilo.coluna(8); pl.add_child(l); l.add_child(tit); l.add_child(frase); var ab := Estilo.linha(8); l.add_child(ab); var ga := ButtonGroup.new()
 	for k in [["unidades", "Unidades"], ["construcoes", "Construções"]]: var b := Estilo.botao(k[1], func(): aba = k[0]; _listar(); _primeiro(), "cinza", 21, "sel"); b.button_group = ga; b.custom_minimum_size.y = 58; abas[k[0]] = b; ab.add_child(Estilo.cresce(b))
 	rol = Estilo.rolagem(lista); l.add_child(Estilo.cresce(rol))
 	var pf := PanelContainer.new(); rf = Estilo.rolagem(ficha); pf.add_child(rf); pf.custom_minimum_size.x = 396; add_child(Estilo.prende(pf, Vector4(1, 0, 1, 0), Vector4(-416, 20, -20, 20)))
-	var dica := Estilo.texto("Arraste para girar, role para aproximar", 18, Estilo.CLARO); dica.add_theme_color_override("font_outline_color", Color("#2c5a24")); dica.add_theme_constant_override("outline_size", 8); dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; barra.add_child(dica)
+	var dica := Estilo.texto("Arraste para girar, role para aproximar", 18, Estilo.CLARO); dica.add_theme_color_override("font_outline_color", Color("#15171c")); dica.add_theme_constant_override("outline_size", 8); dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; barra.add_child(dica)
 	barra.alignment = BoxContainer.ALIGNMENT_END; add_child(Estilo.prende(barra, Vector4(0, 1, 1, 1), Vector4(646, -280, -436, -20))); _time(); abrir(Dados.pref.raca)
 
 func _time() -> void:
@@ -50,7 +50,7 @@ func abrir(id: String, qual := "", de := "base") -> void:
 func _menu() -> void:
 	Estilo.limpar(menu); var g := ButtonGroup.new()
 	for m in MENUS:
-		var aberto: bool = m[0] == jogo; var b := Estilo.bloco("bot" if aberto else "cinza"); b.custom_minimum_size.y = 52; b.tooltip_text = "As raças que os jogos usam" if m[0] == "base" else "Tudo o que existe no " + m[1]; var h := Estilo.linha(6); var cor := Estilo.CLARO if aberto else Estilo.TINTA; h.add_child(Estilo.cresce(Estilo.texto(m[1], 19, cor))); h.add_child(Estilo.texto("▾" if aberto else "▸", 19, cor)); Estilo.dentro(b, h, 12, 4); b.pressed.connect(func(): if jogo != m[0]: abrir(raca.id, "", m[0])); menu.add_child(b)
+		var aberto: bool = m[0] == jogo; var b := Estilo.bloco("bot" if aberto else "cinza"); b.custom_minimum_size.y = 52; b.tooltip_text = "As raças que os jogos usam" if m[0] == "base" else "Tudo o que existe no " + m[1]; var h := Estilo.linha(6); var cor := Estilo.AZUL if aberto else Estilo.TINTA; h.add_child(Estilo.cresce(Estilo.texto(m[1], 19, cor))); h.add_child(Estilo.texto("▾" if aberto else "▸", 19, cor)); Estilo.dentro(b, h, 12, 4); b.pressed.connect(func(): if jogo != m[0]: abrir(raca.id, "", m[0])); menu.add_child(b)
 		if not aberto: continue
 		for r in Dados.lados(jogo):
 			var q := Estilo.bloco("painel", "sel"); q.button_group = g; q.set_pressed_no_signal(r.id == raca.id); q.tooltip_text = r.nome; q.pressed.connect(abrir.bind(r.id, "", jogo)); var c := Estilo.linha(8); var f := Estilo.foto(Dados.rosto(r.rosto if r.has("rosto") else r.id)); f.custom_minimum_size.x = 44; c.add_child(f); c.add_child(Estilo.cresce(Estilo.texto(r.nome, 18))); Estilo.dentro(q, c, 8, 6); q.custom_minimum_size.y = 40; q.size_flags_vertical = SIZE_EXPAND_FILL if Dados.lados(jogo).size() > 4 else SIZE_FILL; if Dados.lados(jogo).size() <= 4: q.custom_minimum_size.y = 72

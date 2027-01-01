@@ -1,6 +1,6 @@
 """Compila o launcher independente. As molduras, o fundo e o letreiro são os mesmos do jogo."""
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw
 import subprocess, tempfile, os, sys
 R = Path(__file__).resolve().parents[1]
 A = R/'atualizador'
@@ -9,22 +9,31 @@ I = R/'jogo'/'interface'
 def arte(nome):
     return Image.open(I/nome).convert('RGBA')
 
-def placa(nome,w,h):
-    base=arte(nome+'.png')
-    img=Image.new('RGBA',(w,h))
-    for x,a,b in [(0,0,20),(20,20,w-40),(w-20,76,20)]:
-        for y,c,d in [(0,0,20),(20,20,h-40),(h-20,76,20)]:
-            for i in range(0,b,56):
-                for j in range(0,d,56):
-                    img.paste(base.crop((a,c,a+min(56,b-i),c+min(56,d-j))),(x+i,y+j))
+def icone():
+    # O mesmo monograma nos dois executáveis. Grade de 16 px para a barra de tarefas.
+    img=Image.new('RGBA',(256,256))
+    d=ImageDraw.Draw(img)
+    d.rounded_rectangle((2,2,253,253),48,fill='#11151c',outline='#59412b',width=7)
+    d.rounded_rectangle((13,13,242,242),38,outline='#f1b957',width=5)
+    g=[(5,3),(12,3),(12,4),(13,4),(13,6),(10,6),(10,5),(6,5),(6,11),(10,11),(10,9),(8,9),(8,7),(13,7),(13,13),(5,13),(5,12),(3,12),(3,4),(5,4)]
+    for dy,cor in [(12,'#a2581b'),(0,'#ffbe45')]:
+        d.polygon([(x*16,y*16+dy) for x,y in g],fill=cor)
+    d.rectangle((80,48,192,61),fill='#ffefac')
+    d.rectangle((128,112,208,123),fill='#ffefac')
+    d.rectangle((48,65,59,178),fill='#ffe594')
+    return img
+
+def placa(cor,w,h):
+    img=Image.new('RGBA',(w,h),'#1a1d20')
+    ImageDraw.Draw(img).rounded_rectangle((0,0,w-1,h-1),9,fill=cor,outline='#42454a')
     return img
 
 def imagens():
-    fundo=ImageOps.fit(arte('fundo.webp'),(900,540))
-    fundo.alpha_composite(arte('letreiro.png').resize((482,104),getattr(Image,'Resampling',Image).LANCZOS),(76,22))
-    fundo.alpha_composite(placa('painel',828,212),(36,144))
-    fundo.alpha_composite(placa('painel',828,162),(36,362))
-    return [('fundo',fundo),('jogar',placa('verde',210,78)),('remover',placa('cinza',210,40)),('inativo',placa('cinza',210,78))]
+    fundo=Image.new('RGBA',(900,540),'#101215')
+    fundo.alpha_composite(arte('letreiro.png').resize((412,89),getattr(Image,'Resampling',Image).LANCZOS),(244,28))
+    for y,h in [(144,212),(362,162)]:
+        fundo.alpha_composite(placa('#1a1d20',828,h),(36,y))
+    return [('fundo',fundo),('jogar',placa('#ffc455',210,78)),('remover',placa('#30343a',210,40)),('inativo',placa('#30343a',210,78))]
 
 def compilar(saida, teste=None):
     csc=next(Path(os.environ['WINDIR']).glob('Microsoft.NET/Framework64/v4*/csc.exe'))
@@ -33,7 +42,7 @@ def compilar(saida, teste=None):
     with tempfile.TemporaryDirectory() as t:
         t=Path(t)
         ic=t/'icone.ico'
-        Image.open(R/'jogo/miniaturas/guardiao.webp').convert('RGBA').crop((62,51,187,176)).save(ic,sizes=[(16,16),(32,32),(48,48),(125,125)])
+        icone().save(ic,sizes=[(n,n) for n in (16,24,32,48,64,128,256)])
         cmd+=['/win32icon:'+str(ic)]
         for k,img in imagens():
             p=t/(k+'.png');img.save(p);cmd+=['/resource:'+str(p)+','+k]

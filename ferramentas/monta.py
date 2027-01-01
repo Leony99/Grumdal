@@ -68,6 +68,25 @@ with zipfile.ZipFile(os.path.join(S,'salas.zip'),'w',zipfile.ZIP_DEFLATED,compre
 ficha=lambda f:dict(nome=f,tam=os.path.getsize(os.path.join(S,f)),sha256=hashlib.file_digest(open(os.path.join(S,f),'rb'),'sha256').hexdigest())
 lin=('Grumdal.AppImage','linux.zip') if os.path.isfile(os.path.join(P,'linux','Grumdal.AppImage')) else ()
 for nome in lin:shutil.copyfile(os.path.join(P,'linux',nome),os.path.join(S,nome))
+# O manifesto mantém o histórico mesmo depois que o GitHub limpa as versões antigas.
+anterior=os.environ.get('GRUMDAL_ANTERIOR')
+if anterior:
+    with open(anterior,encoding='utf-8-sig') as arq: antes=json.load(arq)
+    notas += '\n\nVersão '+antes['versao']+'\n'+antes.get('notas','')
+    if antes['versao']=='0.6.19':
+        notas += """
+
+Versão 0.6.18
+Tamanho e bots por time, caminhos no Unificado e placar com rolagem.
+
+Versão 0.6.17
+Modo Unificado, ajustes de classes e dificuldade Mogador nos três jogos.
+
+Versão 0.6.16
+Bombardeiro com Carga de cerco nas nove raças do Pimp My Peon.
+
+Versão 0.6.15
+Castle Wars com 24 wisps por jogador, além dos wisps das cartas."""
 V=json.dumps(dict(versao=ver,notas=notas,arquivos=F,site=[ficha(f) for f in('index.html','fundo.webp','letreiro.png','Grumdal.exe','Grumdal-launcher.zip','salas.zip')+lin]),ensure_ascii=False,indent=1)
 for d in(D,S):open(os.path.join(d,'versao.json'),'w',encoding='utf8',newline='\n').write(V)
 print('versão',ver,'-',len(F),'pacotes,',round(sum(a['tam'] for a in F)/1e6),'MB; launcher,',round(os.path.getsize(os.path.join(S,'Grumdal.exe'))/1000),'KB')
