@@ -4,8 +4,11 @@ extends Control
 ##   --folha: ver fotos.gd
 var tela: Control
 var fundo := ColorRect.new()
+var limite_original := 0
+const FPS_MENU := 15
 
 func _ready() -> void:
+	limite_original = Engine.max_fps
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; fundo.mouse_filter = MOUSE_FILTER_IGNORE; theme = Estilo.tema(); var f := fundo; f.color = Color("#111315"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
 	if a.size() > 2 and a[0] == "--tela":
 		for i in range(1, a.size() - 1, 2):
@@ -202,6 +205,9 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 var net := {}         # a partida online que acabou de começar
 
 func abrir(nome: String) -> void:
+	# A partida conserva o ritmo original. Os menus não precisam redesenhar a cada atualização do monitor.
+	var limite_menu := mini(limite_original, FPS_MENU) if limite_original > 0 else FPS_MENU
+	Engine.max_fps = limite_original if nome == "partida" else limite_menu
 	if nome == "menu": Rede.sair()
 	if tela: remove_child(tela); tela.queue_free()
 	tela = {"menu": TelaMenu, "sala": TelaSala, "enciclopedia": TelaEnciclopedia, "partida": TelaPartida}[nome].new(); if tela is TelaPartida: tela.opcoes = net if net else Dados.partida(); net = {}
