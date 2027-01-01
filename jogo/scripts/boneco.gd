@@ -88,7 +88,7 @@ func aplica(f: float) -> void:
 		var g: Array = agora[c]
 		for k in pecas[c].size():
 			var nome := String(pecas[c][k].name); var m := _mistura(a, b, t, k); var q: Quaternion = m[0]; var s := sin(tempo * _w(2.1))
-			if nome.begins_with("asa"): var sg := 1.0 if nome.ends_with("D") else -1.0; q = q * Quaternion(Vector3.FORWARD, sg * sin(tempo * _w(3.4 if modo == "parado" else 7.0)) * .22)
+			if nome.begins_with("asa"): var sg := 1.0 if nome.ends_with("D") else -1.0; q = q * Quaternion(Vector3.FORWARD, sg * sin(tempo * _w(3.4 if modo == "parado" else 7.0)) * float(dados.get("bate", .22)))
 			elif nome.begins_with("rabo") or nome.begins_with("cauda"): q = q * Quaternion(Vector3.UP, sin(tempo * _w(2.4) - k * .35) * (.16 if nome == "rabo" else .05))
 			elif nome.contains("gira"): q = q * Quaternion(Vector3.BACK, tempo * _w(.8))
 			elif nome.begins_with("helice"): q = Quaternion(Vector3.UP, tempo * _w(16.0))

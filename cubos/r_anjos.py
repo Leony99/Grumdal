@@ -7,9 +7,10 @@ PAL["ouro"] = ("#99521e", "#d98a27", "#efb745", "#ffe589")
 PAL["creme"] = ("#acaac9", "#d5d6e7", "#f4efe0", "#fffdf5")
 
 
-def asas(P, r=22, k=1, t=0, halo=1):
-    g = G(128, 112, 48, 48)
-    for s in [-1, 1]:
+def asas(P, r=22, k=1, t=0, halo=1, pivo=(3, 23, -8)):
+    # "asaD" e "asaE" são as juntas, sem desenho: é nelas que o jogo bate a asa. As penas ficam em "plumaD" e "plumaE", que deitam a asa.
+    for s, l in [(-1, "D"), (1, "E")]:
+        g = G(128, 112, 48, 48)
         for j in range(k):
 
             def b(x, y, w, h, z, d, c, m=0):
@@ -18,7 +19,7 @@ def asas(P, r=22, k=1, t=0, halo=1):
 
             for i in range(0, r, 2):
                 f = i / r
-                x = i + 4
+                x = i
                 y = round((0.69 * i + 3 * np.sin(f * 4)) * (1 - j * 0.7) + 6 - j * 7 + f**3 * 9)
                 z = -int(i * 0.22) + j * 3
                 L = round((0.58 * r + 5) * (1 - f * 0.74))
@@ -33,12 +34,13 @@ def asas(P, r=22, k=1, t=0, halo=1):
                     b(X, y - a, 3, 2, z, 2, c[0 if i % 4 == 0 and u > 0.27 else 1 if u > 0.85 else 2 if u > 0.48 else 3])
                     if u < 0.55:
                         b(X, y - a, 3, 2, z + 2, 1, c[1 if i % 4 else 2])
-                b(x, y, 3, 2, z - 1, 5, OURO, METAL)
+                b(x, y, 3, 2, z - 1, 5, OURO)  # fosco: em metal, a asa batendo piscava no sol
                 if i < r * 0.77:
                     b(x, y - 3, 3, 3, z + 2, 2, "#f7faf6")
             if k > 1:
-                b(7, 2 - j * 7, 4, 5, j * 3 + 3, 2, "#75f3ff", LUZ)
-    P["plumas"] = (g, (0, 23, -8), "tronco")
+                b(3, 2 - j * 7, 4, 5, j * 3 + 3, 2, "#75f3ff", LUZ)
+        P["asa" + l] = (G(4, 4, 4, 2), (s * pivo[0], pivo[1], pivo[2]), "tronco")
+        P["pluma" + l] = (g, (0, 0, 0), "asa" + l)
     if halo:
         h = G(60, 60, 60, 28)
         for a in np.arange(0, 6.29, 0.07):
@@ -50,6 +52,18 @@ def asas(P, r=22, k=1, t=0, halo=1):
                 x = i * 4
                 h.caixa((x - 1, 2, -8), (x + 1, 10 - abs(i) * 2, -6), OURO, METAL)
         P["nimbo"] = (h, (0, 21 + (halo > 1) * 3, 0), "cabeca")
+
+
+def voo(deita, abre, recua=26):
+    """Giros das asas: deita = penas para trás (90 é a asa na horizontal), abre = asa acima do ombro, recua = desfaz a subida da asa para a ponta"""
+    q = {}
+    for s, l in [(-1, "D"), (1, "E")]:
+        q["asa" + l] = (0, 0, s * abre)
+        q["pluma" + l] = dict(R=golpes.giro(deita, 0, 0) @ golpes.giro(0, 0, -s * recua))
+    return q
+
+
+BATE = 0.55  # quanto a asa sobe e desce, em radianos (o comum do jogo é 0.22)
 
 
 PAL["azul"] = ("#162c62", "#254693", "#345dba", "#4d81d2")
@@ -404,6 +418,9 @@ def balista():
     return P
 
 
+PEGA = (11, 8)
+
+
 def modelos(n):
     if n == "balista" or n == "centelha":
         p = balista() if n == "balista" else centelha()
@@ -508,13 +525,35 @@ def modelos(n):
         ouro(g, (-8, 18, -1), (8, 20, 2))
         mat(g, (-8, 0, -2), (8, 5, 3), "ouro")
         joia(g, 0, 3, 3, 3, c)
-        P["harpa"] = (g, (0, 9, 13), "tronco")
+        g.o = g.o + np.array([PEGA[0], PEGA[1], 0.0])  # a mão segura o braço de fora da harpa
+        P["armaE"] = (g, (0, golpes.lim(P["anteE"][0], 1)[0] + 2.5, 0), "anteE")
 
     if n == "serafim":
         P["armaD"] = (espadão(), (0, -10, 0), "anteD")
     Q, ex = golpes.tudo(P, o)
+    corpo = golpes.Corpo(P, o)
+    if n == "salmista":  # a esquerda segura a harpa e a direita toca as cordas
+        for k, base, tr, E, D in [
+            ("parado", golpes.FIRME, (0, 0, 0), (0.95, -0.55, 0.72), (-0.35, -0.42, 0.78)),
+            ("anda", Q["anda"], (6, 0, 0), (0.95, -0.55, 0.72), (-0.35, -0.42, 0.78)),
+            ("prep", golpes.ATRAS, (-4, 8, 0), (0.95, -0.5, 0.72), (-1.0, -0.1, 0.5)),
+            ("golpe", golpes.PASSO, (8, -6, 0), (0.95, -0.4, 0.95), (0.15, -0.35, 1.0)),
+        ]:
+            pernas = {p: v for p, v in base.items() if p[:5] in ("perna", "canel", "manto")}
+            Q[k] = golpes.pose(corpo, pernas, tr, D=dict(m=D), E=dict(m=E, a=(4, -12, -6), fora=20))
+    if n == "arqceleste":  # voa: corpo inclinado, pernas juntas para trás e asas batendo
+        solta = {"pernaD": (16, 0, -3), "canelaD": (26, 0, 0), "pernaE": (8, 0, 3), "canelaE": (34, 0, 0)}
+        junta = {"pernaD": (34, 0, -2), "canelaD": (20, 0, 0), "pernaE": (34, 0, 2), "canelaE": (20, 0, 0)}
+        Q["anda"] = golpes.pose(
+            corpo, junta, (34, 0, 0), D=dict(m=(-1.18, -0.7, 0.4), a=(70, 6, 0), fora=16), E=dict(m=(1.25, -0.6, 0.5), a=(40, 10, 0), fora=16)
+        )
+        golpes.cordas(P, o, Q["anda"])
+        for k, q in Q.items():
+            if k != "anda":
+                q.update(solta)
+            q.update(voo(42, 12) if k == "anda" else voo(38, 14))
+        return leve.salva(n, [(P, {k: (q, E2, (0, 0, 0)) for k, q in Q.items()})], fixo=1, extra=dict(ex, bate=BATE))
     if n == "serafim":
-        corpo = golpes.Corpo(P, o)
         corpo.mao["E"] = np.array([0, -10, 0])
         for k, base in [("parado", golpes.FIRME), ("anda", Q["anda"])]:
             Q[k] = golpes.pose(corpo, base, D=dict(m=(-0.17, -0.62, 0.55), a=(8, 0, -45)), E=dict(v=8, fora=15))
@@ -524,17 +563,24 @@ def modelos(n):
             ("fim", golpes.PASSO, (22, 12, 0), (-0.35, -0.36, 0.78), (96, 0, 0)),
         ]:
             Q[k] = golpes.pose(corpo, base, tr, D=dict(m=m, a=a), E=dict(v=8))
+            Q[k]["armaD"]["R"] = Q[k]["armaD"]["R"] @ golpes.giro(0, 90, 0)  # vira o punho: bate com o fio, e não com o lado
     if n == "pegaso":
         B = cavalo2(("#97b6c9", "#cbdbea", "#f3f1e8", "#fff9ed"))
-        asas(B, 35, 1, 0, 0)
-        B["plumas"] = (B["plumas"][0], (0, 21, 3), "tronco")
+        asas(B, 35, 1, 0, 0, pivo=(6, 25, 6))
+        patas = lambda f, t: {"pata0": (f, 0, 0), "pata1": (f, 0, 0), "pata2": (t, 0, 0), "pata3": (t, 0, 0)}  # iguais dos dois lados: não anda no ar
+        galope = {
+            "parado": dict(CAV["parado"], **patas(-24, 22), **voo(62, 14)),
+            "anda": dict(CAV["anda"], **patas(-52, 50), **voo(72, 10)),
+            "golpe": dict(CAV["golpe"], **patas(-66, 40), **voo(66, 4)),
+        }
         return leve.salva(
             n,
             [
-                (B, {k: (CAV.get(k, CAV["parado"]), E2 * 1.12, (0, 0, 0)) for k in Q}),
+                (B, {k: (galope.get(k, galope["parado"]), E2 * 1.12, (0, 0, 0)) for k in Q}),
                 (P, {k: (q, E2 * 0.92, (0, 15 * E2 * 1.12, -0.10)) for k, q in Q.items()}),
             ],
-            extra=ex,
+            fixo=1,
+            extra=dict(ex, bate=BATE),
         )
     return leve.salva(n, [(P, {k: (q, E2 * o.get("grande", 1), (0, 0, 0)) for k, q in Q.items()})], extra=ex)
 
