@@ -1,6 +1,6 @@
 # Grumdal
 
-Jogos de estratégia para Windows e Linux x86-64, com nove raças em blocos pixelados. É a versão de computador dos jogos da Struplay: as mesmas regras, com unidades, construções, mapas e telas novos.
+Jogos de estratégia para Windows e Linux x86-64, com nove raças em blocos pixelados. É a versão de computador dos jogos da Struplay, com unidades, construções, mapas e telas novos. O Troll and Elves segue os números do "Troll vs Elves 4", do Dota 2.
 
 **Para jogar**, baixe o [launcher para o seu sistema](https://163-176-56-53.sslip.io/), dê permissão de execução se estiver no Linux, clique em **Instalar** e escolha a pasta. Use o mesmo arquivo para jogar, atualizar ou desinstalar. (`Grumdal` é o nome em uso, ainda não é o definitivo.)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bi5f822wr2dxb"
-path="res://.godot/imported/mapa_pantano.png-6df0f46602a0b52814c13af7cb7dd84a.ctex"
+uid="uid://cey8kfrtasrvy"
+path="res://.godot/imported/mapa_helheim.png-d976f7de75b07852993be57306a5b04d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://interface/mapa_pantano.png"
-dest_files=["res://.godot/imported/mapa_pantano.png-6df0f46602a0b52814c13af7cb7dd84a.ctex"]
+source_file="res://interface/mapa_helheim.png"
+dest_files=["res://.godot/imported/mapa_helheim.png-d976f7de75b07852993be57306a5b04d.ctex"]
 
 [params]
 

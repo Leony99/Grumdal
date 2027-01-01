@@ -114,9 +114,13 @@ func _mouse(p: PackedStringArray, saida: String) -> void:
 		diz.call("escolheu a casa", float(t.mundo.chao.get_shader_parameter("grade")) > .5)
 		await clica.call(meio, 2)
 		diz.call("cancelou", float(t.mundo.chao.get_shader_parameter("grade")) < .5)
-		await tecla.call(KEY_SPACE); await tecla.call(KEY_W); await clica.call(t.size * Vector2(.5, .5))
+		await tecla.call(KEY_SPACE); await tecla.call(KEY_E); get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_grade.png"))
+		for y in [.93, .8, .3]:   # procura um lugar livre perto do Elfo
+			for x in [.18, .22, .26, .78, .84, .9]:
+				if not t.mundo.obras.any(func(b): return int(b[9]) == 0): await clica.call(t.size * Vector2(x, y))
+		await get_tree().create_timer(2.5).timeout; get_viewport().get_texture().get_image().save_png(saida.replace(".png", "_obra.png"))
 		diz.call("construiu", t.mundo.obras.any(func(b): return int(b[9]) == 0))
-		await tecla.call(KEY_SPACE); diz.call("segue o Elfo", t.seguir >= 0)
+		await tecla.call(KEY_SPACE); diz.call("segue o Elfo", t.seguir >= 0); await clica.call(meio, 2)
 		t._soltar()
 	elif p[1] == "pimpa":
 		t.mundo.vista.z = 34; var m0 := t.mundo.ponto(meio); var minhas := func(): return t.mundo.ordem.filter(func(u): return int(u[13]) == 0 and int(u[7]) != 3)
@@ -178,7 +182,7 @@ func _filma(p: PackedStringArray, saida: String) -> void:
 	if tela: tela.queue_free()
 	var o := Dados.partida(); o.semente = 7; o.merge(mais, true); tela = TelaPartida.new(); tela.opcoes = o; fundo.visible = false; add_child(tela); Dados.pref.jogo = p[1]
 	while not tela.pronto: await get_tree().process_frame
-	if mais.has("cmd"): for k in String(mais.cmd).split(","): tela._comando(k)
+	if mais.has("cmd"): for k in String(mais.cmd).replace("~", ":").split(","): tela._comando(k)   # "~" no lugar dos dois-pontos, que aqui separam os campos
 	if mais.has("vai"): var g := String(mais.vai).split(","); await get_tree().create_timer(.5).timeout; tela._pede({"t": "clique", "b": 2, "x": float(g[0]), "z": float(g[1])})
 	if mais.has("rapido"): tela.veloc = mais.rapido
 	if mais.has("placar"): tela._pediu("placar")

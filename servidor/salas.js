@@ -4,7 +4,7 @@ const R = '../regras/', fs = require('node:fs'), path = require('node:path'); gl
 const Sim = require(R + 'pimpa.js'), Equipes = require(R + 'equipes.js'), Protocolo = require(R + 'protocolo.js'), Castelo = require(R + 'castelo.js'), Elfos = require(R + 'elfos.js');
 const PRONTOS = ['pimpa', 'castelo', 'elfos'];   // jogos que já abrem partida
 // a marca das regras: quem está com outra versão calcularia uma partida diferente, e não entra. O jogo faz a mesma conta em jogo/scripts/rede.gd
-const MARCA = ['castelo', 'elfos', 'equipes', 'pimpa', 'protocolo', 'racas'].reduce((h, n) => h.update(fs.readFileSync(path.join(__dirname, R, n + '.js'))), require('node:crypto').createHash('sha256').update('selecao-v1')).digest('hex').slice(0, 16);
+const MARCA = ['castelo', 'elfos', 'elfos_mapas', 'elfos_tabela', 'equipes', 'itens', 'pimpa', 'protocolo', 'racas'].reduce((h, n) => h.update(fs.readFileSync(path.join(__dirname, R, n + '.js'))), require('node:crypto').createHash('sha256').update('selecao-v1')).digest('hex').slice(0, 16);
 
 /* ======== o que toda sala tem ======== */
 const PASSO = 1 / 30, MAX_TEXTO = 2000, MAX_POR_SEGUNDO = 40;
@@ -220,10 +220,10 @@ class SalaCastelo extends SalaPassos {
 }
 
 /* ======== Troll and Elves ======== */
-const idVale = v => Number.isInteger(v) && v > 0, quadro = v => Number.isInteger(v) && v >= 0 && v < 400, nivel = v => Number.isInteger(v) && v >= 1 && v <= 8, MADEIRA = [10, 50, -10, -50];
+const idVale = v => Number.isInteger(v) && v > 0, quadro = v => Number.isInteger(v) && v >= 0 && v < 400, nivel = v => Number.isInteger(v) && v >= 1 && v <= 40, espaco = v => Number.isInteger(v) && v >= 0 && v < Elfos.Itens.ESPACOS, MADEIRA = [1, 8, 10, 200, -1, -8, -10, -200];
 
 class SalaElfos extends SalaPassos {
-  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = Elfos.MAX_JOGADORES; this.mapa = 'clareira'; this.elfos = 3; this.trolls = 1; this.bots = true; }
+  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = Elfos.MAX_JOGADORES; this.mapa = 'atenas'; this.elfos = 6; this.trolls = 1; this.bots = true; }
   pode() {
     if (!super.pode()) return false;
     if (this.bots) return true;
@@ -243,7 +243,7 @@ class SalaElfos extends SalaPassos {
   // cabe todo mundo: sobe a quantidade de Elfos e, se preciso, o mapa
   ajustar() {
     const cacam = this.gente.filter(g => g.lado === 'troll'); cacam.slice(this.trolls).forEach(g => { g.lado = 'sorte'; }); const quer = this.gente.filter(g => g.lado === 'elfo').length;
-    this.elfos = Math.max(this.elfos, quer, this.gente.length - this.trolls); const nomes = Object.keys(Elfos.MAPAS), i = nomes.indexOf(this.mapa); if (this.elfos > Elfos.MAPAS[this.mapa].elfos) this.mapa = nomes.find((k, j) => j > i && Elfos.MAPAS[k].elfos >= this.elfos) || nomes.at(-1);
+    this.elfos = Math.max(this.elfos, quer, this.gente.length - this.trolls); if (this.elfos > Elfos.MAPAS[this.mapa].elfos) this.mapa = Object.keys(Elfos.MAPAS).find(k => Elfos.MAPAS[k].elfos >= Math.min(11, this.elfos));
     this.elfos = Math.min(this.elfos, Elfos.MAPAS[this.mapa].elfos);
   }
   opcoes() {
@@ -258,20 +258,24 @@ class SalaElfos extends SalaPassos {
   }
   jogador(g) { return { nome: g.nome, lado: g.lado }; }
   ler(m) {
-    const tipo = v => Number.isInteger(v) && v >= 0 && v < Elfos.TIPOS.length;
     const ponto = num(m.x) && num(m.z), alvo = idVale(m.id);
     switch (m.t) {
       case 'ir': return ponto ? { t: 'ir', x: m.x, z: m.z } : null;
       case 'parar': return { t: 'parar' };
       case 'bater': return alvo ? { t: 'bater', id: m.id } : ponto ? { t: 'bater', x: m.x, z: m.z } : null;
-      case 'constroi': return tem(Elfos.OBRAS, m.k) && quadro(m.i) && quadro(m.j) && (m.nv === undefined || nivel(m.nv)) ? { t: 'constroi', k: m.k, i: m.i, j: m.j, ...(nivel(m.nv) && { nv: m.nv }), ...(tipo(m.tp) && { tp: m.tp }) } : null;
-      case 'wisp': return nivel(m.nv) ? { t: 'wisp', nv: m.nv } : null;
+      case 'constroi': return tem(Elfos.OBRAS, m.k) && quadro(m.i) && quadro(m.j) ? { t: 'constroi', k: m.k, i: m.i, j: m.j } : null;
+      case 'mina': return nivel(m.nv) && quadro(m.i) && quadro(m.j) ? { t: 'mina', nv: m.nv, i: m.i, j: m.j } : null;
+      case 'evolui': return alvo && nivel(m.v) ? { t: 'evolui', id: m.id, v: m.v } : null;
+      case 'conserta': case 'vende': case 'wispSobe': return alvo ? { t: m.t, id: m.id } : null;
+      case 'wisp': case 'treina': return nivel(m.nv) ? { t: m.t, nv: m.nv } : null;
+      case 'dourado': case 'trabSobe': case 'dispensa': case 'cabana': return { t: m.t };
       case 'colher': return alvo && quadro(m.i) && quadro(m.j) ? { t: 'colher', id: m.id, i: m.i, j: m.j } : null;
-      case 'mina': return alvo && nivel(m.nv) ? { t: 'mina', id: m.id, nv: m.nv } : null;
-      case 'evolui': return alvo ? { t: 'evolui', id: m.id, ...(tipo(m.tp) && { tp: m.tp }) } : null;
-      case 'conserta': case 'vende': return alvo ? { t: m.t, id: m.id } : null;
+      case 'trab': return ponto ? { t: 'trab', x: m.x, z: m.z } : null;
       case 'madeira': return MADEIRA.includes(m.q) ? { t: 'madeira', q: m.q } : null;
       case 'item': return tem(Elfos.ITENS, m.k) ? { t: 'item', k: m.k } : null;
+      case 'vendeItem': return espaco(m.v) ? { t: 'vendeItem', v: m.v } : null;
+      case 'trocaItem': return espaco(m.v) && espaco(m.w) ? { t: 'trocaItem', v: m.v, w: m.w } : null;
+      case 'usaItem': return espaco(m.v) && ponto ? { t: 'usaItem', v: m.v, x: m.x, z: m.z } : null;
       case 'papel': return m.v === 'hiena' || m.v === 'fada' ? { t: 'papel', v: m.v } : null;
       case 'magia': return Object.values(Elfos.MAGIAS).some(l => tem(l, m.k)) ? { t: 'magia', k: m.k, ...(ponto && { x: m.x, z: m.z }), ...(alvo && { id: m.id }) } : null;
     }

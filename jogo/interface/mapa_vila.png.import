@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc1n6uqnq815o"
-path="res://.godot/imported/mapa_clareira.png-c57ac51cec58f3d2938772776ff07628.ctex"
+uid="uid://cgecsd01xea3n"
+path="res://.godot/imported/mapa_vila.png-ca11f19106005a8bf85e06b5711111ca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://interface/mapa_clareira.png"
-dest_files=["res://.godot/imported/mapa_clareira.png-c57ac51cec58f3d2938772776ff07628.ctex"]
+source_file="res://interface/mapa_vila.png"
+dest_files=["res://.godot/imported/mapa_vila.png-ca11f19106005a8bf85e06b5711111ca.ctex"]
 
 [params]
 

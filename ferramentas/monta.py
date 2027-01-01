@@ -60,7 +60,7 @@ with zipfile.ZipFile(os.path.join(S,'Grumdal-launcher.zip'),'w',zipfile.ZIP_DEFL
     for n,c in(('Grumdal.exe',x),('Grumdal.pck',os.path.join(P,'Grumdal','Grumdal.pck')),('dados/endereco.txt',os.path.join(A,'endereco-publico.txt'))):   # data fixa: sem mudança, sai o mesmo arquivo
         q=zipfile.ZipInfo('Grumdal/'+n,(2026,1,1,0,0,0));q.compress_type=zipfile.ZIP_DEFLATED;q.external_attr=0o644<<16;z.writestr(q,open(c,'rb').read())
 # o servidor de salas, com as mesmas regras desta versão: a VPS abre e liga sozinha
-V=os.path.join(R,'servidor');Z=[('servidor/'+f,os.path.join(V,f)) for f in('servidor.js','salas.js')]+[('regras/'+n+'.js',os.path.join(R,'regras',n+'.js')) for n in('castelo','elfos','equipes','pimpa','protocolo','racas')]
+V=os.path.join(R,'servidor');Z=[('servidor/'+f,os.path.join(V,f)) for f in('servidor.js','salas.js')]+[('regras/'+n+'.js',os.path.join(R,'regras',n+'.js')) for n in('castelo','elfos','elfos_mapas','elfos_tabela','equipes','itens','pimpa','protocolo','racas')]
 W=os.path.join(V,'node_modules','ws');assert os.path.exists(W),'rode antes: npm ci --prefix servidor'
 Z+=[('servidor/node_modules/ws/'+os.path.relpath(c,W).replace('\\','/'),c) for c in sorted(glob.glob(os.path.join(W,'**','*'),recursive=True)) if os.path.isfile(c) and not c.endswith('.md')]
 with zipfile.ZipFile(os.path.join(S,'salas.zip'),'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:

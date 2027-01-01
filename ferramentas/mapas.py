@@ -20,7 +20,7 @@ def salva(k, im, lado):
 
 for m in D['e']:
     c = np.array([cor(x) for x in TEMAS[m['tema']].split()]); t = np.array(m['t']).reshape(m['H'], m['W']); r = np.random.default_rng(3).random(t.shape)
-    im = c[np.array([0, 2, 3, 4, 5])[t]]; im[(t == 0) & (r > .55)] = c[1]; im *= (.95 + .1 * r)[..., None]; salva(m['k'], im, 180)
+    im = c[np.array([0, 2, 3, 4, 5, 2])[t]]; im[(t == 0) & (r > .55)] = c[1]; im *= (.95 + .1 * r)[..., None]; salva(m['k'], im, 180)
 for m in D['p']:
     p = 2.0; w, h = int(m['LX'] * 2 / p), int(m['LZ'] * 2 / p); z, x = np.mgrid[0:h, 0:w]; x = (x + .5) * p - m['LX']; z = (z + .5) * p - m['LZ']; r = np.random.default_rng(3).random((h, w))
     im = np.where((r > .5)[..., None], cor('#6cc04a'), cor('#61b142')); terra = np.zeros((h, w), bool)

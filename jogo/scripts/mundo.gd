@@ -57,12 +57,12 @@ func montar(m: Dictionary, cs: Array, passo_dt: float) -> void:
 	var n := MeshInstance3D.new(); add_child(n)
 	if m.has("alto"): relevo = m.alto; piso = relevo.v.min(); n.mesh = _relevo()
 	else: var p := PlaneMesh.new(); p.size = Vector2(g.w, g.h) * g.cel + Vector2(160, 160); n.mesh = p; n.position = Vector3(g.x + g.w * g.cel / 2, 0, g.z + g.h * g.cel / 2)
-	n.material_override = chao; fixos = Tropas.fixos(self, m.itens, 16.0, true) if m.has("alto") else Tropas.fixos(self, m.itens)
+	n.material_override = chao; fixos = Tropas.fixos(self, m.itens, 16.0, true) if m.has("alto") or m.has("setores") else Tropas.fixos(self, m.itens)
 	var caixa := BoxMesh.new(); caixa.size = Vector3.ONE; var q := PlaneMesh.new(); q.size = Vector2(2, 2); var qd := QuadMesh.new(); qd.size = Vector2.ONE
 	barras = _muitos(qd, preload("res://shaders/barra.gdshader")); add_child(auras); discos = _muitos(q, preload("res://shaders/disco.gdshader")); (discos[1].material_override as Material).render_priority = -1
 	var brilha := Shader.new(); brilha.code = "shader_type spatial; render_mode unshaded, fog_disabled; varying flat vec3 c; void vertex(){ c = COLOR.rgb; } void fragment(){ ALBEDO = c * c * mix(.8, 1.35, abs(NORMAL.y)); }"
 	cubos = _muitos(caixa, brilha); riscos = _muitos(caixa, brilha); setas = _muitos(_flecha(), brilha)
-	var fag := ShaderMaterial.new(); fag.shader = preload("res://shaders/fagulha.gdshader"); po.process_material = fag; po.amount = 3000; po.lifetime = 2.0; po.emitting = false; po.fixed_fps = 0; po.draw_pass_1 = caixa.duplicate(); po.custom_aabb = AABB(Vector3(-400, -20, -400), Vector3(800, 80, 800)); var fm := ShaderMaterial.new(); fm.shader = brilha; po.material_override = fm; po.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(po)
+	var fag := ShaderMaterial.new(); fag.shader = preload("res://shaders/fagulha.gdshader"); po.process_material = fag; po.amount = 3000; po.lifetime = 2.0; po.emitting = false; po.fixed_fps = 0; po.draw_pass_1 = caixa.duplicate(); po.custom_aabb = AABB(Vector3(-600, -20, -600), Vector3(1200, 80, 1200)); var fm := ShaderMaterial.new(); fm.shader = brilha; po.material_override = fm; po.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(po)
 	camera(0)
 
 ## As cores do chão: quatro tons por tipo; a última linha é o barranco. Chamado de novo quando a base ganha o tema da raça.
@@ -81,7 +81,7 @@ func pinta(m: Dictionary) -> void:
 func enfeita(itens: Array) -> void: fixos.append_array(Tropas.fixos(self, itens))
 
 func _muitos(malha: Mesh, sh: Shader) -> Array:
-	var m := MultiMesh.new(); m.transform_format = MultiMesh.TRANSFORM_3D; m.use_colors = true; m.use_custom_data = true; m.mesh = malha; var n := MultiMeshInstance3D.new(); n.multimesh = m; var t := ShaderMaterial.new(); t.shader = sh; n.material_override = t; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.custom_aabb = AABB(Vector3(-400, -20, -400), Vector3(800, 80, 800)); add_child(n); return [m, n, 0]
+	var m := MultiMesh.new(); m.transform_format = MultiMesh.TRANSFORM_3D; m.use_colors = true; m.use_custom_data = true; m.mesh = malha; var n := MultiMeshInstance3D.new(); n.multimesh = m; var t := ShaderMaterial.new(); t.shader = sh; n.material_override = t; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.custom_aabb = AABB(Vector3(-600, -20, -600), Vector3(1200, 80, 1200)); add_child(n); return [m, n, 0]
 
 func _bota(q: Array, t: Transform3D, cor: Color, extra := Color(0, 0, 0, 0)) -> void:
 	var m: MultiMesh = q[0]; var i: int = q[2]

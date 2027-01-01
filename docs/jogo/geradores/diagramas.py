@@ -16,7 +16,7 @@ class S:
 # ---- pastas
 P=[('Grumdal/','o projeto inteiro',0,TX),('Grumdal.exe','o launcher do Windows',1,FR),('README.md · AGENTS.md','entrada do projeto e contexto para IAs',1,FR),
 ('jogo/','o jogo, em Godot',1,AZ),('scripts/','telas, partida, modelos que se mexem',2,AZ),('blocos/','os modelos (.blo)',2,AZ),('miniaturas/ · interface/','fotos dos modelos e molduras',2,AZ),('dados/','textos, números e ícones',2,AZ),('shaders/ · sons/ · telas/','desenho na placa de vídeo, efeitos sonoros, cenas',2,AZ),
-('regras/','as regras dos três jogos e o motor (Node.js)',1,VE),('pimpa.js · castelo.js · elfos.js','um arquivo de regras por jogo',2,VE),('motor.js · ponte*.js','ligam as regras ao Godot',2,VE),('testa_*.js','os testes de cada jogo',2,VE),
+('regras/','as regras dos três jogos e o motor (Node.js)',1,VE),('pimpa.js · castelo.js · elfos.js','um arquivo de regras por jogo',2,VE),('itens.js','os 6 espaços de itens, para qualquer jogo',2,VE),('motor.js · ponte*.js','ligam as regras ao Godot',2,VE),('testa_*.js','os testes de cada jogo',2,VE),
 ('atualizador/','os launchers: Windows (C#) e Linux (Python)',1,LA),
 ('cubos/','código que desenha modelos e miniaturas (Python)',1,RO),
 ('ferramentas/','montar a versão, testar, gerar dados',1,RO),('godot/ · blender/','os programas, sem instalação',2,RO),

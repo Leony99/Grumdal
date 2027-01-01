@@ -95,7 +95,7 @@ func lote(nome: String) -> Lote:
 	if lotes.has(nome): return lotes[nome]
 	var d := fazer(nome); var l: Lote = null
 	if d:
-		l = Lote.new(); l.mm.transform_format = MultiMesh.TRANSFORM_3D; l.mm.use_colors = true; l.mm.use_custom_data = true; l.mm.mesh = d.malha; l.no.multimesh = l.mm; l.no.material_override = d.material; l.no.custom_aabb = AABB(Vector3(-400, -20, -400), Vector3(800, 80, 800)); l.anda = d.linhas > 1; l.golpe = d.modos > 1; l.raio = d.raio; l.alto = d.alto; l.bate = d.bate; add_child(l.no)
+		l = Lote.new(); l.mm.transform_format = MultiMesh.TRANSFORM_3D; l.mm.use_colors = true; l.mm.use_custom_data = true; l.mm.mesh = d.malha; l.no.multimesh = l.mm; l.no.material_override = d.material; l.no.custom_aabb = AABB(Vector3(-600, -20, -600), Vector3(1200, 80, 1200)); l.anda = d.linhas > 1; l.golpe = d.modos > 1; l.raio = d.raio; l.alto = d.alto; l.bate = d.bate; add_child(l.no)
 	lotes[nome] = l; return l
 
 func comecar() -> void:

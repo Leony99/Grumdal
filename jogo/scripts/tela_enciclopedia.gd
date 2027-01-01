@@ -27,7 +27,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT); palco.set_anchors_and_offsets_preset(PRESET_FULL_RECT); palco.livre = Rect2(.40, .05, .335, .70); add_child(palco)
 	var e := Estilo.coluna(8); add_child(Estilo.prende(e, Vector4(0, 0, 0, 1), Vector4(20, 20, 214, -20))); e.add_child(Estilo.botao("Voltar", func(): ir.emit("menu"), "bot", 21)); (e.get_child(0) as Control).custom_minimum_size.y = 58; e.add_child(Estilo.cresce(Estilo.rolagem(menu)))
 	var pl := PanelContainer.new(); add_child(Estilo.prende(pl, Vector4(0, 0, 0, 1), Vector4(226, 20, 630, -20))); var l := Estilo.coluna(8); pl.add_child(l); l.add_child(tit); l.add_child(frase); var ab := Estilo.linha(8); l.add_child(ab); var ga := ButtonGroup.new()
-	for k in [["unidades", "Unidades"], ["construcoes", "Construções"]]: var b := Estilo.botao(k[1], func(): aba = k[0]; _listar(); _primeiro(), "cinza", 21, "sel"); b.button_group = ga; b.custom_minimum_size.y = 58; abas[k[0]] = b; ab.add_child(Estilo.cresce(b))
+	for k in [["unidades", "Unidades"], ["construcoes", "Construções"], ["itens", "Itens"]]: var b := Estilo.botao(k[1], func(): aba = k[0]; _listar(); _primeiro(), "cinza", 21, "sel"); b.button_group = ga; b.custom_minimum_size.y = 58; abas[k[0]] = b; ab.add_child(Estilo.cresce(b))
 	rol = Estilo.rolagem(lista); l.add_child(Estilo.cresce(rol))
 	var pf := PanelContainer.new(); rf = Estilo.rolagem(ficha); pf.add_child(rf); pf.custom_minimum_size.x = 396; add_child(Estilo.prende(pf, Vector4(1, 0, 1, 0), Vector4(-416, 20, -20, 20)))
 	var dica := Estilo.texto("Arraste para girar, role para aproximar", 18, Estilo.CLARO); dica.add_theme_color_override("font_outline_color", Color("#15171c")); dica.add_theme_constant_override("outline_size", 8); dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; barra.add_child(dica)
@@ -42,6 +42,7 @@ func abrir(id: String, qual := "", de := "base") -> void:
 	jogo = de; var l := Dados.lados(de); raca = l[0]
 	for r in l: if r.id == id: raca = r
 	if de == "base": Dados.pref.raca = raca.id; Dados.guardar()
+	var tem_itens: bool = raca.grupos.any(func(g): return g.tipo == "itens"); abas.itens.visible = tem_itens; if aba == "itens" and not tem_itens: aba = "unidades"
 	_menu(); abas[aba].button_pressed = true; tit.text = raca.nome; frase.text = raca.frase; _listar()
 	if qual == "": _primeiro()
 	else: _procurar(qual)
@@ -73,10 +74,14 @@ func _listar() -> void:
 		for i in g.itens: q.add_child(_quadro(i, bg))
 
 func _quadro(i: Dictionary, bg: ButtonGroup) -> Button:
-	var b := Estilo.bloco("vaga", "vs"); b.button_group = bg; b.custom_minimum_size = Vector2(86, 122); b.tooltip_text = i.nome; b.set_meta("id", i.id); b.pressed.connect(func(): _mostrar(i, i.mods.size() if g_uni() else 1)); var c := Estilo.coluna(0); c.add_child(Estilo.cresce(Estilo.foto(Dados.mini(i.mods[-1], true))))
+	var b := Estilo.bloco("vaga", "vs"); b.button_group = bg; b.custom_minimum_size = Vector2(86, 122); b.tooltip_text = i.nome; b.set_meta("id", i.id); b.pressed.connect(func(): _mostrar(i, i.mods.size() if g_uni() else 1)); var c := Estilo.coluna(0); c.add_child(Estilo.cresce(_icone(i, 44) if i.has("ic") else Estilo.foto(Dados.mini(i.mods[-1], true))))
 	var tam := 14
 	while tam > 11 and Array(i.nome.split(" ")).any(func(w): return Estilo.fonte().get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > 74): tam -= 1
 	var n := Estilo.texto(i.nome, tam, Estilo.TINTA, true); n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; n.custom_minimum_size.y = 34; n.max_lines_visible = 2; n.add_theme_constant_override("line_spacing", -3); c.add_child(n); Estilo.dentro(b, c, 5, 0); return b
+
+## Item de jogo não tem modelo: aparece pelo ícone, e o palco mostra a loja que o vende.
+func _icone(i: Dictionary, tam: int) -> TextureRect:
+	var t := Estilo.foto(Comando.icone(jogo, i.ic)); t.modulate = Color(i.cor).lightened(.18); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
 
 func _mostrar(i: Dictionary, nv := 1) -> void:
 	var mesmo: bool = item == i; item = i; nivel = nv
@@ -105,10 +110,11 @@ func _visual(n: int) -> String:
 	var r: String = item.rotulo[n - 1]; return r if not r[0].is_valid_int() else ("Nível " if r.is_valid_int() else "Níveis ") + r
 
 func _ficha() -> void:
-	Estilo.limpar(ficha); rf.scroll_vertical = 0; var i := item; ficha.add_child(Estilo.texto(i.nome + (" " + Dados.romano(nivel) if i.mods.size() > 1 and not i.has("rotulo") else ""), 34, Estilo.TINTA, true))
+	Estilo.limpar(ficha); rf.scroll_vertical = 0; var i := item; if i.has("ic"): ficha.add_child(_icone(i, 88))
+	ficha.add_child(Estilo.texto(i.nome + (" " + Dados.romano(nivel) if i.mods.size() > 1 and not i.has("rotulo") else ""), 34, Estilo.TINTA, true))
 	if i.papel: ficha.add_child(Estilo.texto(i.papel, 21, Estilo.AZUL, true))
 	if i.has("veio"): var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs", 12)); p.add_child(Estilo.texto(i.veio, 18, Estilo.MEL, true)); ficha.add_child(p)
-	ficha.add_child(Estilo.texto(i.texto, 20, Estilo.TINTA, true, 500))
+	if i.texto: ficha.add_child(Estilo.texto(i.texto, 20, Estilo.TINTA, true, 500))
 	if i.has("rotulo"): ficha.add_child(Estilo.texto(_visual(nivel), 21, Estilo.AZUL))
 	for d in i.dados[nivel - 1]:
 		if d[1] == "": ficha.add_child(Estilo.texto(d[0], 21, Estilo.AZUL)); continue

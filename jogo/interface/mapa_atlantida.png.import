@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5d3ijliprwr7"
-path="res://.godot/imported/mapa_nevado.png-fc13253d2dfb318d80b43d400c186d04.ctex"
+uid="uid://cloom7xw2ybo4"
+path="res://.godot/imported/mapa_atlantida.png-c055b428e3973cfe7112a9022e89070d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://interface/mapa_nevado.png"
-dest_files=["res://.godot/imported/mapa_nevado.png-fc13253d2dfb318d80b43d400c186d04.ctex"]
+source_file="res://interface/mapa_atlantida.png"
+dest_files=["res://.godot/imported/mapa_atlantida.png-c055b428e3973cfe7112a9022e89070d.ctex"]
 
 [params]
 

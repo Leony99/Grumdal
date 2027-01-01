@@ -32918,7 +32918,7 @@
    {
     "id": "elfo",
     "nome": "Lado Elfos",
-    "frase": "Escondem-se na mata, erguem a base e aguentam até derrubar o Troll.",
+    "frase": "Escondem-se, erguem a base e aguentam até derrubar o Troll.",
     "cor": "#eebb45",
     "rosto": "elfo",
     "grupos": [
@@ -32931,36 +32931,48 @@
         "nome": "Elfo",
         "niveis": 1,
         "papel": "Quem você controla",
-        "texto": "Constrói, conserta e usa magia. Quem cai escolhe se volta como Fada ou como Hiena.",
+        "texto": "Constrói, conserta e usa magia. Um golpe do Troll derruba. Quem cai volta como Anjo ou, depois de 5 minutos de partida, como Lobo.",
         "dados": [
          [
           [
            "Vida",
-           "70"
+           "1"
           ],
           [
            "Velocidade",
-           "5,1"
+           "360"
           ],
           [
            "Enxerga",
-           "14 passos"
+           "1.200"
+          ],
+          [
+           "Conserta",
+           "2% por segundo"
+          ],
+          [
+           "Começa com",
+           "30 de ouro"
           ],
           [
            "Raízes",
-           "Prende o Troll no chão por 4,5 s. Volta em 34 s."
+           "Prende o Troll, que também não bate nem fica invisível. Repetidas no mesmo Troll, duram menos. Volta em 32 s."
           ],
           [
-           "Casca de Ferro",
-           "A construção não perde vida por 6 s. Volta em 110 s."
+           "Silêncio",
+           "O Troll não usa magia nem item por 1,5 s. Volta em 45 s."
           ],
           [
-           "Passo da Mata",
-           "Some e aparece adiante, até por cima das árvores. Volta em 28 s."
+           "Glifo",
+           "A construção não perde vida por 12 s. Repetido na mesma, dura menos. Volta em 300 s."
           ],
           [
-           "Clarão",
-           "Mostra o Troll invisível e não deixa ele usar magia por 6 s. Volta em 32 s."
+           "Salto",
+           "Some e aparece adiante, até por cima das árvores. Volta em 32 s."
+          ],
+          [
+           "Onda de Fúria",
+           "Empurra para longe os Elfos e Anjos que estiverem colados em você. Volta em 3 s."
           ]
          ]
         ],
@@ -32974,27 +32986,47 @@
        },
        {
         "id": "fada",
-        "nome": "Fada",
+        "nome": "Anjo",
         "niveis": 1,
         "papel": "Quem já caiu",
-        "texto": "O Elfo que caiu e escolheu ficar do lado dos Elfos. Voa e ajuda quem sobrou.",
+        "texto": "O Elfo que caiu e ficou do lado dos Elfos. Atrapalha o Troll e rouba o ouro dele.",
         "dados": [
          [
           [
+           "Vida",
+           "25"
+          ],
+          [
            "Velocidade",
-           "6,5"
+           "300"
           ],
           [
            "Enxerga",
-           "11 passos"
+           "1.400"
           ],
           [
-           "Brisa",
-           "Deixa o Troll 45% mais lento por 4 s. Volta em 26 s."
+           "Volta em",
+           "10 s"
           ],
           [
-           "Pó de Fada",
-           "Conserta 18% da vida de uma construção. Volta em 22 s."
+           "Salto",
+           "Some e aparece adiante, até por cima das árvores. Volta em 32 s."
+          ],
+          [
+           "Pressa",
+           "Corre muito mais por 5 s. Volta em 45 s."
+          ],
+          [
+           "Atordoar",
+           "O Troll para por 1 s. Volta em 300 s."
+          ],
+          [
+           "Esconder",
+           "Depois de 1 s parado, fica invisível até se mexer."
+          ],
+          [
+           "Roubar Ouro",
+           "Do lado da cabana do Troll, rouba ouro para os Elfos a cada segundo. Só depois de 5 minutos de partida."
           ]
          ]
         ],
@@ -33016,41 +33048,73 @@
         "id": "wisp",
         "nome": "Wisp",
         "niveis": 1,
-        "papel": "São oito, da Árvore da Vida",
-        "texto": "Colhem madeira sozinhos. Os melhores saem dos níveis mais altos da Árvore da Vida.",
+        "papel": "São 15, da Mãe Natureza",
+        "texto": "Colhem madeira sozinhos. Até 15 por Elfo. Os seis primeiros duram 15 minutos; do 8 em diante, evoluem.",
         "dados": [
          [
           [
-           "Wisp Jovem",
-           "30 de ouro, colhe 0,2 por segundo"
+           "Wisp 1",
+           "512 de ouro, colhe 0,125 por segundo, vida 10"
           ],
           [
-           "Wisp Verde",
-           "100 de ouro, colhe 0,4 por segundo"
+           "Wisp 2",
+           "1.024 de ouro, colhe 0,25 por segundo, vida 10"
           ],
           [
-           "Wisp Ligeiro",
-           "330 de ouro, colhe 0,85 por segundo"
+           "Wisp 3",
+           "2.048 de ouro, colhe 0,5 por segundo, vida 10"
           ],
           [
-           "Wisp Radiante",
-           "1.100 de ouro, colhe 1,9 por segundo"
+           "Wisp 4",
+           "4.096 de ouro, colhe 1 por segundo, vida 10"
+          ],
+          [
+           "Wisp 5",
+           "20,5 mil de ouro, colhe 6 por segundo, vida 10"
+          ],
+          [
+           "Wisp 6",
+           "81,9 mil de ouro, colhe 36 por segundo, vida 10"
+          ],
+          [
+           "Wisp 7",
+           "262,1 mil de ouro, colhe 216 por segundo, vida 10"
+          ],
+          [
+           "Wisp 8",
+           "1.000 mil de ouro, colhe 1.296 por segundo, vida 10"
+          ],
+          [
+           "Wisp 9",
+           "1.000 mil de ouro, colhe 2.592 por segundo, vida 20"
+          ],
+          [
+           "Wisp 10",
+           "1.000 mil de ouro, colhe 3.888 por segundo, vida 30"
+          ],
+          [
+           "Wisp 11",
+           "1.000 mil de ouro, colhe 5.184 por segundo, vida 40"
+          ],
+          [
+           "Wisp 12",
+           "1.000 mil de ouro, colhe 6.480 por segundo, vida 50"
+          ],
+          [
+           "Wisp 13",
+           "1.000 mil de ouro, colhe 7.776 por segundo, vida 60"
+          ],
+          [
+           "Wisp 14",
+           "1.000 mil de ouro, colhe 9.072 por segundo, vida 70"
+          ],
+          [
+           "Wisp 15",
+           "1.000 mil de ouro, colhe 10.368 por segundo, vida 80"
           ],
           [
            "Wisp Dourado",
-           "3.600 de ouro, colhe 4,2 por segundo"
-          ],
-          [
-           "Wisp da Aurora",
-           "12 mil de ouro, colhe 9,5 por segundo"
-          ],
-          [
-           "Wisp Ancestral",
-           "36 mil de ouro, colhe 20 por segundo"
-          ],
-          [
-           "Wisp das Estrelas",
-           "100 mil de ouro, colhe 42 por segundo"
+           "2 de madeira. Vira uma Mina de Ouro; some em 5 minutos."
           ]
          ]
         ],
@@ -33061,6 +33125,103 @@
          ]
         ],
         "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+       },
+       {
+        "id": "trab",
+        "nome": "Trabalhador",
+        "niveis": 1,
+        "papel": "São 20, da Guilda",
+        "texto": "Conserta a base sozinho. Cada Elfo tem um, que pode evoluir.",
+        "dados": [
+         [
+          [
+           "Trabalhador 1",
+           "Treinar: 8 de ouro, 4 s. Conserta 4% por segundo. Precisa de Mercador 1."
+          ],
+          [
+           "Trabalhador 1 nv 2",
+           "Evoluir até ele: 16 de ouro. Conserta 5% por segundo. Precisa de Mercador 1."
+          ],
+          [
+           "Trabalhador 1 nv 3",
+           "Evoluir até ele: 16 de ouro. Conserta 6% por segundo. Precisa de Mercador 1."
+          ],
+          [
+           "Trabalhador 1 nv 4",
+           "Evoluir até ele: 16 de ouro. Conserta 7% por segundo. Precisa de Mercador 1."
+          ],
+          [
+           "Trabalhador 2",
+           "Treinar: 96 de ouro, 8 s. Evoluir até ele: 32 de ouro. Conserta 8% por segundo. Precisa de Mercador 2."
+          ],
+          [
+           "Trabalhador 2 nv 2",
+           "Evoluir até ele: 32 de ouro. Conserta 9% por segundo. Precisa de Mercador 2."
+          ],
+          [
+           "Trabalhador 2 nv 3",
+           "Evoluir até ele: 32 de ouro. Conserta 10% por segundo. Precisa de Mercador 2."
+          ],
+          [
+           "Trabalhador 2 nv 4",
+           "Evoluir até ele: 32 de ouro. Conserta 11% por segundo. Precisa de Mercador 2."
+          ],
+          [
+           "Trabalhador 3",
+           "Treinar: 512 de ouro, 16 s. Evoluir até ele: 64 de ouro. Conserta 12% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 3 nv 2",
+           "Evoluir até ele: 64 de ouro. Conserta 14% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 3 nv 3",
+           "Evoluir até ele: 64 de ouro. Conserta 14% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 3 nv 4",
+           "Evoluir até ele: 64 de ouro. Conserta 15% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 4",
+           "Treinar: 1.500 de ouro, 24 s. Evoluir até ele: 128 de ouro. Conserta 16% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 4 nv 2",
+           "Evoluir até ele: 256 de ouro. Conserta 17% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 4 nv 3",
+           "Evoluir até ele: 256 de ouro. Conserta 18% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 4 nv 4",
+           "Evoluir até ele: 256 de ouro. Conserta 19% por segundo. Precisa de Mercador 3."
+          ],
+          [
+           "Trabalhador 5",
+           "Treinar: 3.000 de ouro, 32 s. Evoluir até ele: 512 de ouro. Conserta 20% por segundo. Precisa de Laboratório 1."
+          ],
+          [
+           "Trabalhador 5 nv 2",
+           "Evoluir até ele: 2.048 de ouro e 1 de madeira. Conserta 21% por segundo. Precisa de Laboratório 1."
+          ],
+          [
+           "Trabalhador 5 nv 3",
+           "Evoluir até ele: 3.072 de ouro e 5 de madeira. Conserta 22% por segundo. Precisa de Laboratório 1."
+          ],
+          [
+           "Trabalhador 5 nv 4",
+           "Evoluir até ele: 10,2 mil de ouro e 50 de madeira. Conserta 23% por segundo. Precisa de Laboratório 1."
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_elfo_engenheiro_1",
+          0
+         ]
+        ]
        }
       ]
      },
@@ -33069,132 +33230,228 @@
       "tipo": "construcoes",
       "itens": [
        {
-        "id": "casa",
-        "nome": "Casa",
+        "id": "casa0",
+        "nome": "Tenda",
         "niveis": 5,
         "papel": "Dá ouro",
-        "texto": "Dá ouro o tempo todo e abriga os wisps. Cada nível rende quase o dobro e abre lugar para mais um wisp. Depois que o Troll é solto, ele vê o Elfo que não tiver Casa. Quem perde a sua tem 1 minuto para pôr outra.",
+        "texto": "Dá ouro o tempo todo, e cada nível dá o dobro. Vira Quartel e, no fim, Banco.",
         "dados": [
          [
           [
+           "Tenda 1",
+           ""
+          ],
+          [
            "Custa",
-           "0 a 50 de ouro"
+           "de graça"
           ],
           [
            "Vida",
-           "40 a 80"
+           "30"
           ],
           [
-           "Rende",
-           "2 a 4 por segundo"
+           "Defesa",
+           "13 (segura 43,8%)"
           ],
           [
-           "Wisps",
-           "3 a 4"
+           "Dá",
+           "1 de ouro por segundo"
           ],
           [
-           "Precisa de",
-           "Muralha 1"
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Tenda 2, Banco"
           ]
          ],
          [
           [
+           "Tenda 2",
+           ""
+          ],
+          [
            "Custa",
-           "100 a 200 de ouro"
+           "50 de ouro"
           ],
           [
            "Vida",
-           "160 a 320"
+           "30"
           ],
           [
-           "Rende",
-           "7 a 13 por segundo"
+           "Dá",
+           "2 de ouro por segundo"
           ],
           [
-           "Wisps",
-           "5 a 6"
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 1"
+           "Pedra 1"
+          ],
+          [
+           "Vira",
+           "Tenda 3"
           ]
          ],
          [
           [
-           "Custa",
-           "400 a 800 de ouro"
+           "Tenda 3",
+           ""
           ],
           [
-           "Madeira",
-           "0 a 32"
+           "Custa",
+           "100 de ouro"
           ],
           [
            "Vida",
-           "640 a 1.280"
+           "30"
           ],
           [
-           "Rende",
-           "24 a 44 por segundo"
+           "Dá",
+           "4 de ouro por segundo"
           ],
           [
-           "Wisps",
-           "7 a 8"
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 3"
+           "Pedra 4"
+          ],
+          [
+           "Vira",
+           "Tenda 4"
+          ],
+          [
+           "Tenda 4",
+           ""
+          ],
+          [
+           "Custa",
+           "200 de ouro"
+          ],
+          [
+           "Vida",
+           "80"
+          ],
+          [
+           "Dá",
+           "8 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Mercador 1"
+          ],
+          [
+           "Vira",
+           "Tenda 5"
           ]
          ],
          [
           [
-           "Custa",
-           "1.600 a 3.200 de ouro"
+           "Tenda 5",
+           ""
           ],
           [
-           "Madeira",
-           "64 a 128"
+           "Custa",
+           "400 de ouro"
           ],
           [
            "Vida",
-           "2.560 a 5.120"
+           "240"
           ],
           [
-           "Rende",
-           "80 a 145 por segundo"
+           "Defesa",
+           "5 (segura 23,1%)"
           ],
           [
-           "Wisps",
-           "9 a 10"
+           "Dá",
+           "16 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Muralha 11"
+           "Muralha Ultra 1"
+          ],
+          [
+           "Vira",
+           "Tenda 6"
           ]
          ],
          [
           [
-           "Custa",
-           "6.400 a 12,8 mil de ouro"
+           "Tenda 6",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 512"
+           "Custa",
+           "800 de ouro e 32 de madeira"
           ],
           [
            "Vida",
-           "10,2 mil a 20,5 mil"
+           "480"
           ],
           [
-           "Rende",
-           "260 a 470 por segundo"
+           "Defesa",
+           "5 (segura 23,1%)"
           ],
           [
-           "Wisps",
-           "11 a 12"
+           "Dá",
+           "32 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 5 e Muralha 13"
+           "Mercador 2"
+          ],
+          [
+           "Vira",
+           "Tenda 7"
+          ],
+          [
+           "Tenda 7",
+           ""
+          ],
+          [
+           "Custa",
+           "1.600 de ouro e 64 de madeira"
+          ],
+          [
+           "Vida",
+           "960"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Dá",
+           "64 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Ultra 4"
+          ],
+          [
+           "Vira",
+           "Quartel 1"
           ]
          ]
         ],
@@ -33217,6 +33474,708 @@
          ],
          [
           "elfo_lar",
+          5
+         ]
+        ],
+        "rotulo": [
+         "1",
+         "2",
+         "3 e 4",
+         "5",
+         "6 e 7"
+        ]
+       },
+       {
+        "id": "casa1",
+        "nome": "Quartel",
+        "niveis": 5,
+        "papel": "Dá ouro",
+        "texto": "Dá ouro o tempo todo, e cada nível dá o dobro. Vira Quartel e, no fim, Banco.",
+        "dados": [
+         [
+          [
+           "Quartel 1",
+           ""
+          ],
+          [
+           "Custa",
+           "3.200 de ouro e 128 de madeira"
+          ],
+          [
+           "Vida",
+           "4.000"
+          ],
+          [
+           "Dá",
+           "128 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Demoníaca 1"
+          ],
+          [
+           "Vira",
+           "Quartel 2"
+          ]
+         ],
+         [
+          [
+           "Quartel 2",
+           ""
+          ],
+          [
+           "Custa",
+           "6.400 de ouro e 256 de madeira"
+          ],
+          [
+           "Vida",
+           "8.000"
+          ],
+          [
+           "Dá",
+           "256 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Demoníaca 2"
+          ],
+          [
+           "Vira",
+           "Quartel 3"
+          ]
+         ],
+         [
+          [
+           "Quartel 3",
+           ""
+          ],
+          [
+           "Custa",
+           "12,8 mil de ouro e 512 de madeira"
+          ],
+          [
+           "Vida",
+           "16.000"
+          ],
+          [
+           "Dá",
+           "512 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Demoníaca 3"
+          ],
+          [
+           "Vira",
+           "Quartel 4"
+          ],
+          [
+           "Quartel 4",
+           ""
+          ],
+          [
+           "Custa",
+           "25,6 mil de ouro e 1.024 de madeira"
+          ],
+          [
+           "Vida",
+           "32.000"
+          ],
+          [
+           "Dá",
+           "1.024 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Demoníaca 4"
+          ],
+          [
+           "Vira",
+           "Quartel 5"
+          ]
+         ],
+         [
+          [
+           "Quartel 5",
+           ""
+          ],
+          [
+           "Custa",
+           "51,2 mil de ouro e 2.048 de madeira"
+          ],
+          [
+           "Vida",
+           "64.000"
+          ],
+          [
+           "Dá",
+           "2.048 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Demoníaca 5"
+          ],
+          [
+           "Vira",
+           "Quartel 6"
+          ]
+         ],
+         [
+          [
+           "Quartel 6",
+           ""
+          ],
+          [
+           "Custa",
+           "102,4 mil de ouro e 4.096 de madeira"
+          ],
+          [
+           "Vida",
+           "128.000"
+          ],
+          [
+           "Dá",
+           "4.096 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Dracônica 1"
+          ],
+          [
+           "Vira",
+           "Quartel 7"
+          ],
+          [
+           "Quartel 7",
+           ""
+          ],
+          [
+           "Custa",
+           "204,8 mil de ouro e 8.192 de madeira"
+          ],
+          [
+           "Vida",
+           "256.000"
+          ],
+          [
+           "Dá",
+           "8.192 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Muralha Dracônica 2"
+          ],
+          [
+           "Vira",
+           "Banco"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "elfo_quartel",
+          1
+         ],
+         [
+          "elfo_quartel",
+          2
+         ],
+         [
+          "elfo_quartel",
+          3
+         ],
+         [
+          "elfo_quartel",
+          4
+         ],
+         [
+          "elfo_quartel",
+          5
+         ]
+        ],
+        "rotulo": [
+         "1",
+         "2",
+         "3 e 4",
+         "5",
+         "6 e 7"
+        ]
+       },
+       {
+        "id": "casa2",
+        "nome": "Banco",
+        "niveis": 1,
+        "papel": "Dá ouro",
+        "texto": "Dá ouro o tempo todo, e cada nível dá o dobro. Vira Quartel e, no fim, Banco.",
+        "dados": [
+         [
+          [
+           "Banco",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "999.999"
+          ],
+          [
+           "Dá",
+           "32.768 de ouro por segundo"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Dragão Dourado"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "elfo_sede",
+          5
+         ]
+        ]
+       },
+       {
+        "id": "mercador0",
+        "nome": "Mercador",
+        "niveis": 3,
+        "papel": "Troca ouro por madeira",
+        "texto": "Troca ouro por madeira e libera quase tudo. O preço é o mesmo para todos: sobe quando alguém compra e cai quando alguém vende. Até 2 por Elfo.",
+        "dados": [
+         [
+          [
+           "Mercador 1",
+           ""
+          ],
+          [
+           "Custa",
+           "64 de ouro"
+          ],
+          [
+           "Vida",
+           "64"
+          ],
+          [
+           "Demora",
+           "5 s"
+          ],
+          [
+           "Vira",
+           "Mercador 2"
+          ]
+         ],
+         [
+          [
+           "Mercador 2",
+           ""
+          ],
+          [
+           "Custa",
+           "256 de ouro"
+          ],
+          [
+           "Vida",
+           "256"
+          ],
+          [
+           "Demora",
+           "5 s"
+          ],
+          [
+           "Vira",
+           "Mercador 3"
+          ]
+         ],
+         [
+          [
+           "Mercador 3",
+           ""
+          ],
+          [
+           "Custa",
+           "1.024 de ouro"
+          ],
+          [
+           "Vida",
+           "4.096"
+          ],
+          [
+           "Demora",
+           "5 s"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "elfo_loja",
+          2
+         ],
+         [
+          "elfo_loja",
+          4
+         ],
+         [
+          "elfo_loja",
+          5
+         ]
+        ],
+        "rotulo": [
+         "1",
+         "2",
+         "3"
+        ],
+        "veio": "Veio da base Elfos: é a construção Feira da Clareira."
+       },
+       {
+        "id": "natureza0",
+        "nome": "Mãe Natureza",
+        "niveis": 1,
+        "papel": "Cria os wisps",
+        "texto": "Cria os wisps, que tiram madeira das árvores, e os Wisps Dourados, que viram Minas de Ouro. Até 3 por Elfo.",
+        "dados": [
+         [
+          [
+           "Mãe Natureza",
+           ""
+          ],
+          [
+           "Custa",
+           "128 de ouro"
+          ],
+          [
+           "Vida",
+           "128"
+          ],
+          [
+           "Demora",
+           "6 s"
+          ],
+          [
+           "Precisa de",
+           "Mercador 1"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "elfo_bosque",
+          4
+         ]
+        ],
+        "veio": "Veio da base Elfos: é a construção Árvore da Vida."
+       },
+       {
+        "id": "mina0",
+        "nome": "Mina de Ouro",
+        "niveis": 5,
+        "papel": "Dá ouro até acabar",
+        "texto": "Dá ouro até acabar. Cada uma gasta um Wisp Dourado e se paga em madeira.",
+        "dados": [
+         [
+          [
+           "Mina de Ouro 1",
+           ""
+          ],
+          [
+           "Custa",
+           "8 de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "1 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "900 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Mina de Ouro 2",
+           ""
+          ],
+          [
+           "Custa",
+           "128 de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "8 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "7.200 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ]
+         ],
+         [
+          [
+           "Mina de Ouro 3",
+           ""
+          ],
+          [
+           "Custa",
+           "512 de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "32 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "15.360 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Mina de Ouro 4",
+           ""
+          ],
+          [
+           "Custa",
+           "2.048 de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "128 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "61.440 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ]
+         ],
+         [
+          [
+           "Mina de Ouro 5",
+           ""
+          ],
+          [
+           "Custa",
+           "16,4 mil de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "512 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "245.760 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Mina de Ouro 6",
+           ""
+          ],
+          [
+           "Custa",
+           "65,5 mil de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "2.048 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "2.000.000 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ]
+         ],
+         [
+          [
+           "Mina de Ouro 7",
+           ""
+          ],
+          [
+           "Custa",
+           "128,1 mil de madeira"
+          ],
+          [
+           "Vida",
+           "10"
+          ],
+          [
+           "Dá",
+           "4.096 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "3.000.000 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Mina de Ouro 8",
+           ""
+          ],
+          [
+           "Custa",
+           "262,1 mil de madeira"
+          ],
+          [
+           "Vida",
+           "20"
+          ],
+          [
+           "Dá",
+           "8.192 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "3.500.000 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ]
+         ],
+         [
+          [
+           "Mina de Ouro 9",
+           ""
+          ],
+          [
+           "Custa",
+           "512,1 mil de madeira"
+          ],
+          [
+           "Vida",
+           "30"
+          ],
+          [
+           "Dá",
+           "24.576 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "4.000.000 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Mina de Ouro 10",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "30"
+          ],
+          [
+           "Dá",
+           "32.768 de ouro por segundo"
+          ],
+          [
+           "Tem",
+           "12.000.000 de ouro"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "elfo_garimpo",
+          1
+         ],
+         [
+          "elfo_garimpo",
+          2
+         ],
+         [
+          "elfo_garimpo",
+          3
+         ],
+         [
+          "elfo_garimpo",
+          4
+         ],
+         [
+          "elfo_garimpo",
           5
          ]
         ],
@@ -33227,764 +34186,368 @@
          "7 e 8",
          "9 e 10"
         ],
-        "veio": "Veio da base Elfos: é a construção Casa na Árvore."
+        "veio": "Veio da base Elfos: é a construção Mina Enraizada."
        },
        {
-        "id": "salao",
-        "nome": "Salão da Copa",
-        "niveis": 5,
-        "papel": "Libera o resto",
-        "texto": "Libera níveis melhores de tudo. Nele se compra e se vende madeira.",
+        "id": "guilda0",
+        "nome": "Guilda dos Trabalhadores",
+        "niveis": 1,
+        "papel": "Treina o trabalhador",
+        "texto": "Treina o trabalhador, que conserta a base. Cada Elfo tem um. Até 2 por Elfo.",
         "dados": [
          [
           [
+           "Guilda dos Trabalhadores",
+           ""
+          ],
+          [
            "Custa",
-           "64 de ouro"
+           "16 de ouro"
           ],
           [
            "Vida",
-           "200"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "260 de ouro"
+           "64"
           ],
           [
-           "Vida",
-           "500"
-          ],
-          [
-           "Precisa de",
-           "Muralha 5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "600 de ouro"
-          ],
-          [
-           "Vida",
-           "1.200"
-          ],
-          [
-           "Precisa de",
-           "Muralha 7"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "1.700 de ouro"
-          ],
-          [
-           "Madeira",
-           "30"
-          ],
-          [
-           "Vida",
-           "3.000"
-          ],
-          [
-           "Precisa de",
-           "Muralha 9"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "3.200 de ouro"
-          ],
-          [
-           "Madeira",
-           "70"
-          ],
-          [
-           "Vida",
-           "6.000"
-          ],
-          [
-           "Precisa de",
-           "Muralha 11"
+           "Demora",
+           "2 s"
           ]
          ]
         ],
         "mods": [
          [
-          "elfo_sede",
-          1
-         ],
-         [
-          "elfo_sede",
-          2
-         ],
-         [
-          "elfo_sede",
-          3
-         ],
-         [
-          "elfo_sede",
+          "te_oficina",
           4
-         ],
-         [
-          "elfo_sede",
-          5
          ]
-        ],
-        "veio": "Veio da base Elfos: é a construção Salão da Copa."
+        ]
        },
        {
-        "id": "bosque",
-        "nome": "Árvore da Vida",
+        "id": "lab0",
+        "nome": "Laboratório",
         "niveis": 5,
-        "papel": "Cria os wisps",
-        "texto": "Nela se compram os wisps, que colhem madeira nas árvores de colher da base. O Troll apaga os que alcançar. Cada nível libera wisps melhores. Quantos cabem depende do nível da Casa.",
+        "papel": "Libera os últimos níveis",
+        "texto": "Libera a Muralha Dracônica, as torres da 9 em diante e o trabalhador 5. Até 2 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "80 de ouro"
+           "Laboratório 1",
+           ""
           ],
           [
-           "Vida",
-           "100"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 1"
-          ]
-         ],
-         [
-          [
            "Custa",
-           "800 de ouro"
+           "512 de madeira"
           ],
           [
            "Vida",
            "200"
           ],
           [
+           "Demora",
+           "6 s"
+          ],
+          [
            "Precisa de",
-           "Salão da Copa 1"
+           "Mercador 3"
+          ],
+          [
+           "Vira",
+           "Laboratório 2"
+          ],
+          [
+           "Laboratório 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 3"
           ]
          ],
          [
           [
+           "Laboratório 3",
+           ""
+          ],
+          [
            "Custa",
-           "5.000 de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
            "Vida",
-           "400"
+           "200"
           ],
           [
-           "Precisa de",
-           "Salão da Copa 3"
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 4 nv 1"
+          ],
+          [
+           "Laboratório 4 nv 1",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 4 nv 2"
+          ],
+          [
+           "Laboratório 4 nv 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 4 nv 3"
           ]
          ],
          [
           [
+           "Laboratório 4 nv 3",
+           ""
+          ],
+          [
            "Custa",
-           "14 mil de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
            "Vida",
-           "800"
+           "200"
           ],
           [
-           "Precisa de",
-           "Salão da Copa 4"
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 4 nv 4"
+          ],
+          [
+           "Laboratório 4 nv 4",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 4 nv 5"
+          ],
+          [
+           "Laboratório 4 nv 5",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 5 nv 1"
           ]
          ],
          [
           [
+           "Laboratório 5 nv 1",
+           ""
+          ],
+          [
            "Custa",
-           "26 mil de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
            "Vida",
-           "1.600"
+           "200"
           ],
           [
-           "Precisa de",
-           "Salão da Copa 5"
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 5 nv 2"
+          ],
+          [
+           "Laboratório 5 nv 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 5 nv 3"
+          ],
+          [
+           "Laboratório 5 nv 3",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 5 nv 4"
+          ]
+         ],
+         [
+          [
+           "Laboratório 5 nv 4",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 5 nv 5"
+          ],
+          [
+           "Laboratório 5 nv 5",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Laboratório 6 nv 1"
+          ],
+          [
+           "Laboratório 6 nv 1",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Demora",
+           "1 s"
           ]
          ]
         ],
         "mods": [
          [
-          "elfo_bosque",
+          "te_lab",
           1
          ],
          [
-          "elfo_bosque",
+          "te_lab",
           2
          ],
          [
-          "elfo_bosque",
+          "te_lab",
           3
          ],
          [
-          "elfo_bosque",
+          "te_lab",
           4
          ],
          [
-          "elfo_bosque",
-          5
-         ]
-        ],
-        "veio": "Veio da base Elfos: é a construção Árvore da Vida."
-       },
-       {
-        "id": "mina",
-        "nome": "Mina de Ouro",
-        "niveis": 5,
-        "papel": "Dá ouro até acabar",
-        "texto": "Ponha no chão, clique nela e escolha o nível, que se paga em madeira: aí ela começa a dar ouro, até o veio acabar e o lugar ficar livre.",
-        "dados": [
-         [
-          [
-           "Madeira",
-           "30"
-          ],
-          [
-           "Vida",
-           "120"
-          ],
-          [
-           "Rende",
-           "3 por segundo"
-          ],
-          [
-           "Veio",
-           "1.080 de ouro"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 1"
-          ]
-         ],
-         [
-          [
-           "Madeira",
-           "90 a 260"
-          ],
-          [
-           "Vida",
-           "240 a 480"
-          ],
-          [
-           "Rende",
-           "8 a 19 por segundo"
-          ],
-          [
-           "Veio",
-           "3.200 a 8.360 de ouro"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 2"
-          ]
-         ],
-         [
-          [
-           "Madeira",
-           "750"
-          ],
-          [
-           "Vida",
-           "960"
-          ],
-          [
-           "Rende",
-           "45 por segundo"
-          ],
-          [
-           "Veio",
-           "21,6 mil de ouro"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 3"
-          ]
-         ],
-         [
-          [
-           "Madeira",
-           "2.200 a 6.000"
-          ],
-          [
-           "Vida",
-           "1.920 a 3.840"
-          ],
-          [
-           "Rende",
-           "105 a 250 por segundo"
-          ],
-          [
-           "Veio",
-           "54,6 mil a 140 mil de ouro"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ],
-         [
-          [
-           "Madeira",
-           "17 mil a 45 mil"
-          ],
-          [
-           "Vida",
-           "7.680 a 15,4 mil"
-          ],
-          [
-           "Rende",
-           "610 a 1.450 por segundo"
-          ],
-          [
-           "Veio",
-           "366 mil a 928 mil de ouro"
-          ],
-          [
-           "Precisa de",
-           "Laboratório 1"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "elfo_garimpo",
-          1
-         ],
-         [
-          "elfo_garimpo",
-          2
-         ],
-         [
-          "elfo_garimpo",
-          3
-         ],
-         [
-          "elfo_garimpo",
-          4
-         ],
-         [
-          "elfo_garimpo",
+          "te_lab",
           5
          ]
         ],
         "rotulo": [
-         "1",
-         "2 e 3",
-         "4",
-         "5 e 6",
-         "7 e 8"
-        ],
-        "veio": "Veio da base Elfos: é a construção Mina Enraizada."
-       },
-       {
-        "id": "oficina",
-        "nome": "Oficina",
-        "niveis": 5,
-        "papel": "Conserta a base",
-        "texto": "Os consertadores arrumam sozinhos o que estiver quebrado na base.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "60 de ouro"
-          ],
-          [
-           "Vida",
-           "60"
-          ],
-          [
-           "Conserta",
-           "0,5% por segundo"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "500 de ouro"
-          ],
-          [
-           "Vida",
-           "120"
-          ],
-          [
-           "Conserta",
-           "0,8% por segundo"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 1"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "3.000 de ouro"
-          ],
-          [
-           "Vida",
-           "240"
-          ],
-          [
-           "Conserta",
-           "1,1% por segundo"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 2"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "14 mil de ouro"
-          ],
-          [
-           "Vida",
-           "480"
-          ],
-          [
-           "Conserta",
-           "1,4% por segundo"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 4"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "60 mil de ouro"
-          ],
-          [
-           "Vida",
-           "960"
-          ],
-          [
-           "Conserta",
-           "1,8% por segundo"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_oficina",
-          1
-         ],
-         [
-          "te_oficina",
-          2
-         ],
-         [
-          "te_oficina",
-          3
-         ],
-         [
-          "te_oficina",
-          4
-         ],
-         [
-          "te_oficina",
-          5
-         ]
+         "1 e 2",
+         "3 a 4.2",
+         "4.3 a 4.5",
+         "5.1 a 5.3",
+         "5.4 a 6.1"
         ]
-       },
-       {
-        "id": "lab",
-        "nome": "Laboratório",
-        "niveis": 5,
-        "papel": "Libera os últimos níveis",
-        "texto": "Libera os últimos níveis da Muralha, das torres e da Mina de Ouro. Cada nível dele deixa as suas torres 4% mais fortes.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "6.000 de ouro"
-          ],
-          [
-           "Madeira",
-           "256"
-          ],
-          [
-           "Vida",
-           "3.000"
-          ],
-          [
-           "Torres",
-           "+0% de dano"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "20 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "600"
-          ],
-          [
-           "Vida",
-           "6.000"
-          ],
-          [
-           "Torres",
-           "+4% de dano"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "50 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "1.500"
-          ],
-          [
-           "Vida",
-           "12 mil"
-          ],
-          [
-           "Torres",
-           "+8% de dano"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "120 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "3.000"
-          ],
-          [
-           "Vida",
-           "24 mil"
-          ],
-          [
-           "Torres",
-           "+12% de dano"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "250 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "6.000"
-          ],
-          [
-           "Vida",
-           "48 mil"
-          ],
-          [
-           "Torres",
-           "+16% de dano"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_lab",
-          1
-         ],
-         [
-          "te_lab",
-          2
-         ],
-         [
-          "te_lab",
-          3
-         ],
-         [
-          "te_lab",
-          4
-         ],
-         [
-          "te_lab",
-          5
-         ]
-        ]
-       },
-       {
-        "id": "poco",
-        "nome": "Poço da Lua",
-        "niveis": 5,
-        "papel": "Cura",
-        "texto": "Perto dele você se cura e suas magias voltam mais rápido.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "300 de ouro"
-          ],
-          [
-           "Vida",
-           "300"
-          ],
-          [
-           "Cura",
-           "4% por segundo"
-          ],
-          [
-           "Raio",
-           "9"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 1"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "1.200 de ouro"
-          ],
-          [
-           "Vida",
-           "600"
-          ],
-          [
-           "Cura",
-           "5% por segundo"
-          ],
-          [
-           "Raio",
-           "10"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 2"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "5.000 de ouro"
-          ],
-          [
-           "Vida",
-           "1.200"
-          ],
-          [
-           "Cura",
-           "6% por segundo"
-          ],
-          [
-           "Raio",
-           "11"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 3"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "20 mil de ouro"
-          ],
-          [
-           "Vida",
-           "2.400"
-          ],
-          [
-           "Cura",
-           "7% por segundo"
-          ],
-          [
-           "Raio",
-           "12"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 4"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "80 mil de ouro"
-          ],
-          [
-           "Vida",
-           "4.800"
-          ],
-          [
-           "Cura",
-           "8% por segundo"
-          ],
-          [
-           "Raio",
-           "13"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "elfo_poco",
-          1
-         ],
-         [
-          "elfo_poco",
-          2
-         ],
-         [
-          "elfo_poco",
-          3
-         ],
-         [
-          "elfo_poco",
-          4
-         ],
-         [
-          "elfo_poco",
-          5
-         ]
-        ],
-        "veio": "Veio da base Elfos: é a construção Poço da Lua."
        }
       ]
      },
@@ -33993,104 +34556,592 @@
       "tipo": "construcoes",
       "itens": [
        {
-        "id": "muro",
+        "id": "muro0",
         "nome": "Muralha",
         "niveis": 5,
         "papel": "Fecha a base",
-        "texto": "Fecha a base. O Troll precisa derrubar; os Elfos passam por ela como num portão.",
+        "texto": "Fecha a base. O Troll precisa derrubar; os Elfos passam. Cada golpe dele enche a barra antifeed: cheia, ela deixa de dar ouro a ele por 1 minuto. Até 2 por Elfo.",
         "dados": [
          [
           [
+           "Pedra 1",
+           ""
+          ],
+          [
            "Custa",
-           "4 a 16 de ouro"
+           "4 de ouro"
           ],
           [
            "Vida",
-           "100 a 250"
+           "30"
           ],
           [
-           "Armadura",
-           "1 a 2"
+           "Antifeed",
+           "10 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Pedra 2, Muralha Dracônica 1, Muralha Dracônica 2, Dragão Dourado"
+          ],
+          [
+           "Pedra 2",
+           ""
+          ],
+          [
+           "Custa",
+           "8 de ouro"
+          ],
+          [
+           "Vida",
+           "60"
+          ],
+          [
+           "Antifeed",
+           "20 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Pedra 3"
+          ],
+          [
+           "Pedra 3",
+           ""
+          ],
+          [
+           "Custa",
+           "16 de ouro"
+          ],
+          [
+           "Vida",
+           "120"
+          ],
+          [
+           "Antifeed",
+           "30 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Pedra 4"
+          ],
+          [
+           "Pedra 4",
+           ""
+          ],
+          [
+           "Custa",
+           "32 de ouro"
+          ],
+          [
+           "Vida",
+           "160"
+          ],
+          [
+           "Antifeed",
+           "40 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Bandeira"
+          ],
+          [
+           "Vira",
+           "Pedra 5"
           ]
          ],
          [
           [
+           "Pedra 5",
+           ""
+          ],
+          [
            "Custa",
-           "32 a 256 de ouro"
+           "64 de ouro"
           ],
           [
            "Vida",
-           "380 a 1.600"
+           "240"
           ],
           [
-           "Armadura",
-           "2 a 4"
+           "Antifeed",
+           "50 golpes"
           ],
           [
-           "Precisa de",
-           "Salão da Copa 1"
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Ultra 1"
+          ],
+          [
+           "Muralha Ultra 1",
+           ""
+          ],
+          [
+           "Custa",
+           "128 de ouro"
+          ],
+          [
+           "Vida",
+           "480"
+          ],
+          [
+           "Defesa",
+           "1 (segura 5,7%)"
+          ],
+          [
+           "Antifeed",
+           "60 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Ultra 2"
+          ],
+          [
+           "Muralha Ultra 2",
+           ""
+          ],
+          [
+           "Custa",
+           "256 de ouro"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "2 (segura 10,7%)"
+          ],
+          [
+           "Antifeed",
+           "65 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Ultra 3"
+          ],
+          [
+           "Muralha Ultra 3",
+           ""
+          ],
+          [
+           "Custa",
+           "512 de ouro"
+          ],
+          [
+           "Vida",
+           "1.280"
+          ],
+          [
+           "Defesa",
+           "3 (segura 15,3%)"
+          ],
+          [
+           "Antifeed",
+           "70 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Ultra 4"
           ]
          ],
          [
           [
+           "Muralha Ultra 4",
+           ""
+          ],
+          [
            "Custa",
-           "512 a 2.048 de ouro"
+           "1.024 de ouro"
           ],
           [
            "Vida",
-           "2.900 a 10,2 mil"
+           "2.560"
           ],
           [
-           "Armadura",
-           "4 a 6"
+           "Defesa",
+           "4 (segura 19,4%)"
+          ],
+          [
+           "Antifeed",
+           "75 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Ultra 5"
+          ],
+          [
+           "Muralha Ultra 5",
+           ""
+          ],
+          [
+           "Custa",
+           "2.048 de ouro"
+          ],
+          [
+           "Vida",
+           "5.120"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Antifeed",
+           "75 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Demoníaca 1"
+          ],
+          [
+           "Muralha Demoníaca 1",
+           ""
+          ],
+          [
+           "Custa",
+           "4.096 de ouro e 32 de madeira"
+          ],
+          [
+           "Vida",
+           "10.240"
+          ],
+          [
+           "Defesa",
+           "7 (segura 29,6%)"
+          ],
+          [
+           "Antifeed",
+           "100 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 1"
+           "Mercador 2"
+          ],
+          [
+           "Vira",
+           "Muralha Demoníaca 2"
+          ],
+          [
+           "Muralha Demoníaca 2",
+           ""
+          ],
+          [
+           "Custa",
+           "8.192 de ouro e 64 de madeira"
+          ],
+          [
+           "Vida",
+           "20.480"
+          ],
+          [
+           "Defesa",
+           "10 (segura 37,5%)"
+          ],
+          [
+           "Antifeed",
+           "100 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Demoníaca 3"
           ]
          ],
          [
           [
-           "Custa",
-           "4.096 a 32,8 mil de ouro"
+           "Muralha Demoníaca 3",
+           ""
           ],
           [
-           "Madeira",
-           "32 a 256"
+           "Custa",
+           "16,4 mil de ouro e 128 de madeira"
           ],
           [
            "Vida",
-           "20,5 mil a 163,8 mil"
+           "40.960"
           ],
           [
-           "Armadura",
-           "8 a 14"
+           "Defesa",
+           "15 (segura 47,4%)"
+          ],
+          [
+           "Antifeed",
+           "150 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Demoníaca 4"
+          ],
+          [
+           "Muralha Demoníaca 4",
+           ""
+          ],
+          [
+           "Custa",
+           "32,8 mil de ouro e 256 de madeira"
+          ],
+          [
+           "Vida",
+           "81.920"
+          ],
+          [
+           "Defesa",
+           "20 (segura 54,5%)"
+          ],
+          [
+           "Antifeed",
+           "200 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Demoníaca 5"
+          ],
+          [
+           "Muralha Demoníaca 5",
+           ""
+          ],
+          [
+           "Custa",
+           "65,6 mil de ouro e 512 de madeira"
+          ],
+          [
+           "Vida",
+           "163.840"
+          ],
+          [
+           "Defesa",
+           "30 (segura 64,3%)"
+          ],
+          [
+           "Antifeed",
+           "250 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Muralha Dracônica 1"
+          ],
+          [
+           "Muralha Dracônica 1",
+           ""
+          ],
+          [
+           "Custa",
+           "131,1 mil de ouro e 1.024 de madeira"
+          ],
+          [
+           "Vida",
+           "327.680"
+          ],
+          [
+           "Defesa",
+           "42 (segura 71,6%)"
+          ],
+          [
+           "Antifeed",
+           "300 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 3"
+           "Laboratório 1"
+          ],
+          [
+           "Vira",
+           "Muralha Dracônica 2"
           ]
          ],
          [
           [
-           "Custa",
-           "65,5 mil a 320 mil de ouro"
+           "Muralha Dracônica 2",
+           ""
           ],
           [
-           "Madeira",
-           "512 a 2.048"
+           "Custa",
+           "262,1 mil de ouro e 2.048 de madeira"
           ],
           [
            "Vida",
-           "300 mil a 900 mil"
+           "655.360"
           ],
           [
-           "Armadura",
-           "16 a 32"
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Antifeed",
+           "350 golpes"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Dragão Dourado"
+          ],
+          [
+           "Dragão Dourado",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "999.999"
+          ],
+          [
+           "Defesa",
+           "128 (segura 88,5%)"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Vira",
+           "Dragão da Água"
+          ],
+          [
+           "Dragão da Água",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "999.999"
+          ],
+          [
+           "Defesa",
+           "196 (segura 92,2%)"
+          ],
+          [
+           "Demora",
+           "2 s"
           ],
           [
            "Precisa de",
-           "Salão da Copa 5 e Laboratório 1"
+           "Laboratório 4 nv 1 e Banco e Torre 18 e Bandeira"
+          ],
+          [
+           "Vira",
+           "Dragão do Fogo"
+          ],
+          [
+           "Dragão do Fogo",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "999.999"
+          ],
+          [
+           "Defesa",
+           "256 (segura 93,9%)"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 5 nv 1 e Banco e Torre 21"
+          ],
+          [
+           "Vira",
+           "Golem de Cristal"
+          ],
+          [
+           "Golem de Cristal",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "999.999"
+          ],
+          [
+           "Defesa",
+           "384 (segura 95,8%)"
+          ],
+          [
+           "Demora",
+           "2 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 6 nv 1 e Banco e Torre 22"
           ]
          ]
         ],
@@ -34117,175 +35168,75 @@
          ]
         ],
         "rotulo": [
-         "1 a 3",
-         "4 a 7",
-         "8 a 10",
-         "11 a 14",
-         "15 a 18"
+         "Pedra 1",
+         "Pedra 5",
+         "Muralha Ultra 4",
+         "Muralha Demoníaca 3",
+         "Muralha Dracônica 2"
         ]
        },
        {
-        "id": "visao",
-        "nome": "Olho da Coruja",
-        "niveis": 5,
-        "papel": "Vigia",
-        "texto": "Enxerga longe e revela o Troll invisível.",
+        "id": "bandeira0",
+        "nome": "Bandeira",
+        "niveis": 1,
+        "papel": "Marca a base",
+        "texto": "Marca a base como sua: ninguém mais constrói nela. É de graça, e a Pedra 4 precisa dela.",
         "dados": [
          [
           [
-           "Custa",
-           "200 de ouro"
+           "Bandeira",
+           ""
           ],
           [
-           "Madeira",
-           "20"
+           "Custa",
+           "de graça"
           ],
           [
            "Vida",
-           "300"
+           "12"
           ],
           [
-           "Enxerga",
-           "21 passos ou mais"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 2"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "800 de ouro"
-          ],
-          [
-           "Madeira",
-           "60"
-          ],
-          [
-           "Vida",
-           "600"
-          ],
-          [
-           "Enxerga",
-           "21 passos ou mais"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 2"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "3.000 de ouro"
-          ],
-          [
-           "Madeira",
-           "150"
-          ],
-          [
-           "Vida",
-           "1.200"
-          ],
-          [
-           "Enxerga",
-           "21 passos ou mais"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 3"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "12 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "400"
-          ],
-          [
-           "Vida",
-           "2.400"
-          ],
-          [
-           "Enxerga",
-           "21 passos ou mais"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 4"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "40 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "1.000"
-          ],
-          [
-           "Vida",
-           "4.800"
-          ],
-          [
-           "Enxerga",
-           "21 passos ou mais"
-          ],
-          [
-           "Precisa de",
-           "Salão da Copa 5"
+           "Demora",
+           "0,1 s"
           ]
          ]
         ],
         "mods": [
          [
-          "te_visao",
+          "te_bandeira",
           1
-         ],
-         [
-          "te_visao",
-          2
-         ],
-         [
-          "te_visao",
-          3
-         ],
-         [
-          "te_visao",
-          4
-         ],
-         [
-          "te_visao",
-          5
          ]
         ]
        }
       ]
      },
      {
-      "nome": "Torres, até o nível 10",
+      "nome": "Torres",
       "tipo": "construcoes",
       "itens": [
        {
         "id": "torre0",
-        "nome": "Árvore Guardiã",
-        "niveis": 3,
-        "papel": "Dano",
-        "texto": "Joga pedras. É a que mais machuca no começo.",
+        "nome": "Torre 1 a 10",
+        "niveis": 5,
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
+           "Torre 1",
+           ""
+          ],
+          [
            "Custa",
-           "16 a 40 de ouro"
+           "4 de ouro"
+          ],
+          [
+           "Vida",
+           "12"
           ],
           [
            "Dano",
-           "8 a 32"
+           "1"
           ],
           [
            "Atira a cada",
@@ -34293,17 +35244,97 @@
           ],
           [
            "Alcance",
-           "13"
+           "600"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Vira",
+           "Torre 2, Torre 10 nv 2, Torre 11, Torre 12, Torre 13, Torre da Visão"
+          ],
+          [
+           "Torre 2",
+           ""
+          ],
+          [
+           "Custa",
+           "16 de ouro"
+          ],
+          [
+           "Vida",
+           "14"
+          ],
+          [
+           "Dano",
+           "2"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 3"
+          ],
+          [
+           "Torre 3",
+           ""
+          ],
+          [
+           "Custa",
+           "32 de ouro"
+          ],
+          [
+           "Vida",
+           "16"
+          ],
+          [
+           "Dano",
+           "4"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 4"
           ]
          ],
          [
           [
+           "Torre 4",
+           ""
+          ],
+          [
            "Custa",
-           "80 a 320 de ouro"
+           "64 de ouro"
+          ],
+          [
+           "Vida",
+           "18"
           ],
           [
            "Dano",
-           "56 a 165"
+           "8"
           ],
           [
            "Atira a cada",
@@ -34311,21 +35342,101 @@
           ],
           [
            "Alcance",
-           "13 a 14,5"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 5"
+          ],
+          [
+           "Torre 5",
+           ""
+          ],
+          [
+           "Custa",
+           "128 de ouro"
+          ],
+          [
+           "Vida",
+           "20"
+          ],
+          [
+           "Dano",
+           "16"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Mercador 2"
+          ],
+          [
+           "Vira",
+           "Torre 6"
+          ],
+          [
+           "Torre 6",
+           ""
+          ],
+          [
+           "Custa",
+           "256 de ouro"
+          ],
+          [
+           "Vida",
+           "140"
+          ],
+          [
+           "Dano",
+           "32"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 7"
           ]
          ],
          [
           [
-           "Custa",
-           "640 a 5.120 de ouro"
+           "Torre 7",
+           ""
           ],
           [
-           "Madeira",
-           "16 a 128"
+           "Custa",
+           "512 de ouro e 2 de madeira"
+          ],
+          [
+           "Vida",
+           "200"
           ],
           [
            "Dano",
-           "310 a 2.200"
+           "64"
           ],
           [
            "Atira a cada",
@@ -34333,7 +35444,131 @@
           ],
           [
            "Alcance",
-           "14,5"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Mercador 3"
+          ],
+          [
+           "Vira",
+           "Torre 8"
+          ],
+          [
+           "Torre 8",
+           ""
+          ],
+          [
+           "Custa",
+           "1.024 de ouro e 4 de madeira"
+          ],
+          [
+           "Vida",
+           "250"
+          ],
+          [
+           "Dano",
+           "128"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 9"
+          ]
+         ],
+         [
+          [
+           "Torre 9",
+           ""
+          ],
+          [
+           "Custa",
+           "2.048 de ouro e 8 de madeira"
+          ],
+          [
+           "Vida",
+           "400"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Dano",
+           "1.024 a 2.048"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 1"
+          ],
+          [
+           "Vira",
+           "Torre 10 nv 1"
+          ]
+         ],
+         [
+          [
+           "Torre 10 nv 1",
+           ""
+          ],
+          [
+           "Custa",
+           "4.096 de ouro e 16 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Dano",
+           "2.048 a 4.048"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 11, Torre 10 nv 2"
           ]
          ]
         ],
@@ -34349,163 +35584,334 @@
          [
           "te_torre4",
           3
+         ],
+         [
+          "te_torre4",
+          4
+         ],
+         [
+          "te_torre4",
+          5
          ]
         ],
         "rotulo": [
          "1 a 3",
          "4 a 6",
-         "7 a 10"
+         "7 e 8",
+         "9",
+         "10.1"
         ]
        },
        {
         "id": "torre1",
-        "nome": "Sentinela",
-        "niveis": 3,
-        "papel": "Alcance",
-        "texto": "Flechas de muito longe. Protege do fundo da base.",
+        "nome": "Torre da Visão",
+        "niveis": 2,
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
+           "Torre da Visão",
+           ""
+          ],
+          [
            "Custa",
-           "16 a 40 de ouro"
+           "160 de madeira"
           ],
           [
-           "Dano",
-           "6 a 24"
-          ],
-          [
-           "Atira a cada",
-           "1,8 s"
+           "Vida",
+           "100"
           ],
           [
            "Alcance",
-           "17,5"
+           "800"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 1 e Quartel 2"
+          ],
+          [
+           "Vira",
+           "Alta Torre da Visão"
+          ],
+          [
+           "Poder",
+           "Enxerga quem está invisível."
           ]
          ],
          [
           [
+           "Alta Torre da Visão",
+           ""
+          ],
+          [
            "Custa",
-           "80 a 320 de ouro"
+           "256 mil de ouro e 2.048 de madeira"
           ],
           [
-           "Dano",
-           "42 a 123,8"
-          ],
-          [
-           "Atira a cada",
-           "1,8 s"
+           "Vida",
+           "200"
           ],
           [
            "Alcance",
-           "17,5 a 19"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "640 a 5.120 de ouro"
+           "1.200"
           ],
           [
-           "Madeira",
-           "16 a 128"
+           "Demora",
+           "3 s"
           ],
           [
-           "Dano",
-           "232,5 a 1.650"
+           "Precisa de",
+           "Laboratório 2 e Banco"
           ],
           [
-           "Atira a cada",
-           "1,8 s"
-          ],
-          [
-           "Alcance",
-           "19"
+           "Poder",
+           "Enxerga quem está invisível."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre6",
-          1
-         ],
-         [
-          "te_torre6",
-          2
-         ],
-         [
-          "te_torre6",
+          "te_visao",
           3
+         ],
+         [
+          "te_visao",
+          5
          ]
         ],
         "rotulo": [
-         "1 a 3",
-         "4 a 6",
-         "7 a 10"
+         "Torre da Visão",
+         "Alta Torre da Visão"
         ]
        },
        {
         "id": "torre2",
-        "nome": "Salgueiro de Gelo",
+        "nome": "Torre 10 melhorada",
         "niveis": 3,
-        "papel": "Gelo",
-        "texto": "Machuca menos, mas deixa o Troll 25% mais lento.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
+           "Torre 10 nv 2",
+           ""
+          ],
+          [
            "Custa",
-           "16 a 40 de ouro"
+           "8.192 de ouro e 32 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
           ],
           [
            "Dano",
-           "4 a 16"
+           "4.096 a 8.192"
           ],
           [
            "Atira a cada",
-           "1,2 s"
+           "1,7 s"
           ],
           [
            "Alcance",
-           "13,5"
+           "625"
           ],
           [
-           "Atrasa",
-           "25%"
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Quartel 2"
+          ],
+          [
+           "Vira",
+           "Torre 10 nv 3"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade."
           ]
          ],
          [
           [
+           "Torre 10 nv 3",
+           ""
+          ],
+          [
            "Custa",
-           "80 a 320 de ouro"
+           "16,4 mil de ouro e 64 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
           ],
           [
            "Dano",
-           "28 a 82,5"
+           "8.192 a 16.384"
           ],
           [
            "Atira a cada",
-           "1,2 s"
+           "1,6 s"
           ],
           [
            "Alcance",
-           "13,5 a 15"
+           "650"
           ],
           [
-           "Atrasa",
-           "25%"
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Quartel 2"
+          ],
+          [
+           "Vira",
+           "Torre 10 nv 4"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade."
+          ],
+          [
+           "Torre 10 nv 4",
+           ""
+          ],
+          [
+           "Custa",
+           "32,8 mil de ouro e 128 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Dano",
+           "16.384 a 32.768"
+          ],
+          [
+           "Atira a cada",
+           "1,5 s"
+          ],
+          [
+           "Alcance",
+           "675"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Quartel 3"
+          ],
+          [
+           "Vira",
+           "Torre 10 nv 5"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade."
           ]
          ],
          [
           [
-           "Custa",
-           "640 a 5.120 de ouro"
+           "Torre 10 nv 5",
+           ""
           ],
           [
-           "Madeira",
-           "16 a 128"
+           "Custa",
+           "65,5 mil de ouro e 256 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
           ],
           [
            "Dano",
-           "155 a 1.100"
+           "32.768 a 65.536"
+          ],
+          [
+           "Atira a cada",
+           "1,4 s"
+          ],
+          [
+           "Alcance",
+           "700"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Quartel 4"
+          ],
+          [
+           "Vira",
+           "Torre 10 nv 6"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade."
+          ],
+          [
+           "Torre 10 nv 6",
+           ""
+          ],
+          [
+           "Custa",
+           "131,1 mil de ouro e 512 de madeira"
+          ],
+          [
+           "Vida",
+           "800"
+          ],
+          [
+           "Defesa",
+           "5 (segura 23,1%)"
+          ],
+          [
+           "Dano",
+           "65.536 a 131.072"
           ],
           [
            "Atira a cada",
@@ -34513,542 +35919,1026 @@
           ],
           [
            "Alcance",
-           "15"
+           "725"
           ],
           [
-           "Atrasa",
-           "25%"
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Quartel 5"
+          ],
+          [
+           "Vira",
+           "Torre 13"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre8",
-          1
-         ],
-         [
-          "te_torre8",
-          2
-         ],
-         [
-          "te_torre8",
+          "te_torre6",
           3
+         ],
+         [
+          "te_torre6",
+          4
+         ],
+         [
+          "te_torre6",
+          5
          ]
         ],
         "rotulo": [
-         "1 a 3",
-         "4 a 6",
-         "7 a 10"
+         "10.2",
+         "10.3 e 10.4",
+         "10.5 e 10.6"
         ]
        },
        {
         "id": "torre3",
-        "nome": "Cogumelo Venenoso",
-        "niveis": 3,
-        "papel": "Veneno",
-        "texto": "O veneno ignora o Escudo e não deixa o Troll recuperar vida.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "16 a 40 de ouro"
-          ],
-          [
-           "Dano",
-           "6 a 24"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "13"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "80 a 320 de ouro"
-          ],
-          [
-           "Dano",
-           "42 a 123,8"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "13 a 14,5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "640 a 5.120 de ouro"
-          ],
-          [
-           "Madeira",
-           "16 a 128"
-          ],
-          [
-           "Dano",
-           "232,5 a 1.650"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "14,5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_torre10",
-          1
-         ],
-         [
-          "te_torre10",
-          2
-         ],
-         [
-          "te_torre10",
-          3
-         ]
-        ],
-        "rotulo": [
-         "1 a 3",
-         "4 a 6",
-         "7 a 10"
-        ]
-       }
-      ]
-     },
-     {
-      "nome": "Torres, do nível 11 em diante",
-      "tipo": "construcoes",
-      "itens": [
-       {
-        "id": "torre4",
-        "nome": "Espinheiro",
+        "nome": "Torre 11",
         "niveis": 2,
-        "papel": "Sai de Árvore Guardiã",
-        "texto": "Espinhos sem parar. O maior dano de todos, mas só de perto.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "Torre 11",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 900"
+           "Custa",
+           "10,2 mil de madeira"
+          ],
+          [
+           "Vida",
+           "21.000"
+          ],
+          [
+           "Defesa",
+           "16 (segura 49%)"
           ],
           [
            "Dano",
-           "5.400 a 18 mil"
+           "81.920"
           ],
           [
            "Atira a cada",
-           "0,4 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "14"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 12, Torre 11 nv 2"
+          ],
+          [
+           "Poder",
+           "Veneno: cada tiro tira 5% da cura do alvo por 3 s, e vai somando."
           ]
          ],
          [
           [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "Torre 11 nv 2",
+           ""
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "21.000"
+          ],
+          [
+           "Defesa",
+           "32 (segura 65,8%)"
           ],
           [
            "Dano",
-           "33,8 mil a 63 mil"
+           "256.000"
           ],
           [
            "Atira a cada",
-           "0,4 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "14"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Torre 21"
+          ],
+          [
+           "Poder",
+           "Veneno: cada tiro tira 5% da cura do alvo por 6 s, e vai somando."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre4",
+          "te_torre10",
           4
          ],
          [
-          "te_torre4",
+          "te_torre10",
           5
          ]
         ],
         "rotulo": [
-         "11 a 13",
-         "14 e 15"
+         "11",
+         "11.2"
+        ]
+       },
+       {
+        "id": "torre4",
+        "nome": "Torre 12",
+        "niveis": 2,
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
+        "dados": [
+         [
+          [
+           "Torre 12",
+           ""
+          ],
+          [
+           "Custa",
+           "20,5 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "16 (segura 49%)"
+          ],
+          [
+           "Dano",
+           "25.600"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 13, Torre 12 nv 2"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Gelo: 20% de chance de deixar o alvo mais lento para andar e bater por 3 s, e vai somando."
+          ]
+         ],
+         [
+          [
+           "Torre 12 nv 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "32 (segura 65,8%)"
+          ],
+          [
+           "Dano",
+           "128.000"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Torre 21"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Gelo: 20% de chance de deixar o alvo mais lento para andar e bater por 4 s, e vai somando."
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "te_torre8",
+          4
+         ],
+         [
+          "te_torre8",
+          5
+         ]
+        ],
+        "rotulo": [
+         "12",
+         "12.2"
         ]
        },
        {
         "id": "torre5",
-        "nome": "Carvalho do Trovão",
+        "nome": "Torre 13 a 18",
         "niveis": 2,
-        "papel": "Sai de Árvore Guardiã",
-        "texto": "Um raio forte de vez em quando. Pega todos que estiverem juntos.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "Torre 13",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 900"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "4.140 a 13,8 mil"
+           "500.100"
           ],
           [
            "Atira a cada",
-           "2,6 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "17,5"
+           "600"
           ],
           [
-           "Pega em volta",
-           "4"
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 14"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Torre 14",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Dano",
+           "600.100"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 2"
+          ],
+          [
+           "Vira",
+           "Torre 15, Torre 14 nv 2"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: as torres perto ganham 45 de alcance."
           ]
          ],
          [
           [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "Torre 14 nv 2",
+           ""
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "25,9 mil a 48,3 mil"
+           "999.999"
           ],
           [
            "Atira a cada",
-           "2,6 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "17,5"
+           "600"
           ],
           [
-           "Pega em volta",
-           "4"
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Torre 21"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: as torres perto ganham 75 de alcance."
+          ],
+          [
+           "Torre 18",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Dano",
+           "999.999"
+          ],
+          [
+           "Atira a cada",
+           "0,27 s"
+          ],
+          [
+           "Alcance",
+           "750"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 21, Torre do Pré-Fim 1"
+          ],
+          [
+           "Poder",
+           "13% de chance de dar 10 vezes o dano."
+          ],
+          [
+           "Poder",
+           "Atira em 3 alvos de uma vez."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre5",
+          "te_torre7",
           4
          ],
          [
-          "te_torre5",
+          "te_torre7",
           5
          ]
         ],
         "rotulo": [
-         "11 a 13",
-         "14 e 15"
+         "13 e 14",
+         "14.2 e 18"
         ]
        },
        {
         "id": "torre6",
-        "nome": "Olho de Falcão",
+        "nome": "Torre 15",
         "niveis": 2,
-        "papel": "Sai de Sentinela",
-        "texto": "O maior alcance de todos: acerta o Troll bem antes de ele chegar.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "Torre 15",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 900"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "3.240 a 10,8 mil"
+           "700.100"
           ],
           [
            "Atira a cada",
-           "2,6 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "24"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 16, Torre 15 nv 2"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: o Troll que chega perto perde 1.500 de defesa."
+          ],
+          [
+           "Torre 15 nv 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Dano",
+           "700.100"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Torre 21"
+          ],
+          [
+           "Vira",
+           "Torre 15 nv 3"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: o Troll que chega perto perde 3.065 de defesa."
           ]
          ],
          [
           [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "Torre 15 nv 3",
+           ""
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "20,3 mil a 37,8 mil"
+           "999.999"
           ],
           [
            "Atira a cada",
-           "2,6 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "24"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: o Troll que chega perto perde 3.065 de defesa."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre6",
+          "te_torre11",
           4
          ],
          [
-          "te_torre6",
+          "te_torre11",
           5
          ]
         ],
         "rotulo": [
-         "11 a 13",
-         "14 e 15"
+         "15 e 15.2",
+         "15.3"
         ]
        },
        {
         "id": "torre7",
-        "nome": "Sentinelas Gêmeas",
+        "nome": "Torre 16 a 17",
         "niveis": 2,
-        "papel": "Sai de Sentinela",
-        "texto": "Dois arcos. Perde um pouco de alcance e ganha muito dano.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "Torre 16",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 900"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "4.320 a 14,4 mil"
+           "800.100"
           ],
           [
            "Atira a cada",
-           "0,7 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "19,5"
+           "850"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 17, Torre 17 nv 2"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "O tiro atravessa o alvo e acerta quem estiver atrás."
           ]
          ],
          [
           [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "Torre 17",
+           ""
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "27 mil a 50,4 mil"
+           "900.100"
           ],
           [
            "Atira a cada",
-           "0,7 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "19,5"
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Vira",
+           "Torre 18"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: as torres perto ganham 150.000 de dano."
+          ],
+          [
+           "Poder",
+           "13% de chance de dar 10 vezes o dano."
+          ],
+          [
+           "Torre 17 nv 2",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Dano",
+           "900.100"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Aura: as torres perto ganham 16 de ritmo."
+          ],
+          [
+           "Poder",
+           "13% de chance de dar 10 vezes o dano."
           ]
          ]
         ],
         "mods": [
          [
-          "te_torre7",
+          "te_torre5",
           4
          ],
          [
-          "te_torre7",
+          "te_torre5",
           5
          ]
         ],
         "rotulo": [
-         "11 a 13",
-         "14 e 15"
+         "16",
+         "17 e 17.2"
         ]
        },
        {
         "id": "torre8",
-        "nome": "Coração do Inverno",
+        "nome": "Torres finais",
         "niveis": 2,
-        "papel": "Sai de Salgueiro de Gelo",
-        "texto": "Deixa 42% mais lentos todos os que estiverem juntos.",
+        "papel": "Atira no Troll",
+        "texto": "Atira no Troll. Evolui por caminhos diferentes, cada um com um poder. Até 30 por Elfo.",
         "dados": [
          [
           [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "Torre 21",
+           ""
           ],
           [
-           "Madeira",
-           "256 a 900"
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
           ],
           [
            "Dano",
-           "2.160 a 7.200"
+           "999.999"
           ],
           [
            "Atira a cada",
-           "1,4 s"
+           "1 s"
           ],
           [
            "Alcance",
-           "17"
+           "600"
           ],
           [
-           "Atrasa",
-           "42%"
+           "Demora",
+           "3 s"
           ],
           [
-           "Pega em volta",
-           "4"
+           "Precisa de",
+           "Laboratório 3"
+          ],
+          [
+           "Vira",
+           "Torre 22"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Cada tiro seguido soma 20 de dano mágico."
           ]
          ],
          [
           [
+           "Torre do Pré-Fim 1",
+           ""
+          ],
+          [
            "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
-          ],
-          [
-           "Dano",
-           "13,5 mil a 25,2 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,4 s"
+           "Vida",
+           "45.000"
           ],
           [
            "Alcance",
-           "17"
+           "3.000"
           ],
           [
-           "Atrasa",
-           "42%"
+           "Demora",
+           "180 s"
           ],
           [
-           "Pega em volta",
-           "4"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_torre8",
-          4
-         ],
-         [
-          "te_torre8",
-          5
-         ]
-        ],
-        "rotulo": [
-         "11 a 13",
-         "14 e 15"
-        ]
-       },
-       {
-        "id": "torre9",
-        "nome": "Lança de Gelo",
-        "niveis": 2,
-        "papel": "Sai de Salgueiro de Gelo",
-        "texto": "Dobra o dano do gelo e continua deixando 25% mais lento.",
-        "dados": [
-         [
+           "Precisa de",
+           "Banco e Golem de Cristal e Mercador 3 e Laboratório 6 nv 1 e 5 × Torre 22"
+          ],
+          [
+           "Vira",
+           "Torre do Pré-Fim 2"
+          ],
+          [
+           "Poder",
+           "Cuidado: os Trolls perto dela ganham 6.131 de defesa, 1.200 de ritmo e 1.000 de cura."
+          ],
+          [
+           "Torre do Pré-Fim 2",
+           ""
+          ],
           [
            "Custa",
-           "10,2 mil a 41 mil de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
-           "Madeira",
-           "256 a 900"
-          ],
-          [
-           "Dano",
-           "3.780 a 12,6 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,6 s"
+           "Vida",
+           "45.000"
           ],
           [
            "Alcance",
-           "17"
+           "3.000"
           ],
           [
-           "Atrasa",
-           "25%"
-          ]
-         ],
-         [
+           "Demora",
+           "180 s"
+          ],
+          [
+           "Precisa de",
+           "Banco e Golem de Cristal e Mercador 3 e Laboratório 6 nv 1 e 5 × Torre 22"
+          ],
+          [
+           "Vira",
+           "Torre do Pré-Fim 3"
+          ],
+          [
+           "Poder",
+           "Cuidado: os Trolls perto dela ganham 6.131 de defesa, 1.200 de ritmo e 1.000 de cura."
+          ],
+          [
+           "Torre do Pré-Fim 3",
+           ""
+          ],
           [
            "Custa",
-           "81,9 mil a 163,8 mil de ouro"
+           "1.000 mil de ouro e 1.000 mil de madeira"
           ],
           [
-           "Madeira",
-           "1.500 a 2.500"
-          ],
-          [
-           "Dano",
-           "23,6 mil a 44,1 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,6 s"
+           "Vida",
+           "45.000"
           ],
           [
            "Alcance",
-           "17"
+           "3.000"
           ],
           [
-           "Atrasa",
-           "25%"
+           "Demora",
+           "180 s"
+          ],
+          [
+           "Precisa de",
+           "Banco e Golem de Cristal e Mercador 3 e Laboratório 6 nv 1 e 5 × Torre 22"
+          ],
+          [
+           "Vira",
+           "Fim de Jogo"
+          ],
+          [
+           "Poder",
+           "Cuidado: os Trolls perto dela ganham 6.131 de defesa, 1.200 de ritmo e 1.000 de cura."
+          ],
+          [
+           "Fim de Jogo",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "45.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "1 s"
+          ],
+          [
+           "Precisa de",
+           "Banco e Golem de Cristal e Mercador 3 e Laboratório 6 nv 1 e 5 × Torre 22"
+          ],
+          [
+           "Poder",
+           "Tira 50.000 de vida de todos os Trolls a cada 0,2 s, onde estiverem."
+          ],
+          [
+           "Torre 22",
+           ""
+          ],
+          [
+           "Custa",
+           "1.000 mil de ouro e 1.000 mil de madeira"
+          ],
+          [
+           "Vida",
+           "95.000"
+          ],
+          [
+           "Defesa",
+           "64 (segura 79,3%)"
+          ],
+          [
+           "Dano",
+           "999.999"
+          ],
+          [
+           "Atira a cada",
+           "1 s"
+          ],
+          [
+           "Alcance",
+           "600"
+          ],
+          [
+           "Demora",
+           "3 s"
+          ],
+          [
+           "Precisa de",
+           "Laboratório 4 nv 1 e Banco"
+          ],
+          [
+           "Poder",
+           "Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo)."
+          ],
+          [
+           "Poder",
+           "Cada tiro seguido soma 20 de dano mágico."
           ]
          ]
         ],
@@ -35063,150 +36953,8 @@
          ]
         ],
         "rotulo": [
-         "11 a 13",
-         "14 e 15"
-        ]
-       },
-       {
-        "id": "torre10",
-        "nome": "Praga",
-        "niveis": 2,
-        "papel": "Sai de Cogumelo Venenoso",
-        "texto": "O veneno se espalha em volta e dura mais.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "256 a 900"
-          ],
-          [
-           "Dano",
-           "3.420 a 11,4 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "16,5"
-          ],
-          [
-           "Pega em volta",
-           "3,5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "1.500 a 2.500"
-          ],
-          [
-           "Dano",
-           "21,4 mil a 39,9 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "16,5"
-          ],
-          [
-           "Pega em volta",
-           "3,5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_torre10",
-          4
-         ],
-         [
-          "te_torre10",
-          5
-         ]
-        ],
-        "rotulo": [
-         "11 a 13",
-         "14 e 15"
-        ]
-       },
-       {
-        "id": "torre11",
-        "nome": "Esporo Corrosivo",
-        "niveis": 2,
-        "papel": "Sai de Cogumelo Venenoso",
-        "texto": "O Troll atingido toma 20% mais dano de todas as torres.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "10,2 mil a 41 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "256 a 900"
-          ],
-          [
-           "Dano",
-           "2.520 a 8.400"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "16,5"
-          ]
-         ],
-         [
-          [
-           "Custa",
-           "81,9 mil a 163,8 mil de ouro"
-          ],
-          [
-           "Madeira",
-           "1.500 a 2.500"
-          ],
-          [
-           "Dano",
-           "15,7 mil a 29,4 mil"
-          ],
-          [
-           "Atira a cada",
-           "1,5 s"
-          ],
-          [
-           "Alcance",
-           "16,5"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "te_torre11",
-          4
-         ],
-         [
-          "te_torre11",
-          5
-         ]
-        ],
-        "rotulo": [
-         "11 a 13",
-         "14 e 15"
+         "Torre 21",
+         "Torre do Pré-Fim 1"
         ]
        }
       ]
@@ -35217,7 +36965,7 @@
       "t": "Quem você controla",
       "n": "Elfo",
       "c": "",
-      "x": "Constrói, conserta e usa magia. Quem cai escolhe se volta como Fada ou como Hiena.",
+      "x": "Constrói, conserta e usa magia. Um golpe do Troll derruba. Quem cai volta como Anjo ou, depois de 5 minutos de partida, como Lobo.",
       "mod": [
        "druida",
        0
@@ -35225,9 +36973,9 @@
      },
      {
       "t": "Quem já caiu",
-      "n": "Fada",
+      "n": "Anjo",
       "c": "",
-      "x": "O Elfo que caiu e escolheu ficar do lado dos Elfos. Voa e ajuda quem sobrou.",
+      "x": "O Elfo que caiu e ficou do lado dos Elfos. Atrapalha o Troll e rouba o ouro dele.",
       "mod": [
        "fada",
        0
@@ -35238,7 +36986,7 @@
    {
     "id": "troll",
     "nome": "Lado Troll",
-    "frase": "Caça os Elfos no escuro, derruba as bases e junta ouro para ficar mais forte.",
+    "frase": "Caça os Elfos, derruba as bases e junta ouro para comprar itens.",
     "cor": "#3f86ad",
     "rosto": "troll",
     "grupos": [
@@ -35251,44 +36999,48 @@
         "nome": "Troll",
         "niveis": 1,
         "papel": "O caçador",
-        "texto": "Sozinho contra todos. O dano que causa nas construções vira ouro para os itens.",
+        "texto": "Sozinho contra todos, com uma vida só. Cada ponto de dano numa construção vira ouro, e ele carrega até 6 itens.",
         "dados": [
          [
           [
            "Vida",
-           "460"
+           "500"
           ],
           [
            "Dano",
-           "5 a cada 1 s"
+           "5 a cada 1,7 s"
           ],
           [
            "Velocidade",
-           "5,7"
+           "380"
           ],
           [
-           "Vidas",
-           "2"
+           "Enxerga",
+           "1.200"
           ],
           [
-           "Sai da toca em",
-           "32 s"
+           "Sai da base em",
+           "30 s"
           ],
           [
-           "Vento",
-           "Fica invisível e 40% mais rápido por 14 s, ou até bater. Só o Olho da Coruja enxerga. Volta em 38 s."
+           "Espaços para itens",
+           "6"
           ],
           [
-           "Faro",
-           "Marca no minimapa, por 8 s, a casa mais próxima, se houver uma por perto. Para ver a base é preciso ir até lá. Volta em 60 s."
+           "Revelar Área",
+           "Mostra por 15 s tudo o que houver num círculo enorme, em qualquer lugar do mapa. Guarda 2 cargas; cada uma volta em 60 s. Volta em 60 s."
           ],
           [
-           "Chamado da Toca",
-           "Depois de 2,5 s parado, volta para a base. Volta em 50 s."
+           "Invisibilidade",
+           "Fica invisível e muito mais rápido por 20 s, ou até bater. Só a Torre da Visão enxerga. Volta em 25 s."
           ],
           [
-           "Fúria",
-           "Por 7 s bate 60% mais rápido e nada o prende. Volta em 75 s."
+           "Teleporte",
+           "Depois de 2,8 s parado, volta para a base. Volta em 40 s."
+          ],
+          [
+           "Onda de Fúria",
+           "Empurra para longe os Elfos e Anjos que estiverem colados em você. Volta em 3 s."
           ]
          ]
         ],
@@ -35302,31 +37054,39 @@
        },
        {
         "id": "hiena",
-        "nome": "Hiena",
+        "nome": "Lobo",
         "niveis": 1,
         "papel": "Quem já caiu",
-        "texto": "O Elfo que caiu e escolheu ir para o lado do Troll. Caça junto dele.",
+        "texto": "O Elfo que caiu e foi para o lado do Troll. Começa com parte do que o Troll tem e também compra itens.",
         "dados": [
          [
           [
            "Vida",
-           "16% da do Troll"
+           "500"
           ],
           [
            "Dano",
-           "15% do do Troll"
+           "5"
           ],
           [
            "Velocidade",
-           "6,6"
+           "330"
+          ],
+          [
+           "Enxerga",
+           "800"
           ],
           [
            "Volta em",
-           "25 s"
+           "60 s"
           ],
           [
-           "Bote",
-           "Dispara 70% mais rápido por 4 s. Volta em 18 s."
+           "Espaços para itens",
+           "6"
+          ],
+          [
+           "Teleporte",
+           "Depois de 2,8 s parado, volta para a base. Volta em 40 s."
           ]
          ]
         ],
@@ -35341,116 +37101,2423 @@
       ]
      },
      {
-      "nome": "Estrutura",
+      "nome": "Base do Troll",
       "tipo": "construcoes",
       "itens": [
        {
-        "id": "toca",
-        "nome": "Fogueira da Toca",
-        "niveis": 1,
-        "papel": "Onde o Troll volta, se cura e compra",
-        "texto": "O centro da toca. Perto dela o Troll recupera 5% da vida por segundo e compra os itens.",
+        "id": "t_cabana",
+        "nome": "Cabana do Troll",
+        "niveis": 5,
+        "papel": "Dá ouro e troca madeira",
+        "texto": "O centro da base. Cura quem é do lado do Troll e troca ouro por madeira: cada uma vale 64.000 de ouro.",
         "dados": [
          [
           [
-           "Lâmina",
-           "Mais dano. O dano nas construções vira ouro. Vai até o nível 14."
+           "Dá",
+           "1 de ouro por segundo"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "2 de ouro por segundo"
           ],
           [
-           "Luvas",
-           "Bate mais rápido. Vai até o nível 6."
+           "Subir custa",
+           "190 de ouro"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "4 de ouro por segundo"
           ],
           [
-           "Amuleto",
-           "Mais vida. Vai até o nível 14."
+           "Subir custa",
+           "320 de ouro"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "8 de ouro por segundo"
           ],
           [
-           "Colar",
-           "Recupera vida o tempo todo. Vai até o nível 13."
+           "Subir custa",
+           "480 de ouro"
+          ]
+         ],
+         [
+          [
+           "Nível 5",
+           ""
           ],
           [
-           "Escudo",
-           "Segura parte do dano das torres. Vai até o nível 8."
+           "Dá",
+           "1.024 de ouro por segundo"
           ],
           [
-           "Botas",
-           "Anda mais rápido. Vai até o nível 4."
+           "Subir custa",
+           "96 de madeira"
+          ],
+          [
+           "Ritmo do golpe",
+           "+200"
+          ],
+          [
+           "Troca",
+           "o ouro que sobra vira madeira sozinho"
+          ],
+          [
+           "Nível 6",
+           ""
+          ],
+          [
+           "Dá",
+           "2.048 de ouro por segundo"
+          ],
+          [
+           "Subir custa",
+           "256 de madeira"
+          ],
+          [
+           "Ritmo do golpe",
+           "+200"
+          ],
+          [
+           "Troca",
+           "o ouro que sobra vira madeira sozinho"
           ]
          ]
         ],
         "mods": [
          [
-          "troll_fogueira",
+          "troll_sede",
+          1
+         ],
+         [
+          "troll_sede",
+          2
+         ],
+         [
+          "troll_sede",
+          3
+         ],
+         [
+          "troll_sede",
+          4
+         ],
+         [
+          "troll_sede",
           5
          ]
         ],
-        "veio": "Veio da base Trolls: é a construção Fogueira Ancestral."
+        "rotulo": [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5 e 6"
+        ]
        },
        {
-        "id": "cabanaguerra",
-        "nome": "Cabana de Guerra",
+        "id": "t_armas",
+        "nome": "Weapon Shop",
         "niveis": 1,
-        "papel": "Da toca",
-        "texto": "Uma das casas em volta da toca. Já vem no mapa, e os Elfos não conseguem derrubar.",
+        "papel": "Loja",
+        "texto": "Vende itens ao Troll e aos Lobos, e compra de volta pelo preço todo.",
         "dados": [
          [
           [
-           "Fica",
-           "num canto da toca"
+           "Vende",
+           "Dmg 1, Dmg 2, Dmg 3, Dmg 4, Dmg 5, Dmg 6, Dmg 7, Dmg 8, Dmg 9, Dmg 10, Dmg 11, Dmg 12, Dmg 13, Dmg 14, Dmg 15"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ]
+       },
+       {
+        "id": "t_armaduras",
+        "nome": "Armor Shop",
+        "niveis": 1,
+        "papel": "Loja",
+        "texto": "Vende itens ao Troll e aos Lobos, e compra de volta pelo preço todo.",
+        "dados": [
+         [
+          [
+           "Vende",
+           "Armor 1, Armor 2, Armor 3, Armor 4, Armor 5, Armor 6, Armor 7, Armor 8, Armor 9, Armor 10, Armor 11, Armor 12, Armor of God, Master's Armor"
           ]
          ]
         ],
         "mods": [
          [
           "troll_quartel",
-          5
+          4
          ]
-        ],
-        "veio": "Veio da base Trolls: é a construção Cabana de Guerra."
+        ]
        },
        {
-        "id": "cabana",
-        "nome": "Cabana Vodu",
+        "id": "t_vida",
+        "nome": "HP Shop",
         "niveis": 1,
-        "papel": "Da toca",
-        "texto": "Uma das casas em volta da toca. Já vem no mapa, e os Elfos não conseguem derrubar.",
+        "papel": "Loja",
+        "texto": "Vende itens ao Troll e aos Lobos, e compra de volta pelo preço todo.",
         "dados": [
          [
           [
-           "Fica",
-           "num canto da toca"
+           "Vende",
+           "Hp 1, Hp 2, Hp 3, Hp 4, Hp 5, Hp 6, Hp 7, Hp 8, Hp 9, Hp 10, Hp 11, Hp 12, Hp 13, Master's Armor"
           ]
          ]
         ],
         "mods": [
          [
-          "troll_cabana",
-          5
+          "troll_altarh",
+          4
          ]
-        ],
-        "veio": "Veio da base Trolls: é a construção Cabana Vodu."
+        ]
        },
        {
-        "id": "totem",
-        "nome": "Totem da Serpente",
+        "id": "t_cura",
+        "nome": "HP Reg Shop",
         "niveis": 1,
-        "papel": "Da toca",
-        "texto": "Marca a entrada da toca. Já vem no mapa. Aqui ele não atira.",
+        "papel": "Loja",
+        "texto": "Vende itens ao Troll e aos Lobos, e compra de volta pelo preço todo.",
         "dados": [
          [
           [
-           "Fica",
-           "num canto da toca"
+           "Vende",
+           "Hp Reg 1, Hp Reg 2, Hp Reg 3, Hp Reg 4, Hp Reg 5, Hp Reg 6, Hp Reg 7, Hp Reg 8, Hp Reg 9, Hp Reg 10, Hp Reg 11, Hp Reg 12, Master's Armor"
           ]
          ]
         ],
         "mods": [
          [
-          "troll_torre",
-          5
+          "troll_fogueira",
+          4
+         ]
+        ]
+       },
+       {
+        "id": "t_ritmo",
+        "nome": "Atk Spd Shop",
+        "niveis": 1,
+        "papel": "Loja",
+        "texto": "Vende itens ao Troll e aos Lobos, e compra de volta pelo preço todo.",
+        "dados": [
+         [
+          [
+           "Vende",
+           "Atk Spd 1, Atk Spd 2, Atk Spd 3, Atk Spd 4, Atk Spd 5, Atk Spd 6, Atk Spd 7, No Hammer Time! 1, No Hammer Time! 2, Boots of Troll, Boots of Troll 2, Telescope"
+          ]
          ]
         ],
-        "veio": "Veio da base Trolls: é a construção Totem da Serpente."
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Weapon Shop",
+      "tipo": "itens",
+      "itens": [
+       {
+        "id": "armas.dmg_1",
+        "nome": "Dmg 1",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Dano",
+           "+2"
+          ],
+          [
+           "Vende por",
+           "100 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armas.dmg_2",
+        "nome": "Dmg 2",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "200 de ouro"
+          ],
+          [
+           "Dano",
+           "+4"
+          ],
+          [
+           "Vende por",
+           "200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armas.dmg_3",
+        "nome": "Dmg 3",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "400 de ouro"
+          ],
+          [
+           "Dano",
+           "+8"
+          ],
+          [
+           "Vende por",
+           "400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armas.dmg_4",
+        "nome": "Dmg 4",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "800 de ouro"
+          ],
+          [
+           "Dano",
+           "+16"
+          ],
+          [
+           "Vende por",
+           "800 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armas.dmg_5",
+        "nome": "Dmg 5",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1.600 de ouro"
+          ],
+          [
+           "Dano",
+           "+32"
+          ],
+          [
+           "Vende por",
+           "1.600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armas.dmg_6",
+        "nome": "Dmg 6",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "3.200 de ouro"
+          ],
+          [
+           "Dano",
+           "+64"
+          ],
+          [
+           "Vende por",
+           "3.200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armas.dmg_7",
+        "nome": "Dmg 7",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "6.400 de ouro"
+          ],
+          [
+           "Dano",
+           "+128"
+          ],
+          [
+           "Vende por",
+           "6.400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "armas.dmg_8",
+        "nome": "Dmg 8",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "12,8 mil de ouro"
+          ],
+          [
+           "Dano",
+           "+256"
+          ],
+          [
+           "Vende por",
+           "12,8 mil de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "armas.dmg_9",
+        "nome": "Dmg 9",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1 de madeira"
+          ],
+          [
+           "Dano",
+           "+1.280"
+          ],
+          [
+           "Vende por",
+           "1 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "armas.dmg_10",
+        "nome": "Dmg 10",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2 de madeira"
+          ],
+          [
+           "Dano",
+           "+2.560"
+          ],
+          [
+           "Vende por",
+           "2 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "armas.dmg_11",
+        "nome": "Dmg 11",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "8 de madeira"
+          ],
+          [
+           "Dano",
+           "+10.240"
+          ],
+          [
+           "Vende por",
+           "8 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "armas.dmg_12",
+        "nome": "Dmg 12",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "32 de madeira"
+          ],
+          [
+           "Dano",
+           "+40.960"
+          ],
+          [
+           "Vende por",
+           "32 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "armas.dmg_13",
+        "nome": "Dmg 13",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "96 de madeira"
+          ],
+          [
+           "Dano",
+           "+81.920"
+          ],
+          [
+           "Vende por",
+           "96 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#ff6a5a"
+       },
+       {
+        "id": "armas.dmg_14",
+        "nome": "Dmg 14",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "224 de madeira"
+          ],
+          [
+           "Dano",
+           "+122.880"
+          ],
+          [
+           "Vende por",
+           "224 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#ff6a5a"
+       },
+       {
+        "id": "armas.dmg_15",
+        "nome": "Dmg 15",
+        "niveis": 1,
+        "papel": "Da Weapon Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "360 de madeira"
+          ],
+          [
+           "Dano",
+           "+163.840"
+          ],
+          [
+           "Velocidade",
+           "+15"
+          ],
+          [
+           "Vende por",
+           "360 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_arsenal",
+          4
+         ]
+        ],
+        "ic": "lamina",
+        "cor": "#ff6a5a"
+       }
+      ]
+     },
+     {
+      "nome": "Armor Shop",
+      "tipo": "itens",
+      "itens": [
+       {
+        "id": "armaduras.armor_1",
+        "nome": "Armor 1",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Defesa",
+           "+1"
+          ],
+          [
+           "Vende por",
+           "100 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armaduras.armor_2",
+        "nome": "Armor 2",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "200 de ouro"
+          ],
+          [
+           "Defesa",
+           "+2"
+          ],
+          [
+           "Vende por",
+           "200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armaduras.armor_3",
+        "nome": "Armor 3",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "400 de ouro"
+          ],
+          [
+           "Defesa",
+           "+4"
+          ],
+          [
+           "Vende por",
+           "400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "armaduras.armor_4",
+        "nome": "Armor 4",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "800 de ouro"
+          ],
+          [
+           "Defesa",
+           "+7"
+          ],
+          [
+           "Vende por",
+           "800 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armaduras.armor_5",
+        "nome": "Armor 5",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1.600 de ouro"
+          ],
+          [
+           "Defesa",
+           "+11"
+          ],
+          [
+           "Vende por",
+           "1.600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armaduras.armor_6",
+        "nome": "Armor 6",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "3.200 de ouro"
+          ],
+          [
+           "Defesa",
+           "+18"
+          ],
+          [
+           "Vende por",
+           "3.200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "armaduras.armor_7",
+        "nome": "Armor 7",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "6.400 de ouro"
+          ],
+          [
+           "Defesa",
+           "+32"
+          ],
+          [
+           "Vende por",
+           "6.400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "armaduras.armor_8",
+        "nome": "Armor 8",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "12,8 mil de ouro"
+          ],
+          [
+           "Defesa",
+           "+70"
+          ],
+          [
+           "Vende por",
+           "12,8 mil de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "armaduras.armor_9",
+        "nome": "Armor 9",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1 de madeira"
+          ],
+          [
+           "Defesa",
+           "+340"
+          ],
+          [
+           "Vende por",
+           "1 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "armaduras.armor_10",
+        "nome": "Armor 10",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2 de madeira"
+          ],
+          [
+           "Defesa",
+           "+700"
+          ],
+          [
+           "Vende por",
+           "2 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "armaduras.armor_11",
+        "nome": "Armor 11",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "8 de madeira"
+          ],
+          [
+           "Defesa",
+           "+2.350"
+          ],
+          [
+           "Vende por",
+           "8 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "armaduras.armor_12",
+        "nome": "Armor 12",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "32 de madeira"
+          ],
+          [
+           "Defesa",
+           "+6.131"
+          ],
+          [
+           "Vende por",
+           "32 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "armaduras.armor_13",
+        "nome": "Armor of God",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "96 de madeira"
+          ],
+          [
+           "Defesa",
+           "+12.262"
+          ],
+          [
+           "Vida",
+           "+199.500"
+          ],
+          [
+           "Cura por segundo",
+           "+10.000"
+          ],
+          [
+           "Vende por",
+           "96 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ff6a5a"
+       },
+       {
+        "id": "armaduras.armor_14",
+        "nome": "Master's Armor",
+        "niveis": 1,
+        "papel": "Da Armor Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "288 de madeira"
+          ],
+          [
+           "Defesa",
+           "+16.262"
+          ],
+          [
+           "Vida",
+           "+249.500"
+          ],
+          [
+           "Cura por segundo",
+           "+20.000"
+          ],
+          [
+           "Dano mágico",
+           "−50%"
+          ],
+          [
+           "Vende por",
+           "288 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_quartel",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ff6a5a"
+       }
+      ]
+     },
+     {
+      "nome": "HP Shop",
+      "tipo": "itens",
+      "itens": [
+       {
+        "id": "vida.hp_1",
+        "nome": "Hp 1",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Vida",
+           "+250"
+          ],
+          [
+           "Vende por",
+           "100 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "vida.hp_2",
+        "nome": "Hp 2",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "200 de ouro"
+          ],
+          [
+           "Vida",
+           "+500"
+          ],
+          [
+           "Vende por",
+           "200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "vida.hp_3",
+        "nome": "Hp 3",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "400 de ouro"
+          ],
+          [
+           "Vida",
+           "+1.000"
+          ],
+          [
+           "Vende por",
+           "400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "vida.hp_4",
+        "nome": "Hp 4",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "800 de ouro"
+          ],
+          [
+           "Vida",
+           "+2.000"
+          ],
+          [
+           "Vende por",
+           "800 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "vida.hp_5",
+        "nome": "Hp 5",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1.600 de ouro"
+          ],
+          [
+           "Vida",
+           "+4.000"
+          ],
+          [
+           "Vende por",
+           "1.600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "vida.hp_6",
+        "nome": "Hp 6",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "3.200 de ouro"
+          ],
+          [
+           "Vida",
+           "+8.000"
+          ],
+          [
+           "Vende por",
+           "3.200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "vida.hp_7",
+        "nome": "Hp 7",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "6.400 de ouro"
+          ],
+          [
+           "Vida",
+           "+16.000"
+          ],
+          [
+           "Vende por",
+           "6.400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "vida.hp_8",
+        "nome": "Hp 8",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "12,8 mil de ouro"
+          ],
+          [
+           "Vida",
+           "+32.000"
+          ],
+          [
+           "Vende por",
+           "12,8 mil de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "vida.hp_9",
+        "nome": "Hp 9",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1 de madeira"
+          ],
+          [
+           "Vida",
+           "+160.000"
+          ],
+          [
+           "Vende por",
+           "1 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "vida.hp_10",
+        "nome": "Hp 10",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2 de madeira"
+          ],
+          [
+           "Vida",
+           "+320.000"
+          ],
+          [
+           "Vende por",
+           "2 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "vida.hp_11",
+        "nome": "Hp 11",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "8 de madeira"
+          ],
+          [
+           "Vida",
+           "+400.000"
+          ],
+          [
+           "Vende por",
+           "8 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "vida.hp_12",
+        "nome": "Hp 12",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "32 de madeira"
+          ],
+          [
+           "Vida",
+           "+800.000"
+          ],
+          [
+           "Vende por",
+           "32 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "vida.hp_13",
+        "nome": "Hp 13",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "96 de madeira"
+          ],
+          [
+           "Vida",
+           "+999.999"
+          ],
+          [
+           "Vende por",
+           "96 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "amuleto",
+        "cor": "#ff6a5a"
+       },
+       {
+        "id": "vida.armor_14",
+        "nome": "Master's Armor",
+        "niveis": 1,
+        "papel": "Da HP Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "288 de madeira"
+          ],
+          [
+           "Defesa",
+           "+16.262"
+          ],
+          [
+           "Vida",
+           "+249.500"
+          ],
+          [
+           "Cura por segundo",
+           "+20.000"
+          ],
+          [
+           "Dano mágico",
+           "−50%"
+          ],
+          [
+           "Vende por",
+           "288 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_altarh",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ff6a5a"
+       }
+      ]
+     },
+     {
+      "nome": "HP Reg Shop",
+      "tipo": "itens",
+      "itens": [
+       {
+        "id": "cura.hp_reg_1",
+        "nome": "Hp Reg 1",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "80 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+4"
+          ],
+          [
+           "Vende por",
+           "80 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "cura.hp_reg_2",
+        "nome": "Hp Reg 2",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "160 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+8"
+          ],
+          [
+           "Vende por",
+           "160 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "cura.hp_reg_3",
+        "nome": "Hp Reg 3",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "320 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+16"
+          ],
+          [
+           "Vende por",
+           "320 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "cura.hp_reg_4",
+        "nome": "Hp Reg 4",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "600 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+32"
+          ],
+          [
+           "Vende por",
+           "600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "cura.hp_reg_5",
+        "nome": "Hp Reg 5",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1.200 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+64"
+          ],
+          [
+           "Vende por",
+           "1.200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "cura.hp_reg_6",
+        "nome": "Hp Reg 6",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2.400 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+128"
+          ],
+          [
+           "Vende por",
+           "2.400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "cura.hp_reg_7",
+        "nome": "Hp Reg 7",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "4.800 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+256"
+          ],
+          [
+           "Vende por",
+           "4.800 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "cura.hp_reg_8",
+        "nome": "Hp Reg 8",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "9.600 de ouro"
+          ],
+          [
+           "Cura por segundo",
+           "+512"
+          ],
+          [
+           "Vende por",
+           "9.600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "cura.hp_reg_9",
+        "nome": "Hp Reg 9",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1 de madeira"
+          ],
+          [
+           "Cura por segundo",
+           "+2.560"
+          ],
+          [
+           "Vende por",
+           "1 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "cura.hp_reg_10",
+        "nome": "Hp Reg 10",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2 de madeira"
+          ],
+          [
+           "Cura por segundo",
+           "+5.120"
+          ],
+          [
+           "Vende por",
+           "2 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "cura.hp_reg_11",
+        "nome": "Hp Reg 11",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "8 de madeira"
+          ],
+          [
+           "Cura por segundo",
+           "+20.480"
+          ],
+          [
+           "Vende por",
+           "8 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "cura.hp_reg_12",
+        "nome": "Hp Reg 12",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "32 de madeira"
+          ],
+          [
+           "Cura por segundo",
+           "+40.960"
+          ],
+          [
+           "Vende por",
+           "32 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "gota",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "cura.armor_14",
+        "nome": "Master's Armor",
+        "niveis": 1,
+        "papel": "Da HP Reg Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "288 de madeira"
+          ],
+          [
+           "Defesa",
+           "+16.262"
+          ],
+          [
+           "Vida",
+           "+249.500"
+          ],
+          [
+           "Cura por segundo",
+           "+20.000"
+          ],
+          [
+           "Dano mágico",
+           "−50%"
+          ],
+          [
+           "Vende por",
+           "288 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_fogueira",
+          4
+         ]
+        ],
+        "ic": "escudo",
+        "cor": "#ff6a5a"
+       }
+      ]
+     },
+     {
+      "nome": "Atk Spd Shop",
+      "tipo": "itens",
+      "itens": [
+       {
+        "id": "ritmo.atk_spd_1",
+        "nome": "Atk Spd 1",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+20"
+          ],
+          [
+           "Vende por",
+           "100 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "ritmo.atk_spd_2",
+        "nome": "Atk Spd 2",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "200 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+40"
+          ],
+          [
+           "Vende por",
+           "200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "ritmo.atk_spd_3",
+        "nome": "Atk Spd 3",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "400 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+80"
+          ],
+          [
+           "Vende por",
+           "400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#aeb4be"
+       },
+       {
+        "id": "ritmo.atk_spd_4",
+        "nome": "Atk Spd 4",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "800 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+100"
+          ],
+          [
+           "Vende por",
+           "800 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "ritmo.atk_spd_5",
+        "nome": "Atk Spd 5",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "1.600 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+200"
+          ],
+          [
+           "Vende por",
+           "1.600 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "ritmo.atk_spd_6",
+        "nome": "Atk Spd 6",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "3.200 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+400"
+          ],
+          [
+           "Vende por",
+           "3.200 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#8fd18a"
+       },
+       {
+        "id": "ritmo.atk_spd_7",
+        "nome": "Atk Spd 7",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "6.400 de ouro"
+          ],
+          [
+           "Ritmo dos golpes",
+           "+500"
+          ],
+          [
+           "Vende por",
+           "6.400 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luva",
+        "cor": "#6fb7ff"
+       },
+       {
+        "id": "ritmo.disable_repair",
+        "nome": "No Hammer Time! 1",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "O que você bater não pode ser consertado por um tempo. Só cabe um.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "96 de madeira"
+          ],
+          [
+           "Sem conserto",
+           "5 s"
+          ],
+          [
+           "Vende por",
+           "96 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "martelo",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "ritmo.disable_repair_2",
+        "nome": "No Hammer Time! 2",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "O que você bater não pode ser consertado por um tempo. Só cabe um.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "192 de madeira"
+          ],
+          [
+           "Sem conserto",
+           "6,5 s"
+          ],
+          [
+           "Vende por",
+           "192 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "martelo",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "ritmo.troll_boots",
+        "nome": "Boots of Troll",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Velocidade",
+           "+75"
+          ],
+          [
+           "Vende por",
+           "100 de ouro"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "botas",
+        "cor": "#c08bff"
+       },
+       {
+        "id": "ritmo.troll_boots_2",
+        "nome": "Boots of Troll 2",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "",
+        "dados": [
+         [
+          [
+           "Custa",
+           "64 de madeira"
+          ],
+          [
+           "Velocidade",
+           "+150"
+          ],
+          [
+           "Vende por",
+           "64 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "botas",
+        "cor": "#ffb34a"
+       },
+       {
+        "id": "ritmo.reveal",
+        "nome": "Telescope",
+        "niveis": 1,
+        "papel": "Da Atk Spd Shop",
+        "texto": "Use num ponto do mapa para mostrar tudo em volta dele.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "5 de madeira"
+          ],
+          [
+           "Raio",
+           "2.400"
+          ],
+          [
+           "Dura",
+           "10 s"
+          ],
+          [
+           "Recarga",
+           "150 s"
+          ],
+          [
+           "Vende por",
+           "5 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "troll_loja",
+          4
+         ]
+        ],
+        "ic": "luneta",
+        "cor": "#c08bff"
        }
       ]
      }
@@ -35460,7 +39527,7 @@
       "t": "O caçador",
       "n": "Troll",
       "c": "",
-      "x": "Sozinho contra todos. O dano que causa nas construções vira ouro para os itens.",
+      "x": "Sozinho contra todos, com uma vida só. Cada ponto de dano numa construção vira ouro, e ele carrega até 6 itens.",
       "mod": [
        "brigao",
        0
@@ -35468,9 +39535,9 @@
      },
      {
       "t": "Quem já caiu",
-      "n": "Hiena",
+      "n": "Lobo",
       "c": "",
-      "x": "O Elfo que caiu e escolheu ir para o lado do Troll. Caça junto dele.",
+      "x": "O Elfo que caiu e foi para o lado do Troll. Começa com parte do que o Troll tem e também compra itens.",
       "mod": [
        "hiena",
        0

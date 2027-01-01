@@ -39,7 +39,7 @@ static func endereco() -> String:
 func marca() -> String:
 	if _marca: return _marca
 	var d := "res://motor/" if FileAccess.file_exists("res://motor/versao.txt") else ProjectSettings.globalize_path("res://").path_join("../regras/").simplify_path() + "/"; var h := HashingContext.new(); h.start(HashingContext.HASH_SHA256); h.update("selecao-v1".to_utf8_buffer())
-	for n in ["castelo", "elfos", "equipes", "pimpa", "protocolo", "racas"]: h.update(FileAccess.get_file_as_bytes(d + n + ".js"))
+	for n in ["castelo", "elfos", "elfos_mapas", "elfos_tabela", "equipes", "itens", "pimpa", "protocolo", "racas"]: h.update(FileAccess.get_file_as_bytes(d + n + ".js"))
 	_marca = h.finish().hex_encode().left(16); return _marca
 
 func dentro() -> bool: return not sala.is_empty()

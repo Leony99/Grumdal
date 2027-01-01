@@ -3,20 +3,20 @@ extends Node
 const JOGOS := [
 	{"id": "pimpa", "nome": "Pimp My Peon", "frase": "Enfeite a tropa, derrube as garagens e seja o último de pé.", "lugares": 16},
 	{"id": "castelo", "nome": "Castle Wars", "frase": "Construa em volta do castelo e mande a tropa derrubar o do outro time.", "lugares": 6},
-	{"id": "elfos", "nome": "Troll and Elves", "frase": "Esconda-se na mata e erga a base, ou cace todos antes do amanhecer.", "lugares": 12}]
+	{"id": "elfos", "nome": "Troll and Elves", "frase": "Esconda-se, erga a base e resista, ou cace todos os Elfos.", "lugares": 12}]
 ## Quem representa cada raça, e onde está o rosto na miniatura (de 256 x 256).
 const ROSTOS := {"humano": ["paladino", 93, 0, 94], "orc": ["bruto", 85, 38, 98], "morto": ["lich", 77, 36, 102], "elfo": ["cacadora", 90, 0, 100], "anao": ["guardiao", 72, 61, 105], "demonio": ["guarda", 88, 40, 90], "goblin": ["estilingue", 80, 28, 128], "troll": ["brigao", 77, 13, 109], "mino": ["machadeiro", 100, 5, 110], "trog": ["pm_troglodita", 60, 0, 90]}
 const GUARDA := "user://preferencias.json"
 ## Como a sala está montada em cada jogo. Vale enquanto o jogo está aberto.
-var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"mapa": "2x2", "unificado": false, "times": false, "n": 4, "equipes": [2, 2], "meu": 0, "padrao": 2, "semBots": []}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "clareira", "elfos": 3, "trolls": 1, "meu": 0}}
+var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"mapa": "2x2", "unificado": false, "times": false, "n": 4, "equipes": [2, 2], "meu": 0, "padrao": 2, "semBots": []}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "atenas", "elfos": 6, "trolls": 1, "meu": 0}}
 var sem_rede := ""      # por que a sala é só deste computador
 const CORES := ["#d42a1f", "#2563eb", "#12a594", "#7c3aed", "#f2c511", "#f07818", "#1f9d3a", "#ec5fa8", "#8b949e", "#6fc3ea", "#0f5c46", "#6b4423", "#b8f03a", "#ff9a8c", "#3a2a78", "#f4ecd8"]
 ## Mapas do Troll and Elves: chave, nome, tamanho, quantos Elfos cabem, quantos entram ao escolher.
-const MAPAS := [["clareira", "Clareira", "Pequeno", 4, 3], ["nevado", "Vale Nevado", "Médio", 7, 5], ["outono", "Bosque de Outono", "Grande", 10, 8], ["pantano", "Pântano Sem Fim", "Enorme", 11, 11]]
+const MAPAS := [["atenas", "Atenas", "Grande", 11, 6], ["atlantida", "Atlântida", "Grande", 11, 6], ["outono", "Outono", "Grande", 11, 6], ["vila", "Vila Sangrenta", "Grande", 11, 6], ["china", "China", "Grande", 11, 6], ["deserto", "Deserto", "Grande", 11, 6], ["jardim", "Jardim", "Grande", 11, 6], ["fantasma", "Cidade Fantasma", "Grande", 11, 6], ["desfiladeiro", "Desfiladeiro", "Grande", 11, 6], ["helheim", "Helheim", "Grande", 11, 6], ["selva", "Selva", "Grande", 11, 6], ["canion", "Cânion", "Grande", 11, 6], ["minas", "Minas", "Grande", 11, 6], ["norte", "Norte", "Grande", 11, 6], ["oasis", "Oásis", "Grande", 11, 6], ["okinawa", "Okinawa", "Grande", 11, 6], ["primavera", "Primavera", "Grande", 11, 6], ["verao", "Verão", "Grande", 11, 6], ["inverno", "Inverno", "Grande", 11, 6], ["acropole", "Acrópole", "Duelo", 1, 1], ["amazonia", "Amazônia", "Duelo", 1, 1], ["fiorde", "Fiorde", "Duelo", 1, 1], ["toquio", "Tóquio", "Duelo", 1, 1]]
 ## Mapas do Pimp My Peon: chave, nome e quantas bases tem.
 const BASES := [["x1", "1x1", 2], ["2x2", "2x2", 4], ["3x3", "3x3", 9], ["4x4", "4x4", 16]]
 ## Lados do Troll and Elves (meu = 0, 1 ou 2): chave no servidor, nome, o que faz e quem aparece.
-const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e aguente até o amanhecer.", "druida"], ["troll", "Troll", "Bata nas construções, fique mais forte e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
+const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e derrube o Troll com as torres.", "druida"], ["troll", "Troll", "Bata nas construções, compre itens e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
 var racas: Array = []
 var jogos: Array = []   # a enciclopédia de cada jogo (dados/jogos.json)
 var pref := {"graficos": "Equilibrado", "volume":100, "mudo":false, "video":Luz.padrao("Equilibrado"), "nome": "", "raca": "anao", "jogo": "castelo"}

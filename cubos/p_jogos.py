@@ -70,6 +70,8 @@ def visao(o):   # coruja gigante de olhos acesos em cima de um tronco
     o.n(3);[o.copa(s*16,34,-8,8,FLR) for s in(-1,1)];o.ban('f',0,6,8.5,8,18)
     o.n(4);o.b(0,1,28,22,69,2,OU,METAL);o.b(0,11.5,4,2,69,5,'#5cb4ee',LUZ);[(pedra(o,s*18,14,18,8),o.runa('f',s*18,7,17.5,k,'#8ad8ff')) for s,k in((-1,'S'),(1,'X'))]
     o.n(5);g=G(60,14,60,6);[g.elip((np.cos(a)*22,0,np.sin(a)*22),(2.4,3.2,2.4),LUA[1],LUZ) for a in np.arange(0,6.2,1.05)];o.solto['n5helice']=(g,(0,84,0),None);lua(o,0,90,0,9)
+def bandeira(o):   # marca a base de um Elfo
+    o.n(1).chao(26,26,GRA);o.c(0,0,7,0,4,MCL);[o.rocha(x,z,4,4) for x,z in((9,6),(-8,8),(7,-8))];o.g.cap((0,0,0),(0,62,0),1.7,1.4,'#8b6847');o.bola(0,64,0,3.4,pix(('#ffb81e','#ffd84a')),LUZ);o.b(0,0,20,2.4,53,2.4,'#8b6847');o.ban('f',0,26,2,16,28)
 def lab(o):   # observatório de cristal
     o.n(1).chao(84,80,GRA);casinha(o,0,-4,22,0,26,30);[(o.b(s*30,20,12,9,0,9,MCL),o.cris(s*30,20,9,8,c,n=2,r=2,s0=s)) for s,c in((-1,ROX),(1,VEN))]
     o.n(2);o.c(0,-4,8,46,12,PEL);o.cu(0,-4,11,57,12,pix(LUA));o.g.cap((0,62,0),(0,74,16),3.6,4.6,OURO,METAL)
@@ -108,6 +110,6 @@ def pbau(o):
     o.n(1);o.b(0,0,34,22,0,16,TAB);o.g.livre((-17,16,-11),(17,28,11),lambda X,Y,Z:((Y-16)/11)**2+(Z/11)**2<1,TAB,var=0)
     for x in(-14,0,14):o.b(x,0,4,24,0,17,OU,METAL);o.g.livre((x-2,16,-12.5),(x+2,29,12.5),lambda X,Y,Z:((Y-16)/12.4)**2+(Z/12.4)**2<1,OU,METAL,var=0)
     o.b(0,0,36,24,14,3,OU,METAL);o.b(0,12.5,8,3,10,9,OUROC,METAL);o.b(0,14,2,2,12,4,'#14100c')
-F={'te_torre1':sentinela,'te_torre2':gelo,'te_torre3':veneno,'te_torre4':espinheiro,'te_torre5':trovao,'te_torre6':falcao,'te_torre7':gemeas,'te_torre8':inverno,'te_torre9':lancag,'te_torre10':praga,'te_torre11':corros,'te_muro':muro,'te_visao':visao,'te_lab':lab,'te_oficina':oficina,'te_arvore':arvore,'pm_fogueira':fogueira,'pm_muro':pmuro,'pm_estaca':pestaca,'pm_bau':pbau}
+F={'te_torre1':sentinela,'te_torre2':gelo,'te_torre3':veneno,'te_torre4':espinheiro,'te_torre5':trovao,'te_torre6':falcao,'te_torre7':gemeas,'te_torre8':inverno,'te_torre9':lancag,'te_torre10':praga,'te_torre11':corros,'te_muro':muro,'te_visao':visao,'te_bandeira':bandeira,'te_lab':lab,'te_oficina':oficina,'te_arvore':arvore,'pm_fogueira':fogueira,'pm_muro':pmuro,'pm_estaca':pestaca,'pm_bau':pbau}
 if __name__=='__main__':
     for k in(sys.argv[1:] or F):t=time.time();o=Obra(W=130,Hh=250,D=130,raca='elfo');F[k](o);r=o.salva(k);print(k,r[0],'tri',r[1]//1024,'KB',f'{time.time()-t:.1f}s',flush=True)

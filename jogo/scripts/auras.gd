@@ -33,7 +33,7 @@ func _lote(raca: String) -> Array:
 		if not malhas[raca][i]: continue
 		var m := MultiMesh.new(); m.transform_format = MultiMesh.TRANSFORM_3D; m.use_custom_data = true; m.mesh = malhas[raca][i]
 		var t := ShaderMaterial.new(); t.shader = preload("res://shaders/aura_clara.gdshader") if i else preload("res://shaders/aura.gdshader")
-		var n := MultiMeshInstance3D.new(); n.multimesh = m; n.material_override = t; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.custom_aabb = AABB(Vector3(-400, -20, -400), Vector3(800, 80, 800)); add_child(n); r.append([m, n])
+		var n := MultiMeshInstance3D.new(); n.multimesh = m; n.material_override = t; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.custom_aabb = AABB(Vector3(-600, -20, -600), Vector3(1200, 80, 1200)); add_child(n); r.append([m, n])
 	return r
 
 func _vazio() -> Array: return [PackedVector3Array(), PackedVector3Array(), PackedColorArray(), PackedFloat32Array(), PackedFloat32Array(), PackedInt32Array()]

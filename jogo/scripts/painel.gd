@@ -22,6 +22,7 @@ var placar := PanelContainer.new()
 var lista_placar: ScrollContainer
 var ficha := PanelContainer.new()
 var fim := PanelContainer.new()
+var loja := PanelContainer.new()
 var pausa := PanelContainer.new()
 var avisos := Estilo.coluna(4)
 var mapa := MiniMapa.new()
@@ -59,9 +60,10 @@ func _ready() -> void:
 	guia.grow_horizontal = GROW_DIRECTION_BOTH
 	guia.offset_top = 130
 	add_child(avisos); avisos.set_anchors_and_offsets_preset(PRESET_BOTTOM_LEFT); avisos.grow_vertical = GROW_DIRECTION_BEGIN; avisos.offset_left = 16; avisos.offset_bottom = -290; avisos.alignment = BoxContainer.ALIGNMENT_END
-	for p in [ficha, cartas, voto, placar, pausa, fim]: p.visible = false; add_child(p); p.set_anchors_and_offsets_preset(PRESET_CENTER); p.grow_horizontal = GROW_DIRECTION_BOTH; p.grow_vertical = GROW_DIRECTION_BOTH
+	for p in [ficha, loja, cartas, voto, placar, pausa, fim]: p.visible = false; add_child(p); p.set_anchors_and_offsets_preset(PRESET_CENTER); p.grow_horizontal = GROW_DIRECTION_BOTH; p.grow_vertical = GROW_DIRECTION_BOTH
 	voto.set_anchors_and_offsets_preset(PRESET_TOP_LEFT); voto.grow_horizontal = GROW_DIRECTION_END; voto.grow_vertical = GROW_DIRECTION_END; voto.position = Vector2(12, 112)   # ao lado, para não cobrir a base
 	balao.visible = false; balao.mouse_filter = MOUSE_FILTER_IGNORE; balao.add_theme_stylebox_override("panel", Estilo.placa("painel", 14)); add_child(balao); ficha.set_anchors_and_offsets_preset(PRESET_BOTTOM_RIGHT); ficha.grow_horizontal = GROW_DIRECTION_BEGIN; ficha.grow_vertical = GROW_DIRECTION_BEGIN; ficha.offset_right = -12; ficha.offset_bottom = -12
+	loja.grow_horizontal = GROW_DIRECTION_BEGIN; loja.grow_vertical = GROW_DIRECTION_END
 
 func _mudou(k: String, v) -> bool:
 	var h := hash(v); if assina.get(k) == h: return false
@@ -134,7 +136,7 @@ func poe(d: Dictionary) -> void:
 			if d.gu[1]: texto.add_theme_color_override("default_color", Color("#ff8e80"))
 			guia.add_child(texto)
 			guia.reset_size()
-	_cartas(d.get("ca")); _tabela(placar, d.get("pl")); _ficha(d.get("fi")); _balao(d.get("ba")); _fim(d.get("fim")); _voto(d.get("vo")); mapa.pontos = d.mm; mapa.queue_redraw()
+	_cartas(d.get("ca")); _tabela(placar, d.get("pl")); _ficha(d.get("fi")); _loja(d.get("loja")); _balao(d.get("ba")); _fim(d.get("fim")); _voto(d.get("vo")); mapa.pontos = d.mm; mapa.queue_redraw()
 
 func _cartas(q) -> void:
 	cartas.visible = q != null; if q == null: assina.erase("cartas"); return
@@ -253,6 +255,17 @@ func _ficha(q) -> void:
 		Estilo.limpar(ficha); var c := _corpo([q.t, q.get("k", ""), q.x, q.l, ""]); ficha.add_child(c)
 		if q.bt.size(): var g := GridContainer.new(); g.columns = mini(q.bt.size(), int(q.get("col", 0)) if q.get("col") else 5); g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g); for b in q.bt: _bt(b, g, Vector2(q.get("larg", 80), 76))
 		ficha.reset_size()
+	for b in q.bt: bts[b.id].poe(b)
+
+## A loja de qualquer jogo que tenha itens: {t, x, abas: [{id, n, ic, on}], bt}
+func _loja(q) -> void:
+	loja.visible = q != null; if q == null: assina.erase("loja"); return
+	if _mudou("loja", [q.t, q.x, q.bt.map(func(b): return b.id)]):
+		Estilo.limpar(loja); var c := _corpo([q.t, "", q.x, [], ""]); loja.add_child(c); var h := Estilo.linha(4); c.add_child(h)
+		for a in q.abas: var b := Estilo.bloco("sel" if a.on else "vaga"); b.focus_mode = FOCUS_NONE; b.custom_minimum_size = Vector2(0, 44); var i := icone(a.ic, "#ffd84a" if a.on else "#ffffff", 26); Estilo.dentro(b, i, 4, 4); b.pressed.connect(func(): comando.emit(a.id)); _solto(b, "c:" + str(a.id)); h.add_child(Estilo.cresce(b))
+		var g := GridContainer.new(); g.columns = 5; g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g)
+		for b in q.bt: _bt(b, g, Vector2(84, 74))
+		loja.reset_size(); loja.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT); loja.offset_right = -12; loja.offset_left = -12; loja.offset_top = 68; loja.offset_bottom = 68   # cresce para a esquerda e para baixo
 	for b in q.bt: bts[b.id].poe(b)
 
 func _fim(q) -> void:
