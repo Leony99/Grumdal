@@ -96,6 +96,7 @@ func _saiu(q: String) -> void:
 
 ## mouse:jogo — joga com eventos de mouse e teclado de verdade, pelo mesmo caminho dos do Windows, e diz se cada um fez efeito
 func _mouse(p: PackedStringArray, saida: String) -> void:
+	get_window().set_flag(Window.FLAG_MOUSE_PASSTHROUGH, true)   # o mouse de verdade, passando por cima, estragava o teste
 	var antes: Dictionary = Dados.pref.duplicate(); Dados.pref.jogo = p[1]; Dados.pref.raca = "humano"; Dados.pref.nome = "Teste"
 	if p[1] == "elfos": net = Dados.partida(); net.semente = 7
 	abrir("partida")

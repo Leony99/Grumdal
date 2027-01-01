@@ -152,8 +152,26 @@ func _rico(s: String, tam := 18, larg := 330) -> RichTextLabel:
 	var t := RichTextLabel.new(); t.bbcode_enabled = true; t.text = s; t.fit_content = true; t.scroll_active = false; t.custom_minimum_size.x = larg; t.mouse_filter = MOUSE_FILTER_IGNORE; for n in ["normal", "bold"]: t.add_theme_font_size_override(n + "_font_size", tam); t.add_theme_font_override(n + "_font", Estilo.fonte(500 if n == "normal" else 800))
 	t.add_theme_color_override("default_color", Estilo.TINTA); return t
 
-## [título, tecla, texto, [[nome, valor]], rodapé, veio do mapa]
+static func foto_item(k: String, tam: int) -> TextureRect:
+	var t := Estilo.foto(Comando.imagem(k)); t.custom_minimum_size = Vector2(tam, tam); t.size_flags_vertical = SIZE_SHRINK_BEGIN; t.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS; return t
+
+## O cartão de um item: imagem, nome, raridade, preço, bônus, efeito e a frase dele. i = doItem() da ponte.
+func _corpo_item(q: Array, i: Dictionary) -> VBoxContainer:
+	var c := Estilo.coluna(5); c.custom_minimum_size.x = 350; var h := Estilo.linha(14); c.add_child(h); h.add_child(foto_item(i.img, 96)); var v := Estilo.coluna(1); h.add_child(Estilo.cresce(v)); var n := Estilo.linha(8); n.add_child(Estilo.cresce(Estilo.texto(q[0], 24))); if q[1]: n.add_child(Estilo.texto(q[1], 16, Estilo.FRACO))
+	v.add_child(n); v.add_child(Estilo.texto(i.rar, 17, Color(i.cor)))
+	if i.ouro: v.add_child(Estilo.texto(i.ouro, 19, Color("#ffd06d")))
+	if i.madeira: v.add_child(Estilo.texto(i.madeira, 19, Color("#a8de81")))
+	for l in q[3]: var r := Estilo.linha(8); r.add_child(Estilo.texto(l[1], 20, Color("#8fe39a"))); r.add_child(Estilo.texto(l[0], 19, Estilo.TINTA, false, 500)); c.add_child(r)
+	if i.uso:
+		var p := PanelContainer.new(); var s := StyleBoxFlat.new(); s.bg_color = Color("#272a33"); s.set_corner_radius_all(6); s.set_content_margin_all(9); p.add_theme_stylebox_override("panel", s); p.mouse_filter = MOUSE_FILTER_IGNORE; var u := Estilo.coluna(1); p.add_child(u); c.add_child(p)
+		u.add_child(Estilo.texto("ATIVO" if i.ativo else "PASSIVO", 15, Color("#ffce3c" if i.ativo else "#8fc7ff"))); u.add_child(_rico(i.uso, 17, 320))
+	if i.frase: c.add_child(Estilo.risco()); var f := Estilo.texto(i.frase, 17, Estilo.FRACO, true, 400); f.custom_minimum_size.x = 340; c.add_child(f)
+	if q[4]: c.add_child(_rico(q[4], 16))
+	return c
+
+## [título, tecla, texto, [[nome, valor]], rodapé, veio do mapa, item]
 func _corpo(q: Array) -> VBoxContainer:
+	if q.size() > 6 and q[6]: return _corpo_item(q, q[6])
 	var c := Estilo.coluna(4); var h := Estilo.linha(10); h.add_child(Estilo.cresce(Estilo.texto(q[0], 21))); if q[1]: h.add_child(Estilo.texto(q[1], 16, Estilo.FRACO))
 	c.add_child(h); if q[2]: c.add_child(_rico(q[2]))
 	for l in q[3]: var r := Estilo.linha(10); r.add_child(Estilo.cresce(Estilo.texto(l[0], 17, Estilo.FRACO))); r.add_child(Estilo.texto(l[1] if l.size() > 1 else "", 17)); c.add_child(r)
@@ -163,7 +181,10 @@ func _corpo(q: Array) -> VBoxContainer:
 func _balao(q) -> void:
 	if pausa.visible or placar.visible or fim.visible: q = null
 	balao.visible = q != null; if q == null: assina.erase("balao"); return
-	if _mudou("balao", q): Estilo.limpar(balao); balao.add_child(_corpo(q)); balao.reset_size()
+	if _mudou("balao", q):
+		Estilo.limpar(balao); balao.add_child(_corpo(q)); var s := Estilo.placa("painel", 12)
+		if q[6]: s.border_color = Color(q[6].cor); s.set_border_width_all(2)
+		balao.add_theme_stylebox_override("panel", s); balao.reset_size()
 	_segue()
 
 func _segue() -> void:
@@ -252,7 +273,7 @@ func _tabela(p: PanelContainer, q) -> void:
 func _ficha(q) -> void:
 	ficha.visible = q != null; if q == null: assina.erase("ficha"); return
 	if _mudou("ficha", [q.t, q.x, q.l, q.bt.map(func(b): return b.id)]):
-		Estilo.limpar(ficha); var c := _corpo([q.t, q.get("k", ""), q.x, q.l, ""]); ficha.add_child(c)
+		Estilo.limpar(ficha); var c := _corpo([q.t, q.get("k", ""), q.x, q.l, q.get("r", ""), 0, q.get("item")]); ficha.add_child(c)
 		if q.bt.size(): var g := GridContainer.new(); g.columns = mini(q.bt.size(), int(q.get("col", 0)) if q.get("col") else 5); g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g); for b in q.bt: _bt(b, g, Vector2(q.get("larg", 80), 76))
 		ficha.reset_size()
 	for b in q.bt: bts[b.id].poe(b)
@@ -262,9 +283,9 @@ func _loja(q) -> void:
 	loja.visible = q != null; if q == null: assina.erase("loja"); return
 	if _mudou("loja", [q.t, q.x, q.bt.map(func(b): return b.id)]):
 		Estilo.limpar(loja); var c := _corpo([q.t, "", q.x, [], ""]); loja.add_child(c); var h := Estilo.linha(4); c.add_child(h)
-		for a in q.abas: var b := Estilo.bloco("sel" if a.on else "vaga"); b.focus_mode = FOCUS_NONE; b.custom_minimum_size = Vector2(0, 44); var i := icone(a.ic, "#ffd84a" if a.on else "#ffffff", 26); Estilo.dentro(b, i, 4, 4); b.pressed.connect(func(): comando.emit(a.id)); _solto(b, "c:" + str(a.id)); h.add_child(Estilo.cresce(b))
+		for a in q.abas: var b := Estilo.bloco("sel" if a.on else "vaga"); b.focus_mode = FOCUS_NONE; b.custom_minimum_size = Vector2(0, 56); Estilo.dentro(b, foto_item(a.img, 46), 4, 4); b.pressed.connect(func(): comando.emit(a.id)); _solto(b, "c:" + str(a.id)); h.add_child(Estilo.cresce(b))
 		var g := GridContainer.new(); g.columns = 5; g.add_theme_constant_override("h_separation", 4); g.add_theme_constant_override("v_separation", 4); c.add_child(g)
-		for b in q.bt: _bt(b, g, Vector2(84, 74))
+		for b in q.bt: _bt(b, g, Vector2(78, 98))
 		loja.reset_size(); loja.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT); loja.offset_right = -12; loja.offset_left = -12; loja.offset_top = 68; loja.offset_bottom = 68   # cresce para a esquerda e para baixo
 	for b in q.bt: bts[b.id].poe(b)
 

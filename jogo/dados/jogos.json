@@ -37359,8 +37359,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#aeb4be"
+        "img": "itens/dmg_1",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Um galho, uns espinhos e muita vontade. Todo Troll começa assim."
        },
        {
         "id": "armas.dmg_2",
@@ -37390,8 +37392,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#aeb4be"
+        "img": "itens/dmg_2",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Pedra lascada na beira do rio. Corta mais do que parece."
        },
        {
         "id": "armas.dmg_3",
@@ -37421,8 +37425,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#aeb4be"
+        "img": "itens/dmg_3",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Feita para lenha. Muralha de madeira também é lenha."
        },
        {
         "id": "armas.dmg_4",
@@ -37452,8 +37458,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#8fd18a"
+        "img": "itens/dmg_4",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Ferro de verdade, tomado de um viajante apressado."
        },
        {
         "id": "armas.dmg_5",
@@ -37483,8 +37491,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#8fd18a"
+        "img": "itens/dmg_5",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Chega na base antes do dono dela."
        },
        {
         "id": "armas.dmg_6",
@@ -37514,8 +37524,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#8fd18a"
+        "img": "itens/dmg_6",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Dois fios: um para a porta, outro para quem está atrás dela."
        },
        {
         "id": "armas.dmg_7",
@@ -37545,8 +37557,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#6fb7ff"
+        "img": "itens/dmg_7",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Aço azul, temperado em água de geleira."
        },
        {
         "id": "armas.dmg_8",
@@ -37576,8 +37590,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#6fb7ff"
+        "img": "itens/dmg_8",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Três pontas, três buracos na muralha."
        },
        {
         "id": "armas.dmg_9",
@@ -37607,8 +37623,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#c08bff"
+        "img": "itens/dmg_9",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "As runas acendem quando há um Elfo por perto."
        },
        {
         "id": "armas.dmg_10",
@@ -37638,8 +37656,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#c08bff"
+        "img": "itens/dmg_10",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Colhe torres como se fossem trigo."
        },
        {
         "id": "armas.dmg_11",
@@ -37669,8 +37689,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#ffb34a"
+        "img": "itens/dmg_11",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Forjada para um rei que nunca precisou usá-la. Você vai."
        },
        {
         "id": "armas.dmg_12",
@@ -37700,8 +37722,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#ffb34a"
+        "img": "itens/dmg_12",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Pesa mais que o Anjo que tentar roubá-la."
        },
        {
         "id": "armas.dmg_13",
@@ -37731,8 +37755,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#ff6a5a"
+        "img": "itens/dmg_13",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "Ainda está quente da forja, e nunca vai esfriar."
        },
        {
         "id": "armas.dmg_14",
@@ -37762,8 +37788,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#ff6a5a"
+        "img": "itens/dmg_14",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "O fogo passa pela muralha antes da ponta."
        },
        {
         "id": "armas.dmg_15",
@@ -37797,8 +37825,10 @@
           4
          ]
         ],
-        "ic": "lamina",
-        "cor": "#ff6a5a"
+        "img": "itens/dmg_15",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "Dizem que ela escolhe o dono e come o anterior."
        }
       ]
      },
@@ -37834,8 +37864,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#aeb4be"
+        "img": "itens/armor_1",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Couro velho, com cheiro de Troll. Segura uma pedrada."
        },
        {
         "id": "armaduras.armor_2",
@@ -37865,8 +37897,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#aeb4be"
+        "img": "itens/armor_2",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Tábuas e um umbo. Melhor do que a barriga."
        },
        {
         "id": "armaduras.armor_3",
@@ -37896,8 +37930,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#aeb4be"
+        "img": "itens/armor_3",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Couro com placas nos pontos que mais doem."
        },
        {
         "id": "armaduras.armor_4",
@@ -37927,8 +37963,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#8fd18a"
+        "img": "itens/armor_4",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Redondo, pesado e difícil de furar."
        },
        {
         "id": "armaduras.armor_5",
@@ -37958,8 +37996,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#8fd18a"
+        "img": "itens/armor_5",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Mil argolas entre você e as flechas."
        },
        {
         "id": "armaduras.armor_6",
@@ -37989,8 +38029,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#8fd18a"
+        "img": "itens/armor_6",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "A caveira avisa quem mora atrás do escudo."
        },
        {
         "id": "armaduras.armor_7",
@@ -38020,8 +38062,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#6fb7ff"
+        "img": "itens/armor_7",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Alto o bastante para esconder quase um Troll inteiro."
        },
        {
         "id": "armaduras.armor_8",
@@ -38051,8 +38095,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#6fb7ff"
+        "img": "itens/armor_8",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Placas de aço azul que não entortam."
        },
        {
         "id": "armaduras.armor_9",
@@ -38082,8 +38128,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#c08bff"
+        "img": "itens/armor_9",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "As runas engolem parte de cada tiro."
        },
        {
         "id": "armaduras.armor_10",
@@ -38113,8 +38161,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#c08bff"
+        "img": "itens/armor_10",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Forjada no escuro, para quem caça no escuro."
        },
        {
         "id": "armaduras.armor_11",
@@ -38144,8 +38194,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ffb34a"
+        "img": "itens/armor_11",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Já foi a porta de um cofre."
        },
        {
         "id": "armaduras.armor_12",
@@ -38175,8 +38227,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ffb34a"
+        "img": "itens/armor_12",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Ouro maciço. Ofusca até as torres."
        },
        {
         "id": "armaduras.armor_13",
@@ -38214,8 +38268,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ff6a5a"
+        "img": "itens/armor_13",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "Armadura de um deus que se cansou da guerra."
        },
        {
         "id": "armaduras.armor_14",
@@ -38257,8 +38313,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ff6a5a"
+        "img": "itens/armor_14",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "A última peça do mestre. Não há outra acima dela."
        }
       ]
      },
@@ -38294,8 +38352,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#aeb4be"
+        "img": "itens/hp_1",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Uma maçã por dia mantém a torre longe."
        },
        {
         "id": "vida.hp_2",
@@ -38325,8 +38385,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#aeb4be"
+        "img": "itens/hp_2",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Pão do dia, recheado de sustança."
        },
        {
         "id": "vida.hp_3",
@@ -38356,8 +38418,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#aeb4be"
+        "img": "itens/hp_3",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Comida de Troll de verdade."
        },
        {
         "id": "vida.hp_4",
@@ -38387,8 +38451,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#8fd18a"
+        "img": "itens/hp_4",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Arde na garganta e enrijece o couro."
        },
        {
         "id": "vida.hp_5",
@@ -38418,8 +38484,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#8fd18a"
+        "img": "itens/hp_5",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "O rubi bate junto com o seu coração."
        },
        {
         "id": "vida.hp_6",
@@ -38449,8 +38517,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#8fd18a"
+        "img": "itens/hp_6",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "A mesma receita, com quatro vezes a dose."
        },
        {
         "id": "vida.hp_7",
@@ -38480,8 +38550,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#6fb7ff"
+        "img": "itens/hp_7",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Lapidado do coração de um golem de gelo."
        },
        {
         "id": "vida.hp_8",
@@ -38511,8 +38583,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#6fb7ff"
+        "img": "itens/hp_8",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Cada presa é de alguém que não desistiu fácil."
        },
        {
         "id": "vida.hp_9",
@@ -38542,8 +38616,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#c08bff"
+        "img": "itens/hp_9",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Bate devagar, mas nunca para."
        },
        {
         "id": "vida.hp_10",
@@ -38573,8 +38649,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#c08bff"
+        "img": "itens/hp_10",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Guarda as vidas que o dono anterior não usou."
        },
        {
         "id": "vida.hp_11",
@@ -38604,8 +38682,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#ffb34a"
+        "img": "itens/hp_11",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Pesado no peito, leve na batalha."
        },
        {
         "id": "vida.hp_12",
@@ -38635,8 +38715,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#ffb34a"
+        "img": "itens/hp_12",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Quem bebe dele esquece que pode cair."
        },
        {
         "id": "vida.hp_13",
@@ -38666,8 +38748,10 @@
           4
          ]
         ],
-        "ic": "amuleto",
-        "cor": "#ff6a5a"
+        "img": "itens/hp_13",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "Arrancado de um dragão que ainda o procura."
        },
        {
         "id": "vida.armor_14",
@@ -38709,8 +38793,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ff6a5a"
+        "img": "itens/armor_14",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "A última peça do mestre. Não há outra acima dela."
        }
       ]
      },
@@ -38746,8 +38832,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#aeb4be"
+        "img": "itens/hp_reg_1",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Mastigue e siga andando."
        },
        {
         "id": "cura.hp_reg_2",
@@ -38777,8 +38865,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#aeb4be"
+        "img": "itens/hp_reg_2",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Receita da avó: três folhas e uns frutinhos."
        },
        {
         "id": "cura.hp_reg_3",
@@ -38808,8 +38898,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#aeb4be"
+        "img": "itens/hp_reg_3",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Não pergunte o que é. Só coma."
        },
        {
         "id": "cura.hp_reg_4",
@@ -38839,8 +38931,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#8fd18a"
+        "img": "itens/hp_reg_4",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Verde, grosso e borbulhando: sinal de que funciona."
        },
        {
         "id": "cura.hp_reg_5",
@@ -38870,8 +38964,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#8fd18a"
+        "img": "itens/hp_reg_5",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Fecha arranhões enquanto você anda."
        },
        {
         "id": "cura.hp_reg_6",
@@ -38901,8 +38997,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#8fd18a"
+        "img": "itens/hp_reg_6",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Destilado três vezes. Cheira a mato molhado."
        },
        {
         "id": "cura.hp_reg_7",
@@ -38932,8 +39030,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#6fb7ff"
+        "img": "itens/hp_reg_7",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Dentro dele, uma maré que nunca baixa."
        },
        {
         "id": "cura.hp_reg_8",
@@ -38963,8 +39063,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#6fb7ff"
+        "img": "itens/hp_reg_8",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "Três safiras e nenhuma cicatriz."
        },
        {
         "id": "cura.hp_reg_9",
@@ -38994,8 +39096,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#c08bff"
+        "img": "itens/hp_reg_9",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Uma lágrima que se recusa a secar."
        },
        {
         "id": "cura.hp_reg_10",
@@ -39025,8 +39129,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#c08bff"
+        "img": "itens/hp_reg_10",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Enche-se de novo antes de você pousar o frasco."
        },
        {
         "id": "cura.hp_reg_11",
@@ -39056,8 +39162,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#ffb34a"
+        "img": "itens/hp_reg_11",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Foi de um curandeiro imortal, até ele o perder."
        },
        {
         "id": "cura.hp_reg_12",
@@ -39087,8 +39195,10 @@
           4
          ]
         ],
-        "ic": "gota",
-        "cor": "#ffb34a"
+        "img": "itens/hp_reg_12",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "A primeira gota da nascente do mundo."
        },
        {
         "id": "cura.armor_14",
@@ -39130,8 +39240,10 @@
           4
          ]
         ],
-        "ic": "escudo",
-        "cor": "#ff6a5a"
+        "img": "itens/armor_14",
+        "cor": "#ff4f3e",
+        "rar": "Divino",
+        "frase": "A última peça do mestre. Não há outra acima dela."
        }
       ]
      },
@@ -39167,8 +39279,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#aeb4be"
+        "img": "itens/atk_spd_1",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Firma o pulso e solta o braço."
        },
        {
         "id": "ritmo.atk_spd_2",
@@ -39198,8 +39312,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#aeb4be"
+        "img": "itens/atk_spd_2",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Menos calos, mais golpes."
        },
        {
         "id": "ritmo.atk_spd_3",
@@ -39229,8 +39345,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#aeb4be"
+        "img": "itens/atk_spd_3",
+        "cor": "#8d95a2",
+        "rar": "Comum",
+        "frase": "Leve como uma pena. É uma pena."
        },
        {
         "id": "ritmo.atk_spd_4",
@@ -39260,8 +39378,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#8fd18a"
+        "img": "itens/atk_spd_4",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Cada dedo também bate."
        },
        {
         "id": "ritmo.atk_spd_5",
@@ -39291,8 +39411,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#8fd18a"
+        "img": "itens/atk_spd_5",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Três penas de falcão, três golpes num só."
        },
        {
         "id": "ritmo.atk_spd_6",
@@ -39322,8 +39444,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#8fd18a"
+        "img": "itens/atk_spd_6",
+        "cor": "#5fc25a",
+        "rar": "Incomum",
+        "frase": "Garras de ferro que não cansam."
        },
        {
         "id": "ritmo.atk_spd_7",
@@ -39353,8 +39477,10 @@
           4
          ]
         ],
-        "ic": "luva",
-        "cor": "#6fb7ff"
+        "img": "itens/atk_spd_7",
+        "cor": "#4a9cff",
+        "rar": "Raro",
+        "frase": "O raio chega antes do barulho. Você também."
        },
        {
         "id": "ritmo.disable_repair",
@@ -39384,8 +39510,10 @@
           4
          ]
         ],
-        "ic": "martelo",
-        "cor": "#c08bff"
+        "img": "itens/disable_repair",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Quebre o martelo deles e veja a base cair."
        },
        {
         "id": "ritmo.disable_repair_2",
@@ -39415,8 +39543,10 @@
           4
          ]
         ],
-        "ic": "martelo",
-        "cor": "#ffb34a"
+        "img": "itens/disable_repair_2",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "Nenhum trabalhador levanta este martelo de novo."
        },
        {
         "id": "ritmo.troll_boots",
@@ -39446,8 +39576,10 @@
           4
          ]
         ],
-        "ic": "botas",
-        "cor": "#c08bff"
+        "img": "itens/troll_boots",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Tamanho 58, com asinhas."
        },
        {
         "id": "ritmo.troll_boots_2",
@@ -39477,8 +39609,10 @@
           4
          ]
         ],
-        "ic": "botas",
-        "cor": "#ffb34a"
+        "img": "itens/troll_boots_2",
+        "cor": "#ffab2e",
+        "rar": "Lendário",
+        "frase": "O chão mal percebe que você passou."
        },
        {
         "id": "ritmo.reveal",
@@ -39516,8 +39650,10 @@
           4
          ]
         ],
-        "ic": "luneta",
-        "cor": "#c08bff"
+        "img": "itens/reveal",
+        "cor": "#b062ff",
+        "rar": "Épico",
+        "frase": "Ninguém se esconde de quem enxerga longe."
        }
       ]
      }

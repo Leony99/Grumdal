@@ -38,7 +38,7 @@ let mods, novos; P.zera = () => { mods = new Map(); novos = []; P.cena.clear(); 
 P.sob = (serve, max) => { let m = null, md = 1e9; for (const [i, d] of P.req.sob || []) { const o = P.cena.get(i); if (!o || !serve(o)) continue; const l = typeof max === 'function' ? max(o) : max; if (d < l && d < md) { md = d; m = o; } } return m; };
 P.cartao = (...a) => JSON.stringify(a);
 P.rico = s => String(s).replace(/<b>/g, '[b]').replace(/<\/b>/g, '[/b]').replace(/<[^>]*>/g, '');
-P.balao = ex => { const h = $b.hidden ? '' : $b.innerHTML; if (!h) return null; const [t, k, x, l = [], r = ''] = JSON.parse(h); return [P.rico(t), k || '', P.rico(x), l.filter(Boolean).map(q => q.map(v => P.rico(String(v)))), P.rico(r), $b.deTela ? 1 : 0]; };
+P.balao = ex => { const h = $b.hidden ? '' : $b.innerHTML; if (!h) return null; const [t, k, x, l = [], r = ''] = JSON.parse(h); return [P.rico(t), k || '', P.rico(x), l.filter(Boolean).map(q => q.map(v => P.rico(String(v)))), P.rico(r), $b.deTela ? 1 : 0, JSON.parse(h)[5] || 0]; };
 Object.defineProperty(globalThis, '$b', { get: () => P.$('balao'), configurable: true });
 const preco = h => { const m = /^(.*?)\s*<u>\+?(.*?)<\/u>/.exec(h); return m ? [m[1], m[2]] : [P.rico(h), '']; }; P.preco = preco;
 P.bt = (c, o = {}) => { const b = P.$('c-' + (c.id || c.k)), h = b.querySelector('small'), t = h.innerHTML || h.textContent, [a, m] = preco(t); return { id: c.id || c.k, t: c.t || '', n: c.nome, ic: c.ic, img: c.img, cor: c.cor, a, m, nv: b.querySelector('em').textContent, ok: b.cls.has('pode') ? 1 : 0, on: b.attr['aria-pressed'] ? 1 : 0, ...o }; };

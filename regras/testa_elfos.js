@@ -7,7 +7,7 @@ for (const k in C.OBRAS) C.OBRAS[k].nv.forEach((n, i) => {
   for (const v of n.vai || []) assert.ok(C.OBRAS[k].nv[v - 1], `${n.n} vira ${v}`); for (const r in n.pede || {}) assert.ok(C.OBRAS[r].nv.some(q => q.nv >= n.pede[r][0]), `${n.n} pede ${r}`);
   const [m, v] = C.modelo(k, i + 1); assert.ok(m && v >= 1 && v <= 5); C.dadosDe(k, n); C.poderes(n);
 });
-for (const k in C.LOJAS) for (const i of C.LOJAS[k].itens) { assert.ok(C.ITENS[i], i); assert.ok(C.dadosItem(i).length, i); }
+for (const k in C.LOJAS) for (const i of C.LOJAS[k].itens) { assert.ok(C.ITENS[i], i); assert.ok(C.dadosItem(i).length, i); assert.ok(C.ITENS[i].frase && C.ITENS[i].rar, i); assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname, `../jogo/miniaturas/${C.ITENS[i].img}.webp`)), i); }
 
 /* ---- os 6 espaços ---- */
 { const b = Itens.nova(), I = { a: { dano: 2 }, u: { dano: 1, unico: 'x' } }; assert.equal(b.length, 6); assert.equal(Itens.poe(b, 'u'), 0); assert.equal(Itens.recusa(b, I, 'u'), 'unico'); for (let i = 0; i < 5; i++) Itens.poe(b, 'a'); assert.equal(Itens.recusa(b, I, 'a'), 'cheia'); assert.equal(Itens.soma(b, I, 'dano'), 11);

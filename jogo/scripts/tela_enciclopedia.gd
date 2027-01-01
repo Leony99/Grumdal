@@ -74,14 +74,10 @@ func _listar() -> void:
 		for i in g.itens: q.add_child(_quadro(i, bg))
 
 func _quadro(i: Dictionary, bg: ButtonGroup) -> Button:
-	var b := Estilo.bloco("vaga", "vs"); b.button_group = bg; b.custom_minimum_size = Vector2(86, 122); b.tooltip_text = i.nome; b.set_meta("id", i.id); b.pressed.connect(func(): _mostrar(i, i.mods.size() if g_uni() else 1)); var c := Estilo.coluna(0); c.add_child(Estilo.cresce(_icone(i, 44) if i.has("ic") else Estilo.foto(Dados.mini(i.mods[-1], true))))
+	var b := Estilo.bloco("vaga", "vs"); b.button_group = bg; b.custom_minimum_size = Vector2(86, 122); b.tooltip_text = i.nome; b.set_meta("id", i.id); b.pressed.connect(func(): _mostrar(i, i.mods.size() if g_uni() else 1)); var c := Estilo.coluna(0); c.add_child(Estilo.cresce(Painel.foto_item(i.img, 72) if i.has("img") else Estilo.foto(Dados.mini(i.mods[-1], true))))
 	var tam := 14
 	while tam > 11 and Array(i.nome.split(" ")).any(func(w): return Estilo.fonte().get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x > 74): tam -= 1
 	var n := Estilo.texto(i.nome, tam, Estilo.TINTA, true); n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; n.custom_minimum_size.y = 34; n.max_lines_visible = 2; n.add_theme_constant_override("line_spacing", -3); c.add_child(n); Estilo.dentro(b, c, 5, 0); return b
-
-## Item de jogo não tem modelo: aparece pelo ícone, e o palco mostra a loja que o vende.
-func _icone(i: Dictionary, tam: int) -> TextureRect:
-	var t := Estilo.foto(Comando.icone(jogo, i.ic)); t.modulate = Color(i.cor).lightened(.18); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
 
 func _mostrar(i: Dictionary, nv := 1) -> void:
 	var mesmo: bool = item == i; item = i; nivel = nv
@@ -110,8 +106,9 @@ func _visual(n: int) -> String:
 	var r: String = item.rotulo[n - 1]; return r if not r[0].is_valid_int() else ("Nível " if r.is_valid_int() else "Níveis ") + r
 
 func _ficha() -> void:
-	Estilo.limpar(ficha); rf.scroll_vertical = 0; var i := item; if i.has("ic"): ficha.add_child(_icone(i, 88))
+	Estilo.limpar(ficha); rf.scroll_vertical = 0; var i := item; if i.has("img"): ficha.add_child(Painel.foto_item(i.img, 144))   # o palco mostra a loja que o vende
 	ficha.add_child(Estilo.texto(i.nome + (" " + Dados.romano(nivel) if i.mods.size() > 1 and not i.has("rotulo") else ""), 34, Estilo.TINTA, true))
+	if i.has("rar"): ficha.add_child(Estilo.texto(i.rar, 21, Color(i.cor)))
 	if i.papel: ficha.add_child(Estilo.texto(i.papel, 21, Estilo.AZUL, true))
 	if i.has("veio"): var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs", 12)); p.add_child(Estilo.texto(i.veio, 18, Estilo.MEL, true)); ficha.add_child(p)
 	if i.texto: ficha.add_child(Estilo.texto(i.texto, 20, Estilo.TINTA, true, 500))
@@ -120,6 +117,7 @@ func _ficha() -> void:
 		if d[1] == "": ficha.add_child(Estilo.texto(d[0], 21, Estilo.AZUL)); continue
 		if d[1].length() > 46: ficha.add_child(Estilo.texto(d[0], 21, Estilo.AZUL)); ficha.add_child(Estilo.texto(d[1], 18, Estilo.TINTA, true, 500)); continue
 		var h := Estilo.linha(14); var a := Estilo.texto(d[0], 20, Estilo.FRACO); a.size_flags_vertical = SIZE_FILL; a.vertical_alignment = VERTICAL_ALIGNMENT_TOP; h.add_child(a); var b := Estilo.texto(d[1], 20, Estilo.TINTA, true); b.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; h.add_child(Estilo.cresce(b, true, false)); ficha.add_child(h); ficha.add_child(Estilo.risco())
+	if i.has("frase"): ficha.add_child(Estilo.texto(i.frase, 19, Estilo.FRACO, true, 400))
 	if i.has("magia"): ficha.add_child(Estilo.texto(i.magia.nome, 24, Estilo.AZUL, true)); ficha.add_child(Estilo.texto(i.magia.texto, 20, Estilo.TINTA, true, 500))
 	_ajusta.call_deferred()
 

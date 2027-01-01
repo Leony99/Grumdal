@@ -24,7 +24,7 @@ func _init(tam := Vector2(66, 72)) -> void:
 	mouse_entered.connect(func(): em_cima = true; queue_redraw()); mouse_exited.connect(func(): em_cima = false; queue_redraw())
 
 func poe(n: Dictionary) -> void:
-	if n.hash() != d.hash(): d = n; id = n.id; queue_redraw()
+	if n.hash() != d.hash(): d = n; id = n.id; texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if n.has("item") else TEXTURE_FILTER_NEAREST; queue_redraw()
 
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT and e.pressed: aperta = .1; clicou.emit(id); queue_redraw(); accept_event()
@@ -35,16 +35,32 @@ func _process(t: float) -> void:
 func _txt(s: String, x: float, y: float, tam: int, cor: Color, al := HORIZONTAL_ALIGNMENT_LEFT, larg := -1.0) -> void:
 	draw_string(letra, Vector2(x, y), s, al, larg, tam, cor)
 
+## A imagem de um modelo ("nome@nível") ou de um item ("itens/nome"). Fica guardada: solta, a placa de vídeo a perde antes de desenhar.
+static func imagem(k: String) -> Texture2D:
+	if not fotos.has(k): fotos[k] = Dados.mini([k.get_slice("@", 0), int(k.get_slice("@", 1)) if "@" in k else 0])
+	return fotos[k]
+
+## Item: a imagem ocupa o botão; o preço vai embaixo, a tecla no canto e a espera por cima.
+func _item() -> void:
+	var ok: bool = d.ok == 1; var on: bool = d.on == 1; var y0 := 2.0 if aperta > 0 else 0.0; var preco: bool = str(d.id).begins_with("it:"); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.25 if em_cima else 1.0), Rect2(Vector2(0, y0), size))
+	if d.img:
+		var l := minf(size.x - 6, size.y - (26 if preco else 6)); var q := Rect2((size.x - l) / 2, y0 + 3, l, l); draw_texture_rect(imagem(d.img), q, false, Color.WHITE if ok or on else Color(.5, .5, .54))
+		var h: float = d.get("h", 0.0)
+		if h > 0: draw_rect(Rect2(q.position + Vector2(0, l * (1.0 - h)), Vector2(l, l * h)), Color(0, 0, 0, .6))
+	if d.t: draw_string_outline(letra, Vector2(6, y0 + 16), d.t, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 5, Color.BLACK); _txt(d.t, 6, y0 + 16, 14, Color.WHITE)
+	if preco:
+		var s: String = d.a if d.a else d.m; _txt(s, 0, y0 + size.y - 7, 16, (Color("#ffd06d") if d.a else Color("#a8de81")) if ok else Color("#8d909a"), HORIZONTAL_ALIGNMENT_CENTER, size.x)
+	elif d.a: draw_string_outline(letra, Vector2(0, y0 + size.y * .5 + 7), d.a, HORIZONTAL_ALIGNMENT_CENTER, size.x, 18, 6, Color.BLACK); _txt(d.a, 0, y0 + size.y * .5 + 7, 18, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, size.x)
+
 func _draw() -> void:
 	if d.is_empty(): return
+	if d.has("item"): _item(); return
 	var ok: bool = d.ok == 1; var on: bool = d.get("on", 0) == 1; var aceso: bool = ok and not on; var r := Rect2(Vector2(0, 2 if aperta > 0 else 0), size); draw_style_box(Estilo.placa("sel" if on else "vaga", 0, 1.08 if em_cima else 1.0 if ok or on else .86), r)
 	if aceso:
 		draw_rect(r.grow(-2), Color("#484337" if not em_cima else "#68572f"), true)
 		draw_rect(r.grow(-1), Color("#ffce3c" if em_cima else "#ffac18"), false, 2)
 	var t := Estilo.TINTA if ok else Color("#bec3cf"); var y0 := r.position.y; var img: String = d.get("img", "") if d.get("img") else ""; var ic: Texture2D = null; var cor := Color.WHITE
-	if img:   # fica guardada: solta, a placa de vídeo a perde antes de desenhar
-		if not fotos.has(img): fotos[img] = Dados.mini([img.get_slice("@", 0), int(img.get_slice("@", 1)) if "@" in img else 0])
-		ic = fotos[img]
+	if img: ic = imagem(img)
 	elif d.get("ic"): ic = icone(Dados.pref.jogo, d.ic); cor = Color(d.cor if d.get("cor") else "#8a6a3a").lightened(.3)
 	if ic:
 		if aceso and not img: cor = Color("#ffda81")
