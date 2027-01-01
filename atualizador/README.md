@@ -1,6 +1,8 @@
-# Launcher do Grumdal para Windows
+# Launcher do Grumdal
 
-O botão do site entrega um único `Grumdal.exe`. O launcher usa Windows Forms do .NET Framework 4.8 e não precisa de arquivos ao lado dele. Abra o mesmo executável para instalar, jogar, atualizar ou desinstalar.
+Um programa por sistema: Windows, logo abaixo, e [Linux](#linux-x86-64).
+
+No Windows, o botão do site entrega um único `Grumdal.exe`. O launcher usa Windows Forms do .NET Framework 4.8 e não precisa de arquivos ao lado dele. Abra o mesmo executável para instalar, jogar, atualizar ou desinstalar.
 
 ## Funcionamento
 

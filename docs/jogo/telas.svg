@@ -2,14 +2,14 @@
 <text x="30" y="66" font-size="14" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Cada tela é um script em jogo/scripts/. Quem troca é o principal.gd.</text>
 <rect x="30" y="110" width="250" height="116" rx="8" fill="#161b22" stroke="#f0883e" stroke-width="1.6"/>
 <text x="46" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Launcher</text>
-<text x="46" y="158" font-size="12.5" fill="#f0883e" font-weight="400" text-anchor="start" class="m" xml:space="preserve">atualizador.gd</text>
-<text x="46" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Confere e baixa a versão nova</text>
+<text x="46" y="158" font-size="12.5" fill="#f0883e" font-weight="400" text-anchor="start" class="m" xml:space="preserve">Launcher.cs · linux.py</text>
+<text x="46" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Instala, atualiza e desinstala</text>
 <text x="46" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Outro programa: abre o jogo</text>
 <rect x="400" y="110" width="250" height="116" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
 <text x="416" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Menu</text>
 <text x="416" y="158" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_menu.gd</text>
-<text x="416" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Nome, criar sala, enciclopédia</text>
-<text x="416" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Entrar na sala com o código</text>
+<text x="416" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Nome, criar sala ou entrar com código</text>
+<text x="416" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Configurações: configuracoes.gd</text>
 <rect x="400" y="370" width="250" height="116" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
 <text x="416" y="398" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Enciclopédia</text>
 <text x="416" y="418" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_enciclopedia.gd</text>
@@ -18,13 +18,13 @@
 <rect x="770" y="110" width="250" height="116" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
 <text x="786" y="138" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Sala</text>
 <text x="786" y="158" font-size="12.5" fill="#58a6ff" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_sala.gd</text>
-<text x="786" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Jogo, mapa, raça ou lado, times</text>
-<text x="786" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Online: rede.gd</text>
+<text x="786" y="184" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Jogo, mapa, times · rede.gd</text>
+<text x="786" y="204" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Depois: raça e classe, ou lado</text>
 <rect x="770" y="370" width="250" height="116" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
 <text x="786" y="398" font-size="17" fill="#e6edf3" font-weight="700" text-anchor="start" xml:space="preserve">Partida</text>
 <text x="786" y="418" font-size="12.5" fill="#3fb950" font-weight="400" text-anchor="start" class="m" xml:space="preserve">tela_partida.gd</text>
 <text x="786" y="444" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Dados: o motor, em regras/</text>
-<text x="786" y="464" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Pimp My Peon e Castle Wars</text>
+<text x="786" y="464" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Os três jogos</text>
 <polyline points="280,168 398,168" fill="none" stroke="#f0883e" stroke-width="2" marker-end="url(#sf0883e)"/>
 <text x="339" y="158" font-size="13" fill="#f0883e" font-weight="600" text-anchor="middle" xml:space="preserve">Jogar</text>
 <polyline points="650,150 768,150" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#s58a6ff)"/>
@@ -36,7 +36,7 @@
 <polyline points="550,370 550,228" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#s8b949e)"/>
 <text x="562" y="300" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Voltar</text>
 <polyline points="870,226 870,368" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#s3fb950)"/>
-<text x="858" y="322" font-size="13" fill="#3fb950" font-weight="600" text-anchor="end" xml:space="preserve">Começar</text>
+<text x="858" y="300" font-size="13" fill="#3fb950" font-weight="600" text-anchor="end" xml:space="preserve">Começar e escolher</text>
 <polyline points="930,370 930,228" fill="none" stroke="#8b949e" stroke-width="2" marker-end="url(#s8b949e)"/>
 <text x="942" y="300" font-size="13" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Sair</text>
-<text x="30" y="530" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">A enciclopédia só abre pelo menu. Na partida, Esc abre a pausa; nas outras telas, volta ao menu.</text></svg>
+<text x="30" y="530" font-size="13.5" fill="#8b949e" font-weight="400" text-anchor="start" xml:space="preserve">Na sala, o Começar abre a escolha de personagem; no online, ela dura até 30 segundos. Na partida, Esc abre a pausa.</text></svg>

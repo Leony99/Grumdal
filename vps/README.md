@@ -6,12 +6,12 @@ Entrega o launcher e as atualizações, e roda as [salas do online](../servidor/
 
 ## Como uma versão chega ao jogador
 
-1. Um envio para a `main` que mexa em `jogo/`, `regras/`, `servidor/` ou `atualizador/` dispara o [publicar.yml](../.github/workflows/publicar.yml): confere as regras e o online, monta a versão no Windows do GitHub e publica em *Releases*.
+1. Um envio para a `main` que mexa em `jogo/`, `regras/`, `servidor/`, `atualizador/` ou nos scripts de montagem dispara o [publicar.yml](../.github/workflows/publicar.yml): monta e testa o launcher do Linux, confere as regras e o online, monta a versão no Windows do GitHub, testa a instalação e publica em *Releases*.
 2. A cada minuto, a VPS confere se há versão nova, baixa só o que mudou, confere a soma de cada arquivo e troca tudo de uma vez.
 3. O launcher do jogador vê a versão nova ao abrir.
 4. O servidor de salas percebe a troca, espera as salas acabarem (até 10 minutos, ou 40 com partida em andamento) e liga de novo com as regras novas.
 
-O número é o do `versao.txt` mais a contagem de montagens (`0.5` vira `0.5.7`). As notas que o jogador lê são os títulos dos commits que mexeram no jogo desde a última versão.
+O número é o do `versao.txt` mais a contagem dentro da série, que começa em zero (`0.7` vira `0.7.0`, `0.7.1`…). As notas que o jogador lê são os títulos dos commits que mexeram no jogo desde a última versão.
 
 A página oferece `/Grumdal.exe` e `/Grumdal.AppImage`, os dois nomes de executável aceitos por `atualizar.py`. O ZIP interno varia por sistema. Os pacotes de conteúdo e regras são comuns aos dois.
 

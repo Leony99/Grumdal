@@ -12,17 +12,17 @@ class S:
     def l(s,pts,cor=FR,tr=''):s.o.append(f'<polyline points="{" ".join("%s,%s"%p for p in pts)}" fill="none" stroke="{cor}" stroke-width="2"{" stroke-dasharray=%s5 5%s"%(chr(34),chr(34)) if tr else ""} marker-end="url(#s{cor[1:]})"/>')
     def salva(s,f):
         m=''.join(f'<marker id="s{c[1:]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in(FR,AZ,VE,LA,RO,VM))
-        open(os.path.join(R,'docs',f),'w',encoding='utf8').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" font-family="Segoe UI, Arial, sans-serif"><style>.m{{font-family:Consolas,Menlo,monospace;font-variant-ligatures:none}}</style><defs>{m}</defs><rect width="{s.w}" height="{s.h}" fill="{FU}"/>'+'\n'.join(s.o)+'</svg>');print(f,s.w,s.h)
+        open(os.path.join(R,'docs',f),'w',encoding='utf8',newline='\n').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w} {s.h}" width="{s.w}" height="{s.h}" font-family="Segoe UI, Arial, sans-serif"><style>.m{{font-family:Consolas,Menlo,monospace;font-variant-ligatures:none}}</style><defs>{m}</defs><rect width="{s.w}" height="{s.h}" fill="{FU}"/>'+'\n'.join(s.o)+'</svg>');print(f,s.w,s.h)
 # ---- pastas
-P=[('Grumdal/','o projeto inteiro',0,TX),('Grumdal.exe','abre o launcher',1,FR),('README.md · AGENTS.md','entrada do projeto e contexto para IAs',1,FR),
+P=[('Grumdal/','o projeto inteiro',0,TX),('Grumdal.exe','o launcher do Windows',1,FR),('README.md · AGENTS.md','entrada do projeto e contexto para IAs',1,FR),
 ('jogo/','o jogo, em Godot',1,AZ),('scripts/','telas, partida, modelos que se mexem',2,AZ),('blocos/','os modelos (.blo)',2,AZ),('miniaturas/ · interface/','fotos dos modelos e molduras',2,AZ),('dados/','textos, números e ícones',2,AZ),('shaders/ · sons/ · telas/','desenho na placa de vídeo, efeitos sonoros, cenas',2,AZ),
-('regras/','as regras dos três jogos e o motor (Node.js)',1,VE),('pimpa.js · castelo.js · elfos.js','um arquivo de regras por jogo',2,VE),('motor.js · ponte*.js','ligam as regras ao Godot',2,VE),
-('atualizador/','o launcher, em Godot',1,LA),
+('regras/','as regras dos três jogos e o motor (Node.js)',1,VE),('pimpa.js · castelo.js · elfos.js','um arquivo de regras por jogo',2,VE),('motor.js · ponte*.js','ligam as regras ao Godot',2,VE),('testa_*.js','os testes de cada jogo',2,VE),
+('atualizador/','os launchers: Windows (C#) e Linux (Python)',1,LA),
 ('cubos/','código que desenha modelos e miniaturas (Python)',1,RO),
 ('ferramentas/','montar a versão, testar, gerar dados',1,RO),('godot/ · blender/','os programas, sem instalação',2,RO),
 ('servidor/','as salas do online (Node.js)',1,VE),('vps/','o servidor que entrega as versões',1,LA),('.github/workflows/','monta e publica a versão a cada envio',1,LA),
 ('docs/','segurança, ferramentas externas e diagramas',1,FR),
-('pronto/','gerado pelo monta.py',1,LA),('Grumdal/','o que o jogador recebe: launcher e dados/',2,LA),('servidor/','o que vai para o servidor de atualizações',2,LA),
+('pronto/','gerado pelo monta.py',1,LA),('Grumdal/','o jogo montado, para testar sem instalar',2,LA),('servidor/','o que vai para o servidor de atualizações',2,LA),
 ('imagens/ · provas/','artes aprovadas e fotos de conferência',1,FR),('modelos/','modelos antigos, do Blender: fora de uso',1,FR)]
 s=S(1000,70+len(P)*34+30);s.t(30,42,'Pastas do projeto',22,TX,700);pai={}
 for i,(n,d,k,c) in enumerate(P):
@@ -35,16 +35,15 @@ s=S(1180,560);s.t(30,42,'Telas do jogo',22,TX,700);s.t(30,66,'Cada tela é um sc
 def cx(x,y,n,arq,ls,c):
     s.r(x,y,250,76+len(ls)*20,CA,c,1.6);s.t(x+16,y+28,n,17,TX,700);s.t(x+16,y+48,arq,12.5,c,mono=1)
     for i,l in enumerate(ls):s.t(x+16,y+74+i*20,l,13,FR)
-cx(30,110,'Launcher','atualizador.gd',['Confere e baixa a versão nova','Outro programa: abre o jogo'],LA)
-cx(400,110,'Menu','tela_menu.gd',['Nome, criar sala, enciclopédia','Entrar na sala com o código'],AZ)
+cx(30,110,'Launcher','Launcher.cs · linux.py',['Instala, atualiza e desinstala','Outro programa: abre o jogo'],LA)
+cx(400,110,'Menu','tela_menu.gd',['Nome, criar sala ou entrar com código','Configurações: configuracoes.gd'],AZ)
 cx(400,370,'Enciclopédia','tela_enciclopedia.gd',['Dados: catalogo.json, jogos.json','Modelos: blocos/*.blo'],AZ)
-cx(770,110,'Sala','tela_sala.gd',['Jogo, raça, times, computador','Online: rede.gd'],AZ)
-cx(770,370,'Partida','tela_partida.gd',['Dados: o motor, em regras/','Pimp My Peon e Castle Wars'],VE)
+cx(770,110,'Sala','tela_sala.gd',['Jogo, mapa, times · rede.gd','Depois: raça e classe, ou lado'],AZ)
+cx(770,370,'Partida','tela_partida.gd',['Dados: o motor, em regras/','Os três jogos'],VE)
 s.l([(280,168),(398,168)],LA);s.t(339,158,'Jogar',13,LA,600,'middle');s.l([(650,150),(768,150)],AZ);s.t(709,140,'Criar sala',13,AZ,600,'middle');s.l([(770,190),(652,190)]);s.t(711,210,'Voltar',13,FR,400,'middle')
 s.l([(500,226),(500,368)],AZ);s.t(488,300,'Enciclopédia',13,AZ,600,'end');s.l([(550,370),(550,228)]);s.t(562,300,'Voltar',13,FR)
-s.l([(870,226),(870,368)],VE);s.t(858,322,'Começar',13,VE,600,'end');s.l([(930,370),(930,228)]);s.t(942,300,'Sair',13,FR)
-s.l([(790,226),(790,262),(630,262),(630,368)],AZ);s.t(710,252,'Enciclopédia',13,AZ,600,'middle')
-s.t(30,530,'A enciclopédia volta para a tela de onde foi aberta. Na partida, Esc abre a pausa; nas outras telas, volta ao menu.',13.5,FR)
+s.l([(870,226),(870,368)],VE);s.t(858,300,'Começar e escolher',13,VE,600,'end');s.l([(930,370),(930,228)]);s.t(942,300,'Sair',13,FR)
+s.t(30,530,'Na sala, o Começar abre a escolha de personagem; no online, ela dura até 30 segundos. Na partida, Esc abre a pausa.',13.5,FR)
 s.salva('jogo/telas.svg')
 # ---- pedidos do motor
 Q=[('abrir','jogo, raça, times, força do computador, semente','mapa, cores, construções, painel','ao entrar na partida'),('q','tempo e quantos passos andar','tropas, tiros, efeitos; painel a cada 0,16 s','30 ou 10 vezes por segundo'),('cmd','o botão apertado','painel novo e avisos','ao apertar um botão'),('tecla','a tecla','igual ao cmd','atalhos'),('clique','botão do mouse e ponto do mapa','marca no chão, painel','clique no mapa ou no minimapa'),('caixa','quem ficou dentro da caixa','quem está selecionado','arrastar no mapa (Pimp My Peon)'),('carta','qual das três, ou "depois"','painel sem a cartinha','escolha da cartinha'),('olha','o botão embaixo do mouse','o balão com a explicação','passar o mouse'),('placar · pausa · ver','liga ou desliga','painel','Tab, Esc e assistir ao resto'),('esc','','fecha o que está aberto ou pede a pausa','tecla Esc')]

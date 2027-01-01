@@ -27,6 +27,9 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 | A ligação é do Godot (`rede.gd`), e o motor só recebe o que chegou | A sala continua viva entre uma partida e outra, e o motor abre só para jogar |
 | Sozinho na sala, a partida roda no computador da pessoa | Não gasta o servidor e funciona sem internet |
 | `node.pck` separado do `motor.pck` | Uma mudança de regra baixa 0,4 MB, e não 94 |
+| Raça, classe ou lado se escolhem depois do Começar, com 30 s no online | A sala mostra só jogo, mapa e times |
+| Fora da partida, o jogo anda a 15 FPS | Poupar a placa de vídeo nos menus |
+| Launchers em C# (Windows) e Python (Linux), e não em Godot | Um arquivo só instala, atualiza e desinstala |
 | Castle Wars: território irregular, quadrados de 1,6 e tudo em 2x2; o chão segue a raça do castelo | Pedido do usuário |
 
 ## Regras e armadilhas
@@ -49,6 +52,8 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 ## Estado atual
 
 - **Pronto:** nove raças, enciclopédia, sala, launcher, Pimp My Peon, Castle Wars e Troll and Elves online e contra o computador; montagem automática, VPS e salas no ar.
+- **Modos e dificuldades:** o Pimp My Peon tem o modo Unificado (times de até 4 numa base, 64 pessoas). Os três jogos têm Manso, Normal, Bravo e Mogador.
+- **Testes das regras:** `testa_castelo.js`, `testa_eventos.js` (Pimp My Peon) e `testa_elfos.js`, em `regras/`, e `servidor/testa.js`. O GitHub roda todos a cada envio.
 - **Troll and Elves:** edite `ferramentas/ponte_elfos.partes.js`, gere `regras/ponte_elfos.js` com `python ferramentas/faz_ponte_elfos.py` e confira com `node regras/testa_elfos.js` e `node servidor/testa.js`.
 
 ## Próximos passos
@@ -58,12 +63,12 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
-- **2026-12-31:** sala com personagem e bônus de raça e classe na esquerda, times e computador no centro, jogo ilustrado e mapa na direita. O Pimp My Peon tem baú de captura e quatro raridades de chefe. Confira com `node regras/testa_eventos.js`. Os bônus são `bonus` e `muda`, em `jogos.json`, tirados das regras.
-- **2026-12-31:** Pimp My Peon com escolha de mapa (1x1 a 4x4; ele só cresce sozinho quando falta base) e sem caminhos de terra entre as bases (o Castle Wars mantém a estrada). Os testes com `--tela` não gravam mais as preferências da pessoa.
-- **2026-12-31:** Castle Wars, a pedido do usuário: torres com 15% a mais de alcance, votação de até 30 s, Erguer os Mortos no castelo, cores das cartas no placar e tropa grande enfraquecida nas nove raças (cada uma vale perto de 3 construções comuns; antes, de 4 a 6). Botão do meio arrasta a câmera em todos os jogos.
-- **2026-12-31:** online do Pimp My Peon e do Castle Wars (`servidor/`); consertados os cliques no mapa, que a tela de fundo engolia desde a 0.5.3.
-- **2026-12-31:** Castle Wars joga; território irregular com quadriculado; VPS limpa (saíram o Struplay e o Docker) e montagem automática pelo GitHub.
-- **2026-12-31:** documentação criada; `Grumdal.exe` na raiz; versão 0.4.0, com o motor das partidas no pacote `motor.pck`.
-- **2026-12-30:** motor em Node.js, pontes, desenho em lote e tela de partida; Pimp My Peon funcionando.
-- **2026-12-30:** enciclopédia com o boss, o Espírito e as construções da toca do Troll.
-- **2026-12-30:** pedido do diferencial de castelo e torres por raça, com votação no 2x2 e no 3x3.
+- **2027-01-01:** configurações de vídeo e som (`configuracoes.gd`, `luz.gd`), com três predefinições e FPS à escolha; desenho do Troll and Elves mais leve (contribuição pela primeira *pull request*).
+- **2026-12-31:** visual novo, escuro com dourado: menu, sala, enciclopédia e painéis das partidas. A sala ficou só com jogo, mapa e times, e o personagem se escolhe depois do Começar.
+- **2026-12-31:** Pimp My Peon: modo Unificado, Bombardeiro nas nove raças, baú de captura (5 s por perto) e chefes de quatro raridades, que dão carta da mesma raridade. Dificuldade Mogador nos três jogos; tamanho e computador por time.
+- **2026-12-31:** Castle Wars: bases maiores, muralha por raça, até 8 torres por time (6 por cartas), 24 wisps por pessoa e partida parada até os dois times votarem.
+- **2026-12-31:** Troll and Elves online e contra o computador; launcher único em C#, que instala e desinstala; versão para Linux em AppImage.
+- **2026-12-31:** Pimp My Peon com escolha de mapa (1x1 a 4x4; ele só cresce sozinho quando falta base) e sem caminhos de terra entre as bases (o Castle Wars mantém a estrada). Os testes com `--tela` não gravam as preferências da pessoa.
+- **2026-12-31:** Castle Wars: torres com 15% a mais de alcance, votação de até 30 s, Erguer os Mortos no castelo, cores das cartas no placar e tropa grande enfraquecida (cada uma vale perto de 3 construções comuns). Botão do meio arrasta a câmera em todos os jogos.
+- **2026-12-31:** online do Pimp My Peon e do Castle Wars (`servidor/`); montagem automática pelo GitHub e VPS limpa.
+- **2026-12-30:** motor em Node.js, pontes, desenho em lote e tela de partida; enciclopédia; diferencial de castelo e torres por raça, com votação.

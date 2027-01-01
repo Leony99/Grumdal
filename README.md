@@ -10,8 +10,9 @@ Jogos de estratégia para Windows e Linux x86-64, com nove raças em blocos pixe
 |---|---|
 | Launcher e atualização | Funciona: um envio ao GitHub vira versão nova para todos (ver [vps](vps/README.md)) |
 | Enciclopédia (a base e uma por jogo) | Funciona |
-| Sala (jogo, mapa, raça ou lado, times, computador) | Funciona pela internet, com código; sem conexão, só neste computador |
-| Pimp My Peon | Funciona com amigos (até 16) e contra o computador |
+| Sala (jogo, mapa, times, computador em quatro dificuldades) | Funciona pela internet, com código; sem conexão, só neste computador. Raça, classe ou lado se escolhem depois do **Começar** |
+| Configurações | Vídeo (três predefinições, FPS, sombras) e som |
+| Pimp My Peon | Funciona com amigos (até 16, ou 64 no modo Unificado) e contra o computador |
 | Castle Wars | Funciona com amigos (até 6) e contra o computador |
 | Troll and Elves | Funciona com amigos (até 12) e contra o computador |
 

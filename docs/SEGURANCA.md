@@ -16,6 +16,8 @@ Dois pontos sensíveis: a atualização, que baixa arquivos que depois são exec
 
 A pasta precisa ter a marca registrada pelo instalador. A remoção preserva o launcher, ignora arquivos pessoais na pasta de instalação e recusa junções. O hash do executável do Godot vem incorporado no launcher.
 
+No Linux (`atualizador/linux.py`), a lista e os pacotes passam pela mesma conferência de soma, e o Godot e o Node.js têm a soma de cada um conferida antes de rodar. O teste é `ferramentas/testa_linux.py`.
+
 ### Servidor e montagem
 
 | Ataque | Defesa | Onde |
@@ -33,6 +35,7 @@ O launcher público é testado por `ferramentas/testa_launcher.py`. O anterior, 
 |---|---|---|
 | Ordem inválida ou pelo jogador errado | O servidor confere tipo, dono e limites de cada mensagem, e roda a partida com as mesmas regras | `receber`, `jogada` e `ler`, em `servidor/salas.js` |
 | Mexer na sala dos outros | Só quem criou muda as opções e começa; o lugar de quem caiu só volta com a chave dele | `receber`, `entrar` |
+| Mudar a sala durante a escolha de personagem | Só passam raça, classe ou lado, até a pessoa confirmar; só quem criou cancela | `receber` |
 | Adivinhar códigos | 6 caracteres sorteados com gerador seguro (887 milhões) | `sortear`, em `servidor/servidor.js` |
 | Encher o servidor | 8 salas por minuto e 40 ligações por endereço, 200 salas, 800 ligações, mensagens de até 4 KB e 40 por segundo | `servidor/servidor.js` |
 | Site de fora usando as salas pelo navegador | Pedido com origem de site é recusado | `servidor/servidor.js` |
@@ -50,7 +53,7 @@ O launcher público é testado por `ferramentas/testa_launcher.py`. O anterior, 
 
 ## Dados guardados
 
-- O launcher guarda caminho e identificador em `HKCU\Software\Grumdal`. O jogo guarda o nome, a raça e o jogo escolhidos, em `user://preferencias.json`, e a chave da última sala, em `user://ultima_sala.json`.
+- O launcher guarda caminho e identificador em `HKCU\Software\Grumdal`. No Linux, em `~/.config/grumdal`. O jogo guarda o nome, a raça, o jogo e as configurações de vídeo e som, em `user://preferencias.json`, e a chave da última sala, em `user://ultima_sala.json`.
 - Online, o servidor recebe o nome, a raça e as ordens, só na memória, enquanto a sala existe. Quem está na sala vê o nome.
 - O projeto não tem senhas nem chaves.
 

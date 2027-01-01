@@ -7,6 +7,7 @@ Os programas de que o projeto precisa e como usá-los sem deixar nada instalado.
 | [Jogo e atualizador](#jogo-e-atualizador) | Godot 4.8 |
 | [Regras e servidor](#regras-e-servidor) | Node.js |
 | [Cubos e scripts](#cubos-e-scripts) | Python 3.11, com numpy e Pillow |
+| [Launcher do Linux](#launcher-do-linux) | Docker (o GitHub já tem) |
 | [Modelos antigos](#modelos-antigos) | Blender 5.2 (não faz falta para o jogo) |
 
 Quem só joga não precisa de nada disso: vai tudo junto na versão.
@@ -48,6 +49,14 @@ python -m venv .venv
 - **Remover:** apague a pasta `.venv`.
 
 O `monta.py` usa também o compilador de C# do .NET Framework (`csc.exe`), que já vem no Windows, para fazer o `Grumdal.exe` da raiz.
+
+## Launcher do Linux
+
+### Docker
+
+- **Para quê:** montar e testar o `Grumdal.AppImage` e o `linux.zip` num Ubuntu 22.04. O GitHub faz isso a cada envio, então só é preciso aqui para testar antes.
+- **Usar:** os comandos estão no job `linux` do [publicar.yml](../.github/workflows/publicar.yml).
+- **Remover:** `docker rmi grumdal-linux` e, se foi instalado só para isso, o próprio Docker.
 
 ## Modelos antigos
 

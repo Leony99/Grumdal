@@ -32,11 +32,12 @@ Confere as permissões da sala e joga os três jogos pela rede, com três pessoa
 
 1. `POST /api/sala?jogo=castelo` devolve o código. Quem o tem entra por WebSocket em `/api/sala/CODIGO`.
 2. Quem criou escolhe o jogo, os lugares e o computador; os outros dão o **pronto**. Trocar de jogo não tira ninguém.
-3. Quem cai vira computador e retoma o lugar ao voltar. Qualquer um pausa e continua.
+3. No **Começar**, abre a escolha de raça e classe, ou de lado, por até 30 segundos. A partida começa antes se todos confirmarem. Quem criou pode cancelar, e a escolha também para se alguém sair.
+4. Quem cai vira computador e retoma o lugar ao voltar. Qualquer um pausa e continua.
 
 | | Pimp My Peon | Castle Wars e Troll and Elves |
 |---|---|---|
-| Pessoas | 16 | 6 no Castle Wars e 12 no Troll and Elves |
+| Pessoas | 16, ou 64 no modo Unificado | 6 no Castle Wars e 12 no Troll and Elves |
 | O que viaja | O retrato da partida, 15 vezes por segundo | Só as ordens aceitas, 10 vezes por segundo |
 | Quem calcula | O servidor | O servidor e todas as telas, conferindo a conta a cada 5 s |
 

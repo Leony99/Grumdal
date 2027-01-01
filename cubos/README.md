@@ -9,6 +9,7 @@ O código que desenha tudo do jogo: personagens, construções, árvores, miniat
 | `gente2.py` (humanos) e `r_<raça>.py` | As unidades de cada raça |
 | `r_jogos.py` | Os peões, os selvagens e o Espírito do Pimp My Peon |
 | `obra.py` e `p_<raça>.py` | As construções, em camadas do nível 1 ao 5 |
+| `p_muralhas.py` | A muralha de cada raça no Castle Wars |
 | `p_jogos.py` | As construções que só existem num jogo |
 | `cenario.py`, `leves.py` | Árvores e pedras: as detalhadas (menu) e as leves (mapas) |
 | `minis.py`, `ui2.py` | As miniaturas e as molduras em pixels |
@@ -26,15 +27,17 @@ python r_orcs.py bruto xama
 
 ```powershell
 python p_orc.py sede torre
+```
+
+```powershell
 python p_muralhas.py
-python minis.py muralhas
 ```
 
 ```powershell
 python minis.py
 ```
 
-O último refaz as miniaturas. Para refazer todas as raças, `bash todas.sh`; para as construções, `bash obras.sh orc`.
+O último refaz as miniaturas (`python minis.py muralhas`, só as das muralhas). Para refazer todas as raças, `bash todas.sh`; para as construções, `bash obras.sh orc`.
 
 ## Cuidados
 
