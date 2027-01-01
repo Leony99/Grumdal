@@ -1193,53 +1193,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_humano_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Escudo sagrado",
-         "texto": "Por 8 s, cada um ganha um escudo que segura 41% da vida dele."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -2999,53 +2952,6 @@
         "magia": {
          "nome": "Carga de cerco",
          "texto": "As bombas causam 70% mais dano a torres e garagens."
-        }
-       }
-      ]
-     },
-     {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_orc_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Grito de guerra",
-         "texto": "Por 9 s a tropa bate 35% mais forte e 25% mais rápido."
         }
        }
       ]
@@ -4820,53 +4726,6 @@
         "magia": {
          "nome": "Carga de cerco",
          "texto": "As bombas causam 70% mais dano a torres e garagens."
-        }
-       }
-      ]
-     },
-     {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_morto_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Erguer os mortos",
-         "texto": "6 esqueletos saem da terra junto da tropa e lutam por 25 s."
         }
        }
       ]
@@ -6651,53 +6510,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_elfo_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Véu da floresta",
-         "texto": "Por 4,6 s ninguém consegue mirar na tropa, que bate 40% mais forte."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -8477,53 +8289,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_anao_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Virar pedra",
-         "texto": "Por 6,8 s a tropa recebe só 30% do dano."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -10293,53 +10058,6 @@
         "magia": {
          "nome": "Carga de cerco",
          "texto": "As bombas causam 70% mais dano a torres e garagens."
-        }
-       }
-      ]
-     },
-     {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_demonio_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Chuva de meteoros",
-         "texto": "Seis meteoros caem nos inimigos perto da tropa, com 112% da força. No mesmo alvo, só o primeiro pega em cheio."
         }
        }
       ]
@@ -12129,53 +11847,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_goblin_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Chuva de bombas",
-         "texto": "Cada goblin em combate arremessa uma bomba, com 112% da força. No mesmo alvo, só a primeira pega em cheio."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -13945,53 +13616,6 @@
         "magia": {
          "nome": "Carga de cerco",
          "texto": "As bombas causam 70% mais dano a torres e garagens."
-        }
-       }
-      ]
-     },
-     {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_troll_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Cura vodu",
-         "texto": "A tropa inteira recupera 51% da vida na hora."
         }
        }
       ]
@@ -15786,53 +15410,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_mino_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Pisão",
-         "texto": "Atordoa e machuca os inimigos perto da tropa, com 112% da força."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -17612,53 +17189,6 @@
       ]
      },
      {
-      "nome": "Da raça",
-      "tipo": "unidades",
-      "itens": [
-       {
-        "id": "super",
-        "nome": "Super Peão",
-        "niveis": 1,
-        "papel": "Entra quando você chama",
-        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
-        "dados": [
-         [
-          [
-           "Custa",
-           "100 de ouro"
-          ],
-          [
-           "Vida",
-           "×7"
-          ],
-          [
-           "Dano",
-           "×2,4"
-          ],
-          [
-           "Dura",
-           "40 s"
-          ],
-          [
-           "Volta em",
-           "90 s"
-          ]
-         ]
-        ],
-        "mods": [
-         [
-          "pm_anjo_guerreiro_1",
-          0
-         ]
-        ],
-        "magia": {
-         "nome": "Ascensão",
-         "texto": "Cura 29% da vida da tropa. Por 4 s ela causa 35% mais dano e ataca 25% mais rápido."
-        }
-       }
-      ]
-     },
-     {
       "nome": "Estrutura",
       "tipo": "construcoes",
       "itens": [
@@ -19000,11 +18530,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "campones",
+        "nome": "Camponês",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -19016,7 +18546,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -19027,11 +18557,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "campones",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Humanos: Camponês, quem trabalha para a raça."
        }
       ]
      },
@@ -20827,11 +20357,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "servente",
+        "nome": "Servente",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -20843,7 +20373,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -20854,11 +20384,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "servente",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Orcs: Servente, quem trabalha para a raça."
        }
       ]
      },
@@ -22634,11 +22164,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "coveiro",
+        "nome": "Coveiro",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -22650,7 +22180,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -22661,11 +22191,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "coveiro",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Mortos-vivos: Coveiro, quem trabalha para a raça."
        }
       ]
      },
@@ -24445,7 +23975,7 @@
         "nome": "Wisp",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -24457,7 +23987,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -25539,7 +25069,7 @@
         "nome": "Árvore da Vida",
         "niveis": 5,
         "papel": "Só desta raça",
-        "texto": "Dá 1,4 de madeira por segundo, sem precisar de wisp.",
+        "texto": "Dá 1,4 de madeira por segundo, sem precisar de trabalhador.",
         "dados": [
          [
           [
@@ -26268,11 +25798,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "mineiro",
+        "nome": "Mineiro",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -26284,7 +25814,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -26295,11 +25825,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "mineiro",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Anões: Mineiro, quem trabalha para a raça."
        }
       ]
      },
@@ -28075,11 +27605,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "servo",
+        "nome": "Servo das Cinzas",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -28091,7 +27621,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -28102,11 +27632,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "servo",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Demônios: Servo das Cinzas, quem trabalha para a raça."
        }
       ]
      },
@@ -29882,11 +29412,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "sucateiro",
+        "nome": "Sucateiro",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -29898,7 +29428,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -29909,11 +29439,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "sucateiro",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Goblins: Sucateiro, quem trabalha para a raça."
        }
       ]
      },
@@ -31709,11 +31239,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "lenhador",
+        "nome": "Lenhador",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -31725,7 +31255,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -31736,11 +31266,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "lenhador",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Trolls: Lenhador, quem trabalha para a raça."
        }
       ]
      },
@@ -33516,11 +33046,11 @@
       "tipo": "unidades",
       "itens": [
        {
-        "id": "wisp",
-        "nome": "Wisp",
+        "id": "lavrador",
+        "nome": "Lavrador",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -33532,7 +33062,7 @@
            "24 com o inicial"
           ],
           [
-           "Wisps das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -33543,11 +33073,11 @@
         ],
         "mods": [
          [
-          "wisp",
+          "lavrador",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Wisp, quem trabalha para a raça."
+        "veio": "Veio da base Minotauros: Lavrador, quem trabalha para a raça."
        }
       ]
      },
@@ -35387,7 +34917,7 @@
         "nome": "Centelha",
         "niveis": 1,
         "papel": "Colhe madeira",
-        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida. O time inteiro usa o trabalhador da raça do castelo escolhido na votação.",
         "dados": [
          [
           [
@@ -35399,7 +34929,7 @@
            "24 com o inicial"
           ],
           [
-           "Centelhas das cartas",
+           "Os das cartas",
            "Não ocupam vagas"
           ],
           [
@@ -35414,7 +34944,7 @@
           0
          ]
         ],
-        "veio": "Veio da base Anjos: Centelha."
+        "veio": "Veio da base Anjos: Centelha, quem trabalha para a raça."
        }
       ]
      },

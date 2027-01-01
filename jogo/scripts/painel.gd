@@ -77,7 +77,7 @@ func _bt(d: Dictionary, onde: Control, tam := Vector2(66, 72)) -> Comando:
 static func icone(k: String, cor: String, tam := 26) -> TextureRect:
 	var t := Estilo.foto(Comando.icone(Dados.pref.jogo, k)); t.modulate = Color("#e3e6eb") if cor == "#ffffff" else Color(cor).lightened(.18); t.custom_minimum_size = Vector2(tam, tam); t.texture_filter = TEXTURE_FILTER_NEAREST; return t
 
-const RECURSO := {"ouro": ["moeda", "#d09010"], "madeira": ["lenha", "#5a8a2c"], "tropa": ["armas", "#4a78b0"], "wisps": ["wisp", "#2f9ac8"], "elfos": ["arvore", "#3a8a3a"], "mortos": ["chifres", "#b0402c"]}
+const RECURSO := {"ouro": ["moeda", "#d09010"], "madeira": ["lenha", "#5a8a2c"], "tropa": ["armas", "#4a78b0"], "wisps": ["wisp", "#2f9ac8"], "trabalho": ["martelo", "#2f9ac8"], "elfos": ["arvore", "#3a8a3a"], "mortos": ["chifres", "#b0402c"]}
 
 func poe(d: Dictionary) -> void:
 	# recursos: monta uma vez e depois só troca os números
