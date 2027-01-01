@@ -7,8 +7,8 @@ GUE=dict(humano='espada_g',orc='machadao',morto='machado_d',elfo='glaive',anao='
 CAJ=dict(humano=('cajado_sol','estrela_mao'),orc=('cajado_osso','raio_v'),morto=('cajado_gelo','raio_g'),elfo=('cajado_galho','luz_folha'),anao=('cajado_runa','runas_mao'),demonio=('cajado_brasa','fogo_mao'),goblin=('cajado_vodu','raio_v'),troll=('cajado_vodu','raio_v'),mino=('cajado_estrela','estrela_mao'))
 ESC=dict(humano='escudo_t',orc='escudo_caveira',morto='escudo_caveira',elfo='escudo_o',anao='escudo_redondo',demonio='escudo_demonio',goblin='escudo_redondo',troll='escudo_caveira',mino='escudo_mino')
 CLASSES=('guerreiro','arqueiro','mago','invocador','ladino','sacerdote','guardiao','engenheiro','bombardeiro')
-def ficha(r,c,k):
-    m,d,n=MOD[r];o=copy.copy(getattr(importlib.import_module(m),d)[n]);o['c']=dict(o.get('c') or {});H=r=='humano';[o.pop(q,None) for q in('q','golpe','omE','omD','om','Dz','E')];o['c'].pop('ch',None)
+def ficha(r,c,k,base=None):
+    m,d,n=MOD[r];o=copy.copy(base if base is not None else getattr(importlib.import_module(m),d)[n]);o['c']=dict(o.get('c') or {});H=r=='humano';[o.pop(q,None) for q in('q','golpe','omE','omD','om','Dz','E')];o['c'].pop('ch',None)
     D,E,t,ch,tr={'guerreiro':(GUE[r],None,'haste',('elmo','ferro'),None),'arqueiro':('flecha','arco' if H else 'arco_e' if r=='elfo' else 'arco_o','arco',('bandana','verdeesc'),'verdeesc'),'mago':(*CAJ[r],'magia',('pontudo','azul'),'marinho'),'invocador':('cajado_cav','raio_v','magia',('capuz','roxo'),'roxo'),
         'ladino':('faca','faca','duas',('capuz','preto'),'preto'),'sacerdote':('martelo_r' if r=='anao' else 'martelo',None,'lamina',('tiara',),'creme'),'guardiao':('lanca_o' if r in('orc','morto','goblin') else 'lanca_a','%s'%ESC[r],'haste',('elmo','aco'),'malha' if r in('anao','humano') else None),'engenheiro':('chave',None,'lamina',('minerador',),None),
         'bombardeiro':('bombag' if k==3 else 'bomba','dinamite','magia',('elmo','ferro'),'vermelho')}[c]
@@ -34,6 +34,15 @@ def ficha(r,c,k):
         if chs and chs[0][0] in('elmo','capuz','pontudo','minerador','aviador') and o['c'].get('cab'):q=o['c']['cab'];o['c']['cab']=(q[0],'curto') if q[1] in('moicano','coque','longo') else q
     return o
 def faz_classe(r,c,k):
+    if r=='anjo':
+        paleta=gente2.PAL.copy()
+        try:
+            import r_anjos
+            gente2.PAL.update(r_anjos.PALETA)
+            return r_anjos.classe(c,k)
+        finally:
+            gente2.PAL.clear()
+            gente2.PAL.update(paleta)
     o=ficha(r,c,k);nome=f'pm_{r}_{c}_{k}'
     if r!='humano':faz_pessoa(nome,o);return
     P=gente2.pessoa2(o);h=P['cabeca'][0];[racas2.chapeu(h,q,5,10,5,5) for q in o['_ch']];Q,ex=golpes.tudo(P,o);grava(nome,{ps:[(P,q,E2,(0,0,0))] for ps,q in Q.items()},extra=ex)

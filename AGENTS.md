@@ -53,7 +53,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Estado atual
 
-- **Pronto:** nove raças, enciclopédia, sala, launcher, Pimp My Peon, Castle Wars e Troll and Elves online e contra o computador; montagem automática, VPS e salas no ar.
+- **Pronto:** dez raças, enciclopédia, sala, launcher, Pimp My Peon, Castle Wars e Troll and Elves online e contra o computador; montagem automática, VPS e salas no ar.
 - **Modos e dificuldades:** o Pimp My Peon tem o modo Unificado (times de até 4 numa base, 64 pessoas). Os três jogos têm Manso, Normal, Bravo e Mogador.
 - **Testes das regras:** `testa_castelo.js`, `testa_eventos.js` (Pimp My Peon) e `testa_elfos.js`, em `regras/`, e `servidor/testa.js`. O GitHub roda todos a cada envio.
 - **Troll and Elves:** números em `elfos_tabela.js`, mapas em `elfos_mapas.js` (23), regras em `elfos.js` e tela em `ponte_elfos.js`, escrita à mão. Mudou número ou mapa: `node ferramentas/jogos.cjs` e `python ferramentas/mapas.py`.

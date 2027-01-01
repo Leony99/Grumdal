@@ -144,4 +144,16 @@ for (const nivel of [5, 10, 20]) {
     assert(Math.hypot(u.x - alvo.x, u.z - alvo.z) < 1.5, 'Minotauro contorna as estacas de nível ' + nivel);
   }
 }
+{
+  const j = S.novo({ n: 2, semente: 9, jogadores: [{ raca: 'anjo', classe: 'guerreiro' }, { raca: 'humano', classe: 'guerreiro' }] });
+  const [p, outro] = j.js, u = j.tropa(p)[0], v = j.tropa(outro)[0];
+  assert.equal(p.raca, 'anjo');
+  assert(u.max > v.max);
+  u.hp = u.max * .25;
+  p.cdPoder = 0;
+  assert(j.poder(p));
+  assert(Math.abs(u.hp / u.max - .49) < .001);
+  assert.equal(p.fx.grito, 4);
+  assert(!outro.fx.grito && !j.poder(p));
+}
 console.log('OK: caminhos, Unificado, Invocador, Arqueiro, Guardião, Bombardeiro, grupos, quatro auras, morte do chefe, baús, disputa, recompensa, HUD e rede.');

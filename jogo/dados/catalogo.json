@@ -12822,5 +12822,1280 @@
     ]
    }
   ]
+ },
+ {
+  "id": "anjo",
+  "nome": "Anjos",
+  "frase": "Poucos combatentes de elite. Cada reforço demora mais a chegar.",
+  "cor": "#efc16f",
+  "grupos": [
+   {
+    "nome": "Trabalho",
+    "tipo": "unidades",
+    "itens": [
+     {
+      "id": "centelha",
+      "nome": "Centelha",
+      "texto": "Espírito de luz que recolhe madeira para sua equipe.",
+      "niveis": 1,
+      "papel": "Trabalhador",
+      "dados": [
+       [
+        [
+         "Sai da",
+         "Cidadela do Sol"
+        ],
+        [
+         "Madeira por segundo",
+         "0,8"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Combate",
+    "tipo": "unidades",
+    "itens": [
+     {
+      "id": "vigia",
+      "nome": "Vigia",
+      "niveis": 1,
+      "papel": "",
+      "texto": "O escudo reduz o dano de flechas em 25%.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Quartel da Guarda"
+        ],
+        [
+         "Vida",
+         "286"
+        ],
+        [
+         "Dano",
+         "18 a cada 1,2 s"
+        ],
+        [
+         "Luta",
+         "de perto"
+        ],
+        [
+         "Alcance",
+         "1,1"
+        ],
+        [
+         "Ataque",
+         "Corte"
+        ],
+        [
+         "Armadura",
+         "Média"
+        ],
+        [
+         "Velocidade",
+         "3,8"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "arqceleste",
+      "nome": "Arqueiro Celeste",
+      "niveis": 1,
+      "papel": "",
+      "texto": "Voa e atinge inimigos em terra e no ar.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Quartel da Guarda"
+        ],
+        [
+         "Vida",
+         "134"
+        ],
+        [
+         "Dano",
+         "20 a cada 1,4 s"
+        ],
+        [
+         "Luta",
+         "de longe, voando"
+        ],
+        [
+         "Alcance",
+         "8"
+        ],
+        [
+         "Ataque",
+         "Flecha"
+        ],
+        [
+         "Armadura",
+         "Leve"
+        ],
+        [
+         "Velocidade",
+         "4"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "guardadivino",
+      "nome": "Guarda Divino",
+      "niveis": 1,
+      "papel": "",
+      "texto": "Seu escudo reduz o dano de flechas pela metade.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Quartel da Guarda"
+        ],
+        [
+         "Vida",
+         "416"
+        ],
+        [
+         "Dano",
+         "22 a cada 1,35 s"
+        ],
+        [
+         "Luta",
+         "de perto"
+        ],
+        [
+         "Alcance",
+         "1,2"
+        ],
+        [
+         "Ataque",
+         "Corte"
+        ],
+        [
+         "Armadura",
+         "Pesada"
+        ],
+        [
+         "Velocidade",
+         "3,35"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "salmista",
+      "nome": "Salmista",
+      "niveis": 1,
+      "papel": "",
+      "texto": "A harpa recupera 30 de vida do aliado mais ferido por perto a cada 1,6 s.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Observatório"
+        ],
+        [
+         "Vida",
+         "158"
+        ],
+        [
+         "Dano",
+         "12 a cada 1,5 s"
+        ],
+        [
+         "Luta",
+         "de longe"
+        ],
+        [
+         "Alcance",
+         "7"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ],
+        [
+         "Armadura",
+         "Leve"
+        ],
+        [
+         "Velocidade",
+         "3,7"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "balista",
+      "nome": "Balista",
+      "niveis": 1,
+      "papel": "",
+      "texto": "Dispara de longe e atinge os inimigos próximos ao impacto.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Arsenal Solar"
+        ],
+        [
+         "Vida",
+         "196"
+        ],
+        [
+         "Dano",
+         "60 a cada 3 s"
+        ],
+        [
+         "Luta",
+         "de longe"
+        ],
+        [
+         "Alcance",
+         "13"
+        ],
+        [
+         "Ataque",
+         "Cerco"
+        ],
+        [
+         "Armadura",
+         "Pesada"
+        ],
+        [
+         "Velocidade",
+         "2,9"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "pegaso",
+      "nome": "Cavaleiro de Pégaso",
+      "niveis": 1,
+      "papel": "",
+      "texto": "Voa e causa 80% mais dano na primeira investida.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Arsenal Solar"
+        ],
+        [
+         "Vida",
+         "373"
+        ],
+        [
+         "Dano",
+         "32 a cada 1,45 s"
+        ],
+        [
+         "Luta",
+         "de perto, voando"
+        ],
+        [
+         "Alcance",
+         "1,5"
+        ],
+        [
+         "Ataque",
+         "Corte"
+        ],
+        [
+         "Armadura",
+         "Média"
+        ],
+        [
+         "Velocidade",
+         "5,4"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "serafim",
+      "nome": "Serafim",
+      "niveis": 1,
+      "papel": "",
+      "texto": "Colosso terrestre. Sua espada de duas mãos atinge todos em volta.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Trono do Serafim"
+        ],
+        [
+         "Vida",
+         "2.130"
+        ],
+        [
+         "Dano",
+         "85 a cada 1,85 s"
+        ],
+        [
+         "Luta",
+         "de perto"
+        ],
+        [
+         "Alcance",
+         "1,8"
+        ],
+        [
+         "Ataque",
+         "Corte"
+        ],
+        [
+         "Armadura",
+         "Pesada"
+        ],
+        [
+         "Velocidade",
+         "3,25"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Heróis",
+    "tipo": "unidades",
+    "itens": [
+     {
+      "id": "miguel",
+      "nome": "Miguel",
+      "niveis": 1,
+      "papel": "Arcanjo da Justiça",
+      "texto": "Abre caminho com espada e escudo.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Altar dos Arcanjos"
+        ],
+        [
+         "Vida",
+         "8.040"
+        ],
+        [
+         "Dano",
+         "150,5 a cada 1,3 s"
+        ],
+        [
+         "Luta",
+         "de perto"
+        ],
+        [
+         "Alcance",
+         "1,5"
+        ],
+        [
+         "Ataque",
+         "Corte"
+        ],
+        [
+         "Armadura",
+         "Pesada"
+        ],
+        [
+         "Velocidade",
+         "3,9"
+        ]
+       ]
+      ],
+      "heroi": true,
+      "magia": {
+       "nome": "Juízo Solar",
+       "texto": "atinge os inimigos em volta e atordoa por 1,4 s. A cada 13 s."
+      }
+     },
+     {
+      "id": "gabriel",
+      "nome": "Gabriel",
+      "niveis": 1,
+      "papel": "Arcanjo Mensageiro",
+      "texto": "Ergue o estandarte para fortalecer a tropa.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Altar dos Arcanjos"
+        ],
+        [
+         "Vida",
+         "6.720"
+        ],
+        [
+         "Dano",
+         "171,5 a cada 1,45 s"
+        ],
+        [
+         "Luta",
+         "de longe"
+        ],
+        [
+         "Alcance",
+         "7"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ],
+        [
+         "Armadura",
+         "Leve"
+        ],
+        [
+         "Velocidade",
+         "4"
+        ]
+       ]
+      ],
+      "heroi": true,
+      "magia": {
+       "nome": "Clarim da Aurora",
+       "texto": "aliados próximos atacam 22% mais forte e mais rápido por 6 s. A cada 15 s."
+      }
+     },
+     {
+      "id": "rafael",
+      "nome": "Rafael",
+      "niveis": 1,
+      "papel": "Arcanjo da Cura",
+      "texto": "Recupera a vida de um aliado ferido por perto.",
+      "dados": [
+       [
+        [
+         "Sai de",
+         "Altar dos Arcanjos"
+        ],
+        [
+         "Vida",
+         "6.300"
+        ],
+        [
+         "Dano",
+         "140 a cada 1,5 s"
+        ],
+        [
+         "Luta",
+         "de longe"
+        ],
+        [
+         "Alcance",
+         "7"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ],
+        [
+         "Armadura",
+         "Leve"
+        ],
+        [
+         "Velocidade",
+         "3,8"
+        ]
+       ]
+      ],
+      "heroi": true,
+      "magia": {
+       "nome": "Sopro de Vida",
+       "texto": "cura 17% da vida dos aliados em volta. A cada 14 s."
+      }
+     }
+    ]
+   },
+   {
+    "nome": "Estrutura",
+    "tipo": "construcoes",
+    "itens": [
+     {
+      "id": "sede",
+      "nome": "Cidadela do Sol",
+      "papel": "Centro da cidade",
+      "texto": "A cúpula protege a fonte de luz dos Anjos.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Trabalhador",
+         "Centelha"
+        ],
+        [
+         "Castelo",
+         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+        ]
+       ],
+       [
+        [
+         "Trabalhador",
+         "Centelha"
+        ],
+        [
+         "Castelo",
+         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+        ]
+       ],
+       [
+        [
+         "Trabalhador",
+         "Centelha"
+        ],
+        [
+         "Castelo",
+         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+        ]
+       ],
+       [
+        [
+         "Trabalhador",
+         "Centelha"
+        ],
+        [
+         "Castelo",
+         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+        ]
+       ],
+       [
+        [
+         "Trabalhador",
+         "Centelha"
+        ],
+        [
+         "Castelo",
+         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "garimpo",
+      "nome": "Mina da Aurora",
+      "papel": "Mina",
+      "texto": "O ouro se reúne em torno do cristal suspenso.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Nível",
+         "1"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "2"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "3"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "4"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "5"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "lar",
+      "nome": "Morada",
+      "papel": "Fazenda",
+      "texto": "Abriga a guarda celestial.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Nível",
+         "1"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "2"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "3"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "4"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "5"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "loja",
+      "nome": "Mercado",
+      "papel": "Mercado",
+      "texto": "A balança de ouro marca o centro do comércio.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Ouro por segundo",
+         "2"
+        ]
+       ],
+       [
+        [
+         "Ouro por segundo",
+         "2,5"
+        ]
+       ],
+       [
+        [
+         "Ouro por segundo",
+         "3"
+        ]
+       ],
+       [
+        [
+         "Ouro por segundo",
+         "3,5"
+        ]
+       ],
+       [
+        [
+         "Ouro por segundo",
+         "4"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Combate",
+    "tipo": "construcoes",
+    "itens": [
+     {
+      "id": "quartel",
+      "nome": "Quartel da Guarda",
+      "papel": "Quartel",
+      "texto": "Treina a linha de frente e os arqueiros alados.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Forma",
+         "Vigia, Arqueiro Celeste, Guarda Divino"
+        ],
+        [
+         "Vida da tropa",
+         "×1"
+        ],
+        [
+         "Dano da tropa",
+         "×1"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Vigia, Arqueiro Celeste, Guarda Divino"
+        ],
+        [
+         "Vida da tropa",
+         "×1,4"
+        ],
+        [
+         "Dano da tropa",
+         "×1,3"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Vigia, Arqueiro Celeste, Guarda Divino"
+        ],
+        [
+         "Vida da tropa",
+         "×1,96"
+        ],
+        [
+         "Dano da tropa",
+         "×1,69"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Vigia, Arqueiro Celeste, Guarda Divino"
+        ],
+        [
+         "Vida da tropa",
+         "×2,45"
+        ],
+        [
+         "Dano da tropa",
+         "×2,03"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Vigia, Arqueiro Celeste, Guarda Divino"
+        ],
+        [
+         "Vida da tropa",
+         "×3,06"
+        ],
+        [
+         "Dano da tropa",
+         "×2,43"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "arcano",
+      "nome": "Observatório",
+      "papel": "Casa de magia",
+      "texto": "Os salmistas aprendem as canções das estrelas.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Forma",
+         "Salmista"
+        ],
+        [
+         "Vida da tropa",
+         "×1"
+        ],
+        [
+         "Dano da tropa",
+         "×1"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Salmista"
+        ],
+        [
+         "Vida da tropa",
+         "×1,4"
+        ],
+        [
+         "Dano da tropa",
+         "×1,3"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Salmista"
+        ],
+        [
+         "Vida da tropa",
+         "×1,96"
+        ],
+        [
+         "Dano da tropa",
+         "×1,69"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Salmista"
+        ],
+        [
+         "Vida da tropa",
+         "×2,45"
+        ],
+        [
+         "Dano da tropa",
+         "×2,03"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Salmista"
+        ],
+        [
+         "Vida da tropa",
+         "×3,06"
+        ],
+        [
+         "Dano da tropa",
+         "×2,43"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "arsenal",
+      "nome": "Arsenal Solar",
+      "papel": "Oficina de guerra",
+      "texto": "Monta balistas e equipa os cavaleiros.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Forma",
+         "Balista, Cavaleiro de Pégaso"
+        ],
+        [
+         "Vida da tropa",
+         "×1"
+        ],
+        [
+         "Dano da tropa",
+         "×1"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Balista, Cavaleiro de Pégaso"
+        ],
+        [
+         "Vida da tropa",
+         "×1,4"
+        ],
+        [
+         "Dano da tropa",
+         "×1,3"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Balista, Cavaleiro de Pégaso"
+        ],
+        [
+         "Vida da tropa",
+         "×1,96"
+        ],
+        [
+         "Dano da tropa",
+         "×1,69"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Balista, Cavaleiro de Pégaso"
+        ],
+        [
+         "Vida da tropa",
+         "×2,45"
+        ],
+        [
+         "Dano da tropa",
+         "×2,03"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Balista, Cavaleiro de Pégaso"
+        ],
+        [
+         "Vida da tropa",
+         "×3,06"
+        ],
+        [
+         "Dano da tropa",
+         "×2,43"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "colosso",
+      "nome": "Trono do Serafim",
+      "papel": "Casa da tropa grande",
+      "texto": "A espada no trono anuncia a chegada do Serafim.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Forma",
+         "Serafim"
+        ],
+        [
+         "Vida da tropa",
+         "×1"
+        ],
+        [
+         "Dano da tropa",
+         "×1"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Serafim"
+        ],
+        [
+         "Vida da tropa",
+         "×1,4"
+        ],
+        [
+         "Dano da tropa",
+         "×1,3"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Serafim"
+        ],
+        [
+         "Vida da tropa",
+         "×1,96"
+        ],
+        [
+         "Dano da tropa",
+         "×1,69"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Serafim"
+        ],
+        [
+         "Vida da tropa",
+         "×2,45"
+        ],
+        [
+         "Dano da tropa",
+         "×2,03"
+        ]
+       ],
+       [
+        [
+         "Forma",
+         "Serafim"
+        ],
+        [
+         "Vida da tropa",
+         "×3,06"
+        ],
+        [
+         "Dano da tropa",
+         "×2,43"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "altarh",
+      "nome": "Altar dos Arcanjos",
+      "papel": "Altar dos heróis",
+      "texto": "Três luzes chamam Miguel, Gabriel e Rafael.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Chama",
+         "Miguel, Gabriel e Rafael"
+        ]
+       ],
+       [
+        [
+         "Chama",
+         "Miguel, Gabriel e Rafael"
+        ]
+       ],
+       [
+        [
+         "Chama",
+         "Miguel, Gabriel e Rafael"
+        ]
+       ],
+       [
+        [
+         "Chama",
+         "Miguel, Gabriel e Rafael"
+        ]
+       ],
+       [
+        [
+         "Chama",
+         "Miguel, Gabriel e Rafael"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "torre",
+      "nome": "Torre Celeste",
+      "papel": "Torre de defesa",
+      "texto": "O cristal dispara luz mágica.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Dano",
+         "29"
+        ],
+        [
+         "Alcance",
+         "18"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ]
+       ],
+       [
+        [
+         "Dano",
+         "46,4"
+        ],
+        [
+         "Alcance",
+         "18"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ]
+       ],
+       [
+        [
+         "Dano",
+         "69,6"
+        ],
+        [
+         "Alcance",
+         "18"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ]
+       ],
+       [
+        [
+         "Dano",
+         "89,9"
+        ],
+        [
+         "Alcance",
+         "18"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ]
+       ],
+       [
+        [
+         "Dano",
+         "113,1"
+        ],
+        [
+         "Alcance",
+         "18"
+        ],
+        [
+         "Ataque",
+         "Magia"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "muralha",
+      "nome": "Muralha Celeste",
+      "papel": "Defesa",
+      "texto": "Protege as laterais da entrada. Acompanha a evolução das torres.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Nível",
+         "1"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "2"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "3"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "4"
+        ]
+       ],
+       [
+        [
+         "Nível",
+         "5"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "nome": "Específicas",
+    "tipo": "construcoes",
+    "itens": [
+     {
+      "id": "portalluz",
+      "nome": "Portal Celeste",
+      "papel": "Só dos Anjos",
+      "texto": "Aumenta em 6% o ritmo de chegada de reforços.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Ritmo dos reforços",
+         "+6%"
+        ]
+       ],
+       [
+        [
+         "Ritmo dos reforços",
+         "+7,5%"
+        ]
+       ],
+       [
+        [
+         "Ritmo dos reforços",
+         "+9%"
+        ]
+       ],
+       [
+        [
+         "Ritmo dos reforços",
+         "+10,5%"
+        ]
+       ],
+       [
+        [
+         "Ritmo dos reforços",
+         "+12%"
+        ]
+       ]
+      ]
+     },
+     {
+      "id": "farol",
+      "nome": "Farol da Aurora",
+      "papel": "Só dos Anjos",
+      "texto": "Por segundo, cura 2% da vida das tropas e repara 0,8% da vida das construções próximas.",
+      "niveis": 5,
+      "dados": [
+       [
+        [
+         "Raio",
+         "15"
+        ],
+        [
+         "Cura por segundo",
+         "2%"
+        ],
+        [
+         "Reparo por segundo",
+         "0,8%"
+        ]
+       ],
+       [
+        [
+         "Raio",
+         "15"
+        ],
+        [
+         "Cura por segundo",
+         "2,5%"
+        ],
+        [
+         "Reparo por segundo",
+         "1%"
+        ]
+       ],
+       [
+        [
+         "Raio",
+         "15"
+        ],
+        [
+         "Cura por segundo",
+         "3%"
+        ],
+        [
+         "Reparo por segundo",
+         "1,2%"
+        ]
+       ],
+       [
+        [
+         "Raio",
+         "15"
+        ],
+        [
+         "Cura por segundo",
+         "3,5%"
+        ],
+        [
+         "Reparo por segundo",
+         "1,4%"
+        ]
+       ],
+       [
+        [
+         "Raio",
+         "15"
+        ],
+        [
+         "Cura por segundo",
+         "4%"
+        ],
+        [
+         "Reparo por segundo",
+         "1,6%"
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

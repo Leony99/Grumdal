@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Grumdal"
-config/description="Jogos de estratégia com nove raças. Já dá para jogar o Pimp My Peon."
+config/description="Jogos de estratégia com dez raças. Já dá para jogar o Pimp My Peon."
 run/main_scene="res://telas/principal.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icone.svg"

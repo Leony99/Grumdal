@@ -14,5 +14,5 @@ void fragment(){
 	ALBEDO = c * mix(.45, 1.0, ao); AO = ao; AO_LIGHT_AFFECT = .35; ROUGHNESS = .82; SPECULAR = .35;
 	if (tipo > .5 && tipo < 1.5) { METALLIC = .55; ROUGHNESS = .36; }
 	if (tipo > 1.5 && tipo < 2.5) EMISSION = c * 1.9;
-	if (tipo > 2.5) { EMISSION = c * .9; ROUGHNESS = .15; }
+	if (tipo > 2.5) { EMISSION = c * (tipo > 5.5 ? .45 : tipo > 4.5 ? 1.68 : tipo > 3.5 ? 2.3 : .9); ROUGHNESS = .15; }
 }

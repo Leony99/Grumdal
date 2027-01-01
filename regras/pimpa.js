@@ -27,7 +27,10 @@
       talento: ['Esquiva', '{}% de chance de não levar o golpe.', n => 8 + n * 5], poder: ['Véu da floresta', 'Por {} s ninguém consegue mirar na tropa, que bate 40% mais forte.', n => +(4 + n * .6).toFixed(1)] },
     humano: { nome: 'Humanos', um: 'Humano', frase: 'Nada de especial sozinhos. Lado a lado, dão trabalho a qualquer um.',
       vida: 1.02, dano: 1.01, vel: 1, atk: 1, arm: 0, tropa: 1, nasce: .97, raio: .95,
-      talento: ['Disciplina', 'Com dois companheiros por perto, bate {}% mais forte.', n => 8 + n * 5], poder: ['Escudo sagrado', 'Por 8 s, cada um ganha um escudo que segura {}% da vida dele.', n => 35 + n * 6] }
+      talento: ['Disciplina', 'Com dois companheiros por perto, bate {}% mais forte.', n => 8 + n * 5], poder: ['Escudo sagrado', 'Por 8 s, cada um ganha um escudo que segura {}% da vida dele.', n => 35 + n * 6] },
+    anjo: { nome: 'Anjos', um: 'Anjo', frase: 'Guarda de elite. Menos peões, mais força e resistência por combatente.',
+      vida: 1.31, dano: 1.24, vel: 1, atk: .96, arm: 0, tropa: -2, nasce: 1.21, raio: 1.08,
+      talento: ['Última luz', 'Abaixo de metade da vida, recebe {}% menos dano.', n => 12 + n * 5], poder: ['Ascensão', 'Cura {}% da vida da tropa. Por 4 s ela causa 35% mais dano e ataca 25% mais rápido.', n => 24 + n * 5] }
   };
   /* Classes: o ofício da tropa. Os números multiplicam os da raça; alc é o alcance de quem luta de longe.
      A habilidade é uma skill ('classe') e melhora com pontos, como o talento da raça. */
@@ -296,6 +299,7 @@
       if (v.tipo) d *= .9 / p.def * (por ? de.st.demo : 1);
       else {
         if (p.raca === 'elfo' && por && rnd() * 100 < S.tr) { J.ev.push({ t: 'esquiva', x: v.x, z: v.z }); return; }
+        if (p.raca === 'anjo' && v.hp < v.max * .5) d *= 1 - S.tr / 100;
         d /= 1 + S.arm * .06; if (p.raca === 'anao') d *= 1 - S.tr / 100; if (p.fx.pedra > 0) d *= .3; if (p.fx.bencao > 0 && v.escudo > 0) { const k = Math.min(d, v.escudo); v.escudo -= k; d -= k; } d *= escudoGuardiao(p);
       }
       v.hp -= d; v.flash = 1; v.ult = J.t; if (p.chefe && de && !de.selvagem) v.conta[de.i] = (v.conta[de.i] || 0) + d;
@@ -354,7 +358,8 @@
       if (p.raca === 'anao') p.fx.pedra = S.pod;
       if (p.raca === 'humano') { p.fx.bencao = 8; us.forEach(u => u.escudo = u.max * S.pod / 100); }
       if (p.raca === 'elfo') { p.fx.fumaca = S.pod; J.un.forEach(u => { if (u.alvo && u.alvo.p === p && !u.alvo.tipo) { u.alvo = u.foco = null; u.golpe = 0; } }); }
-      if (p.raca === 'troll') us.forEach(u => u.hp = Math.min(u.max, u.hp + u.max * S.pod / 100));
+      if (p.raca === 'anjo') p.fx.grito = 4;
+      if (p.raca === 'troll' || p.raca === 'anjo') us.forEach(u => u.hp = Math.min(u.max, u.hp + u.max * S.pod / 100));
       if (p.raca === 'morto') for (let k = 0; k < S.pod; k++) { const a = k * 6.283 / S.pod, u = nascer(p, c.x + Math.cos(a) * 1.8, c.z + Math.sin(a) * 1.8, { vive: 25 }); u.ordem = us[0].ordem && { ...us[0].ordem }; }
       if (p.raca === 'mino') { const ja = new Set(); us.forEach(m => perto(unG, m.x, m.z, 3.2, u => { if (!amigo(u.p, p) && !u.morto && !ja.has(u) && Math.hypot(u.x - m.x, u.z - m.z) < 3.2) ja.add(u); })); ja.forEach(u => { u.atord = 2; ferir(u, (10 + S.dano * .8) * S.pod / 100, p); }); }
       if (p.raca === 'goblin') { const ja = new Set(); let k = 0; for (const u of g) { if (k >= 12) break; const v = inimigoPerto(u.x, u.z, p, 8, true); if (v) { J.voo.push({ t: 'bomba', x: u.x, z: u.z, ax: v.x, az: v.z, k: 0, dur: .55 + k * .04, p, d: (6 + S.dano * 2.2) * S.pod / 100, R: 1.6, ja }); k++; } } if (!k) return false; }
@@ -493,7 +498,7 @@
     }
 
     /* ---- IA ---- */
-    const GOSTO = { orc: { arma: 3 }, goblin: { luvas: 2, comida: 2 }, morto: { comida: 4 }, anao: { escudo: 3 }, troll: { elmo: 3 }, mino: { elmo: 2, arma: 2 }, demonio: { arma: 3, luvas: 1 }, elfo: { luvas: 3 }, humano: { arma: 1, elmo: 1, escudo: 1 } };
+    const GOSTO = { anjo: { comida: 2, elmo: 1 }, orc: { arma: 3 }, goblin: { luvas: 2, comida: 2 }, morto: { comida: 4 }, anao: { escudo: 3 }, troll: { elmo: 3 }, mino: { elmo: 2, arma: 2 }, demonio: { arma: 3, luvas: 1 }, elfo: { luvas: 3 }, humano: { arma: 1, elmo: 1, escudo: 1 } };
     function pensar(p) {
       const I = p.ia, us = J.tropa(p), casa = us.filter(u => !u.onda), onda = us.filter(u => u.onda);
       if (p.ofertas.length) { const o = p.ofertas[0]; J.escolher(p, o[Math.floor(rnd() * o.length)]); }

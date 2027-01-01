@@ -16418,6 +16418,1832 @@
     ]
    },
    {
+    "id": "anjo",
+    "nome": "Anjos",
+    "frase": "Guarda de elite. Menos peões, mais força e resistência por combatente.",
+    "cor": "#efc16f",
+    "rosto": "anjo",
+    "muda": [
+     [
+      "Vida",
+      "+31%",
+      1
+     ],
+     [
+      "Dano",
+      "+24%",
+      1
+     ],
+     [
+      "Ritmo do golpe",
+      "−4%",
+      0
+     ],
+     [
+      "Nasce mais devagar",
+      "17%",
+      0
+     ],
+     [
+      "Peões na tropa",
+      "−2",
+      0
+     ]
+    ],
+    "bonus": [
+     {
+      "t": "Talento",
+      "n": "Última luz",
+      "x": "Abaixo de metade da vida, recebe 12% menos dano.",
+      "c": "Com pontos de skill, chega a 37%",
+      "ic": "raca"
+     },
+     {
+      "t": "Poder",
+      "n": "Ascensão",
+      "x": "Cura 24% da vida da tropa. Por 4 s ela causa 35% mais dano e ataca 25% mais rápido.",
+      "c": "Com pontos de skill, chega a 49%",
+      "ic": "poder"
+     }
+    ],
+    "grupos": [
+     {
+      "nome": "Classes",
+      "tipo": "unidades",
+      "itens": [
+       {
+        "id": "guerreiro",
+        "nome": "Guerreiro",
+        "niveis": 3,
+        "papel": "Anjo guerreiro",
+        "texto": "Machado na mão e linha de frente. Simples e forte.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "92"
+          ],
+          [
+           "Dano",
+           "10,9"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "226"
+          ],
+          [
+           "Dano",
+           "37,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "361"
+          ],
+          [
+           "Dano",
+           "64,4"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_guerreiro_1",
+          0
+         ],
+         [
+          "pm_anjo_guerreiro_2",
+          0
+         ],
+         [
+          "pm_anjo_guerreiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+10%",
+          1
+         ],
+         [
+          "Armadura",
+          "+0.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Investida",
+         "x": "O primeiro golpe em cada inimigo bate 40% mais forte.",
+         "c": "Com pontos de skill, chega a 140%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Investida",
+         "texto": "O primeiro golpe em cada inimigo bate 40% mais forte."
+        }
+       },
+       {
+        "id": "arqueiro",
+        "nome": "Arqueiro",
+        "niveis": 3,
+        "papel": "Anjo arqueiro",
+        "texto": "Atira de longe. Precisa de espaço, porque aguenta pouco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "68"
+          ],
+          [
+           "Dano",
+           "8,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "6"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "168"
+          ],
+          [
+           "Dano",
+           "28,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "6"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "268"
+          ],
+          [
+           "Dano",
+           "48"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "6"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_arqueiro_1",
+          0
+         ],
+         [
+          "pm_anjo_arqueiro_2",
+          0
+         ],
+         [
+          "pm_anjo_arqueiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−16%",
+          0
+         ],
+         [
+          "Dano",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Flecha dupla",
+         "x": "15% de chance de atirar duas flechas de uma vez.",
+         "c": "Com pontos de skill, chega a 45%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Flecha dupla",
+         "texto": "15% de chance de atirar duas flechas de uma vez."
+        }
+       },
+       {
+        "id": "mago",
+        "nome": "Mago",
+        "niveis": 3,
+        "papel": "Anjo mago",
+        "texto": "Magia de longe que explode e pega o grupo todo.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "66"
+          ],
+          [
+           "Dano",
+           "9"
+          ],
+          [
+           "Golpe a cada",
+           "1,46 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "162"
+          ],
+          [
+           "Dano",
+           "31,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,46 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "259"
+          ],
+          [
+           "Dano",
+           "53,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,46 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_mago_1",
+          0
+         ],
+         [
+          "pm_anjo_mago_2",
+          0
+         ],
+         [
+          "pm_anjo_mago_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−19%",
+          0
+         ],
+         [
+          "Dano",
+          "−9%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−18%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−7%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Explosão",
+         "x": "A magia também dá 28% do dano em quem está em volta do alvo.",
+         "c": "Com pontos de skill, chega a 68%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Explosão",
+         "texto": "A magia também dá 28% do dano em quem está em volta do alvo."
+        }
+       },
+       {
+        "id": "invocador",
+        "nome": "Invocador",
+        "niveis": 3,
+        "papel": "Anjo invocador",
+        "texto": "Chama espíritos para lutar.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "73"
+          ],
+          [
+           "Dano",
+           "8,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,3 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "4,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "180"
+          ],
+          [
+           "Dano",
+           "28,4"
+          ],
+          [
+           "Golpe a cada",
+           "1,3 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "4,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "288"
+          ],
+          [
+           "Dano",
+           "48,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,3 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "4,5"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_invocador_1",
+          0
+         ],
+         [
+          "pm_anjo_invocador_2",
+          0
+         ],
+         [
+          "pm_anjo_invocador_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "−17%",
+          0
+         ],
+         [
+          "Ritmo do golpe",
+          "−8%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Chamado",
+         "x": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro.",
+         "c": "Com pontos de skill, chega a 5"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Chamado",
+         "texto": "A cada 9 s de luta chegam 3 espíritos, com 50% da força por 14 s. Valem metade do ouro."
+        }
+       },
+       {
+        "id": "ladino",
+        "nome": "Ladino",
+        "niveis": 3,
+        "papel": "Anjo ladino",
+        "texto": "Duas adagas e pressa. Procura quem já está ferido.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "84"
+          ],
+          [
+           "Dano",
+           "10,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,07 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,7"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "208"
+          ],
+          [
+           "Dano",
+           "36,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,07 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,7"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "332"
+          ],
+          [
+           "Dano",
+           "62,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,07 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,7"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_ladino_1",
+          0
+         ],
+         [
+          "pm_anjo_ladino_2",
+          0
+         ],
+         [
+          "pm_anjo_ladino_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "+4%",
+          1
+         ],
+         [
+          "Dano",
+          "+7%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "+12%",
+          1
+         ],
+         [
+          "Velocidade",
+          "+10%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Golpe sujo",
+         "x": "Bate 30% mais forte em quem está com menos da metade da vida.",
+         "c": "Com pontos de skill, chega a 100%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Golpe sujo",
+         "texto": "Bate 30% mais forte em quem está com menos da metade da vida."
+        }
+       },
+       {
+        "id": "sacerdote",
+        "nome": "Sacerdote",
+        "niveis": 3,
+        "papel": "Anjo sacerdote",
+        "texto": "Bate com a maça e cura os amigos com o mesmo golpe.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "81"
+          ],
+          [
+           "Dano",
+           "9,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "200"
+          ],
+          [
+           "Dano",
+           "32,2"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "320"
+          ],
+          [
+           "Dano",
+           "55"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_sacerdote_1",
+          0
+         ],
+         [
+          "pm_anjo_sacerdote_2",
+          0
+         ],
+         [
+          "pm_anjo_sacerdote_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Dano",
+          "−6%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Bênção",
+         "x": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto.",
+         "c": "Com pontos de skill, chega a 12"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Bênção",
+         "texto": "Cada golpe devolve 4 de vida ao aliado mais ferido por perto."
+        }
+       },
+       {
+        "id": "guardiao",
+        "nome": "Guardião",
+        "niveis": 3,
+        "papel": "Anjo guardião",
+        "texto": "Resiste a qualquer ataque.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "97"
+          ],
+          [
+           "Dano",
+           "10,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "241"
+          ],
+          [
+           "Dano",
+           "35,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "384"
+          ],
+          [
+           "Dano",
+           "60,9"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,1"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_guardiao_1",
+          0
+         ],
+         [
+          "pm_anjo_guardiao_2",
+          0
+         ],
+         [
+          "pm_anjo_guardiao_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "+20%",
+          1
+         ],
+         [
+          "Dano",
+          "+4%",
+          1
+         ],
+         [
+          "Velocidade",
+          "−4%",
+          0
+         ],
+         [
+          "Armadura",
+          "+1.5",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Muro de escudos",
+         "x": "Recebe 18% menos dano de todos os ataques.",
+         "c": "Com pontos de skill, chega a 43%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Muro de escudos",
+         "texto": "Recebe 18% menos dano de todos os ataques."
+        }
+       },
+       {
+        "id": "engenheiro",
+        "nome": "Engenheiro",
+        "niveis": 3,
+        "papel": "Anjo engenheiro",
+        "texto": "Cuida da base: torres melhores e um extra de ouro.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "92"
+          ],
+          [
+           "Dano",
+           "11,1"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "226"
+          ],
+          [
+           "Dano",
+           "38,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "361"
+          ],
+          [
+           "Dano",
+           "65,6"
+          ],
+          [
+           "Golpe a cada",
+           "1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Velocidade",
+           "4,3"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_engenheiro_1",
+          0
+         ],
+         [
+          "pm_anjo_engenheiro_2",
+          0
+         ],
+         [
+          "pm_anjo_engenheiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "+13%",
+          1
+         ],
+         [
+          "Dano",
+          "+12%",
+          1
+         ]
+        ],
+        "bonus": {
+         "n": "Oficina",
+         "x": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida.",
+         "c": "Com pontos de skill, chega a 90%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Oficina",
+         "texto": "As torres atiram 30% mais forte, e garagem e torres ganham metade disso em vida."
+        }
+       },
+       {
+        "id": "bombardeiro",
+        "nome": "Bombardeiro",
+        "niveis": 3,
+        "papel": "Anjo bombardeiro",
+        "texto": "Bombas lentas, fortes no cerco.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "73"
+          ],
+          [
+           "Dano",
+           "11,4"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "180"
+          ],
+          [
+           "Dano",
+           "39,4"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ],
+         [
+          [
+           "Vida",
+           "288"
+          ],
+          [
+           "Dano",
+           "67,3"
+          ],
+          [
+           "Golpe a cada",
+           "1,66 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "5,5"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_bombardeiro_1",
+          0
+         ],
+         [
+          "pm_anjo_bombardeiro_2",
+          0
+         ],
+         [
+          "pm_anjo_bombardeiro_3",
+          0
+         ]
+        ],
+        "muda": [
+         [
+          "Vida",
+          "−10%",
+          0
+         ],
+         [
+          "Dano",
+          "+15%",
+          1
+         ],
+         [
+          "Ritmo do golpe",
+          "−28%",
+          0
+         ],
+         [
+          "Velocidade",
+          "−10%",
+          0
+         ]
+        ],
+        "bonus": {
+         "n": "Carga de cerco",
+         "x": "As bombas causam 70% mais dano a torres e garagens.",
+         "c": "Com pontos de skill, chega a 145%"
+        },
+        "rotulo": [
+         "No começo",
+         "Equipado",
+         "De luxo"
+        ],
+        "magia": {
+         "nome": "Carga de cerco",
+         "texto": "As bombas causam 70% mais dano a torres e garagens."
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Da raça",
+      "tipo": "unidades",
+      "itens": [
+       {
+        "id": "super",
+        "nome": "Super Peão",
+        "niveis": 1,
+        "papel": "Entra quando você chama",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "100 de ouro"
+          ],
+          [
+           "Vida",
+           "×7"
+          ],
+          [
+           "Dano",
+           "×2,4"
+          ],
+          [
+           "Dura",
+           "40 s"
+          ],
+          [
+           "Volta em",
+           "90 s"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_anjo_guerreiro_1",
+          0
+         ]
+        ],
+        "magia": {
+         "nome": "Ascensão",
+         "texto": "Cura 29% da vida da tropa. Por 4 s ela causa 35% mais dano e ataca 25% mais rápido."
+        }
+       }
+      ]
+     },
+     {
+      "nome": "Estrutura",
+      "tipo": "construcoes",
+      "itens": [
+       {
+        "id": "garagem",
+        "nome": "Garagem",
+        "niveis": 5,
+        "papel": "Se cair, você sai",
+        "texto": "Daqui nasce a tropa. Cresce com o Alojamento: cada nível dá mais um lugar na tropa e repõe os mortos mais depressa. A garagem cresce junto.",
+        "dados": [
+         [
+          [
+           "Dá",
+           "+1 na tropa, +5% de rapidez para nascer"
+          ],
+          [
+           "Subir custa",
+           "18 de ouro, 8 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "+5 na tropa, +25% de rapidez para nascer"
+          ],
+          [
+           "Subir custa",
+           "61 de ouro, 23 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "+10 na tropa, +50% de rapidez para nascer"
+          ],
+          [
+           "Subir custa",
+           "128 de ouro, 38 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "+15 na tropa, +75% de rapidez para nascer"
+          ],
+          [
+           "Subir custa",
+           "221 de ouro, 53 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "+20 na tropa, +100% de rapidez para nascer"
+          ],
+          [
+           "Subir custa",
+           "338 de ouro, 68 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_sede",
+          1
+         ],
+         [
+          "anjo_sede",
+          2
+         ],
+         [
+          "anjo_sede",
+          3
+         ],
+         [
+          "anjo_sede",
+          4
+         ],
+         [
+          "anjo_sede",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ],
+        "veio": "Veio da base Anjos: é a construção Cidadela do Sol."
+       },
+       {
+        "id": "mina",
+        "nome": "Mina de ouro",
+        "niveis": 5,
+        "papel": "Renda",
+        "texto": "Rende ouro e madeira sozinha, o tempo todo, mesmo sem lutar.",
+        "dados": [
+         [
+          [
+           "Dá",
+           "115 de ouro e 19 de madeira por minuto"
+          ],
+          [
+           "Subir custa",
+           "24 de ouro, 8 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "384 de ouro e 43 de madeira por minuto"
+          ],
+          [
+           "Subir custa",
+           "109 de ouro, 28 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "774 de ouro e 73 de madeira por minuto"
+          ],
+          [
+           "Subir custa",
+           "224 de ouro, 48 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "1224 de ouro e 103 de madeira por minuto"
+          ],
+          [
+           "Subir custa",
+           "369 de ouro, 68 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "1734 de ouro e 133 de madeira por minuto"
+          ],
+          [
+           "Subir custa",
+           "544 de ouro, 88 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_garimpo",
+          1
+         ],
+         [
+          "anjo_garimpo",
+          2
+         ],
+         [
+          "anjo_garimpo",
+          3
+         ],
+         [
+          "anjo_garimpo",
+          4
+         ],
+         [
+          "anjo_garimpo",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ],
+        "veio": "Veio da base Anjos: é a construção Mina da Aurora."
+       },
+       {
+        "id": "fogueira",
+        "nome": "Fogueira",
+        "niveis": 5,
+        "papel": "Cura",
+        "texto": "Perto da garagem, a tropa se cura mais rápido. As construções também se consertam aos poucos.",
+        "dados": [
+         [
+          [
+           "Dá",
+           "cura de 5% por segundo"
+          ],
+          [
+           "Subir custa",
+           "14 de ouro, 6 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "cura de 8,1% por segundo"
+          ],
+          [
+           "Subir custa",
+           "57 de ouro, 21 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "cura de 10,9% por segundo"
+          ],
+          [
+           "Subir custa",
+           "114 de ouro, 36 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "cura de 13,2% por segundo"
+          ],
+          [
+           "Subir custa",
+           "187 de ouro, 51 de madeira"
+          ]
+         ],
+         [
+          [
+           "Dá",
+           "cura de 15% por segundo"
+          ],
+          [
+           "Subir custa",
+           "274 de ouro, 66 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_fogueira",
+          1
+         ],
+         [
+          "pm_fogueira",
+          2
+         ],
+         [
+          "pm_fogueira",
+          3
+         ],
+         [
+          "pm_fogueira",
+          4
+         ],
+         [
+          "pm_fogueira",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ]
+       }
+      ]
+     },
+     {
+      "nome": "Defesa",
+      "tipo": "construcoes",
+      "itens": [
+       {
+        "id": "torre",
+        "nome": "Torres",
+        "niveis": 5,
+        "papel": "Quatro por base",
+        "texto": "As quatro torres atiram mais forte e mais rápido, e aguentam mais. No nível 10 e no 20, cada uma passa a acertar mais um inimigo por vez. A muralha cresce, as entradas estreitam e estacas avançam do lado de fora: quem atira de longe não alcança mais as torres dali.",
+        "dados": [
+         [
+          [
+           "Atira em",
+           "1 por vez"
+          ],
+          [
+           "Alcance",
+           "7,5"
+          ],
+          [
+           "Força",
+           "+0%"
+          ],
+          [
+           "Subir custa",
+           "18 de ouro, 10 de madeira"
+          ]
+         ],
+         [
+          [
+           "Atira em",
+           "1 por vez"
+          ],
+          [
+           "Alcance",
+           "7,5"
+          ],
+          [
+           "Força",
+           "+80%"
+          ],
+          [
+           "Subir custa",
+           "69 de ouro, 30 de madeira"
+          ]
+         ],
+         [
+          [
+           "Atira em",
+           "2 por vez"
+          ],
+          [
+           "Alcance",
+           "7,5"
+          ],
+          [
+           "Força",
+           "+160%"
+          ],
+          [
+           "Subir custa",
+           "133 de ouro, 50 de madeira"
+          ]
+         ],
+         [
+          [
+           "Atira em",
+           "2 por vez"
+          ],
+          [
+           "Alcance",
+           "7,5"
+          ],
+          [
+           "Força",
+           "+240%"
+          ],
+          [
+           "Subir custa",
+           "209 de ouro, 70 de madeira"
+          ]
+         ],
+         [
+          [
+           "Atira em",
+           "3 por vez"
+          ],
+          [
+           "Alcance",
+           "7,5"
+          ],
+          [
+           "Força",
+           "+320%"
+          ],
+          [
+           "Subir custa",
+           "298 de ouro, 90 de madeira"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_torre",
+          1
+         ],
+         [
+          "anjo_torre",
+          2
+         ],
+         [
+          "anjo_torre",
+          3
+         ],
+         [
+          "anjo_torre",
+          4
+         ],
+         [
+          "anjo_torre",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ],
+        "veio": "Veio da base Anjos: é a construção Torre Celeste."
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Fecha a base",
+        "texto": "Cresce junto com as Torres, e as entradas ficam mais estreitas.",
+        "dados": [
+         [
+          [
+           "Entrada",
+           "13,1 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Entrada",
+           "9,3 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Entrada",
+           "7,9 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Entrada",
+           "7,2 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Entrada",
+           "6,7 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_muralha",
+          1
+         ],
+         [
+          "anjo_muralha",
+          2
+         ],
+         [
+          "anjo_muralha",
+          3
+         ],
+         [
+          "anjo_muralha",
+          4
+         ],
+         [
+          "anjo_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ]
+       },
+       {
+        "id": "estaca",
+        "nome": "Estacas",
+        "niveis": 5,
+        "papel": "Fora da muralha",
+        "texto": "Avançam a cada nível das Torres e seguram longe quem atira.",
+        "dados": [
+         [
+          [
+           "Avançam",
+           "0 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Avançam",
+           "14 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Avançam",
+           "14,5 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Avançam",
+           "14,5 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ],
+         [
+          [
+           "Avançam",
+           "14,5 passos"
+          ],
+          [
+           "Sobe com",
+           "Torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pm_estaca",
+          1
+         ],
+         [
+          "pm_estaca",
+          2
+         ],
+         [
+          "pm_estaca",
+          3
+         ],
+         [
+          "pm_estaca",
+          4
+         ],
+         [
+          "pm_estaca",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 4",
+         "5 a 9",
+         "10 a 14",
+         "15 a 19",
+         "20 ou mais"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
     "id": "mapa",
     "nome": "No mapa",
     "frase": "Quem e o que aparece no meio do mapa.",
@@ -32904,6 +34730,1753 @@
          ]
         ],
         "veio": "Veio da base Minotauros: é a construção Arena."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "anjo",
+    "nome": "Anjos",
+    "frase": "Poucos combatentes de elite. Cada reforço demora mais a chegar.",
+    "cor": "#efc16f",
+    "rosto": "anjo",
+    "bonus": [
+     {
+      "t": "Castelo · vale para o time",
+      "n": "Cidadela do Sol",
+      "c": "+4% de vida e +3% de dano",
+      "x": "As tropas do time nascem com 4% mais vida e 3% mais dano.",
+      "mod": [
+       "anjo_sede",
+       3
+      ]
+     },
+     {
+      "t": "Torres e muralha",
+      "n": "Luz da Aurora",
+      "c": "magia e +2 de alcance",
+      "x": "As torres disparam luz mágica com 2 de alcance extra.",
+      "mod": [
+       "anjo_torre",
+       3
+      ]
+     },
+     {
+      "t": "Skill da raça",
+      "n": "Ascensão",
+      "c": "",
+      "x": "Cura 35% da vida das tropas do time. Por 8 s elas atacam 28% mais forte e mais rápido.",
+      "ic": "estrela"
+     }
+    ],
+    "grupos": [
+     {
+      "nome": "Tropa",
+      "tipo": "unidades",
+      "itens": [
+       {
+        "id": "vigia",
+        "nome": "Vigia",
+        "niveis": 1,
+        "papel": "",
+        "texto": "O escudo reduz o dano de flechas em 25%.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "120 de ouro"
+          ],
+          [
+           "Nasce a cada",
+           "19 s"
+          ],
+          [
+           "Sai de",
+           "Quartel da Guarda"
+          ],
+          [
+           "Vida",
+           "286"
+          ],
+          [
+           "Dano",
+           "18 a cada 1,2 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Alcance",
+           "1,1"
+          ],
+          [
+           "Ataque",
+           "Corte"
+          ],
+          [
+           "Armadura",
+           "Média"
+          ],
+          [
+           "Velocidade",
+           "3,8"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "vigia",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Vigia."
+       },
+       {
+        "id": "arqceleste",
+        "nome": "Arqueiro Celeste",
+        "niveis": 1,
+        "papel": "",
+        "texto": "Voa e atinge inimigos em terra e no ar.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "155 de ouro"
+          ],
+          [
+           "Nasce a cada",
+           "22 s"
+          ],
+          [
+           "Sai de",
+           "Quartel da Guarda"
+          ],
+          [
+           "Vida",
+           "134"
+          ],
+          [
+           "Dano",
+           "20 a cada 1,4 s"
+          ],
+          [
+           "Luta",
+           "de longe, voando"
+          ],
+          [
+           "Alcance",
+           "8"
+          ],
+          [
+           "Ataque",
+           "Flecha"
+          ],
+          [
+           "Armadura",
+           "Leve"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "arqceleste",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Arqueiro Celeste."
+       },
+       {
+        "id": "guardadivino",
+        "nome": "Guarda Divino",
+        "niveis": 1,
+        "papel": "",
+        "texto": "Seu escudo reduz o dano de flechas pela metade.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "195 de ouro"
+          ],
+          [
+           "Nasce a cada",
+           "24 s"
+          ],
+          [
+           "Sai de",
+           "Quartel da Guarda"
+          ],
+          [
+           "Vida",
+           "416"
+          ],
+          [
+           "Dano",
+           "22 a cada 1,35 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Alcance",
+           "1,2"
+          ],
+          [
+           "Ataque",
+           "Corte"
+          ],
+          [
+           "Armadura",
+           "Pesada"
+          ],
+          [
+           "Velocidade",
+           "3,35"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "guardadivino",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Guarda Divino."
+       },
+       {
+        "id": "salmista",
+        "nome": "Salmista",
+        "niveis": 1,
+        "papel": "",
+        "texto": "A harpa recupera 30 de vida do aliado mais ferido por perto a cada 1,6 s.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "180 de ouro"
+          ],
+          [
+           "Nasce a cada",
+           "26 s"
+          ],
+          [
+           "Sai de",
+           "Observatório"
+          ],
+          [
+           "Vida",
+           "158"
+          ],
+          [
+           "Dano",
+           "12 a cada 1,5 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "7"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ],
+          [
+           "Armadura",
+           "Leve"
+          ],
+          [
+           "Velocidade",
+           "3,7"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "salmista",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Salmista."
+       },
+       {
+        "id": "balista",
+        "nome": "Balista",
+        "niveis": 1,
+        "papel": "",
+        "texto": "Dispara de longe e atinge os inimigos próximos ao impacto.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "250 de ouro, 65 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "32 s"
+          ],
+          [
+           "Sai de",
+           "Arsenal Solar"
+          ],
+          [
+           "Vida",
+           "196"
+          ],
+          [
+           "Dano",
+           "60 a cada 3 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "13"
+          ],
+          [
+           "Ataque",
+           "Cerco"
+          ],
+          [
+           "Armadura",
+           "Pesada"
+          ],
+          [
+           "Velocidade",
+           "2,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "balista",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Balista."
+       },
+       {
+        "id": "pegaso",
+        "nome": "Cavaleiro de Pégaso",
+        "niveis": 1,
+        "papel": "",
+        "texto": "Voa e causa 80% mais dano na primeira investida.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "285 de ouro, 70 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "30 s"
+          ],
+          [
+           "Sai de",
+           "Arsenal Solar"
+          ],
+          [
+           "Vida",
+           "373"
+          ],
+          [
+           "Dano",
+           "32 a cada 1,45 s"
+          ],
+          [
+           "Luta",
+           "de perto, voando"
+          ],
+          [
+           "Alcance",
+           "1,5"
+          ],
+          [
+           "Ataque",
+           "Corte"
+          ],
+          [
+           "Armadura",
+           "Média"
+          ],
+          [
+           "Velocidade",
+           "5,4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "pegaso",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Cavaleiro de Pégaso."
+       },
+       {
+        "id": "serafim",
+        "nome": "Serafim",
+        "niveis": 1,
+        "papel": "",
+        "texto": "Colosso terrestre. Sua espada de duas mãos atinge todos em volta.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "650 de ouro, 165 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "46 s"
+          ],
+          [
+           "Sai de",
+           "Trono do Serafim"
+          ],
+          [
+           "Vida",
+           "2.130"
+          ],
+          [
+           "Dano",
+           "85 a cada 1,85 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Alcance",
+           "1,8"
+          ],
+          [
+           "Ataque",
+           "Corte"
+          ],
+          [
+           "Armadura",
+           "Pesada"
+          ],
+          [
+           "Velocidade",
+           "3,25"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "serafim",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Serafim."
+       }
+      ]
+     },
+     {
+      "nome": "Heróis",
+      "tipo": "unidades",
+      "itens": [
+       {
+        "id": "miguel",
+        "nome": "Miguel",
+        "niveis": 1,
+        "papel": "Arcanjo da Justiça",
+        "texto": "Abre caminho com espada e escudo.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2.500 de ouro, 400 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "40 s"
+          ],
+          [
+           "Sai de",
+           "Altar dos Arcanjos"
+          ],
+          [
+           "Vida",
+           "8.040"
+          ],
+          [
+           "Dano",
+           "150,5 a cada 1,3 s"
+          ],
+          [
+           "Luta",
+           "de perto"
+          ],
+          [
+           "Alcance",
+           "1,5"
+          ],
+          [
+           "Ataque",
+           "Corte"
+          ],
+          [
+           "Armadura",
+           "Pesada"
+          ],
+          [
+           "Velocidade",
+           "3,9"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "miguel",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Miguel.",
+        "magia": {
+         "nome": "Juízo Solar",
+         "texto": "atinge os inimigos em volta e atordoa por 1,4 s. A cada 13 s."
+        },
+        "heroi": true
+       },
+       {
+        "id": "gabriel",
+        "nome": "Gabriel",
+        "niveis": 1,
+        "papel": "Arcanjo Mensageiro",
+        "texto": "Ergue o estandarte para fortalecer a tropa.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2.500 de ouro, 400 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "40 s"
+          ],
+          [
+           "Sai de",
+           "Altar dos Arcanjos"
+          ],
+          [
+           "Vida",
+           "6.720"
+          ],
+          [
+           "Dano",
+           "171,5 a cada 1,45 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "7"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ],
+          [
+           "Armadura",
+           "Leve"
+          ],
+          [
+           "Velocidade",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "gabriel",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Gabriel.",
+        "magia": {
+         "nome": "Clarim da Aurora",
+         "texto": "aliados próximos atacam 22% mais forte e mais rápido por 6 s. A cada 15 s."
+        },
+        "heroi": true
+       },
+       {
+        "id": "rafael",
+        "nome": "Rafael",
+        "niveis": 1,
+        "papel": "Arcanjo da Cura",
+        "texto": "Recupera a vida de um aliado ferido por perto.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "2.500 de ouro, 400 de madeira"
+          ],
+          [
+           "Nasce a cada",
+           "40 s"
+          ],
+          [
+           "Sai de",
+           "Altar dos Arcanjos"
+          ],
+          [
+           "Vida",
+           "6.300"
+          ],
+          [
+           "Dano",
+           "140 a cada 1,5 s"
+          ],
+          [
+           "Luta",
+           "de longe"
+          ],
+          [
+           "Alcance",
+           "7"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ],
+          [
+           "Armadura",
+           "Leve"
+          ],
+          [
+           "Velocidade",
+           "3,8"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "rafael",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Rafael.",
+        "magia": {
+         "nome": "Sopro de Vida",
+         "texto": "cura 17% da vida dos aliados em volta. A cada 14 s."
+        },
+        "heroi": true
+       }
+      ]
+     },
+     {
+      "nome": "Trabalho",
+      "tipo": "unidades",
+      "itens": [
+       {
+        "id": "centelha",
+        "nome": "Centelha",
+        "niveis": 1,
+        "papel": "Colhe madeira",
+        "texto": "Colhe madeira sozinho nas árvores em volta da base, até o fim da partida.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "70 de ouro, e cada um custa mais"
+          ],
+          [
+           "Limite por pessoa",
+           "24 com o inicial"
+          ],
+          [
+           "Centelhas das cartas",
+           "Não ocupam vagas"
+          ],
+          [
+           "Colhe",
+           "0,8 de madeira por segundo"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "centelha",
+          0
+         ]
+        ],
+        "veio": "Veio da base Anjos: Centelha."
+       }
+      ]
+     },
+     {
+      "nome": "Estrutura",
+      "tipo": "construcoes",
+      "itens": [
+       {
+        "id": "castelo",
+        "nome": "Castelo",
+        "niveis": 1,
+        "papel": "Se cair, o time perde",
+        "texto": "O castelo do time. A skill dos Anjos sai daqui.",
+        "dados": [
+         [
+          [
+           "Vida",
+           "6.500"
+          ],
+          [
+           "Dano",
+           "34 a cada 0,9 s"
+          ],
+          [
+           "Alcance",
+           "12"
+          ],
+          [
+           "Pesquisa",
+           "Torres · Todas as torres da muralha ganham 40% de dano por nível. O castelo ganha 600 de vida e 10% de dano. As cartas dão até 6 torres extras."
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_sede",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Cidadela do Sol.",
+        "magia": {
+         "nome": "Ascensão",
+         "texto": "Cura 35% da vida das tropas do time. Por 8 s elas atacam 28% mais forte e mais rápido."
+        }
+       },
+       {
+        "id": "muro",
+        "nome": "Muralha",
+        "niveis": 5,
+        "papel": "Defesa do time",
+        "texto": "Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.",
+        "dados": [
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 1"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 3"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 5"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 7"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ],
+         [
+          [
+           "Pesquisa",
+           "Torres"
+          ],
+          [
+           "Visual a partir de",
+           "nível 10"
+          ],
+          [
+           "Torres iniciais",
+           "2"
+          ],
+          [
+           "Máximo",
+           "8 torres"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_muralha",
+          1
+         ],
+         [
+          "anjo_muralha",
+          2
+         ],
+         [
+          "anjo_muralha",
+          3
+         ],
+         [
+          "anjo_muralha",
+          4
+         ],
+         [
+          "anjo_muralha",
+          5
+         ]
+        ],
+        "rotulo": [
+         "0 a 2",
+         "3 a 4",
+         "5 a 6",
+         "7 a 9",
+         "10 ou mais"
+        ]
+       },
+       {
+        "id": "mercado",
+        "nome": "Mercado",
+        "niveis": 5,
+        "papel": "Dá ouro",
+        "texto": "Dá ouro o tempo todo. Cada um custa mais que o anterior.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "160 de ouro, 60 de madeira"
+          ],
+          [
+           "Ouro por segundo",
+           "2"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "160 de ouro, 60 de madeira"
+          ],
+          [
+           "Ouro por segundo",
+           "2,5"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "160 de ouro, 60 de madeira"
+          ],
+          [
+           "Ouro por segundo",
+           "3"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "160 de ouro, 60 de madeira"
+          ],
+          [
+           "Ouro por segundo",
+           "3,5"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "160 de ouro, 60 de madeira"
+          ],
+          [
+           "Ouro por segundo",
+           "4"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_loja",
+          1
+         ],
+         [
+          "anjo_loja",
+          2
+         ],
+         [
+          "anjo_loja",
+          3
+         ],
+         [
+          "anjo_loja",
+          4
+         ],
+         [
+          "anjo_loja",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Mercado."
+       }
+      ]
+     },
+     {
+      "nome": "Forma a tropa",
+      "tipo": "construcoes",
+      "itens": [
+       {
+        "id": "quartel",
+        "nome": "Quartel da Guarda",
+        "niveis": 5,
+        "papel": "Quartel",
+        "texto": "Treina a linha de frente e os arqueiros alados.",
+        "dados": [
+         [
+          [
+           "Forma",
+           "Vigia, Arqueiro Celeste, Guarda Divino"
+          ],
+          [
+           "Vida da tropa",
+           "×1"
+          ],
+          [
+           "Dano da tropa",
+           "×1"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Vigia, Arqueiro Celeste, Guarda Divino"
+          ],
+          [
+           "Vida da tropa",
+           "×1,4"
+          ],
+          [
+           "Dano da tropa",
+           "×1,3"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Vigia, Arqueiro Celeste, Guarda Divino"
+          ],
+          [
+           "Vida da tropa",
+           "×1,96"
+          ],
+          [
+           "Dano da tropa",
+           "×1,69"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Vigia, Arqueiro Celeste, Guarda Divino"
+          ],
+          [
+           "Vida da tropa",
+           "×2,45"
+          ],
+          [
+           "Dano da tropa",
+           "×2,03"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Vigia, Arqueiro Celeste, Guarda Divino"
+          ],
+          [
+           "Vida da tropa",
+           "×3,06"
+          ],
+          [
+           "Dano da tropa",
+           "×2,43"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_quartel",
+          1
+         ],
+         [
+          "anjo_quartel",
+          2
+         ],
+         [
+          "anjo_quartel",
+          3
+         ],
+         [
+          "anjo_quartel",
+          4
+         ],
+         [
+          "anjo_quartel",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Quartel da Guarda."
+       },
+       {
+        "id": "arcano",
+        "nome": "Observatório",
+        "niveis": 5,
+        "papel": "Casa de magia",
+        "texto": "Os salmistas aprendem as canções das estrelas.",
+        "dados": [
+         [
+          [
+           "Forma",
+           "Salmista"
+          ],
+          [
+           "Vida da tropa",
+           "×1"
+          ],
+          [
+           "Dano da tropa",
+           "×1"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Salmista"
+          ],
+          [
+           "Vida da tropa",
+           "×1,4"
+          ],
+          [
+           "Dano da tropa",
+           "×1,3"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Salmista"
+          ],
+          [
+           "Vida da tropa",
+           "×1,96"
+          ],
+          [
+           "Dano da tropa",
+           "×1,69"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Salmista"
+          ],
+          [
+           "Vida da tropa",
+           "×2,45"
+          ],
+          [
+           "Dano da tropa",
+           "×2,03"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Salmista"
+          ],
+          [
+           "Vida da tropa",
+           "×3,06"
+          ],
+          [
+           "Dano da tropa",
+           "×2,43"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_arcano",
+          1
+         ],
+         [
+          "anjo_arcano",
+          2
+         ],
+         [
+          "anjo_arcano",
+          3
+         ],
+         [
+          "anjo_arcano",
+          4
+         ],
+         [
+          "anjo_arcano",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Observatório."
+       },
+       {
+        "id": "arsenal",
+        "nome": "Arsenal Solar",
+        "niveis": 5,
+        "papel": "Oficina de guerra",
+        "texto": "Monta balistas e equipa os cavaleiros.",
+        "dados": [
+         [
+          [
+           "Forma",
+           "Balista, Cavaleiro de Pégaso"
+          ],
+          [
+           "Vida da tropa",
+           "×1"
+          ],
+          [
+           "Dano da tropa",
+           "×1"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Balista, Cavaleiro de Pégaso"
+          ],
+          [
+           "Vida da tropa",
+           "×1,4"
+          ],
+          [
+           "Dano da tropa",
+           "×1,3"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Balista, Cavaleiro de Pégaso"
+          ],
+          [
+           "Vida da tropa",
+           "×1,96"
+          ],
+          [
+           "Dano da tropa",
+           "×1,69"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Balista, Cavaleiro de Pégaso"
+          ],
+          [
+           "Vida da tropa",
+           "×2,45"
+          ],
+          [
+           "Dano da tropa",
+           "×2,03"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Balista, Cavaleiro de Pégaso"
+          ],
+          [
+           "Vida da tropa",
+           "×3,06"
+          ],
+          [
+           "Dano da tropa",
+           "×2,43"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_arsenal",
+          1
+         ],
+         [
+          "anjo_arsenal",
+          2
+         ],
+         [
+          "anjo_arsenal",
+          3
+         ],
+         [
+          "anjo_arsenal",
+          4
+         ],
+         [
+          "anjo_arsenal",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Arsenal Solar."
+       },
+       {
+        "id": "colosso",
+        "nome": "Trono do Serafim",
+        "niveis": 5,
+        "papel": "Casa da tropa grande",
+        "texto": "A espada no trono anuncia a chegada do Serafim.",
+        "dados": [
+         [
+          [
+           "Forma",
+           "Serafim"
+          ],
+          [
+           "Vida da tropa",
+           "×1"
+          ],
+          [
+           "Dano da tropa",
+           "×1"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Serafim"
+          ],
+          [
+           "Vida da tropa",
+           "×1,4"
+          ],
+          [
+           "Dano da tropa",
+           "×1,3"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Serafim"
+          ],
+          [
+           "Vida da tropa",
+           "×1,96"
+          ],
+          [
+           "Dano da tropa",
+           "×1,69"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Serafim"
+          ],
+          [
+           "Vida da tropa",
+           "×2,45"
+          ],
+          [
+           "Dano da tropa",
+           "×2,03"
+          ]
+         ],
+         [
+          [
+           "Forma",
+           "Serafim"
+          ],
+          [
+           "Vida da tropa",
+           "×3,06"
+          ],
+          [
+           "Dano da tropa",
+           "×2,43"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_colosso",
+          1
+         ],
+         [
+          "anjo_colosso",
+          2
+         ],
+         [
+          "anjo_colosso",
+          3
+         ],
+         [
+          "anjo_colosso",
+          4
+         ],
+         [
+          "anjo_colosso",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Trono do Serafim."
+       },
+       {
+        "id": "altarh",
+        "nome": "Altar dos Arcanjos",
+        "niveis": 5,
+        "papel": "Altar dos heróis",
+        "texto": "Três luzes chamam Miguel, Gabriel e Rafael.",
+        "dados": [
+         [
+          [
+           "Chama",
+           "Miguel, Gabriel e Rafael"
+          ]
+         ],
+         [
+          [
+           "Chama",
+           "Miguel, Gabriel e Rafael"
+          ]
+         ],
+         [
+          [
+           "Chama",
+           "Miguel, Gabriel e Rafael"
+          ]
+         ],
+         [
+          [
+           "Chama",
+           "Miguel, Gabriel e Rafael"
+          ]
+         ],
+         [
+          [
+           "Chama",
+           "Miguel, Gabriel e Rafael"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_altarh",
+          1
+         ],
+         [
+          "anjo_altarh",
+          2
+         ],
+         [
+          "anjo_altarh",
+          3
+         ],
+         [
+          "anjo_altarh",
+          4
+         ],
+         [
+          "anjo_altarh",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Altar dos Arcanjos."
+       }
+      ]
+     },
+     {
+      "nome": "Defesa e apoio",
+      "tipo": "construcoes",
+      "itens": [
+       {
+        "id": "torre",
+        "nome": "Torre Celeste",
+        "niveis": 5,
+        "papel": "Defesa",
+        "texto": "O cristal dispara luz mágica.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "140 de ouro, 110 de madeira"
+          ],
+          [
+           "Dano",
+           "29"
+          ],
+          [
+           "Alcance",
+           "18"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "140 de ouro, 110 de madeira"
+          ],
+          [
+           "Dano",
+           "46,4"
+          ],
+          [
+           "Alcance",
+           "18"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "140 de ouro, 110 de madeira"
+          ],
+          [
+           "Dano",
+           "69,6"
+          ],
+          [
+           "Alcance",
+           "18"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "140 de ouro, 110 de madeira"
+          ],
+          [
+           "Dano",
+           "89,9"
+          ],
+          [
+           "Alcance",
+           "18"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "140 de ouro, 110 de madeira"
+          ],
+          [
+           "Dano",
+           "113,1"
+          ],
+          [
+           "Alcance",
+           "18"
+          ],
+          [
+           "Ataque",
+           "Magia"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_torre",
+          1
+         ],
+         [
+          "anjo_torre",
+          2
+         ],
+         [
+          "anjo_torre",
+          3
+         ],
+         [
+          "anjo_torre",
+          4
+         ],
+         [
+          "anjo_torre",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Torre Celeste."
+       },
+       {
+        "id": "portalluz",
+        "nome": "Portal Celeste",
+        "niveis": 5,
+        "papel": "Só desta raça",
+        "texto": "Aumenta em 6% o ritmo de chegada de reforços.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "190 de ouro, 150 de madeira"
+          ],
+          [
+           "Ritmo dos reforços",
+           "+6%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "190 de ouro, 150 de madeira"
+          ],
+          [
+           "Ritmo dos reforços",
+           "+7,5%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "190 de ouro, 150 de madeira"
+          ],
+          [
+           "Ritmo dos reforços",
+           "+9%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "190 de ouro, 150 de madeira"
+          ],
+          [
+           "Ritmo dos reforços",
+           "+10,5%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "190 de ouro, 150 de madeira"
+          ],
+          [
+           "Ritmo dos reforços",
+           "+12%"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_portalluz",
+          1
+         ],
+         [
+          "anjo_portalluz",
+          2
+         ],
+         [
+          "anjo_portalluz",
+          3
+         ],
+         [
+          "anjo_portalluz",
+          4
+         ],
+         [
+          "anjo_portalluz",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Portal Celeste."
+       },
+       {
+        "id": "farol",
+        "nome": "Farol da Aurora",
+        "niveis": 5,
+        "papel": "Só desta raça",
+        "texto": "Por segundo, cura 2% da vida das tropas e repara 0,8% da vida das construções próximas.",
+        "dados": [
+         [
+          [
+           "Custa",
+           "180 de ouro, 120 de madeira"
+          ],
+          [
+           "Raio",
+           "15"
+          ],
+          [
+           "Cura por segundo",
+           "2%"
+          ],
+          [
+           "Reparo por segundo",
+           "0,8%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "180 de ouro, 120 de madeira"
+          ],
+          [
+           "Raio",
+           "15"
+          ],
+          [
+           "Cura por segundo",
+           "2,5%"
+          ],
+          [
+           "Reparo por segundo",
+           "1%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "180 de ouro, 120 de madeira"
+          ],
+          [
+           "Raio",
+           "15"
+          ],
+          [
+           "Cura por segundo",
+           "3%"
+          ],
+          [
+           "Reparo por segundo",
+           "1,2%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "180 de ouro, 120 de madeira"
+          ],
+          [
+           "Raio",
+           "15"
+          ],
+          [
+           "Cura por segundo",
+           "3,5%"
+          ],
+          [
+           "Reparo por segundo",
+           "1,4%"
+          ]
+         ],
+         [
+          [
+           "Custa",
+           "180 de ouro, 120 de madeira"
+          ],
+          [
+           "Raio",
+           "15"
+          ],
+          [
+           "Cura por segundo",
+           "4%"
+          ],
+          [
+           "Reparo por segundo",
+           "1,6%"
+          ]
+         ]
+        ],
+        "mods": [
+         [
+          "anjo_farol",
+          1
+         ],
+         [
+          "anjo_farol",
+          2
+         ],
+         [
+          "anjo_farol",
+          3
+         ],
+         [
+          "anjo_farol",
+          4
+         ],
+         [
+          "anjo_farol",
+          5
+         ]
+        ],
+        "veio": "Veio da base Anjos: é a construção Farol da Aurora."
        }
       ]
      }

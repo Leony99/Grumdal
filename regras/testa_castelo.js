@@ -139,6 +139,17 @@ for (const n of [1,2,3]) {
     }
     ok('cinco visuais da muralha', certo, jogo + ' ' + raca);
   }
-  ok('uma muralha por raça', modelos.size === 9);
+  ok('uma muralha por raça', modelos.size === Object.keys(C.RACAS).length);
+}
+{
+  abre({ raca: 'anjo' });
+  const p = eu(), j = J();
+  p.ouro = p.madeira = 1000;
+  const [x, z] = p.lugares[j.lugarPara(p, 'vigia')[0]];
+  q({ t: 'cmd', k: 'vigia' });
+  q({ t: 'clique', b: 0, x, z }, x, z);
+  anda(12);
+  const tropas = j.un.filter(u => u.p === p);
+  ok('um Vigia por leva', tropas.length === 1 && tropas[0].D.k === 'vigia', tropas.length);
 }
 console.log('RUINS:', ruim); process.exit(ruim ? 1 : 0);

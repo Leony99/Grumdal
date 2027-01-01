@@ -117,6 +117,12 @@ func _faz(raca: String) -> void:
 				for o in [-.09, .09]: _cubo(b + Vector3(o, .9, .15), Vector3(.09, .1, .04), Color("#3a1050"))
 				for s in 5: _cubo(b + Vector3(0, 1.1 + s * .17, 0), Vector3(.32 - s * .06, .19, .3 - s * .055), c2 if s < 2 else c, CHAMA, k * .27, 1.0)
 			for k in 26: _cubo(_em(k * .9, 1.2, .2), Vector3.ONE * (.13 + _r.randf() * .12), Color(c, .55), ESPIRAL, k / 26.0, 2.9, .14)
+		"anjo":
+			var c := Color("#ffe39a")
+			_disco(1.36, Color(c, .16))
+			_anel(1.32, .1, c)
+			for k in 12:
+				_cubo(_em(k * TAU / 12, 1.24, .15), Vector3(.09, .24, .09), c, SOBE, k / 12.0, 1.8, .6)
 		"mino":   # pedras erguidas e poeira
 			_anel(1.15, .5, Color("#5a2f12"), .45, .15)
 			for k in 9: var t := .26 + _r.randf() * .28; _cubo(_em(k * TAU / 9, 1.5, .5 + _r.randf() * 1.3), Vector3(t, t * .8, t), Color("#a08c78").lerp(Color("#7a5234"), _r.randf()), GIRA, _r.randf(), .35, .22, Vector3(_r.randf(), _r.randf() * 3, _r.randf()))

@@ -6,7 +6,11 @@ const Racas = global.Racas = R('racas.js'), C = global.Castelo = R('castelo.js')
 const Muralhas = R('muralhas.js');
 const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '../jogo/dados/catalogo.json'), 'utf8')), num = (n, c = 0) => n.toLocaleString('pt-BR', { maximumFractionDigits: c });
 const curto = n => n >= 1e6 ? num(n / 1e6, 1) + ' mi' : n >= 1e4 ? num(n / 1e3, 1) + ' mil' : num(n, 1), pct = n => num(n * 100) + '%';
-const PEOES = { campones: 1, servente: 1, coveiro: 1, wisp: 1, mineiro: 1, servo: 1, sucateiro: 1, lenhador: 1, lavrador: 1 };
+const anjos = require('./anjos.cjs')(Racas, C);
+const indice = cat.findIndex(r => r.id === 'anjo');
+if (indice < 0) cat.push(anjos); else cat[indice] = anjos;
+fs.writeFileSync(path.join(__dirname, '../jogo/dados/catalogo.json'), JSON.stringify(cat, null, 1));
+const PEOES = { centelha: 1, campones: 1, servente: 1, coveiro: 1, wisp: 1, mineiro: 1, servo: 1, sucateiro: 1, lenhador: 1, lavrador: 1 };
 const base = (r, id, tipo) => { for (const g of cat.find(q => q.id === r).grupos) for (const i of g.itens) if (i.id === id && g.tipo === tipo) return { ...i, r }; throw Error('falta ' + r + ' ' + id); };
 // da ficha da base, só o que vale neste jogo (as partes com o nome de outro jogo saem)
 const doJogo = (l, j) => { let fica = true; return l.filter(([a, b]) => { if (['Castle Wars', 'Pimp My Peon', 'Troll and Elves'].includes(a)) { fica = a === j; return false; } return fica; }); };
@@ -27,7 +31,7 @@ const castelo = { id: 'castelo', nome: 'Castle Wars', racas: cat.map(({ id: r, n
   const sede = base(r, 'sede', 'construcoes'), P = C.PESQUISAS, w = C.WISP;
   const B = C.BONUS[r], bonus = [{ t: 'Castelo · vale para o time', n: B.castelo.nome, c: B.castelo.curto, x: B.castelo.texto, mod: [r + '_sede', 3] }, { t: 'Torres e muralha', n: B.torres.nome, c: B.torres.curto, x: B.torres.texto, mod: [r + '_torre', 3] }, { t: 'Skill da raça', n: S1.nome, c: '', x: S1.texto, ic: 'estrela' }];
   return { id: r, nome, frase, cor, rosto: r, bonus, grupos: [grupo('Tropa', 'unidades', Object.values(K.tropas).map(tropa)), grupo('Heróis', 'unidades', Object.values(K.herois).map(tropa)),
-    grupo('Trabalho', 'unidades', [item('wisp', 'Wisp', 'Colhe madeira', w.texto, [[['Custa', `${w.custo(1)[0]} de ouro, e cada um custa mais`], ['Limite por pessoa', w.max + ' com o inicial'], ['Wisps das cartas', 'Não ocupam vagas'], ['Colhe', num(C.RENDA.wisp, 1) + ' de madeira por segundo']]], un('wisp'), { veio: 'Veio da base Elfos: Wisp, quem trabalha para a raça.' })]),
+    grupo('Trabalho', 'unidades', [item(r === 'anjo' ? 'centelha' : 'wisp', r === 'anjo' ? 'Centelha' : 'Wisp', 'Colhe madeira', w.texto, [[['Custa', `${w.custo(1)[0]} de ouro, e cada um custa mais`], ['Limite por pessoa', w.max + ' com o inicial'], [r === 'anjo' ? 'Centelhas das cartas' : 'Wisps das cartas', 'Não ocupam vagas'], ['Colhe', num(C.RENDA.wisp, 1) + ' de madeira por segundo']]], un(r === 'anjo' ? 'centelha' : 'wisp'), { veio: r === 'anjo' ? 'Veio da base Anjos: Centelha.' : 'Veio da base Elfos: Wisp, quem trabalha para a raça.' })]),
     grupo('Estrutura', 'construcoes', [item('castelo', 'Castelo', 'Se cair, o time perde', `O castelo do time. A skill dos ${nome} sai daqui.`, [[['Vida', num(C.CASTELO.vida)], ['Dano', `${C.CASTELO.dano} a cada ${num(C.CASTELO.cad, 1)} s`], ['Alcance', num(C.CASTELO.alc)], ['Pesquisa', 'Torres · ' + P.muralha.texto]]], [[r + '_sede', 5]], { veio: deBase(r, sede, 'construcoes'), magia: { nome: S1.nome, texto: S1.texto } }), item('muro', 'Muralha', 'Defesa do time', 'Protege os flancos da entrada. A raça das torres também define a muralha. Cada cartinha acrescenta de uma a quatro torres.',
         [1,3,5,7,10].map(v => [['Pesquisa', 'Torres'], ['Visual a partir de', 'nível ' + v], ['Torres iniciais', '2'], ['Máximo', C.MAX_TORRES + ' torres']]),
         cinco(Muralhas.modelo(r)), { rotulo: ['0 a 2','3 a 4','5 a 6','7 a 9','10 ou mais'] }),

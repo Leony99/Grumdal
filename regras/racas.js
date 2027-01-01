@@ -47,18 +47,23 @@ const Racas = (() => {
       trabalho: { lavrador: ['Lavrador', 'Puxa o arado sozinho.'] },
       sede: sede('Palácio do Labirinto', 'Colunas, chifres e corredores onde só a manada não se perde.'), garimpo: ['Pedreira de Ouro', 'Blocos inteiros, tirados no braço.'], lar: ['Moinho', 'Mói o grão da manada.'], loja: ['Feira do Planalto', 'Vasos, grãos e ouro.'],
       quartel: casa('Casa dos Chifres', 'Ensina a machadada e a chifrada.', 'machadeiro', 'arremessador', 'touro'), arcano: casa('Círculo dos Anciões', 'Pedras em roda, onde os velhos leem o céu.', 'anciao'), arsenal: casa('Pátio de Cerco', 'Armaduras pesadas e aríetes.', 'couracado', 'ariete'), colosso: casa('Pedestal do Colosso', 'Os escultores terminam, descem do andaime e correm.', 'talos'), altarh: ['Altar do Touro', 'Os heróis da manada juram diante dele.']
+    },
+    anjo: {
+      trabalho: { centelha: ['Centelha', 'Espírito de luz que recolhe madeira para sua equipe.'] },
+      sede: sede('Cidadela do Sol', 'A cúpula protege a fonte de luz dos Anjos.'), garimpo: ['Mina da Aurora', 'O ouro se reúne em torno do cristal suspenso.'], lar: ['Morada', 'Abriga a guarda celestial.'], loja: ['Mercado', 'A balança de ouro marca o centro do comércio.'],
+      quartel: casa('Quartel da Guarda', 'Treina a linha de frente e os arqueiros alados.', 'vigia', 'arqceleste', 'guardadivino'), arcano: casa('Observatório', 'Os salmistas aprendem as canções das estrelas.', 'salmista'), arsenal: casa('Arsenal Solar', 'Monta balistas e equipa os cavaleiros.', 'balista', 'pegaso'), colosso: casa('Trono do Serafim', 'A espada no trono anuncia a chegada do Serafim.', 'serafim'), altarh: ['Altar dos Arcanjos', 'Três luzes chamam Miguel, Gabriel e Rafael.']
     }
   };
   // a lista é a mesma para todas as raças, com a mesma função; cada uma tem o seu nome e o seu modelo
   const ESTRUTURA = { sede: 'Centro da cidade', garimpo: 'Mina', lar: 'Fazenda', loja: 'Mercado' }, COMBATE = { quartel: 'Quartel', arcano: 'Casa de magia', arsenal: 'Oficina de guerra', colosso: 'Casa da tropa grande', altarh: 'Altar dos heróis', torre: 'Torre de defesa' };
   // o diferencial: construções que só aquela raça tem, cada uma com um efeito que as outras não têm
-  const ESPECIFICAS = { humano: ['capela', 'forja'], orc: ['tambor', 'saque'], morto: ['cripta', 'cemiterio'], elfo: ['poco', 'bosque'], anao: ['runas', 'fundicao'], demonio: ['altar', 'portal'], goblin: ['sucata', 'minado'], troll: ['cabana', 'fogueira'], mino: ['labirinto', 'arena'] };
+  const ESPECIFICAS = { anjo: ['portalluz', 'farol'], humano: ['capela', 'forja'], orc: ['tambor', 'saque'], morto: ['cripta', 'cemiterio'], elfo: ['poco', 'bosque'], anao: ['runas', 'fundicao'], demonio: ['altar', 'portal'], goblin: ['sucata', 'minado'], troll: ['cabana', 'fogueira'], mino: ['labirinto', 'arena'] };
   // o combatente básico da raça: é ele o peão (e, maior, o Super Peão) do Pimpa Meu Peão
-  const PEAO = { humano: 'recruta', orc: 'bruto', morto: 'esqueleto', elfo: 'lamina', anao: 'guardiao', demonio: 'diabrete', goblin: 'trombadinha', troll: 'brigao', mino: 'machadeiro' };
+  const PEAO = { anjo: 'vigia', humano: 'recruta', orc: 'bruto', morto: 'esqueleto', elfo: 'lamina', anao: 'guardiao', demonio: 'diabrete', goblin: 'trombadinha', troll: 'brigao', mino: 'machadeiro' };
   const FORMAM = ['quartel', 'arcano', 'arsenal', 'colosso'];
   // de que construção sai cada coisa. Construção própria da raça (torre, capela...) responde com a própria chave
   const casaDe = (r, k) => k === 'mercado' ? 'loja' : FORMAM.find(q => RACAS[r][q].forma.includes(k)) || (HEROIS[r].includes(k) ? 'altarh' : k === 'casa' ? 'quartel' : k);
-  const HEROIS = { humano: ['marechal', 'arquimaga', 'paladino'], orc: ['duelista', 'vidente', 'senhor'], morto: ['semcabeca', 'dama', 'lich'], elfo: ['guardabosque', 'cacadora', 'dragao'], anao: ['martelo', 'polvora', 'golem'], demonio: ['ceifador', 'brasas', 'lorde'], goblin: ['barao', 'mecha', 'trambolho'], troll: ['rubro', 'mascarado', 'reitroll'], mino: ['chifre', 'oraculo', 'reimino'] };
+  const HEROIS = { anjo: ['miguel', 'gabriel', 'rafael'], humano: ['marechal', 'arquimaga', 'paladino'], orc: ['duelista', 'vidente', 'senhor'], morto: ['semcabeca', 'dama', 'lich'], elfo: ['guardabosque', 'cacadora', 'dragao'], anao: ['martelo', 'polvora', 'golem'], demonio: ['ceifador', 'brasas', 'lorde'], goblin: ['barao', 'mecha', 'trambolho'], troll: ['rubro', 'mascarado', 'reitroll'], mino: ['chifre', 'oraculo', 'reimino'] };
   // toda construção tem um nome só e o nível em romano: Salão da Copa III
   const romano = n => { let t = ''; for (const [v, q] of [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { t += q; n -= v; } return t; };
   return { romano, PEAO, RACAS, HEROIS, FORMAM, ESTRUTURA, COMBATE, ESPECIFICAS, casaDe };

@@ -5,7 +5,7 @@ const JOGOS := [
 	{"id": "castelo", "nome": "Castle Wars", "frase": "Construa em volta do castelo e mande a tropa derrubar o do outro time.", "lugares": 6},
 	{"id": "elfos", "nome": "Troll and Elves", "frase": "Esconda-se, erga a base e resista, ou cace todos os Elfos.", "lugares": 12}]
 ## Quem representa cada raça, e onde está o rosto na miniatura (de 256 x 256).
-const ROSTOS := {"humano": ["paladino", 93, 0, 94], "orc": ["bruto", 85, 38, 98], "morto": ["lich", 77, 36, 102], "elfo": ["cacadora", 90, 0, 100], "anao": ["guardiao", 72, 61, 105], "demonio": ["guarda", 88, 40, 90], "goblin": ["estilingue", 80, 28, 128], "troll": ["brigao", 77, 13, 109], "mino": ["machadeiro", 100, 5, 110], "trog": ["pm_troglodita", 60, 0, 90]}
+const ROSTOS := {"anjo": ["vigia", 76, 8, 110], "humano": ["paladino", 93, 0, 94], "orc": ["bruto", 85, 38, 98], "morto": ["lich", 77, 36, 102], "elfo": ["cacadora", 90, 0, 100], "anao": ["guardiao", 72, 61, 105], "demonio": ["guarda", 88, 40, 90], "goblin": ["estilingue", 80, 28, 128], "troll": ["brigao", 77, 13, 109], "mino": ["machadeiro", 100, 5, 110], "trog": ["pm_troglodita", 60, 0, 90]}
 const GUARDA := "user://preferencias.json"
 ## Como a sala está montada em cada jogo. Vale enquanto o jogo está aberto.
 var sala := {"codigo": "", "bots": true, "dif": 1, "classe": "guerreiro", "pimpa": {"mapa": "2x2", "unificado": false, "times": false, "n": 4, "equipes": [2, 2], "meu": 0, "padrao": 2, "semBots": []}, "castelo": {"n": 1, "meu": 0}, "elfos": {"mapa": "atenas", "elfos": 6, "trolls": 1, "vel": 1, "meu": 0}}
