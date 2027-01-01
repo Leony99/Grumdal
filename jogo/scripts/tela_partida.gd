@@ -23,7 +23,6 @@ var puxa = null            # o ponto do chão agarrado com o botão do meio
 var clique_dir := 0.0
 var sons := {}
 var tocam: Array[AudioStreamPlayer] = []
-var mudo := false
 var carrega := Estilo.texto("Preparando o mapa…", 40, Estilo.CLARO)
 var acabou := false
 var mouse := Vector2(200, 200)   # vem dos próprios eventos: o ponto exato do clique, mesmo com a janela engasgada
@@ -121,7 +120,7 @@ func _efeitos(l: Array) -> void:
 			"som": _som(f[1], f[2])
 
 func _som(q: String, v: float) -> void:
-	if mudo: return
+	if Dados.pref.mudo or Dados.pref.volume == 0: return
 	if not sons.has(q): sons[q] = load("res://sons/%s.wav" % q) if ResourceLoader.exists("res://sons/%s.wav" % q) else null
 	if sons[q] == null: return
 	for a in tocam: if not a.playing: a.stream = sons[q]; a.volume_db = linear_to_db(v * .55); a.pitch_scale = randf_range(.95, 1.06); a.play(); return
@@ -158,7 +157,12 @@ func _pediu(q: String) -> void:
 		"parar": Rede.manda({"t": "pausa", "v": true})
 		"pausa": pausado = not pausado; painel.menu(pausado); _pede({"t": "pausa", "liga": pausado})
 		"ver": veloc = 1 if online else 3; _pede({"t": "ver"})
-		"som": mudo = not mudo; painel.bts.som.get_meta("letra").text = "Som: desligado" if mudo else "Som: ligado"
+		"som":
+			Dados.pref.mudo = not (Dados.pref.mudo or Dados.pref.volume == 0)
+			if Dados.pref.volume == 0: Dados.pref.volume = 50
+			Dados.aplicar_som(Dados.pref.volume,Dados.pref.mudo)
+			Dados.guardar()
+			painel.bts.som.get_meta("letra").text = "Som: desligado" if Dados.pref.mudo else "Som: ligado"
 		"sair":
 			if online: Rede.manda({"t": "desistir"}); Rede.largar()
 			ir.emit("sala")

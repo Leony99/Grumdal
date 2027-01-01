@@ -13,8 +13,8 @@ static func fonte(peso := 700) -> SystemFont:
 		var f := SystemFont.new()
 		f.font_names = PackedStringArray(["Bahnschrift", "Trebuchet MS", "Arial"])
 		f.font_weight = peso
-		f.hinting = TextServer.HINTING_NORMAL
-		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+		f.hinting = TextServer.HINTING_LIGHT
+		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_AUTO
 		f.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
 		fontes[peso] = f
 	return fontes[peso]
@@ -42,13 +42,13 @@ static func tema() -> Theme:
 
 static func texto(s: String, tam := 21, cor := TINTA, quebra := false, peso := 700) -> Label:
 	var l := Label.new()
-	# Os glifos já têm antialiasing. Evita um segundo filtro em escalas fracionárias.
-	l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# O filtro linear evita repetir ou perder linhas em escalas fracionárias.
+	l.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	l.text = s
 	l.add_theme_font_size_override("font_size", tam)
 	l.add_theme_color_override("font_color", cor)
 	l.add_theme_font_override("font", fonte(peso))
-	if cor == CLARO: l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, .45)); l.add_theme_constant_override("shadow_offset_x", 0); l.add_theme_constant_override("shadow_offset_y", 3)
+	if cor == CLARO: l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, .30)); l.add_theme_constant_override("shadow_offset_x", 0); l.add_theme_constant_override("shadow_offset_y", 1)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if quebra: l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return l

@@ -19,7 +19,7 @@ const BASES := [["x1", "1x1", 2], ["2x2", "2x2", 4], ["3x3", "3x3", 9], ["4x4", 
 const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e aguente até o amanhecer.", "ent"], ["troll", "Troll", "Bata nas construções, fique mais forte e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
 var racas: Array = []
 var jogos: Array = []   # a enciclopédia de cada jogo (dados/jogos.json)
-var pref := {"graficos": "Equilibrado", "nome": "", "raca": "anao", "jogo": "castelo"}
+var pref := {"graficos": "Equilibrado", "volume":100, "mudo":false, "video":Luz.padrao("Equilibrado"), "nome": "", "raca": "anao", "jogo": "castelo"}
 
 ## Fora do editor, os modelos vêm em pacotes ao lado do executável (dados/*.pck), baixados pelo atualizador.
 func _enter_tree() -> void:
@@ -36,8 +36,17 @@ func _ready() -> void:
 	if FileAccess.file_exists(GUARDA):
 		var g = JSON.parse_string(FileAccess.get_file_as_string(GUARDA))
 		if g is Dictionary:
-			for k in pref:
+			for k in ["nome","raca","jogo"]:
 				if g.get(k) is String: pref[k] = g[k]
+			if g.get("graficos") in Luz.PERFIS: pref.graficos = g.graficos
+			pref.video = Luz.validar(pref.graficos, g.get("video"))
+			if g.get("volume") is float or g.get("volume") is int: pref.volume = clampi(int(g.volume),0,100)
+			if g.get("mudo") is bool: pref.mudo = g.mudo
+	aplicar_som(pref.volume,pref.mudo)
+
+func aplicar_som(volume: int, mudo: bool) -> void:
+	AudioServer.set_bus_volume_db(0,linear_to_db(maxi(1,volume)/100.0))
+	AudioServer.set_bus_mute(0,mudo or volume == 0)
 
 ## O que o motor precisa saber para abrir a partida, do jeito que a sala está.
 func partida() -> Dictionary:

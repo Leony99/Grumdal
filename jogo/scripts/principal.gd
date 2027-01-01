@@ -8,8 +8,12 @@ var limite_original := 0
 const FPS_MENU := 15
 
 func _ready() -> void:
+	# Alinha os vértices da interface à grade física mesmo com escala fracionária.
+	get_viewport().snap_2d_vertices_to_pixel = true
 	limite_original = Engine.max_fps
-	Luz.configurar(get_viewport(), Dados.pref.graficos)
+	Luz.configurar(get_viewport(), Dados.pref.video)
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.set_icon(load("res://interface/monograma.png").get_image())
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); mouse_filter = MOUSE_FILTER_IGNORE; fundo.mouse_filter = MOUSE_FILTER_IGNORE; theme = Estilo.tema(); var f := fundo; f.color = Color("#111315"); f.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_child(f); var a := OS.get_cmdline_user_args()
 	if a.size() > 2 and a[0] == "--tela":
 		for i in range(1, a.size() - 1, 2):
@@ -208,8 +212,8 @@ var net := {}         # a partida online que acabou de começar
 func abrir(nome: String) -> void:
 	# A partida conserva o ritmo original. Os menus não precisam redesenhar a cada atualização do monitor.
 	var limite_menu := mini(limite_original, FPS_MENU) if limite_original > 0 else FPS_MENU
-	var fps: int = [60, 90, limite_original][Luz.perfil]
-	if limite_original > 0: fps = mini(fps, limite_original)
+	var fps: int = Dados.pref.video.fps
+	if limite_original > 0: fps = mini(fps, limite_original) if fps > 0 else limite_original
 	Engine.max_fps = fps if nome == "partida" else limite_menu
 	if nome == "menu": Rede.sair()
 	if tela: remove_child(tela); tela.queue_free()

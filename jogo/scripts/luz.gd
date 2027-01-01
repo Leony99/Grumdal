@@ -1,21 +1,50 @@
 class_name Luz
 ## A luz dos modelos em blocos, igual em todas as telas: sol quente, céu claro e cor viva.
 const PERFIS := ["Econômico", "Equilibrado", "Ultra"]
-static var perfil := 2
+# Índices da suavização e das sombras usados pela tela de vídeo.
+const MSAA := ["Desligado", "2×", "4×", "8×"]
+const SOMBRAS := ["Desligadas", "1024", "2048", "4096"]
+const PADROES := [
+	{"fps":60, "msaa":1, "sombras":1, "ssao":false, "ssil":false, "brilho":false},
+	{"fps":90, "msaa":2, "sombras":2, "ssao":true, "ssil":false, "brilho":true},
+	{"fps":0, "msaa":3, "sombras":3, "ssao":true, "ssil":true, "brilho":true}
+]
+static var video: Dictionary = PADROES[2]
 
-static func configurar(raiz: Viewport, nome: String) -> void:
-	perfil = PERFIS.find(nome)
-	if perfil < 0: perfil = 1
-	raiz.msaa_3d = [Viewport.MSAA_2X, Viewport.MSAA_4X, Viewport.MSAA_8X][perfil]
-	RenderingServer.directional_shadow_atlas_set_size([1024, 2048, 4096][perfil], false)
-	RenderingServer.directional_soft_shadow_filter_set_quality([0, 2, 5][perfil])
+static func padrao(nome: String) -> Dictionary:
+	var i := PERFIS.find(nome)
+	return PADROES[i if i >= 0 else 1].duplicate()
+
+static func validar(nome: String, valores: Variant) -> Dictionary:
+	var v := padrao(nome)
+	if valores is Dictionary:
+		for k in v:
+			var valor: Variant = valores.get(k)
+			if v[k] is bool:
+				if valor is bool: v[k] = valor
+			elif valor is int or valor is float:
+				var n := int(valor)
+				if k == "fps":
+					if n == 0 or (n >= 15 and n <= 360): v[k] = n
+				elif n >= 0 and n <= 3: v[k] = n
+	return v
+
+static func configurar(raiz: Viewport, opcoes: Dictionary) -> void:
+	video = opcoes.duplicate()
+	raiz.msaa_3d = video.msaa
+	RenderingServer.directional_shadow_atlas_set_size([1024,1024,2048,4096][video.sombras], false)
+	RenderingServer.directional_soft_shadow_filter_set_quality([0,0,2,5][video.sombras])
 
 static func aplicar(v: Node, e: Environment, transparente := false) -> void:
 	if v is SubViewport:
-		v.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][perfil]
-	e.ssao_enabled = perfil > 0
-	e.ssil_enabled = perfil == 2 and not transparente
-	e.glow_enabled = perfil > 0 and not transparente
+		v.msaa_3d = maxi(0,video.msaa - 1)
+	for luz in v.get_children():
+		if luz is DirectionalLight3D:
+			luz.shadow_enabled = video.sombras > 0
+			break
+	e.ssao_enabled = video.ssao
+	e.ssil_enabled = video.ssil and not transparente
+	e.glow_enabled = video.brilho and not transparente
 
 static func montar(onde: Node, fundo: Color, chao := false, transparente := false) -> Environment:
 	var s := DirectionalLight3D.new(); s.rotation_degrees = Vector3(-48, 38, 0); s.light_color = Color("#ffe6bd"); s.light_energy = 1.7; s.shadow_enabled = true; s.shadow_blur = 1.2; s.directional_shadow_max_distance = 90; s.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; onde.add_child(s)

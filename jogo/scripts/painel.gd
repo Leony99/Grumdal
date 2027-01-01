@@ -295,7 +295,7 @@ func menu(liga: bool, titulo := "Jogo pausado") -> void:
 	if bt_parar: bt_parar.visible = titulo == "Menu"
 	if pausa.get_child_count(): tit_menu.text = titulo; return
 	var c := Estilo.coluna(10); pausa.add_child(c); var t := Estilo.texto(titulo, 36); tit_menu = t; t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; c.add_child(t)
-	for b in [["Continuar", "pausa", "verde"], ["Som: ligado", "som", "cinza"], ["Pausar para todos", "parar", "cinza"] if online else ["Recomeçar", "de_novo", "cinza"], ["Sair da partida", "sair", "verm"]]:
+	for b in [["Continuar", "pausa", "verde"], ["Som: desligado" if Dados.pref.mudo or Dados.pref.volume == 0 else "Som: ligado", "som", "cinza"], ["Pausar para todos", "parar", "cinza"] if online else ["Recomeçar", "de_novo", "cinza"], ["Sair da partida", "sair", "verm"]]:
 		var x := Estilo.botao(b[0], func(): pediu.emit(b[1]), b[2], 23); x.custom_minimum_size.x = 330; x.focus_mode = FOCUS_NONE; c.add_child(x); if b[1] == "som": bts["som"] = x
 		if b[1] == "parar": bt_parar = x
 	if bt_parar: bt_parar.visible = titulo == "Menu"

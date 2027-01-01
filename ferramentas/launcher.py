@@ -10,18 +10,8 @@ def arte(nome):
     return Image.open(I/nome).convert('RGBA')
 
 def icone():
-    # O mesmo monograma nos dois executáveis. Grade de 16 px para a barra de tarefas.
-    img=Image.new('RGBA',(256,256))
-    d=ImageDraw.Draw(img)
-    d.rounded_rectangle((2,2,253,253),48,fill='#11151c',outline='#59412b',width=7)
-    d.rounded_rectangle((13,13,242,242),38,outline='#f1b957',width=5)
-    g=[(5,3),(12,3),(12,4),(13,4),(13,6),(10,6),(10,5),(6,5),(6,11),(10,11),(10,9),(8,9),(8,7),(13,7),(13,13),(5,13),(5,12),(3,12),(3,4),(5,4)]
-    for dy,cor in [(12,'#a2581b'),(0,'#ffbe45')]:
-        d.polygon([(x*16,y*16+dy) for x,y in g],fill=cor)
-    d.rectangle((80,48,192,61),fill='#ffefac')
-    d.rectangle((128,112,208,123),fill='#ffefac')
-    d.rectangle((48,65,59,178),fill='#ffe594')
-    return img
+    # A janela do jogo e os dois launchers usam o mesmo monograma.
+    return arte('monograma.png')
 
 def placa(cor,w,h):
     img=Image.new('RGBA',(w,h),'#1a1d20')
