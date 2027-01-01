@@ -6,6 +6,8 @@ const OLHA := .92     # quanto a câmera olha para baixo
 const PO := {"golpe": ["#fff2c0", 3, .2, .22, 2, 0, .15], "crit": ["#ffb52e", 4.5, .3, .32, 3, 0, .15], "sangue": ["#a8281e", 2.2, .18, .5, 2.6, 9, .15], "poeira": ["#c8a878", 1.6, .42, .6, .8, 0, .2], "fogo": ["#ff8a1e", .5, .36, .45, 2.2, 0, .15], "fumaca": ["#5c5a60", .6, .6, 1.2, 1.4, 0, .2], "nevoa": ["#d4dce8", .5, .6, .8, .6, 0, .5], "cura": ["#6dff8a", .4, .24, .8, 2.4, 0, .5], "alma": ["#6ff5da", .5, .3, .9, 2.4, 0, .4], "grito": ["#ff5a3a", .3, .2, .5, 2.2, 0, .4], "ouro": ["#ffd23a", 1.8, .22, .7, 4.5, 9, .15], "tiro": ["#ffc84a", 0, .4, .22, 0, 0, .02], "bomba": ["#2a2a2e", 0, .4, .1, 0, 0, .01], "faisca": ["#ffdf7a", 7, .24, .4, 5, 8, .15], "azul": ["#8fd6ff", .3, .22, .3, 0, 0, .05], "magia": ["#ffe9a0", 3, .3, .7, 3, 0, .6],
 	"veneno": ["#8fe83a", .5, .26, .6, 1.8, 0, .4], "gelo": ["#a8e8ff", .6, .26, .6, 1.2, 0, .4], "folha": ["#7ad04a", 1.2, .22, .8, 1.5, 3, .3], "brilho": ["#fff0a0", .3, .16, .7, 1, 0, .3], "lasca": ["#b0804a", 2.4, .24, .6, 3, 9, .2], "pedra": ["#9a9ca4", 2.4, .28, .6, 3, 9, .2]}
 var cam := Camera3D.new()
+var piso := 0.0
+var direcao_sombra := Vector3.ZERO
 var vista := Vector3(0, 0, 34)    # x, z, distância
 var quer := 34.0
 var perto := 17.0
@@ -43,14 +45,18 @@ var hora := 0.0
 
 func montar(m: Dictionary, cs: Array, passo_dt: float) -> void:
 	dt = passo_dt; for c in cs: cores.append(Color(c))
-	var amb := Luz.montar(self, Color(m.ceu)); amb.ssil_enabled = false; cam.fov = 34; cam.near = 1.0; cam.far = 300; add_child(cam); cam.make_current(); add_child(tropas); add_child(predios)
+	var amb := Luz.montar(self, Color(m.ceu)); amb.ssil_enabled = false
+	var sol := get_child(get_child_count() - 3) as DirectionalLight3D
+	var luz := -sol.transform.basis.z
+	direcao_sombra = luz / -luz.y
+	cam.fov = 34; cam.near = 1.0; cam.far = 300; add_child(cam); cam.make_current(); add_child(tropas); add_child(predios)
 	vista = Vector3(m.vista[0], m.vista[1], m.vista[2]); quer = vista.z; perto = m.vista[3]; longe = m.vista[4]; lim = Rect2(m.lim[0], m.lim[1], m.lim[2] - m.lim[0], m.lim[3] - m.lim[1])
 	var g: Dictionary = m.chao; var b := String(g.t).to_ascii_buffer(); for i in b.size(): b[i] -= 48
 	chao = ShaderMaterial.new(); chao.shader = preload("res://shaders/chao.gdshader"); chao.set_shader_parameter("tipos", ImageTexture.create_from_image(Image.create_from_data(int(g.w), int(g.h), false, Image.FORMAT_R8, b))); pinta(m); chao.set_shader_parameter("area", Vector4(g.x, g.z, g.w * g.cel, g.h * g.cel))
 	var n := MeshInstance3D.new(); add_child(n)
-	if m.has("alto"): relevo = m.alto; n.mesh = _relevo()
+	if m.has("alto"): relevo = m.alto; piso = relevo.v.min(); n.mesh = _relevo()
 	else: var p := PlaneMesh.new(); p.size = Vector2(g.w, g.h) * g.cel + Vector2(160, 160); n.mesh = p; n.position = Vector3(g.x + g.w * g.cel / 2, 0, g.z + g.h * g.cel / 2)
-	n.material_override = chao; fixos = Tropas.fixos(self, m.itens)
+	n.material_override = chao; fixos = Tropas.fixos(self, m.itens, 16.0, true) if m.has("alto") else Tropas.fixos(self, m.itens)
 	var caixa := BoxMesh.new(); caixa.size = Vector3.ONE; var q := PlaneMesh.new(); q.size = Vector2(2, 2); var qd := QuadMesh.new(); qd.size = Vector2.ONE
 	barras = _muitos(qd, preload("res://shaders/barra.gdshader")); discos = _muitos(q, preload("res://shaders/disco.gdshader")); (discos[1].material_override as Material).render_priority = -1
 	var brilha := Shader.new(); brilha.code = "shader_type spatial; render_mode unshaded, fog_disabled; varying flat vec3 c; void vertex(){ c = COLOR.rgb; } void fragment(){ ALBEDO = c * c * mix(.8, 1.35, abs(NORMAL.y)); }"
@@ -60,10 +66,15 @@ func montar(m: Dictionary, cs: Array, passo_dt: float) -> void:
 
 ## As cores do chão: quatro tons por tipo; a última linha é o barranco. Chamado de novo quando a base ganha o tema da raça.
 func pinta(m: Dictionary) -> void:
-	var tons: Array = m.tons.duplicate(); tons.append(m.get("barranco", ["#6b5a44", "#7a674e", "#877458", "#927e60"])); var it := Image.create(6, tons.size(), false, Image.FORMAT_RGB8)
+	var tons: Array = m.tons.duplicate(); tons.append(m.get("barranco", ["#6b5a44", "#7a674e", "#877458", "#927e60"])); var it := Image.create(5, tons.size(), false, Image.FORMAT_RGBAF)
 	for y in tons.size():
-		for x in 4: it.set_pixel(x, y, Color(tons[y][x]))
-		if tons[y].size() > 5: it.set_pixel(4, y, Color(tons[y][4])); it.set_pixel(5, y, Color8(int(tons[y][5]), 0, 0))   # cor e tipo do desenho
+		for x in 4: it.set_pixel(x, y, Color(tons[y][x]).srgb_to_linear())
+		# A quinta coluna guarda a cor linear e o índice do desenho no alfa.
+		var detalhe := Color(0, 0, 0, 0)
+		if tons[y].size() > 5:
+			detalhe = Color(tons[y][4]).srgb_to_linear()
+			detalhe.a = float(tons[y][5])
+		it.set_pixel(4, y, detalhe)
 	chao.set_shader_parameter("tons", ImageTexture.create_from_image(it))
 
 func enfeita(itens: Array) -> void: fixos.append_array(Tropas.fixos(self, itens))
@@ -87,14 +98,35 @@ func altura(x: float, z: float) -> float:
 	if relevo.is_empty(): return 0.0
 	var w := int(relevo.w); var fx := clampf(x / relevo.cel, 0, w - 1.001); var fz := clampf(z / relevo.cel, 0, relevo.h - 1.001); var i := int(fx); var j := int(fz); var v: Array = relevo.v; var a := j * w + i; return lerpf(lerpf(v[a], v[a + 1], fx - i), lerpf(v[a + w], v[a + w + 1], fx - i), fz - j)
 
-func _relevo() -> ArrayMesh:
+## Cada setor conserva os mesmos triângulos e normais. O Godot pode
+## descartar o relevo distante, sem costuras entre setores.
+const LADO := 24
+func _setor(x0: int, z0: int) -> ArrayMesh:
 	var w := int(relevo.w); var h := int(relevo.h); var c: float = relevo.cel; var v: Array = relevo.v; var V := PackedVector3Array(); var N := PackedVector3Array()
-	for j in h - 1:
-		for i in w - 1:
+	for j in range(z0, mini(z0 + LADO, h - 1)):
+		for i in range(x0, mini(x0 + LADO, w - 1)):
 			var a := Vector3(i * c, v[j * w + i], j * c); var b := Vector3((i + 1) * c, v[j * w + i + 1], j * c); var d := Vector3(i * c, v[(j + 1) * w + i], (j + 1) * c); var e := Vector3((i + 1) * c, v[(j + 1) * w + i + 1], (j + 1) * c)
 			for t in [[a, b, d], [b, e, d]]: var n: Vector3 = (t[2] - t[0]).cross(t[1] - t[0]).normalized(); V.append_array(t); N.append_array([n, n, n])
+	return _malha_terreno(V, N)
+
+func _relevo() -> ArrayMesh:
+	var w := int(relevo.w)
+	var h := int(relevo.h)
+	var c: float = relevo.cel
+	var v: Array = relevo.v
+	var V := PackedVector3Array()
+	var N := PackedVector3Array()
+	for z in range(0, h - 1, LADO):
+		for x in range(0, w - 1, LADO):
+			var parte := MeshInstance3D.new()
+			parte.mesh = _setor(x, z)
+			parte.material_override = chao
+			add_child(parte)
 	var y0: float = v[0]; var X := (w - 1) * c; var Z := (h - 1) * c   # a borda continua reta, para não aparecer o fim do mundo
 	for r in [[-60, -60, X + 60, 0], [-60, Z, X + 60, Z + 60], [-60, 0, 0, Z], [X, 0, X + 60, Z]]: var a := Vector3(r[0], y0, r[1]); var b := Vector3(r[2], y0, r[1]); var d := Vector3(r[0], y0, r[3]); var e := Vector3(r[2], y0, r[3]); V.append_array([a, b, d, b, e, d]); for k in 6: N.append(Vector3.UP)
+	return _malha_terreno(V, N)
+
+static func _malha_terreno(V: PackedVector3Array, N: PackedVector3Array) -> ArrayMesh:
 	var ar := []; ar.resize(Mesh.ARRAY_MAX); ar[Mesh.ARRAY_VERTEX] = V; ar[Mesh.ARRAY_NORMAL] = N; var m := ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar); return m
 
 ## ---- câmera ----
@@ -150,7 +182,33 @@ func _obras() -> void:
 		if o.size() > 15 and o[15]: marcas_obra.append([Vector3(o[2], y + .1, o[4]), Color("#ffd23a"), o[15]])
 	predios.mostrar()
 
+# Só descarta quando um mesmo plano exclui o modelo e toda a sombra.
+static func fora(planos: Array[Plane], p: Vector3, fim: Vector3, raio: float) -> bool:
+	for plano in planos:
+		if plano.distance_to(p) > raio and plano.distance_to(fim) > raio: return true
+	return false
+
+var ultima_camera := Vector3.INF
+var ultima_tela := Vector2.ZERO
+
+## Inclui a projeção até o ponto mais baixo do mapa e uma folga para
+## movimentos curtos. Só recalcula quando a câmera anda ou a janela muda.
+func _visibilidade(planos: Array[Plane]) -> void:
+	var tela := get_viewport().get_visible_rect().size
+	if ultima_camera.distance_squared_to(cam.position) < 1.0 and tela == ultima_tela: return
+	ultima_camera = cam.position
+	ultima_tela = tela
+	for lote in fixos:
+		var caixa: AABB = lote.custom_aabb
+		if not caixa.has_volume(): continue
+		var centro := caixa.get_center()
+		var fim := centro + direcao_sombra * maxf(0.0, caixa.end.y - piso)
+		var visivel := not fora(planos, centro, fim, caixa.size.length() * .5 + 2.0)
+		if lote.visible != visivel: lote.visible = visivel
+
 func quadro(al: float, d: float) -> void:
+	var planos := cam.get_frustum()
+	if not relevo.is_empty(): _visibilidade(planos)
 	hora += d; tropas.comecar(); for q in [barras, discos, riscos, setas, cubos]: q[2] = 0
 	for u in ordem:
 		var id := int(u[0]); var a: Array = antes.get(id, u); var x := lerpf(a[2], u[2], al); var z := lerpf(a[4], u[4], al); var anda := Vector2(u[2] - a[2], u[4] - a[4]).length(); if anda > 6: x = u[2]; z = u[4]; anda = 0
@@ -163,6 +221,10 @@ func quadro(al: float, d: float) -> void:
 				f = u[8] if a[7] != 2 or a[8] > u[8] else lerpf(a[8], u[8], al); f = f / .47 * l.bate if f < .47 else l.bate + (f - .47) / .53 * (1.0 - l.bate)
 			3:
 				var m: float = u[8] + (al - 1.0) * dt; b = b * Basis(Vector3.RIGHT, -1.5 * minf(1, m * m * 5.0)); p.y += .15 - maxf(0, m - 1.3) * 1.2; pose = 0
+		# Mantém giro e passo atualizados mesmo quando a unidade está fora da tela.
+		var raio := maxf(l.raio * absf(e), maxf(u[11], u[16] * 1.25)) + 1.0
+		var fim := p + direcao_sombra * maxf(0.0, p.y + raio - piso)
+		if fora(planos, p, fim, raio): continue
 		tropas.por(l, Transform3D(b.scaled(Vector3.ONE * e), p), pose, f, u[14], _cor(u[9]))
 		if u[7] != 3:
 			var r: float = u[16]; var s: bool = u[15] == 1; var c := Color("#ffd23a") if s else _cor(u[9]); if u[3] < 1.0 and (c.a > 0 or s): _bota(discos, Transform3D(Basis.from_scale(Vector3(r, 1, r) * (1.25 if s else 1.0)), Vector3(x, y + .06, z)), c, Color(.72 if s else 0.0, .95 if s else .4, 0))
@@ -205,17 +267,21 @@ func efeito(f: Array) -> bool:
 	return true
 
 ## ---- neblina e construção sendo escolhida ----
-var nev_img: Image
+var ultimo_mapa := ""
 var nev_tex: ImageTexture
 ## Um número por quadro do mapa: 0 nunca visto, 1 já visto, 2 à vista.
 func neblina(n: Dictionary, mapa: Painel.MiniMapa) -> void:
+	if nev_tex and ultimo_mapa == n.t: return
+	ultimo_mapa = n.t
 	var w := int(n.w); var h := int(n.h); var b := String(n.t).to_ascii_buffer(); var px := PackedByteArray(); px.resize(w * h * 2); var pm := PackedByteArray(); pm.resize(w * h * 4)
 	for i in b.size():
 		var v := b[i] - 48; px[i * 2] = 255 if v == 2 else 0; px[i * 2 + 1] = 255 if v > 0 else 0; pm[i * 4 + 3] = 0 if v == 2 else 105 if v == 1 else 235
 	var im := Image.create_from_data(w, h, false, Image.FORMAT_RG8, px)
 	if nev_tex: nev_tex.update(im)
 	else: nev_tex = ImageTexture.create_from_image(im); RenderingServer.global_shader_parameter_set("neblina", nev_tex.get_rid()); RenderingServer.global_shader_parameter_set("neblina_tam", Vector4(w * n.cel, h * n.cel, 1, 0))
-	mapa.nevoa = ImageTexture.create_from_image(Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, pm))
+	var mini := Image.create_from_data(w, h, false, Image.FORMAT_RGBA8, pm)
+	if mapa.nevoa is ImageTexture: mapa.nevoa.update(mini)
+	else: mapa.nevoa = ImageTexture.create_from_image(mini)
 
 var fantasma := Tropas.new()
 var marcas := []

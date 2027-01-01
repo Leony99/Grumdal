@@ -23,6 +23,20 @@ func _ready() -> void:
 	ou.add_child(Estilo.texto("ou entre com um código", 18, Estilo.FRACO))
 	c.add_child(ou)
 	var h := Estilo.linha(12); h.add_child(Estilo.cresce(codigo)); h.add_child(_alto(Estilo.botao("Entrar", _entrar), 72)); c.add_child(h); c.add_child(Estilo.risco()); c.add_child(_alto(Estilo.botao("Enciclopédia", func(): ir.emit("enciclopedia"), "bot", 24), 76)); c.add_child(_alto(Estilo.botao("Sair do jogo", func(): get_tree().quit(), "cinza", 20), 64)); c.add_child(aviso); aviso.text = recado; recado = ""
+	var op := OptionButton.new()
+	for perfil in Luz.PERFIS: op.add_item(perfil)
+	op.select(Luz.perfil)
+	op.add_theme_font_size_override("font_size", 21)
+	var linha := Estilo.linha(14)
+	linha.add_child(Estilo.texto("GRÁFICOS", 17, Estilo.CLARO))
+	linha.add_child(Estilo.cresce(op))
+	add_child(Estilo.prende(linha, Vector4(1, 0, 1, 0), Vector4(-376, 28, -36, 84)))
+	op.item_selected.connect(func(i: int):
+		Dados.pref.graficos = Luz.PERFIS[i]
+		Dados.guardar()
+		Luz.configurar(get_viewport(), Dados.pref.graficos)
+		Luz.aplicar(cen.vista, cen.vista.find_world_3d().environment)
+	)
 	Rede.erro.connect(_erro); Rede.mudou.connect(_mudou)
 	codigo.text_changed.connect(func(t: String): var p := codigo.caret_column; codigo.text = t.to_upper(); codigo.caret_column = p)
 
