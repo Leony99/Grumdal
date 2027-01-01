@@ -19,7 +19,7 @@ const BASES := [["x1", "1x1", 2], ["2x2", "2x2", 4], ["3x3", "3x3", 9], ["4x4", 
 const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e aguente até o amanhecer.", "ent"], ["troll", "Troll", "Bata nas construções, fique mais forte e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
 var racas: Array = []
 var jogos: Array = []   # a enciclopédia de cada jogo (dados/jogos.json)
-var pref := {"nome": "", "raca": "anao", "jogo": "castelo"}
+var pref := {"graficos": "Equilibrado", "nome": "", "raca": "anao", "jogo": "castelo"}
 
 ## Fora do editor, os modelos vêm em pacotes ao lado do executável (dados/*.pck), baixados pelo atualizador.
 func _enter_tree() -> void:

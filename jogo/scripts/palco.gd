@@ -18,7 +18,7 @@ var arrasta := false
 var gira_so := true
 
 func _init() -> void:
-	stretch = true; vista.own_world_3d = true; vista.msaa_3d = Viewport.MSAA_4X; add_child(vista); mouse_default_cursor_shape = Control.CURSOR_DRAG
+	stretch = true; vista.own_world_3d = true; add_child(vista); mouse_default_cursor_shape = Control.CURSOR_DRAG
 	Luz.montar(vista, Color("#8fd0f0")); vista.add_child(eixo); vista.get_child(0).light_specular = .35; vista.get_child(1).light_specular = .35; vista.add_child(cam); cam.fov = 26
 	var q := QuadMesh.new(); q.size = Vector2(2, 2); fundo.mesh = q; fundo.extra_cull_margin = 16000; fundo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var m := ShaderMaterial.new(); m.shader = preload("res://shaders/fundo.gdshader"); m.set_shader_parameter("img", load("res://interface/fundo.webp")); fundo.material_override = m; vista.add_child(fundo)
 	var p := PlaneMesh.new(); p.size = Vector2(2, 2); sombra.mesh = p; sombra.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var s := ShaderMaterial.new(); s.shader = preload("res://shaders/sombra.gdshader"); sombra.material_override = s; eixo.add_child(sombra)

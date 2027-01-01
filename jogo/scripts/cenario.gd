@@ -5,7 +5,7 @@ var vista := SubViewport.new()
 var nuvens := []
 
 func _init(caminho := "res://dados/cenario.json") -> void:
-	stretch = true; mouse_filter = Control.MOUSE_FILTER_IGNORE; vista.own_world_3d = true; vista.msaa_3d = Viewport.MSAA_4X; add_child(vista); var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(caminho))
+	stretch = true; mouse_filter = Control.MOUSE_FILTER_IGNORE; vista.own_world_3d = true; add_child(vista); var c: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(caminho))
 	for b in monta(vista, c, true):
 		if b.get_meta("nome", "").begins_with("cena_nuvem"): nuvens.append(b)
 
