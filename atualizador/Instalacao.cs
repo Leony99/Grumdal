@@ -240,7 +240,7 @@ static class Instalacao {
         VerificarPasta(); Livre();
         LimparPerfil(J(Perfil,"Godot","app_userdata","Grumdal"));
         LimparPerfil(J(Perfil,"Grumdal"));
-        RemoverArquivos(Dados,@"(?:(?:base|motor|node|(?:construcoes|unidades)-(?:anao|demonio|elfo|goblin|humano|mino|morto|orc|troll|te|pm))\.pck|versao\.json)(?:\.parte)?|Grumdal-launcher\.zip\.parte");
+        RemoverArquivos(Dados,@"(?:(?:base|motor|node|(?:construcoes|unidades)-(?:anao|anjo|demonio|elfo|goblin|humano|mino|morto|orc|troll|te|pm))\.pck|versao\.json)(?:\.parte)?|Grumdal-launcher\.zip\.parte");
         RemoverArquivos(Pasta,@"Grumdal\.exe(?:\.parte)?");
         File.Delete(J(Pasta,Marca));
         Vazia(Pasta);

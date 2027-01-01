@@ -184,7 +184,7 @@ def remover():
     dados=p/'dados'
     if dados.is_dir():
         for f in dados.iterdir():
-            if re.fullmatch(r'((base|motor|(construcoes|unidades)-(anao|demonio|elfo|goblin|humano|mino|morto|orc|pm|te|troll))\.pck|versao\.json)(\.parte)?|linux\.zip\.parte',f.name):
+            if re.fullmatch(r'((base|motor|(construcoes|unidades)-(anao|anjo|demonio|elfo|goblin|humano|mino|morto|orc|pm|te|troll))\.pck|versao\.json)(\.parte)?|linux\.zip\.parte',f.name):
                 f.unlink()
         vazia(dados)
     for n in NATIVOS:
