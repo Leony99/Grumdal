@@ -16,13 +16,25 @@ def emblema(g,l,y,z0,z1,cor=OUROC):arte(g,l,-len(l[0]),y,z0,z1,{'#':(cor,METAL),
 def capa2(g,n):
     for y0,y1,z,w in((4,10,-9,8),(10,18,-8,8),(18,28,-6,7)):mat(g,(-w,y0,z),(w,y1,z+2),n,y0,0);[ouro(g,(x,y0,z),(x+1,y1,z+2)) for x in(-w,w-1)]
     ouro(g,(-8,4,-9),(8,5,-7))
+anda_manto=lambda o:o.get('ro') and not o.get('flutua')
+def afina(P,r=1.6):   # perna debaixo do manto: só o pé tem a largura normal; o resto é fino, para não furar o pano
+    for l in 'DE':
+        for n,pe in(('perna',0),('canela',4)):
+            g=P[n+l][0];i=np.argwhere(g.f)-g.o+.5;base=i[:,1].min()+pe if pe else -99;fora=(i[:,1]>base)&((abs(i[:,0])>r)|(abs(i[:,2])>r));g.f[tuple(np.round(i[fora]+g.o-.5).astype(int).T)]=False
+def panos(g,w,d,q):   # manto que anda: a parte de baixo vira quatro panos presos na cintura (F frente, T trás; D e E), e cada um segue a sua perna
+    barra=4 if q>11 else 3;sl,(X,Y_,Z)=g.lim((-54,-1,-44),(54,q,44));r={};f=g.f[sl];c=g.c[sl].copy();ti=g.t[sl].copy();baixo=f&(Y_<q-1)
+    for n,lado in(('F',Z>0),('T',Z<0)):
+        for l,m in(('D',X<0),('E',X>0)):
+            a=G(110,60,90,40);pz=d if n=='F' else -d;pv=(0,q-1,pz);e=baixo&lado&m&(Y_>barra);sb,Pb=a.lim((-54,-1-pv[1],-44-pz),(54,q-pv[1],44-pz));i=np.argwhere(e);o_=np.round(np.array([X[e],Y_[e]-pv[1],Z[e]-pz]).T+a.o-.5).astype(int)
+            a.f[tuple(o_.T)]=True;a.c[tuple(o_.T)]=c[e];a.t[tuple(o_.T)]=ti[e]
+            k=e&(Y_<barra+1);k_=np.round(np.array([X[k],Y_[k]-pv[1],Z[k]-pz]).T+a.o-.5).astype(int);a.c[tuple(k_.T)]=H(OURO) if isinstance(OURO,str) else c[k];r['manto'+n+l]=(a,pv,'tronco')
+    meio=baixo&(Y_>barra)&(abs(Z)<d+2);meio[1:]&=baixo[:-1];meio[:-1]&=baixo[1:];k=meio&(Y_<barra+1);g.c[sl][k]=H(OURO) if isinstance(OURO,str) else c[k];g.f[sl]=(f&~baixo)|meio;return r   # o miolo, um cubo mais estreito, fica parado e fecha a lateral como uma prega
 def corpo2(o):
     P={};g=G(50,46,40,6);tr=o.get('tr')
     if o.get('ro'):
         n=o['ro']
         for i,(y0,y1,w,d) in enumerate(((1,6,9,7),(6,11,8,6),(11,16,7,5))):mat(g,(-w,y0,-d),(w,y1,d),n,i,0)
         ouro(g,(-9,1,-7),(9,2,7));mat(g,(-6,15,-4),(6,28,4),n,3,0)
-        for s in(-1,1):a,b=sorted((s*1,s*6));mat(g,(a,0,4),(b,3,10),'couro')
         if o.get('es'):
             for y0,y1,d in((3,6,8),(6,11,7),(11,16,6)):mat(g,(-3,y0,d-2),(3,y1,d),o['es'][0],1,0);[ouro(g,(x,y0,d-1),(x+1,y1,d)) for x in(-3,2)]
             ouro(g,(-3,3,7),(3,4,8));emblema(g,[l[1:] for l in CRUZ],13,6,7,'#ffd873');emblema(g,[l[1:] for l in CRUZ[3:]],9,7,7.5)
@@ -55,6 +67,7 @@ def corpo2(o):
         q=G(16,34,16,14);mat(q,(-3,-10,-2),(3,6,2),'couro');q.caixa((-3,4,-2),(3,6,2),COUROC);q.caixa((-3,-10,-2),(3,-8,2),COUROE)
         for x,z in((-2,-1),(0,0),(1,-1),(-1,1)):q.caixa((x,6,z),(x+1,9,z+1),'#c9a878');q.caixa((x,8,z),(x+1,11,z+1),('#f2efe6','#d8463a')[x%2])
         P['aljava']=(q,(1,21,-8),'tronco')
+    if anda_manto(o):P.update(panos(g,6,4,14))
     P['tronco']=(g,(0,14,0),None);P['pescoco']=(G(2,2,2),(0,29.5,0),'tronco');return P
 def cabeca2(o):
     h=G(40,56,40,18);pl=PELES[o['pele']];ch=o.get('chapeu');esc_,mei,cla=pl[0],pl[1],pl[3];f=lambda c:fio(c)
@@ -107,10 +120,13 @@ def membros2(o,P):
             elif n=='couro':b.caixa((-3,-2,-3),(3,-1,3),COUROC);b.caixa((-3,-7,-3),(3,-6,3),COUROC)
         if o.get('boca_manga'):mat(b,(-4,-8,-4),(4,-4,4),n,1,0);ouro(b,(-4,-9,-4),(4,-8,4))
         (bloco(b,(-3,-12,-3),(3,-8,3),pe,borda=0) if o['mo']=='pele' else mat(b,(-3,-12,-3),(3,-8,3),o['mo'],1));P['braco'+l]=(a,(s*9,26.4,0),'tronco');P['ante'+l]=(b,(0,-7.6,0),'braco'+l)
-        if o.get('ro'):continue
-        c=G(20,30,20,20);mat(c,(-3,-6,-3),(3,1,3),o['ca'],0,0);k=G(20,30,26,20);bt=o['bo']
+    if not o.get('flutua'):pernas2(o,P)
+    if anda_manto(o):afina(P)
+def pernas2(o,P):
+    for s,l in((-1,'D'),(1,'E')):
+        ca=o.get('ca') or o['ro'];c=G(20,30,20,20);mat(c,(-3,-6,-3),(3,1,3),ca,0,0);k=G(20,30,26,20);bt=o.get('bo','couro')
         if mt(bt):mat(k,(-3,-8,-3),(3,0,3),bt,3);k.caixa((-3,-2,3),(3,1,4),ACOC,METAL);ouro(k,(-3,0,-3),(3,1,3));k.caixa((-3,-5,-3),(3,-4,3),COUROE);mat(k,(-3,-8,-3),(3,-5,6),bt,6);ouro(k,(-3,-6,4),(3,-5,5))
-        else:mat(k,(-3,-3,-3),(3,1,3),o['ca'],0,0);mat(k,(-3,-8,-3),(3,-1,3),bt,3);mat(k,(-4,-2,-4),(4,0,4),bt,2);k.caixa((-3,-4,-3),(3,-3,4),COUROC);ouro(k,(-1,-4.0,3),(1,-3,4));mat(k,(-3,-8,-3),(3,-5,6),bt,6)
+        else:mat(k,(-3,-3,-3),(3,1,3),ca,0,0);mat(k,(-3,-8,-3),(3,-1,3),bt,3);mat(k,(-4,-2,-4),(4,0,4),bt,2);k.caixa((-3,-4,-3),(3,-3,4),COUROC);ouro(k,(-1,-4.0,3),(1,-3,4));mat(k,(-3,-8,-3),(3,-5,6),bt,6)
         k.caixa((-4,-9,-4),(4,-8,7),'#2e1c10' if not mt(bt) else COUROE);P['perna'+l]=(c,(s*3.3,14,0),None);P['canela'+l]=(k,(0,-5,0),'perna'+l)
 def cabo(g,y0,y1,r=1):bloco(g,(-r,y0,-r),(r,y1,r),T('madeira'),borda=0)
 def arma2(n,o):
@@ -189,7 +205,7 @@ E2=1.8/42
 def faz(nome,E=E2,p=pessoa2,cav=cavalo2,gri=grifo2,trb=trabuco2,red=0,pre='2',sela=(15,14)):
     if nome=='maga':
         import estilo2 as e2,leve
-        P=e2.maga();g,p,pai=P.pop('cajado');P['armaD']=(g,p,'anteD');ob=dict(D='cajado_maga',tipo='magia');Q,ex=golpes.tudo(P,ob);r=leve.salva('arquimaga',[(P,{k:(q,E2,(0,0,0)) for k,q in Q.items()})],extra=ex);print(nome,r[0],'tri',r[1]//1024,'KB');return
+        P=e2.maga();P.update(panos(P['tronco'][0],6,4,14));pernas2(dict(ro='marinho'),P);afina(P);g,p,pai=P.pop('cajado');P['armaD']=(g,p,'anteD');ob=dict(D='cajado_maga',tipo='magia');Q,ex=golpes.tudo(P,ob);r=leve.salva('arquimaga',[(P,{k:(q,E2,(0,0,0)) for k,q in Q.items()})],extra=ex);print(nome,r[0],'tri',r[1]//1024,'KB');return
     o=HUM.get(nome);k=(o or {}).get('grande',1);PP=p(o) if o else None
     if nome in('grifo','cavaleiro'):B=(cav if nome=='cavaleiro' else gri)();ck=CAV if nome=='cavaleiro' else GRF;R=PP or p(HUM['cavaleiro'])
     if nome=='trabuco':B=trb()

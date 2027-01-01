@@ -90,7 +90,6 @@ def descansa(c,o,ps):
     """parado e andando"""
     D,E,t=o.get('D') or '',o.get('E') or '',o['tipo'];esc='escudo' in E;j=jeito(o);an=ps=='anda';base=dict(FIRME)
     if an:base={'pernaD':(-34,0,0),'canelaD':(22,0,0),'pernaE':(28,0,0),'canelaE':(28,0,0)}
-    if o.get('passo'):base={'pernaD':(-24,0,0),'pernaE':(20,0,0)} if an else {}
     tr=(6,-3,0) if an else (0,0,0);cab=(0,6,0) if not an else (0,3,0);hD=hE=None;baixo=70 if an else 104
     def arma(n,sg):
         if n in OMBRO:return dict(m=(sg*1.08,-.30,.46),a=(-44,0,-sg*10),fora=20)
@@ -220,9 +219,12 @@ def tudo(P,o):   # todas as poses de uma pessoa: ({pose: giros}, dados da anima�
         r[ps]=descansa(c,o,ps);A and r[ps].update(A[ps])
         if o['tipo']=='punho':r[ps].update(o.get('q',{}).get(ps,{}))
     for k,q in K.items():A and q.update(A['parado' if k[:4] in('prep','mira') else 'golpe']);r[k]=q
-    if o.get('passo'):[r[k].update(pernaD=(0,0,0),pernaE=(0,0,0)) for k in K]   # no golpe os pés ficam no chão
+    if 'mantoFD' in P:   # os panos do manto abrem com a perna do mesmo lado
+        for q in r.values():
+            tr=q['tronco'][0]
+            for l in 'DE':a=q.get('perna'+l,(0,))[0];q['mantoF'+l]=(min(0,a*(.62 if a<0 else .2)-tr) if a<0 else a*.2-tr,0,0);q['mantoT'+l]=(a*(.95 if a>0 else .2)-tr,0,0)
     for k in r:cordas(P,o,r[k]);escudo(P,o,r[k])
-    ex=dict(ritmo=rit,voa=voa(o));o.get('passo') and ex.update(passo=1);ex.update(luz=[['clarao',.80,.93]] if 'clarao' in P else []);return r,ex
+    ex=dict(ritmo=rit,voa=voa(o));ex.update(luz=[['clarao',.80,.93]] if 'clarao' in P else []);return r,ex
 def escudo(P,o,q):   # afasta o escudo até a mão não atravessar
     if 'escudo' not in (o.get('E') or ''):return
     from leve import poses

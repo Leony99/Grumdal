@@ -69,7 +69,6 @@ def corpo(o):
         n=o['ro'];L=[(1,int(q*.42)),(int(q*.42),int(q*.78)),(int(q*.78),q+2)]
         for i,(a,b) in enumerate(L):mat(g,(-w-3+i,a,-d-3+i),(w+3-i,b,d+3-i),n,i,0)
         ouro(g,(-w-3,1,-d-3),(w+3,2,d+3));mat(g,(-w,q,-d),(w,y1,d),n,3,0);o['L']=L
-        if not o.get('flutua') and not o.get('passo'):[bx(g,s,(1,0,d-1),(w,3,d+6),pix(T('couro')),var=0) for s in(-1,1)]
         if o.get('ro2'):[mx(g,s,(4,a,-d-3+i),(w+4-i,b,d+4-i),o['ro2'],i+4,0) for s in(-1,1) for i,(a,b) in enumerate(L[1:],1)];[bx(g,s,(4,a,d+3-i),(5,b,d+4-i),OURO,METAL,var=.03) for s in(-1,1) for i,(a,b) in enumerate(L[1:],1)]
     if o.get('ombreira_pele'):pass
     n=o.get('co')
@@ -124,6 +123,7 @@ def corpo(o):
     if o.get('colar'):
         for i in range(-4,5):y=Y(11)+int(abs(i)*.7);zc=d+(o.get('forte',0) if tr=='pele' and not o.get('co') else 0)+(1 if o.get('cor') or o.get('co') else 0);g.caixa((i-.5,y-(1 if i%2 else 2),zc-.5),(i+.5,y+1,zc+1),OSSO[2+i%2],var=.02)
     if o.get('x'):o['x'](g,F,Y)
+    if anda_manto(o):P.update(panos(g,w,d,q))
     P['tronco']=(g,(0,q,0),None);P['pescoco']=(G(2,2,2),(0,y1+1.5,F['cz']),'tronco');return P
 def ombro(a,b,n,s,k=0):   # b = meia largura do braço
     r=b+1
@@ -160,9 +160,8 @@ def membros(o,P):
         if o.get('garra'):[B.caixa((x,zm-2,b-1),(x+1,zm+1,b+1),o['garra']) for x in range(-b,b,2)]
         if o.get('ombro_x'):o['ombro_x'](a,s)
         P['braco'+l]=(a,(s*(w+b+o.get('forte',0)*(tr_:=o.get('tr','pele')=='pele')),q+h-1.6,0),'tronco');P['ante'+l]=(B,(0,-la+.4,0),'braco'+l)
-        if o.get('passo'):pe=G(30,50,50,36);d_=F['d'];pe.caixa((-3,1-q,-2),(3,5-q,d_+6),pix(T('couro')),var=0);P['perna'+l]=(pe,(s*(w/2+.5),q,0),None)   # manto com pés soltos, para dar o passo
-        if o.get('ro'):continue
-        c_=G(30,40,30,24);k=G(30,40,40,26);ca,bt=o.get('ca','pele'),o.get('bo','pele');L=q-t;f=lambda g,a_,b_,e=0:pele(g,a_,b_,pl,e) if ca=='pele' else mat(g,a_,b_,ca,e,0)
+        if o.get('ro') and not anda_manto(o):continue
+        c_=G(30,40,30,24);k=G(30,40,40,26);ca,bt=o.get('ca',o.get('ro','pele')),o.get('bo','couro' if o.get('ro') else 'pele');L=q-t;f=lambda g,a_,b_,e=0:pele(g,a_,b_,pl,e) if ca=='pele' else mat(g,a_,b_,ca,e,0)
         if o.get('pedra'):pedras(c_,(-p,-t-1,-p),(p,1,p),c,j,5,tj,s);pedras(k,(-p-1,-L,-p-1),(p+1,1,p+1),c,j,5,tj,s+1);pedras(k,(-p-1,-L,-p),(p+1,-L+4,p+4),c,j,4,tj,s+2)
         else:
             f(c_,(-p,-t-1,-p),(p,1,p))
@@ -175,6 +174,7 @@ def membros(o,P):
             if o.get('bp'):franja(k,(-p-2,-5,-p-2),(p+2,1,p+2),'pelo',3)
             if bt not in('pele','casco'):k.caixa((-p-1,-L-1,-p-1),(p+1,-L,p+4),'#2e1c10' if not mt(bt) else COUROE)
         P['perna'+l]=(c_,(s*(w-p+.3),q,0),None);P['canela'+l]=(k,(0,-t,0),'perna'+l)
+    if anda_manto(o):afina(P)
 def cabeca(o):
     c=o['c'];hw,hh,hz=c.get('w',5),c.get('h',10),c.get('d',5);h=G(110,110,90,40);pl=PELES[c.get('pele',o['pele'])];E,M,C=pl[0],pl[1],pl[3]
     if c.get('sem'):c['x'](h);return h

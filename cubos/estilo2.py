@@ -58,7 +58,6 @@ def maga():
     bloco(g,(-7,15,-5),(7,18,5),TC);g.caixa((-2,15,5),(2,18,8),OURO,METAL);g.caixa((-1,16,7),(1,17,9),'#e23a34',CRISTAL);g.caixa((-5,26,4),(5,27,5),OURO,METAL);g.caixa((-2,25,4),(2,26,5),OURO,METAL);g.caixa((-1,23,4),(1,25,5.9),'#67ccff',CRISTAL);g.caixa((-4,28,-3),(4,30,3),NAVY)
     for y0,y1,z in((2,9,-10),(9,17,-8),(17,28,-6)):bloco(g,(-8 if y0<17 else -7,y0,z),(8 if y0<17 else 7,y1,z+2),('#161c34','#1c2442','#232d50'),borda=0);[g.caixa((x,y0,z),(x+1,y1,z+2),OURO,METAL) for x in((-8,7) if y0<17 else(-7,6))]
     g.caixa((-8,2,-10),(8,3,-8),OURO,METAL)
-    for s in(-1,1):a,b=sorted((s*1,s*6));bloco(g,(a,0,4),(b,3,11),TC)
     P['tronco']=(g,(0,14,0),None);P['pescoco']=(G(2,2,2),(0,29.5,0),'tronco')
     h=G(34,50,34,18);bloco(h,(-5,0,-5),(5,10,5),TP,borda=0);h.caixa((-2,-2,-2),(2,0,2),PELEE);LO=['#a8742a','#d49f3e','#e8bd5a','#f7dc8c']
     fio=lambda X,Y,Z:np.stack([H(c) for c in LO])[np.clip((acaso(X,Z,3)*3.2+acaso(X,np.floor(Y/3),Z)*1.1).astype(int),0,3)]

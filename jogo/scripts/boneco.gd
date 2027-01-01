@@ -56,7 +56,7 @@ func _init(caminho: String, vermelho := false) -> void:
 func _espelho(l: Array, p: Dictionary) -> Dictionary:
 	var ix := {}; var q: Array = p.q.duplicate()
 	for k in l.size(): ix[l[k].n] = k
-	for par in [["pernaD", "pernaE"], ["canelaD", "canelaE"], ["pata0", "pata1"], ["pata2", "pata3"]]:
+	for par in [["pernaD", "pernaE"], ["mantoFD", "mantoFE"], ["mantoTD", "mantoTE"], ["canelaD", "canelaE"], ["pata0", "pata1"], ["pata2", "pata3"]]:
 		if ix.has(par[0]) and ix.has(par[1]):
 			for d in 2: var o: Quaternion = p.q[ix[par[1 - d]]]; q[ix[par[d]]] = Quaternion(o.x, -o.y, -o.z, o.w)
 	return {"q": q, "p": p.p, "s": p.s, "b": p.b}
@@ -95,14 +95,14 @@ func aplica(f: float) -> void:
 			elif nome.begins_with("roda") and modo == "anda": q = Quaternion(Vector3.RIGHT, tempo * _w(4.0))
 			elif nome.begins_with("ponta") and modo != "parado": q = q * Quaternion(Vector3.BACK, tempo * _w(9.0))
 			elif nome == "cabeca" or nome == "cara": q = q * Quaternion(Vector3.UP, sin(tempo * _w(.9)) * .05) * Quaternion(Vector3.RIGHT, s * .02)
-			elif nome == "tronco" and modo == "anda" and dados.has("passo"): var w := tempo * _w(7.0); q = q * Quaternion(Vector3.UP, -cos(w) * .16) * Quaternion(Vector3.BACK, sin(w) * .09)   # manto: o corpo balança com o passo
+			elif nome.begins_with("manto") and modo != "parado": q = q * Quaternion(Vector3.RIGHT, sin(tempo * _w(14.0) + (1.6 if nome.ends_with("D") else 0.0)) * .04)   # o pano treme de leve
 			elif nome == "tronco" and modo == "parado" and pecas[c].size() > 3: q = q * Quaternion(Vector3.RIGHT, s * .012)
 			elif nome.begins_with("braco") and modo == "parado": q = q * Quaternion(Vector3.RIGHT, s * .025)
 			if nome.contains("gira") or nome.begins_with("helice") or nome.begins_with("roda") or nome.begins_with("ponta"): g[0][k] = q
 			else: g[0][k] = (g[0][k] as Quaternion).slerp(q, f)
 			g[1][k] = (g[1][k] as Vector3).lerp(m[1], f); g[3][k] = lerpf(g[3][k], m[2], f); pecas[c][k].quaternion = g[0][k]; pecas[c][k].position = g[1][k]; if g[3][k] != 1.0 or pecas[c][k].scale.y != 1.0: pecas[c][k].scale = Vector3(1, g[3][k], 1)
 		var alvo: Vector3 = (a.b as Vector3).lerp(b.b, clampf(t, 0, 1))
-		if modo == "anda": alvo.y += absf(sin(tempo * _w(7.0))) * (.09 if dados.has("passo") else .03)
+		if modo == "anda": alvo.y += absf(sin(tempo * _w(7.0))) * .03
 		g[2] = (g[2] as Vector3).lerp(alvo, f); raizes[c].position = g[2]
 	_soltos()
 

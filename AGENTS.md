@@ -58,7 +58,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - **Testes das regras:** `testa_castelo.js`, `testa_eventos.js` (Pimp My Peon) e `testa_elfos.js`, em `regras/`, e `servidor/testa.js`. O GitHub roda todos a cada envio.
 - **Troll and Elves:** números em `elfos_tabela.js`, mapas em `elfos_mapas.js` (23), regras em `elfos.js` e tela em `ponte_elfos.js`, escrita à mão. Mudou número ou mapa: `node ferramentas/jogos.cjs` e `python ferramentas/mapas.py`.
 - **Item novo no Troll and Elves:** número e frase em `elfos_tabela.js`, desenho em `cubos/itens.py` e, no `.import` da imagem, `mipmaps/generate=true` (sem isso, ela fica serrilhada).
-- **Manto comprido (`ro` em `cubos/`) não tem pernas:** a unidade desliza ao andar. `passo=1` na ficha dá pés soltos e balanço (só o druida usa, por enquanto).
+- **Manto comprido (`ro` em `cubos/`):** tem pernas como os outros, finas por baixo do pano, e a barra é dividida em quatro panos que seguem as pernas (`panos` e `afina`, em `gente2.py`; ângulos em `golpes.py`). Só a Dama (`flutua`) não tem pernas.
 - **Ficou de fora do mapa do Dota:** lojas do livro e do urso, botas 3, Dmg 16 a 18, trabalhadores 6 a 9 e o construtor, convite de bandeira, aspectos, mascotes e doações.
 
 ## Próximos passos
@@ -68,7 +68,8 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
-- **2027-01-01:** os 66 itens têm imagem própria (`cubos/itens.py` → `jogo/miniaturas/itens/`), raridade e frase, na loja, na bolsa, no cartão e na enciclopédia. Trabalhador maior; Anjo e Torre da Visão menores. O Elfo agora dá passos.
+- **2027-01-01:** as 11 unidades de manto comprido, que deslizavam, agora andam: pernas iguais às dos outros e manto que abre com o passo.
+- **2027-01-01:** os 66 itens têm imagem própria (`cubos/itens.py` → `jogo/miniaturas/itens/`), raridade e frase, na loja, na bolsa, no cartão e na enciclopédia. Trabalhador maior; Anjo e Torre da Visão menores.
 - **2027-01-01:** Troll and Elves refeito com os números do "Troll vs Elves 4": 23 mapas, 37 torres, 15 wisps, trabalhador, mercado de madeira, base do Troll com cinco lojas e 6 espaços de itens. A enciclopédia mostra cada nível e ganhou a aba Itens.
 - **2027-01-01:** o Elfo do Troll and Elves é o druida (era o Ent); o Super Peão usa o mesmo modelo do peão do jogador, só maior; heróis do Castle Wars com uma aura em cubos para cada raça (`auras.gd`; quem mexe é o `aura.gdshaderinc`). Corrigido o desenho do Arqueiro e do Lança-Ossos.
 - **2027-01-01:** configurações de vídeo e som (`configuracoes.gd`, `luz.gd`), com três predefinições e FPS à escolha; desenho do Troll and Elves mais leve (contribuição pela primeira *pull request*).
