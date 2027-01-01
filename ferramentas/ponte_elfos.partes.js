@@ -59,7 +59,7 @@ function olhar() {
   if (J.fim) { alvo.fill(1); visto.fill(1); } let t = ''; for (let i = 0; i < alvo.length; i++) { if (alvo[i]) visto[i] = 1; t += alvo[i] ? 2 : visto[i]; }
   if (eu.lado === 'troll') { agora.clear(); for (const b of J.obras) if (J.ve('troll', b)) agora.add(b); } if (t === nevVelha) return null; nevVelha = t; return { w: W, h: H, cel: L, t };
 }
-const vis = new WeakMap(), FEITIO = { troll: ['brigao', 1.72, 4.2, 2.2, 1.5], elfo: ['ent', .82, 2.9, 1.2, .8], hiena: ['hiena', 1.05, 2.1, 1.2, .8], fada: ['fada', 1.25, 2.6, 1.2, .8] };
+const vis = new WeakMap(), FEITIO = { troll: ['brigao', 1.72, 4.2, 2.2, 1.5], elfo: ['druida', 1.15, 2.9, 1.2, .8], hiena: ['hiena', 1.05, 2.1, 1.2, .8], fada: ['fada', 1.25, 2.6, 1.2, .8] };
 function gente(vivo) {
   const l = [], meu = eu.lado;
   for (const p of J.js) {

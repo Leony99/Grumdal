@@ -631,7 +631,7 @@ func _titulo(a: String, b: String) -> HBoxContainer:
 	var h := Estilo.linha(14); h.add_child(Estilo.texto(a, 27)); var f := Estilo.texto(b, 18, Estilo.FRACO); f.clip_text = true; f.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; f.tooltip_text = b; f.mouse_filter = MOUSE_FILTER_STOP; f.size_flags_vertical = SIZE_FILL; h.add_child(Estilo.cresce(f, true, false)); return h
 
 func _modelo() -> void:
-	var m := "ent" if _meu() == 0 else "brigao"; var vermelho := false
+	var m := "druida" if _meu() == 0 else "brigao"; var vermelho := false
 	if jogo.id == "pimpa": m = "pm_%s_%s_2" % [Dados.pref.raca, S.classe]
 	elif jogo.id == "castelo": m = Dados.ROSTOS[Dados.pref.raca][0]; vermelho = _meu() == 1
 	palco.mostrar("res://blocos/%s.blo" % m, "parado", 0, false, vermelho)

@@ -129,7 +129,7 @@ function perdeu(de) { const j = J; eu.caiu = performance.now(); som('derrota'); 
 
 /* ---- o que o Godot desenha ---- */
 const cor = p => p.selvagem ? -1 : J.js.indexOf(p), DT = 1 / 30, F = P.F, faixa = p => { const u = p.up, s = u.arma + u.elmo + u.escudo + u.costas + u.luvas; return s >= 20 ? 3 : s >= 5 ? 2 : 1; }, visual = n => Math.min(5, Sim.fase(n));
-const modelo = u => u.p.selvagem ? 'pm_' + u.p.raca : u.alma ? 'pm_espirito' : `pm_${u.p.raca}_${u.p.classe}_${u.super ? 3 : faixa(u.p)}`;
+const modelo = u => u.p.selvagem ? 'pm_' + u.p.raca : u.alma ? 'pm_espirito' : `pm_${u.p.raca}_${u.p.classe}_${faixa(u.p)}`;
 function gente(vivo) {
   const l = [], v = M.vista, vx = v.vd * 1.55 + 6, vz = v.vd * .95 + 9;
   for (const u of J.un) {

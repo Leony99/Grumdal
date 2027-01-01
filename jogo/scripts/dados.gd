@@ -16,7 +16,7 @@ const MAPAS := [["clareira", "Clareira", "Pequeno", 4, 3], ["nevado", "Vale Neva
 ## Mapas do Pimp My Peon: chave, nome e quantas bases tem.
 const BASES := [["x1", "1x1", 2], ["2x2", "2x2", 4], ["3x3", "3x3", 9], ["4x4", "4x4", 16]]
 ## Lados do Troll and Elves (meu = 0, 1 ou 2): chave no servidor, nome, o que faz e quem aparece.
-const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e aguente até o amanhecer.", "ent"], ["troll", "Troll", "Bata nas construções, fique mais forte e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
+const LADOS := [["elfo", "Elfo", "Esconda-se, erga a base e aguente até o amanhecer.", "druida"], ["troll", "Troll", "Bata nas construções, fique mais forte e cace todos.", "brigao"], ["sorte", "Tanto faz", "O jogo sorteia o seu lado quando a partida começa.", ""]]
 var racas: Array = []
 var jogos: Array = []   # a enciclopédia de cada jogo (dados/jogos.json)
 var pref := {"graficos": "Equilibrado", "volume":100, "mudo":false, "video":Luz.padrao("Equilibrado"), "nome": "", "raca": "anao", "jogo": "castelo"}

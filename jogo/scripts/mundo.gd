@@ -29,6 +29,7 @@ var passo := {}
 var giro := {}
 var barras: Array
 var discos: Array
+var auras := preload("res://scripts/auras.gd").new()   # o efeito em volta dos heróis do Castle Wars
 var riscos: Array
 var setas: Array
 var cubos: Array
@@ -58,7 +59,7 @@ func montar(m: Dictionary, cs: Array, passo_dt: float) -> void:
 	else: var p := PlaneMesh.new(); p.size = Vector2(g.w, g.h) * g.cel + Vector2(160, 160); n.mesh = p; n.position = Vector3(g.x + g.w * g.cel / 2, 0, g.z + g.h * g.cel / 2)
 	n.material_override = chao; fixos = Tropas.fixos(self, m.itens, 16.0, true) if m.has("alto") else Tropas.fixos(self, m.itens)
 	var caixa := BoxMesh.new(); caixa.size = Vector3.ONE; var q := PlaneMesh.new(); q.size = Vector2(2, 2); var qd := QuadMesh.new(); qd.size = Vector2.ONE
-	barras = _muitos(qd, preload("res://shaders/barra.gdshader")); discos = _muitos(q, preload("res://shaders/disco.gdshader")); (discos[1].material_override as Material).render_priority = -1
+	barras = _muitos(qd, preload("res://shaders/barra.gdshader")); add_child(auras); discos = _muitos(q, preload("res://shaders/disco.gdshader")); (discos[1].material_override as Material).render_priority = -1
 	var brilha := Shader.new(); brilha.code = "shader_type spatial; render_mode unshaded, fog_disabled; varying flat vec3 c; void vertex(){ c = COLOR.rgb; } void fragment(){ ALBEDO = c * c * mix(.8, 1.35, abs(NORMAL.y)); }"
 	cubos = _muitos(caixa, brilha); riscos = _muitos(caixa, brilha); setas = _muitos(_flecha(), brilha)
 	var fag := ShaderMaterial.new(); fag.shader = preload("res://shaders/fagulha.gdshader"); po.process_material = fag; po.amount = 3000; po.lifetime = 2.0; po.emitting = false; po.fixed_fps = 0; po.draw_pass_1 = caixa.duplicate(); po.custom_aabb = AABB(Vector3(-400, -20, -400), Vector3(800, 80, 800)); var fm := ShaderMaterial.new(); fm.shader = brilha; po.material_override = fm; po.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(po)
@@ -209,7 +210,7 @@ func _visibilidade(planos: Array[Plane]) -> void:
 func quadro(al: float, d: float) -> void:
 	var planos := cam.get_frustum()
 	if not relevo.is_empty(): _visibilidade(planos)
-	hora += d; tropas.comecar(); for q in [barras, discos, riscos, setas, cubos]: q[2] = 0
+	hora += d; tropas.comecar(); auras.comecar(); for q in [barras, discos, riscos, setas, cubos]: q[2] = 0
 	for u in ordem:
 		var id := int(u[0]); var a: Array = antes.get(id, u); var x := lerpf(a[2], u[2], al); var z := lerpf(a[4], u[4], al); var anda := Vector2(u[2] - a[2], u[4] - a[4]).length(); if anda > 6: x = u[2]; z = u[4]; anda = 0
 		var y := altura(x, z); var pose := int(u[7]); var e := lerpf(a[6], u[6], al); var l := tropas.lote(modelos[u[1]]); if not l: continue
@@ -228,6 +229,7 @@ func quadro(al: float, d: float) -> void:
 		tropas.por(l, Transform3D(b.scaled(Vector3.ONE * e), p), pose, f, u[14], _cor(u[9]))
 		if u[7] != 3:
 			var r: float = u[16]; var s: bool = u[15] == 1; var c := Color("#ffd23a") if s else _cor(u[9]); if u[3] < 1.0 and (c.a > 0 or s): _bota(discos, Transform3D(Basis.from_scale(Vector3(r, 1, r) * (1.25 if s else 1.0)), Vector3(x, y + .06, z)), c, Color(.72 if s else 0.0, .95 if s else .4, 0))
+			if u.size() > 17 and u[17]: auras.por(u[17], Vector3(x, y + .07, z), r * .95 * clampf(l.alto / 2.8, 1.0, 1.35), fposmod(id * .37, 1.0), u[3])
 			if u[10] >= 0: _bota(barras, Transform3D(Basis.IDENTITY, Vector3(x, p.y + u[11], z)), Color.WHITE, Color(u[10], u[12], u[13]))
 	for q in barras_obra: _bota(barras, Transform3D(Basis.IDENTITY, q[0]), Color.WHITE, q[1])
 	for q in marcas_obra: var r: float = q[2] if q.size() > 2 else .7 + sin(hora * 4) * .08; _bota(discos, Transform3D(Basis.from_scale(Vector3(r, 1, r)), q[0]), q[1], Color(.8 if q.size() > 2 else .6, .9, 0))
@@ -246,7 +248,7 @@ func quadro(al: float, d: float) -> void:
 		for k in 6:
 			var ate: Vector3 = (q[0] as Vector3).lerp(q[1], (k + 1) / 6.0); if k < 5: ate += Vector3(randf() - .5, randf() - .5, randf() - .5) * .8
 			_risco(de, ate, .13, q[2]); de = ate
-	tropas.mostrar(); for q in [barras, discos, riscos, setas, cubos]: q[0].visible_instance_count = q[2]
+	tropas.mostrar(); auras.mostrar(); for q in [barras, discos, riscos, setas, cubos]: q[0].visible_instance_count = q[2]
 
 func _risco(a: Vector3, b: Vector3, g: float, c: Color) -> void:
 	var v := b - a; if v.length() < .01: return

@@ -30,8 +30,12 @@ static func fazer(nome: String) -> Dictionary:
 		for k in b.pecas[c].size():
 			var x: Node3D = b.pecas[c][k]; ps.append(x); var pai := int(b.dados.camadas[c].pecas[k].p); pais.append([c, ini + pai if pai >= 0 else -1])
 			for m in b.dados.camadas[c].pecas[k].m: malhas.append([ps.size() - 1, b.dados.lista[int(m)]])
+	# o pai antes do filho: no Arqueiro e no Lança-Ossos, a peça das costas vem antes do tronco
+	var seq := []
+	while seq.size() < ps.size():
+		for k in ps.size(): if not k in seq and (pais[k][1] < 0 or pais[k][1] in seq): seq.append(k)
 	var esconde := {}
-	for k in ps.size(): if not ps[k].visible or pais[k][1] >= 0 and esconde.has(pais[k][1]): esconde[k] = true
+	for k in seq: if not ps[k].visible or pais[k][1] >= 0 and esconde.has(pais[k][1]): esconde[k] = true
 	for l in b.luzes: some[l.no] = [l.de, l.ate, true]
 	for v in b.voam: some[v.no] = [v.sai, v.volta, false]
 	for x in some: esconde.erase(ps.find(x))
@@ -66,7 +70,7 @@ static func fazer(nome: String) -> Dictionary:
 		b.modo = mo; var dur := TAU / 1.05 if mo == "parado" else TAU / 3.5 if mo == "anda" else b.duracao(); Boneco.ciclo = TAU / dur; Boneco.ciclo_max = 5 if mo != "golpe" else 3
 		for f in Q + 1 if linhas > 1 else 1:
 			b.tempo = dur * (f % Q) / Q if mo != "golpe" else minf(dur * f / Q, dur - .001); b.aplica(1.0); var tr := []; tr.resize(ps.size())
-			for k in ps.size(): var pa: Array = pais[k]; tr[k] = (tr[pa[1]] if pa[1] >= 0 else b.raizes[pa[0]].transform) * ps[k].transform
+			for k in seq: var pa: Array = pais[k]; tr[k] = (tr[pa[1]] if pa[1] >= 0 else b.raizes[pa[0]].transform) * ps[k].transform
 			for i in larg / 3:
 				var k: int = inv[i]; var t: Transform3D = tr[k]; var no: Node3D = ps[k]
 				while no and no is Node3D and no != b:

@@ -1201,7 +1201,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -1228,7 +1228,7 @@
         ],
         "mods": [
          [
-          "pm_humano_guerreiro_3",
+          "pm_humano_guerreiro_1",
           0
          ]
         ],
@@ -3012,7 +3012,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -3039,7 +3039,7 @@
         ],
         "mods": [
          [
-          "pm_orc_guerreiro_3",
+          "pm_orc_guerreiro_1",
           0
          ]
         ],
@@ -4833,7 +4833,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -4860,7 +4860,7 @@
         ],
         "mods": [
          [
-          "pm_morto_guerreiro_3",
+          "pm_morto_guerreiro_1",
           0
          ]
         ],
@@ -6659,7 +6659,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -6686,7 +6686,7 @@
         ],
         "mods": [
          [
-          "pm_elfo_guerreiro_3",
+          "pm_elfo_guerreiro_1",
           0
          ]
         ],
@@ -8485,7 +8485,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -8512,7 +8512,7 @@
         ],
         "mods": [
          [
-          "pm_anao_guerreiro_3",
+          "pm_anao_guerreiro_1",
           0
          ]
         ],
@@ -10306,7 +10306,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -10333,7 +10333,7 @@
         ],
         "mods": [
          [
-          "pm_demonio_guerreiro_3",
+          "pm_demonio_guerreiro_1",
           0
          ]
         ],
@@ -12137,7 +12137,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -12164,7 +12164,7 @@
         ],
         "mods": [
          [
-          "pm_goblin_guerreiro_3",
+          "pm_goblin_guerreiro_1",
           0
          ]
         ],
@@ -13958,7 +13958,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -13985,7 +13985,7 @@
         ],
         "mods": [
          [
-          "pm_troll_guerreiro_3",
+          "pm_troll_guerreiro_1",
           0
          ]
         ],
@@ -15794,7 +15794,7 @@
         "nome": "Super Peão",
         "niveis": 1,
         "papel": "Entra quando você chama",
-        "texto": "Um peão gigante da sua classe. Luta por um tempo e vai embora.",
+        "texto": "O mesmo peão que você está usando, em tamanho maior. Luta por um tempo e vai embora.",
         "dados": [
          [
           [
@@ -15821,7 +15821,7 @@
         ],
         "mods": [
          [
-          "pm_mino_guerreiro_3",
+          "pm_mino_guerreiro_1",
           0
          ]
         ],
@@ -32966,11 +32966,11 @@
         ],
         "mods": [
          [
-          "ent",
+          "druida",
           0
          ]
         ],
-        "veio": "Veio da base Elfos: Ent."
+        "veio": "Veio da base Elfos: Druida."
        },
        {
         "id": "fada",
@@ -35219,7 +35219,7 @@
       "c": "",
       "x": "Constrói, conserta e usa magia. Quem cai escolhe se volta como Fada ou como Hiena.",
       "mod": [
-       "ent",
+       "druida",
        0
       ]
      },

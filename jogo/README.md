@@ -34,6 +34,7 @@ Para conferir os cliques e as teclas, `mouse:pimpa`, `mouse:castelo` e `mouse:el
 |---|---|
 | `principal.gd`, `dados.gd` | Troca as telas; guarda as raças, as preferências e como a sala está montada |
 | `tela_menu.gd`, `tela_sala.gd`, `tela_enciclopedia.gd` | As telas fora da partida |
+| `auras.gd` | O efeito em volta dos heróis do Castle Wars, um por raça |
 | `configuracoes.gd` | A janela de vídeo e som, aberta pelo menu |
 | `tela_partida.gd` | Liga o motor, manda cliques e teclas e aplica as respostas |
 | `rede.gd` | A ligação com o servidor de salas: criar, entrar, voltar quando cai |

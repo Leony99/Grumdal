@@ -23,6 +23,7 @@ V={
 }
 V['DICAS']=re.sub(r'const cartao = .*\n','',V['DICAS'])
 V['DICAS']=V['DICAS'].replace("'Normal', 'Bravo'][v]", "'Normal', 'Bravo', 'Mogador'][v]").replace("decide rápido. Os aliados jogam normal.'];", "decide rápido. Os aliados jogam normal.', 'Os adversários recebem 2,75 vezes os recursos e reagem em frações de segundo.'];")
+for k in V: V[k]=V[k].replace('Um Ent. Longe','Um druida. Longe')   # aqui o Elfo é o druida
 for k,v in V.items():
     assert p.count('//@'+k+'\n')==1,k;p=p.replace('//@'+k+'\n',v)
 open(os.path.join(R,'regras/ponte_elfos.js'),'w',encoding='utf8',newline='\n').write(p);print('ponte_elfos.js',len(p)//1000,'KB')

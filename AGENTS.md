@@ -63,6 +63,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
+- **2027-01-01:** o Elfo do Troll and Elves é o druida (era o Ent); o Super Peão usa o mesmo modelo do peão do jogador, só maior; heróis do Castle Wars com uma aura em cubos para cada raça (`auras.gd`; quem mexe é o `aura.gdshaderinc`). Corrigido o desenho do Arqueiro e do Lança-Ossos.
 - **2027-01-01:** configurações de vídeo e som (`configuracoes.gd`, `luz.gd`), com três predefinições e FPS à escolha; desenho do Troll and Elves mais leve (contribuição pela primeira *pull request*).
 - **2026-12-31:** visual novo, escuro com dourado: menu, sala, enciclopédia e painéis das partidas. A sala ficou só com jogo, mapa e times, e o personagem se escolhe depois do Começar.
 - **2026-12-31:** Pimp My Peon: modo Unificado, Bombardeiro nas nove raças, baú de captura (5 s por perto) e chefes de quatro raridades, que dão carta da mesma raridade. Dificuldade Mogador nos três jogos; tamanho e computador por time.
