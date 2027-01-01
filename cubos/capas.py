@@ -1,5 +1,5 @@
-# As três ilustrações dos jogos, montadas com os modelos do próprio jogo: python capas.py [pimpa castelo elfos] → provas/capas/<jogo>.png
-# python capas.py aplica → grava em jogo/interface/capa_<jogo>.webp
+# As ilustrações dos três jogos e o fundo do menu, montados com os modelos do próprio jogo: python capas.py [pimpa castelo elfos menu] → provas/capas/<jogo>.png
+# python capas.py aplica [nomes] → grava em jogo/interface/capa_<jogo>.webp e menu.webp
 import json, math, os, random, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -81,13 +81,26 @@ def elfos():
         cine=dict(sol=[-35, 28, '#a8ccff', 1.5], enche=[-25, 160, '#7fb8ff', 1.3], ambiente=['#6f92c4', .55], ceu=['#071426', '#123a58', '#1f5570'], nevoa=[.003, '#5f9cc0', .0], foco=[4, 24, .06], cubos=disco(-58, 50, -150, 10, '#cfe4f5', .6)))
 
 
-CENAS = dict(pimpa=pimpa, castelo=castelo, elfos=elfos)
-TOM = dict(pimpa=((.98, 1.0, 1.06), (1.05, 1.01, .93)), castelo=((.95, .96, 1.10), (1.06, 1.0, .92)), elfos=((.92, 1.01, 1.10), (1.04, 1.02, .97)))   # sombras, luzes
+def menu():
+    """Fundo do menu: heróis de várias raças correm para a tela, com o castelo atrás. A esquerda fica sob os botões"""
+    R = random.Random(11)
+    return dict(w=2560, h=1440, fov=32, de=[-3.6, 1.6, 20], para=[-3.6, 3.7, 0], ceu='#9cc4e4', chao=GRAMA, nevoa=.001, itens=[
+        ['paladino', -1.0, 5.2, -4, 'anda@0', 0, 1.6, .2], ['bruto', -3.6, 3.0, 6, 'anda@0.45', 0, 1.5, .3], ['arqueira', 1.8, 3.0, -12, 'anda@0.45', 0, 1.5, .3],
+        ['guardiao', -6.1, .6, 10, 'anda@0', 0, 1.5, .15], ['touro', 4.9, .4, -16, 'anda@0', 0, 1.45, .15], ['pegaso', 6.0, -4.5, -28, 'anda@0.2', 0, 1.15, 6.9],
+        ['humano_sede', 2.2, -21, -4, 5, 0, 1.75], *mata(R, 16, -48, -16, -46, -28), *mata(R, 14, 17, 44, -46, -28), *moitas(R, 4, -6, 3, 8, 9.5, .45),
+        ['cena_nuvem1', -16, -90, 0, 0, 0, 2.0, 40], ['cena_nuvem2', 24, -95, 0, 0, 0, 2.0, 46]],
+        cine=dict(sol=[-34, 30, '#ffdca6', 2.0], enche=[-20, -150, '#ffc890', 1.0], ambiente=['#c4d0f0', .55], ceu=['#2f78d0', '#6cb4ea', '#ffe6b8'], nevoa=[.0008, '#ffe0b0', .0], foco=[4, 30, .05], corre=15, cubos=[]))
+
+
+CENAS = dict(pimpa=pimpa, castelo=castelo, elfos=elfos, menu=menu)
+TOM = dict(menu=((.97, .99, 1.07), (1.05, 1.01, .94)), pimpa=((.98, 1.0, 1.06), (1.05, 1.01, .93)), castelo=((.95, .96, 1.10), (1.06, 1.0, .92)), elfos=((.92, 1.01, 1.10), (1.04, 1.02, .97)))   # sombras, luzes
 
 
 def revela(n):
     """Acabamento de cinema: brilho espalhado, contraste, sombra fria e luz quente, cantos escuros"""
-    im = Image.open(f'{SAI}/{n}.png').convert('RGB').resize((W, H), Image.LANCZOS)
+    im = Image.open(f'{SAI}/{n}.png').convert('RGB')
+    W, H = im.width // 2, im.height // 2
+    im = im.resize((W, H), Image.LANCZOS)
     a = np.asarray(im, float) / 255
     claro = Image.fromarray((np.clip((a - .72) / .28, 0, 1) * 255).astype('uint8'))
     for r, f in ((10, .16), (45, .20)): a = 1 - (1 - a) * (1 - f * np.asarray(claro.filter(ImageFilter.GaussianBlur(r)), float) / 255)
@@ -100,10 +113,10 @@ def revela(n):
     Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8')).save(f'{SAI}/{n}.png')
 
 
-def faz(nomes, escala=2):
+def faz(nomes):
     os.makedirs(SAI, exist_ok=True)
     p = f'{SAI}/_{nomes[0]}.json'
-    with open(p, 'w') as f: json.dump([dict(CENAS[n](), nome=n, w=W * escala, h=H * escala) for n in nomes], f)
+    with open(p, 'w') as f: json.dump([dict(c, nome=n, w=c.get('w', W) * 2, h=c.get('h', H) * 2) for n, c in ((n, CENAS[n]()) for n in nomes)], f)
     s = fotos.godot('res://telas/cena.tscn', '--windowed', '--resolution', '320x200', '--position', '20,20', '--', os.path.abspath(p), os.path.abspath(SAI))
     print('\n'.join(l[:300] for l in s.splitlines() if 'rror' in l or 'ERROR' in l or 'falta' in l or '  at' in l))
     os.remove(p)
@@ -111,6 +124,6 @@ def faz(nomes, escala=2):
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['aplica']:
-        for n in CENAS: Image.open(f'{SAI}/{n}.png').convert('RGB').save(f'../jogo/interface/capa_{n}.webp', quality=92, method=6)
+    if sys.argv[1:2] == ['aplica']:
+        for n in sys.argv[2:] or CENAS: Image.open(f'{SAI}/{n}.png').convert('RGB').save('../jogo/interface/' + ('menu' if n == 'menu' else 'capa_' + n) + '.webp', quality=92, method=6)
     else: faz(sys.argv[1:] or list(CENAS))

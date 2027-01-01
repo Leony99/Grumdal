@@ -12,5 +12,4 @@ dia=dict(w=1600,h=900,fov=34,de=[0,6.5,27],para=[0,4.6,0],ceu='#7cc4ee',chao=GR,
 C['fundo']=dict(C['dia'],itens=C['dia']['itens'][:-len(TROPA)])
 def faz(N,sai):
     os.makedirs(sai,exist_ok=True);p=os.path.join(sai,'_c%s.json'%N[0]);json.dump([dict(nome=n,**C[n]) for n in N],open(p,'w'));s=fotos.godot('res://telas/cena.tscn','--windowed','--resolution','320x200','--position','20,20','--',os.path.abspath(p),os.path.abspath(sai));print('\n'.join(l[:900] for l in s.splitlines() if 'rror' in l or 'ERROR' in l or 'FALTA' in l or 'tamanhos' in l or '  at' in l));os.remove(p)
-if __name__=='__main__' and sys.argv[1:]==['jogo']:json.dump(dict(nome='menu',**C['dia']),open('../jogo/dados/cenario.json','w'),separators=(',',':'))
-elif __name__=='__main__':faz(sys.argv[1:] or list(C),'../provas/ui2')
+if __name__=='__main__':faz(sys.argv[1:] or list(C),'../provas/ui2')

@@ -72,7 +72,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
-- **2027-01-01:** capas novas dos três jogos, feitas com os modelos do jogo (`cubos/capas.py`): limpas, sem efeitos soltos, e com ação. O usuário recusou a arte gerada por IA.
+- **2027-01-01:** capas novas dos três jogos e imagem parada no menu, no lugar do cenário 3D, feitas com os modelos do jogo (`cubos/capas.py`): limpas, sem efeitos soltos, e com ação. O usuário recusou a arte gerada por IA.
 - **2027-01-01:** Castle Wars: cada time colhe madeira com o trabalhador da raça do castelo, e não mais só com o Wisp. O Super Peão saiu da enciclopédia, por ser o próprio peão em tamanho maior.
 - **2027-01-01:** raça nova, os Anjos (`r_anjos.py` e `p_anjo.py`). O Cavaleiro de Pégaso e o Arqueiro Celeste batem asas, o Salmista segura a harpa e o Serafim bate com o fio da espada.
 - **2027-01-01:** Troll and Elves: sala com um grupo só, Troll sorteado entre quem marcar e velocidade 1x, 2x ou 4x na configuração.

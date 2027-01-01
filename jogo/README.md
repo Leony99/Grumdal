@@ -41,7 +41,7 @@ Para conferir os cliques e as teclas, `mouse:pimpa`, `mouse:castelo` e `mouse:el
 | `motor.gd` | A conversa com o processo do motor, fora da linha da tela |
 | `mundo.gd`, `tropas.gd` | O mapa, a câmera, os efeitos e o desenho das tropas em lote |
 | `painel.gd`, `comando.gd` | Tudo que fica por cima do mapa: recursos, minimapa, botões, balões e placar |
-| `boneco.gd`, `palco.gd`, `cenario.gd`, `luz.gd` | Um modelo que se mexe, o palco da enciclopédia, o cenário do menu, e a luz com as predefinições de vídeo |
+| `boneco.gd`, `palco.gd`, `cenario.gd`, `luz.gd` | Um modelo que se mexe, o palco da enciclopédia, as cenas das ilustrações, e a luz com as predefinições de vídeo |
 | `estilo.gd` | O visual das telas: molduras, letras, botões |
 | `cena.gd`, `fotos.gd` | Fotografam cenários e modelos, para as miniaturas e as conferências |
 

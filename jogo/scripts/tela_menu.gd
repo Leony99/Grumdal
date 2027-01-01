@@ -11,7 +11,7 @@ var ajustes: ColorRect
 static var recado := ""   # por que se voltou para cá
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(PRESET_FULL_RECT); var cen := Cenario.new(); cen.set_anchors_and_offsets_preset(PRESET_FULL_RECT); add_child(cen)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT); var fundo := Estilo.foto(load("res://interface/menu.webp"), true); fundo.set_anchors_and_offsets_preset(PRESET_FULL_RECT); add_child(fundo)
 	var g := GradientTexture2D.new(); g.gradient = Gradient.new(); g.gradient.set_color(0, Color("#101215ff")); g.gradient.set_color(1, Color("#10121500")); g.gradient.add_point(.55, Color("#101215f5")); var s := Estilo.foto(g); s.stretch_mode = TextureRect.STRETCH_SCALE; add_child(Estilo.prende(s, Vector4(0, 0, 0, 1), Vector4(0, 0, 870, 0)))
 	var t := Estilo.foto(load("res://interface/letreiro.png")); t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT; add_child(Estilo.prende(t, Vector4.ZERO, Vector4(62, 54, 530, 164)))
 	var c := Estilo.coluna(11); add_child(Estilo.prende(c, Vector4.ZERO, Vector4(76, 194, 508, 882)))
@@ -24,7 +24,7 @@ func _ready() -> void:
 	ou.add_child(Estilo.texto("ou entre com um código", 18, Estilo.FRACO))
 	c.add_child(ou)
 	var h := Estilo.linha(12); h.add_child(Estilo.cresce(codigo)); h.add_child(_alto(Estilo.botao("Entrar", _entrar), 72)); c.add_child(h); c.add_child(Estilo.risco()); c.add_child(_alto(Estilo.botao("Enciclopédia", func(): ir.emit("enciclopedia"), "bot", 23), 65))
-	c.add_child(_alto(Estilo.botao("Configurações", _configurar.bind(cen,c), "bot", 23), 65))
+	c.add_child(_alto(Estilo.botao("Configurações", _configurar.bind(c), "bot", 23), 65))
 	c.add_child(_alto(Estilo.botao("Sair do jogo", func(): get_tree().quit(), "cinza", 20), 58))
 	c.add_child(aviso)
 	aviso.text = recado
@@ -32,15 +32,14 @@ func _ready() -> void:
 	Rede.erro.connect(_erro); Rede.mudou.connect(_mudou)
 	codigo.text_changed.connect(func(t: String): var p := codigo.caret_column; codigo.text = t.to_upper(); codigo.caret_column = p)
 
-func _configurar(cen: Cenario, controles: Control) -> void:
+func _configurar(controles: Control) -> void:
 	if ocupado or is_instance_valid(ajustes): return
 	var janela := preload("res://scripts/configuracoes.gd").new()
 	ajustes = janela
 	get_viewport().gui_release_focus()
 	controles.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
 	janela.fechada.connect(func():
-		controles.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
-		Luz.aplicar(cen.vista,cen.vista.find_world_3d().environment))
+		controles.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED)
 	add_child(janela)
 
 func _alto(b: Button, h: int) -> Button: b.custom_minimum_size.y = h; return b

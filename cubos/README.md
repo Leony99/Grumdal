@@ -11,7 +11,8 @@ O código que desenha tudo do jogo: personagens, construções, árvores, miniat
 | `obra.py` e `p_<raça>.py` | As construções, em camadas do nível 1 ao 5 |
 | `p_muralhas.py` | A muralha de cada raça no Castle Wars |
 | `p_jogos.py` | As construções que só existem num jogo |
-| `cenario.py`, `leves.py` | Árvores e pedras: as detalhadas (menu) e as leves (mapas) |
+| `cenario.py`, `leves.py` | Árvores e pedras: as detalhadas (ilustrações) e as leves (mapas) |
+| `capas.py` | As ilustrações dos três jogos e do menu: monta a cena, fotografa e grava em `jogo/interface/` |
 | `minis.py`, `ui2.py` | As miniaturas e as molduras em pixels |
 | `itens.py` | As imagens dos itens do Troll and Elves, direto em pixels, sem modelo (`python itens.py ../jogo/miniaturas/itens`) |
 | `fotos.py`, `folhas.py`, `folhap.py`, `filme.py` | Folhas de fotos, para conferir |
