@@ -12,7 +12,7 @@ function salas() {
   assert.equal(sala.sala.pode(), false);
   const amigo = sala.entrar(con(), { nome: 'Amigo' });
   for (const g of [dono, amigo]) manda(sala, g, { t: 'perfil', lado: 'elfo' });
-  assert.equal(sala.sala.pode(), false);
+  assert.equal(sala.sala.pode(), true, 'o lado só se decide depois do Começar');
   manda(sala, amigo, { t: 'perfil', lado: 'sorte' });
   manda(sala, amigo, { t: 'pronto', v: true });
   assert.ok(manda(sala, dono, { t: 'comecar' }));
@@ -24,6 +24,21 @@ function salas() {
   manda(sala, amigo, { t: 'confirmar' });
   assert.deepEqual(sala.sala.J.js.map(p => p.papel), ['elfo', 'troll']);
   ok('Troll and Elves sem computador, sorteio e lados completos');
+  // pedidos de cada um → quantos Trolls saem, e de que pedidos. Repete para conferir que o sorteio não escolhe sempre a mesma pessoa
+  const sorteia = (pedidos, cfg = {}) => {
+    const S = new Mesa('elfos', 'TESTE5'), G = pedidos.map((_, i) => S.entrar(con(), { nome: 'P' + i })); manda(S, G[0], { t: 'cfg', ...cfg }); G.forEach((g, i) => manda(S, g, { t: 'perfil', lado: pedidos[i] }));
+    const vezes = pedidos.map(() => 0); let trolls = 0;
+    for (let k = 0; k < 40; k++) { S.sala.comecar(k + 1); trolls = S.sala.J.js.filter(p => p.lado === 'troll').length; assert.ok(G.every(g => g.p), 'todo mundo joga'); assert.ok(S.sala.J.js.some(p => p.lado === 'elfo')); G.forEach((g, i) => { if (g.p.lado === 'troll') vezes[i]++; assert.equal(g.lado, pedidos[i], 'o pedido continua valendo na próxima'); }); S.sala.encerrar(); }
+    return { vezes, trolls };
+  };
+  let q = sorteia(['elfo', 'troll', 'troll', 'troll', 'sorte']); assert.equal(q.trolls, 1); assert.ok(q.vezes.slice(1, 4).every(v => v > 0)); assert.equal(q.vezes[0] + q.vezes[4], 0); assert.equal(q.vezes[1] + q.vezes[2] + q.vezes[3], 40);
+  q = sorteia(['troll', 'troll', 'troll', 'elfo'], { trolls: 2 }); assert.equal(q.trolls, 2); assert.equal(q.vezes[0] + q.vezes[1] + q.vezes[2], 80); assert.ok(q.vezes.slice(0, 3).every(v => v > 0 && v < 40));
+  q = sorteia(['troll', 'troll'], { bots: false }); assert.ok(q.vezes[0] > 0 && q.vezes[1] > 0 && q.vezes[0] + q.vezes[1] === 40);
+  q = sorteia(['elfo', 'elfo', 'elfo'], { bots: false }); assert.equal(q.trolls, 1); assert.ok(q.vezes.every(v => v > 0));
+  q = sorteia(['elfo', 'sorte', 'elfo'], { bots: false }); assert.deepEqual(q.vezes, [0, 40, 0]);
+  q = sorteia(['elfo', 'elfo']); assert.deepEqual(q.vezes, [0, 0]); assert.equal(q.trolls, 1);
+  q = sorteia(Array(12).fill('elfo'), { mapa: 'atenas' }); assert.equal(q.trolls, 1); assert.equal(q.vezes.reduce((x, y) => x + y), 40);
+  ok('Troll sorteado entre quem marcou, com e sem computador');
   const m = new Mesa('pimpa', 'TESTE2'), a = con(), b = con(), A = m.entrar(a, { nome: 'Ana', raca: 'troll', classe: 'mago' }), B = m.entrar(b, { nome: 'Ana', raca: '__proto__' }); assert.equal(B.nome, 'Ana 2'); assert.equal(B.raca, 'orc');
   for (const q of [{ t: 'cfg', n: 8 }, { t: 'comecar' }, { t: 'jogo', jogo: 'castelo' }, { t: 'ordem', x: 1, z: 1 }, { t: 'pausa', v: true }]) assert.equal(manda(m, B, q), false); assert.equal(m.receber(B, '{', hora), false); assert.equal(m.receber(B, 'x'.repeat(3000), hora), false); ok('só quem criou a sala mexe nela');
   for (const [n, q] of [[2, '2x2'], [3, '2x2'], [9, '3x3'], [16, '4x4'], [99, '4x4'], [1, '4x4']]) { manda(m, A, { t: 'cfg', n }); assert.equal(m.sala.n, Math.max(2, Math.min(16, n))); assert.equal(m.sala.mapa, q); }
@@ -74,6 +89,7 @@ async function rede() {
   await Promise.all(['pimpa', 'castelo', 'elfos'].map(async jogo => {   // os três ao mesmo tempo: também confere que uma sala não atrapalha a outra
     const cod = await cria(jogo), a = new Pessoa(cod, 'Ana', { raca: 'humano', classe: 'mago' }); await a.espera(() => a.ult('sala'), 'sala'); const b = new Pessoa(cod, 'Beto', { raca: 'orc', classe: 'bombardeiro' }); await b.espera(() => b.ult('sala'), 'sala'); const c = new Pessoa(cod, 'Caio', { raca: 'elfo' }), T = [a, b, c]; await a.espera(() => a.ult('sala').lista.length === 3, 'três na sala');
     if (jogo === 'elfos') {
+      a.manda({ t: 'cfg', vel: 3 }); a.manda({ t: 'cfg', vel: 4 }); await b.espera(() => b.ult('sala').vel === 4, 'velocidade');
       a.manda({ t: 'perfil', lado: 'elfo' }); b.manda({ t: 'perfil', lado: 'troll' });
       await a.espera(() => a.ult('sala').lista[1].lado === 'troll', 'escolha do Troll');
     }
@@ -91,7 +107,7 @@ async function rede() {
     await a.espera(() => a.ult('sala').escolha > 0, 'escolha');
     for (const pessoa of [a,b,c]) pessoa.manda({ t: 'confirmar' });
     for (const p of T) await p.espera(() => p.passos > 10, 'partida andando'); assert.equal(new Set(T.map(p => p.ult('inicio').meu)).size, 3); if (jogo !== 'elfos') assert.equal(a.abriu.cores.length, jogo === 'castelo' ? 8 : 6);
-    for (const p of T) assert.equal(p.ult('inicio').dif, 3);
+    for (const p of T) assert.equal(p.ult('inicio').dif, 3); if (jogo === 'elfos') for (const p of T) assert.equal(p.ult('inicio').vel, 4);
     if (jogo === 'pimpa') for (const p of T) {
       const cfg = p.ult('inicio');
       assert.equal(cfg.jogadores[b.ult('inicio').meu].classe, 'bombardeiro');

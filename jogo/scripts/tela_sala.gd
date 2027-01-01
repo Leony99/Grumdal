@@ -9,6 +9,7 @@ var S: Dictionary = Dados.sala
 var palco: Palco
 var lado := Estilo.coluna(10)      # as opções da partida e os lugares
 var rol: ScrollContainer
+var titulo_grupo := Estilo.texto("Times", 30)   # "Grupo" no Troll and Elves, que não tem times na sala
 var conta := Estilo.texto("", 21, Estilo.FRACO)
 var aviso := Estilo.texto("", 18, Estilo.FRACO, true)
 var centro := PanelContainer.new() # raça e classe, ou o lado (Elfo ou Troll)
@@ -51,7 +52,7 @@ func _copia() -> void:
 			q.padrao = int(m.get("padrao", 2)); q.semBots = m.get("semBots", []).map(func(v): return int(v))
 			if q.times: q.equipes = m.equipes.map(func(v): return int(v)); q.meu = int(eu.time) if eu.time != null else 0
 		"castelo": q.n = int(m.n); q.meu = int(eu.lado)
-		"elfos": q.mapa = m.mapa; q.elfos = int(m.elfos); q.trolls = int(m.trolls); q.meu = ["elfo", "troll", "sorte"].find(eu.lado)
+		"elfos": q.mapa = m.mapa; q.elfos = int(m.elfos); q.trolls = int(m.trolls); q.vel = int(m.get("vel", 1)); q.meu = ["elfo", "troll", "sorte"].find(eu.lado)
 	if eu.get("raca"): Dados.pref.raca = eu.raca
 	if eu.get("classe"): S.classe = eu.classe
 
@@ -71,7 +72,7 @@ func _chegou() -> void:
 	elif online_selecao:
 		online_selecao = false
 		escolhendo = false
-		if not Rede.sala.jogando: recado = "Seleção interrompida. Confira os times antes de começar."
+		if not Rede.sala.jogando: recado = "Seleção interrompida. Confira a sala antes de começar."
 	_tudo()
 
 ## Muda uma opção: online, pede ao servidor, que devolve a sala nova; sem internet, faz aqui mesmo.
@@ -167,10 +168,11 @@ func _resumo() -> void:
 		dados.alignment = BoxContainer.ALIGNMENT_CENTER
 		dados.add_child(Estilo.texto("MAPA",17,Estilo.AZUL))
 		dados.add_child(Estilo.texto(_mapa()[1] if jogo.id=="elfos" else ("1 × 1" if q.mapa=="x1" else q.mapa),26,Estilo.TINTA,true))
-		dados.add_child(Estilo.texto("%d elfos · %d trolls" % [q.elfos,q.trolls] if jogo.id=="elfos" else "%d bases" % _bases(q.mapa),20))
+		dados.add_child(Estilo.texto("%d %s · %d %s" % [q.elfos,"elfo" if q.elfos==1 else "elfos",q.trolls,"troll" if q.trolls==1 else "trolls"] if jogo.id=="elfos" else "%d bases" % _bases(q.mapa),20))
 		h.add_child(Estilo.cresce(dados))
 		resumo.add_child(h)
 	resumo.add_child(Estilo.risco())
+	if jogo.id == "elfos": resumo.add_child(_linha("Velocidade", Estilo.texto("%dx" % q.vel, 20, Estilo.AZUL)))
 	resumo.add_child(_linha("Computadores",Estilo.texto(["Manso","Normal","Bravo","Mogador"][S.dif] if S.bots else "Desligados",20,Estilo.AZUL)))
 
 func _marcado() -> void:
@@ -259,7 +261,7 @@ func _jogadores() -> void:
 	var c := Estilo.coluna(14)
 	jogadores.add_child(c)
 	var h := Estilo.linha()
-	h.add_child(Estilo.texto("Times",30))
+	h.add_child(titulo_grupo)
 	h.add_child(Estilo.cresce(conta))
 	h.add_child(acoes)
 	c.add_child(h)
@@ -296,12 +298,12 @@ func _tudo() -> void:
 		_lado()
 
 ## ---- quem está em cada lugar ----
-## Um grupo por time: {nome, cor, n (lugares)}. No cada um por si, um grupo só, sem nome.
+## Um grupo por time: {nome, cor, n (lugares)}. No cada um por si e no Troll and Elves, um grupo só, sem nome.
 func _grupos() -> Array:
 	var q: Dictionary = S[jogo.id]
 	match jogo.id:
 		"castelo": return [{"nome": "Time azul", "cor": "#2563eb", "n": q.n}, {"nome": "Time vermelho", "cor": "#d42a1f", "n": q.n}]
-		"elfos": return [{"nome": "Elfos", "cor": "#1f9d3a", "n": q.elfos}, {"nome": "Trolls", "cor": "#d8342c", "n": q.trolls}] + ([{"nome": "Tanto faz", "cor": "#8b9a91", "n": 0}] if q.meu == 2 or _gente(2) else [])
+		"elfos": return [{"nome": "", "cor": "", "n": q.elfos + q.trolls}]   # o lado se escolhe depois do Começar
 	if not q.times: return [{"nome": "", "cor": "", "n": q.n}]
 	var l := []
 	for i in q.equipes.size(): l.append({"nome": "Time %d" % (i + 1), "cor": Dados.CORES[i], "n": q.equipes[i]})
@@ -359,6 +361,7 @@ func _tirar_time(i: int) -> void:
 func _lado() -> void:
 	Estilo.limpar(acoes); Estilo.limpar(times); Estilo.limpar(mapas); Estilo.limpar(lado); var q: Dictionary = S[jogo.id]; var gs := _grupos(); var total := 0
 	for g in gs: total += int(g.n)
+	titulo_grupo.text = "Grupo" if jogo.id == "elfos" else "Times"
 	conta.text = "%d de %d" % [Rede.sala.lista.size(), total] if rede else "%d lugares" % total
 	if jogo.id == "pimpa":
 		var modos := _escolha([[false, "Normal"], [true, "Unificado"]], q.unificado, _modo_unificado)
@@ -384,6 +387,12 @@ func _lado() -> void:
 	lado.add_child(_linha("Dificuldade", _livre(forca)))
 	lado.get_child(-1).visible = S.bots
 	lado.add_child(Estilo.risco())
+	if jogo.id == "elfos":
+		var gente := _gente(0).size()
+		lado.add_child(_linha("Elfos", _livre(_passo(q.elfos, maxi(1, gente - q.trolls), _mapa()[3], func(v): _muda({"elfos": v}, func(): q.elfos = v)))))
+		lado.add_child(_linha("Trolls", _livre(_passo(q.trolls, clampi(gente - q.elfos, 1, 2), 2, func(v): _muda({"trolls": v}, func(): q.trolls = v)))))
+		lado.add_child(_linha("Velocidade", _livre(_escolha([[1, "1x"], [2, "2x"], [4, "4x"]], q.vel, func(v): _muda({"vel": v}, func(): q.vel = v)))))
+		lado.add_child(Estilo.texto(["", "Ouro e madeira no ritmo normal.", "Todos ganham o dobro de ouro e madeira, e o Troll começa com 300 de ouro.", "", "Todos ganham 4 vezes mais ouro e madeira, e o Troll começa com 800 de ouro."][q.vel], 17, Estilo.MEL, true))
 	times.columns = 2 if jogo.id == "pimpa" and q.times else 1
 	_resumo()
 	for i in gs.size(): _time(gs, i, total)
@@ -409,7 +418,7 @@ func _estado(vale: bool) -> bool:
 		aviso.text = "Mande o código para os amigos, ou comece contra o computador."
 		return true
 	if jogo.id == "elfos" and not m.pode and not S.bots:
-		aviso.text = "Sem computador, precisa de gente nos dois lados. Também vale escolher Tanto faz."
+		aviso.text = "Sem computador, a partida precisa de pelo menos duas pessoas."
 		return false
 	if not m.pode: aviso.text = "Falta adversário: chame um amigo ou ative bots em outro time."; return false
 	var faltam: Array = m.lista.filter(func(g): return not g.pronto or g.longe or not g.on).map(func(g): return g.nome); aviso.text = "Falta o pronto de " + ", ".join(faltam) + "." if faltam else "Mande o código para os amigos, ou comece contra o computador." if m.lista.size() == 1 else ""; return faltam.is_empty()
@@ -457,10 +466,10 @@ func _comecar() -> void:
 ## As pessoas de um time, na ordem da sala.
 func _gente(i: int) -> Array:
 	if not rede: return []
-	return Rede.sala.lista.filter(func(g): return jogo.id == "pimpa" and (not S.pimpa.times or g.time == i) or jogo.id == "castelo" and int(g.lado) == i or jogo.id == "elfos" and g.lado == Dados.LADOS[i][0])
+	return Rede.sala.lista.filter(func(g): return jogo.id == "pimpa" and (not S.pimpa.times or g.time == i) or jogo.id == "castelo" and int(g.lado) == i or jogo.id == "elfos")
 
 func _time(gs: Array, i: int, total: int) -> void:
-	var g: Dictionary = gs[i]; var q: Dictionary = S[jogo.id]; var eu := i == _meu(); var c := Estilo.coluna(5)
+	var g: Dictionary = gs[i]; var q: Dictionary = S[jogo.id]; var eu: bool = jogo.id == "elfos" or i == _meu(); var c := Estilo.coluna(5)
 	if g.nome:
 		var h := Estilo.linha(10); var cor := ColorRect.new(); cor.color = Color(g.cor); cor.custom_minimum_size = Vector2(12, 34); cor.size_flags_vertical = SIZE_SHRINK_CENTER; h.add_child(cor); h.add_child(Estilo.cresce(Estilo.texto(g.nome, 23)))
 		var piso := 1
@@ -471,10 +480,7 @@ func _time(gs: Array, i: int, total: int) -> void:
 				bot.custom_minimum_size.x = 108; h.add_child(_livre(bot))
 			h.add_child(_livre(_passo(g.n, maxi(piso, _gente(i).size()), 4 if q.unificado else g.n + MAX - total, func(v): _muda({"lugares": [i, v]}, func(): q.equipes[i] = v))))
 			if gs.size() > 2: var x := _botao("×", _tirar_time.bind(i), "Tirar o " + g.nome); x.custom_minimum_size.x = 48; h.add_child(_livre(x))
-		elif jogo.id == "elfos":
-			if i == 0: h.add_child(_livre(_passo(g.n, piso, _mapa()[3], func(v): _muda({"elfos": v}, func(): q.elfos = v))))
-			elif i == 1: h.add_child(_livre(_passo(g.n, piso, 2, func(v): _muda({"trolls": v}, func(): q.trolls = v))))
-		if jogo.id != "castelo" and (jogo.id != "elfos" or i != 2): lado.add_child(h)
+		if jogo.id != "castelo": lado.add_child(h)
 		else: h.queue_free()
 		var titulo := Estilo.linha()
 		var faixa := ColorRect.new()
@@ -486,13 +492,11 @@ func _time(gs: Array, i: int, total: int) -> void:
 		elif _gente(i).size() < g.n: titulo.add_child(_botao("Entrar",_entrar.bind(i)))
 		c.add_child(titulo)
 	var gente := _gente(i)
-	var lugares := int(g.n)   # quem está no "Tanto faz" ocupa lugar de Elfo até o sorteio
-	if jogo.id == "elfos": lugares = 1 if i == 2 and not rede else lugares - (_gente(2).size() if rede else int(q.meu == 2)) if i == 0 else lugares
-	for k in maxi(lugares, gente.size()):
-		if k < gente.size(): c.add_child(_pessoa(gente[k], i)); continue
+	for k in maxi(int(g.n), gente.size()):
+		if k < gente.size(): c.add_child(_pessoa(gente[k])); continue
 		var meu := eu and k == 0 and not rede
 		if meu:
-			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs", 8)); p.custom_minimum_size.y = 41; var h := Estilo.linha(10); p.add_child(h); var f := _cara(i, Dados.pref.raca); f.custom_minimum_size = Vector2(30, 27); h.add_child(f); h.add_child(Estilo.cresce(Estilo.texto(Dados.pref.nome if Dados.pref.nome else "Peão", 21))); h.add_child(Estilo.texto("você ", 18, Estilo.FRACO)); c.add_child(p)
+			var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs", 8)); p.custom_minimum_size.y = 41; var h := Estilo.linha(10); p.add_child(h); var f := _cara(); f.custom_minimum_size = Vector2(30, 27); h.add_child(f); h.add_child(Estilo.cresce(Estilo.texto(Dados.pref.nome if Dados.pref.nome else "Peão", 21))); h.add_child(Estilo.texto("você ", 18, Estilo.FRACO)); c.add_child(p)
 		else:
 			var b := Estilo.bloco("vaga"); b.custom_minimum_size.y = 39; var h := Estilo.linha(8); h.add_child(Estilo.cresce(Estilo.texto("Computador" if S.bots and not (jogo.id == "pimpa" and q.times and q.semBots.has(i)) else "Lugar livre", 19, Estilo.FRACO))); Estilo.dentro(b, h, 12, 0); c.add_child(b)
 			if g.nome and not eu: b.tooltip_text = "Entrar: " + g.nome; b.pressed.connect(_entrar.bind(i))
@@ -502,11 +506,8 @@ func _time(gs: Array, i: int, total: int) -> void:
 	cartao.add_child(c)
 	times.add_child(Estilo.cresce(cartao,true,false))
 
-## O rosto de quem ocupa o lugar; quem deixou para o sorteio não tem rosto ainda.
-func _cara(i: int, _raca: String) -> Control:
-	if jogo.id != "elfos": return Painel.icone("dupla","#ffffff",24)
-	if i < 2: return Estilo.foto(Dados.rosto(Dados.LADOS[i][0]))
-	return _duvida(27)
+## O personagem só se escolhe depois do Começar: na sala, todos têm o mesmo desenho.
+func _cara() -> Control: return Painel.icone("dupla","#ffffff",24)
 
 func _duvida(tam: int) -> Label:
 	var l := Estilo.texto("?", tam, Estilo.FRACO); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; return l
@@ -528,10 +529,10 @@ func _bases(k: String) -> int:
 	for b in Dados.BASES: if b[0] == k: return b[2]
 	return 4
 
-## Uma pessoa da sala online: rosto da raça, nome e como ela está.
-func _pessoa(g: Dictionary, i: int) -> Control:
+## Uma pessoa da sala online: nome e como ela está.
+func _pessoa(g: Dictionary) -> Control:
 	var minha: bool = g == Rede.eu(); var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", Estilo.placa("vs" if minha else "vaga", 8)); p.custom_minimum_size.y = 41; var h := Estilo.linha(10); p.add_child(h)
-	var f := _cara(i, g.get("raca", "")); f.custom_minimum_size = Vector2(30, 27); h.add_child(f); var n := Estilo.texto(g.nome, 21); n.clip_text = true; n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; h.add_child(Estilo.cresce(n))
+	var f := _cara(); f.custom_minimum_size = Vector2(30, 27); h.add_child(f); var n := Estilo.texto(g.nome, 21); n.clip_text = true; n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS; h.add_child(Estilo.cresce(n))
 	var e := "caiu" if not g.on else "jogando" if g.longe else "criou a sala" if g.dono else "pronto" if g.pronto else "escolhendo"; h.add_child(Estilo.texto(("você · " if minha else "") + e + " ", 17, Color("#91dfae") if e == "pronto" else Estilo.FRACO)); return p
 
 func _sortear() -> void:
@@ -600,8 +601,10 @@ func _centro() -> void:
 			f.custom_minimum_size.x = 144
 			var b := _opcao(o[1],f,i==_meu(),_entrar.bind(i),194)
 			b.tooltip_text = o[2]
-			if i == 1 and rede and _meu()!=1 and _gente(1).size() >= int(S.elfos.trolls): b.disabled = true; b.modulate.a = .5
 			c.add_child(b)
+		if online_selecao:
+			var pedem: int = _gente(0).filter(func(g): return g.lado == "troll").size(); var vagas := int(S.elfos.trolls)
+			c.add_child(Estilo.texto("Querem ser Troll: %d. %s: %d. Se houver gente demais, o jogo sorteia." % [pedem, "Vaga" if vagas == 1 else "Vagas", vagas], 18, Estilo.MEL, true))
 		return
 	var castle: bool = jogo.id == "castelo"
 	var r := Dados.raca(Dados.pref.raca)

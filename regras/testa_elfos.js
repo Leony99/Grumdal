@@ -40,6 +40,13 @@ const poe = (J, p, x, z) => { p.u.x = p.u.px = x; p.u.z = p.u.pz = z; p.u.rota =
   poe(J, e, t.u.x + 3, t.u.z); const raiz = { t: 'magia', k: 'raiz', x: t.u.x, z: t.u.z }; if (J.ve('elfo', t.u)) { assert.ok(J.ordem(0, raiz)); perto(t.u.preso, 4.5); e.u.cds.raiz = 0; t.u.preso = 0; assert.ok(J.ordem(0, raiz)); perto(t.u.preso, 2.5); }
   e.u.hp = 0; t.u.preso = 0;
 }
+/* ---- a velocidade: multiplica o que se ganha, sem mexer no relógio ---- */
+for (const [vel, ouro, teto, revela] of [[1, 0, 1e6, 60], [2, 300, 1e6, 30], [4, 800, 2e6, 21], [3, 0, 1e6, 60], ['constructor', 0, 1e6, 60]]) {
+  const J = C.novo({ mapa: 'atenas', elfos: 1, trolls: 1, vel, semente: 3, bots: false, jogadores: [{ nome: 'E', lado: 'elfo' }, { nome: 'T', lado: 'troll' }] }), [e, t] = J.js, v = J.vel, c = J.M.clareiras[0], [i, j] = c.muros[0]; assert.equal(v, [2, 4].includes(vel) ? vel : 1); assert.equal(t.ouro, ouro); assert.equal(e.ouro, 30);
+  perto(t.renda, C.CABANA[0].ganha * v); assert.ok(J.ordem(1, { t: 'magia', k: 'revela', x: 20, z: 20 })); perto(t.u.cargas.revela.t, revela);
+  poe(J, e, ...c.dentro); J.ordem(0, { t: 'constroi', k: 'muro', i, j }); anda(J, 31); perto(J.t, 31); const m = e.obras[0]; m.vida = m.hp = 1e4; poe(J, t, ...c.porta); t.ouro = t.ganho = 0; assert.ok(J.ordem(1, { t: 'bater', id: m.id })); const h = m.hp; for (let k = 0; k < 40 && m.hp === h; k++) { t.ouro = 0; J.passo(); } assert.ok(m.hp < h); perto(t.ouro, Math.floor(h - m.hp) * v + t.renda * C.DT, .5);
+  t.ouro = 1e9; J.passo(); assert.equal(t.ouro, teto);
+}
 perto(C.armadura(0), 1); perto(C.armadura(10), 1 / 1.6); perto(C.armadura(-10), 2 - 1 / 1.6);
 
 /* ---- a mesma semente dá a mesma partida ---- */

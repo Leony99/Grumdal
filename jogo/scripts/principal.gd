@@ -161,6 +161,7 @@ func _online(p: PackedStringArray, saida: String) -> void:
 	else: while Rede.sala.lista.any(func(g): return not g.pronto): await get_tree().process_frame
 	await get_tree().create_timer(1.5).timeout; foto.call("_sala"); if hospeda: tela._comecar()
 	while tela is TelaSala and not tela.escolhendo: await get_tree().process_frame
+	if tela is TelaSala and Dados.pref.jogo == "elfos": tela._entrar(1); await get_tree().create_timer(1.5).timeout; foto.call("_escolha")   # os dois pedem o Troll
 	if tela is TelaSala: tela._comecar()
 	while not (tela is TelaPartida and tela.pronto): await get_tree().process_frame
 	await get_tree().create_timer(float(p[2])).timeout; foto.call("_jogo"); print("quadros/s ", Engine.get_frames_per_second(), " · na fila ", Rede.fila.size())

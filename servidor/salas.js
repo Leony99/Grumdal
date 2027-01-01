@@ -223,40 +223,43 @@ class SalaCastelo extends SalaPassos {
 const idVale = v => Number.isInteger(v) && v > 0, quadro = v => Number.isInteger(v) && v >= 0 && v < 400, nivel = v => Number.isInteger(v) && v >= 1 && v <= 40, espaco = v => Number.isInteger(v) && v >= 0 && v < Elfos.Itens.ESPACOS, MADEIRA = [1, 8, 10, 200, -1, -8, -10, -200];
 
 class SalaElfos extends SalaPassos {
-  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = Elfos.MAX_JOGADORES; this.mapa = 'atenas'; this.elfos = 6; this.trolls = 1; this.bots = true; }
+  constructor(codigo) { super(codigo, Elfos); this.jogo = 'elfos'; this.maximo = Elfos.MAX_JOGADORES; this.mapa = 'atenas'; this.elfos = 6; this.trolls = 1; this.vel = 1; this.bots = true; }
   pode() {
     if (!super.pode()) return false;
     if (this.bots) return true;
-    return this.gente.length >= 2 && ['elfo', 'troll'].every(l => this.gente.some(g => g.lado === l || g.lado === 'sorte'));
+    return this.gente.length >= 2;
   }
-  // lado: 'elfo', 'troll' ou 'sorte'. Pedir o Troll só vale se ainda houver lugar
-  perfil(g, m, novo) {
-    if (novo) g.lado = 'sorte'; if (!['elfo', 'troll', 'sorte'].includes(m.lado) || novo) return;
-    if (m.lado !== 'troll' || this.gente.filter(q => q !== g && q.lado === 'troll').length < this.trolls) g.lado = m.lado;
-  }
+  // lado: 'elfo', 'troll' ou 'sorte'. É um pedido: qualquer um pode marcar Troll, e escalar() sorteia quando a partida começa
+  perfil(g, m, novo) { if (novo) g.lado = 'sorte'; else if (['elfo', 'troll', 'sorte'].includes(m.lado)) g.lado = m.lado; }
   cartao(g) { return { lado: g.lado }; }
-  dadosDaSala() { return { mapa: this.mapa, elfos: this.elfos, trolls: this.trolls, bots: this.bots }; }
+  dadosDaSala() { return { mapa: this.mapa, elfos: this.elfos, trolls: this.trolls, vel: this.vel, bots: this.bots }; }
   configurar(m) {
     if (tem(Elfos.MAPAS, m.mapa)) { this.mapa = m.mapa; const [a, b] = Elfos.MAPAS[m.mapa].ideal; this.elfos = Math.max(a, Math.min(b, this.elfos)); }
-    if (Number.isInteger(m.elfos) && m.elfos > 0 && m.elfos <= 11) this.elfos = m.elfos; if (m.trolls === 1 || m.trolls === 2) this.trolls = m.trolls; if (typeof m.bots === 'boolean') this.bots = m.bots;
+    if (Number.isInteger(m.elfos) && m.elfos > 0 && m.elfos <= 11) this.elfos = m.elfos; if (m.trolls === 1 || m.trolls === 2) this.trolls = m.trolls; if ([1, 2, 4].includes(m.vel)) this.vel = m.vel; if (typeof m.bots === 'boolean') this.bots = m.bots;
   }
   // cabe todo mundo: sobe a quantidade de Elfos e, se preciso, o mapa
   ajustar() {
-    const cacam = this.gente.filter(g => g.lado === 'troll'); cacam.slice(this.trolls).forEach(g => { g.lado = 'sorte'; }); const quer = this.gente.filter(g => g.lado === 'elfo').length;
-    this.elfos = Math.max(this.elfos, quer, this.gente.length - this.trolls); if (this.elfos > Elfos.MAPAS[this.mapa].elfos) this.mapa = Object.keys(Elfos.MAPAS).find(k => Elfos.MAPAS[k].elfos >= Math.min(11, this.elfos));
+    this.elfos = Math.max(this.elfos, this.gente.length - this.trolls); if (this.elfos > Elfos.MAPAS[this.mapa].elfos) this.mapa = Object.keys(Elfos.MAPAS).find(k => Elfos.MAPAS[k].elfos >= Math.min(11, this.elfos));
     this.elfos = Math.min(this.elfos, Elfos.MAPAS[this.mapa].elfos);
   }
   opcoes() {
     const o = this.dadosDaSala();
-    // Sem bots, distribui os indecisos entre os lugares restantes sem deixar um lado vazio.
+    // sem computador, os lugares são só os das pessoas, e nenhum lado fica vazio
     if (!o.bots) {
       const n = this.gente.length;
-      o.trolls = Math.max(1, n - o.elfos, this.gente.filter(g => g.lado === 'troll').length);
+      o.trolls = Math.max(1, n - o.elfos, Math.min(this.trolls, n - 1, this.gente.filter(g => g.lado === 'troll').length));
       o.elfos = n - o.trolls;
     }
     return o;
   }
-  jogador(g) { return { nome: g.nome, lado: g.lado }; }
+  montar(semente) { this.escalar(); super.montar(semente); }
+  // sorteia os Trolls entre quem pediu. Se faltar gente para as vagas, completa com quem deixou "Tanto faz" e, por último, com quem pediu Elfo
+  escalar() {
+    const o = this.opcoes(), fila = []; for (const l of ['troll', 'sorte', 'elfo']) { const g = this.gente.filter(q => q.lado === l); while (g.length) fila.push(g.splice(Math.floor(Math.random() * g.length), 1)[0]); }
+    const pedem = this.gente.filter(g => g.lado === 'troll').length, n = Math.max(Math.min(pedem, o.trolls), this.bots ? this.gente.length - o.elfos : o.trolls);
+    this.escalados = new Map(fila.map((g, i) => [g, i < n ? 'troll' : g.lado === 'troll' ? 'elfo' : g.lado]));
+  }
+  jogador(g) { return { nome: g.nome, lado: this.escalados.get(g) }; }
   ler(m) {
     const ponto = num(m.x) && num(m.z), alvo = idVale(m.id);
     switch (m.t) {

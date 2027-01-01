@@ -6,7 +6,10 @@
   const no = typeof module !== 'undefined' && module.exports, T0 = no ? require('./elfos_tabela.js') : g.TabelaElfos, DESENHOS = no ? require('./elfos_mapas.js') : g.MapasElfos, Itens = no ? require('./itens.js') : g.Itens;
   const DT = .1, L = 1.6, U = L / 64;   // L: lado de um quadro. U: uma medida do Dota na nossa (64 dela são um quadro)
   const MATA = 0, ESTRADA = 1, CLAREIRA = 2, TOCA = 3, ARVORE = 4, VEDADO = 5;   // ESTRADA: chão fora das bases. CLAREIRA: dentro de uma base. ARVORE: de colher, barra o caminho e a vista. VEDADO: a entrada das bases, onde não se constrói
-  const TETO = 1e6, LB = 64000;   // ninguém guarda mais que isto de ouro nem de madeira; quanto vale em ouro uma madeira na cabana do Troll
+  const LB = 64000;   // quanto vale em ouro uma madeira na cabana do Troll
+  /* A velocidade da partida, como no mapa do Dota: o relógio anda igual. vezes: o que todos ganham de ouro e madeira. troll: ouro com que ele começa.
+     cedo: até quando quem cai só volta como Anjo. teto: o máximo de ouro e de madeira que se guarda. anda: a maior velocidade. golpe e volta: quanto enche e quanto sobra da barra antifeed. recarga: das magias e dos itens do Troll */
+  const VELOCIDADES = { 1: { vezes: 1, troll: 0, cedo: 300, teto: 1e6, anda: 550, golpe: 2, volta: .75, recarga: 1 }, 2: { vezes: 2, troll: 300, cedo: 240, teto: 1e6, anda: 650, golpe: 2.5, volta: .5, recarga: .5 }, 4: { vezes: 4, troll: 800, cedo: 180, teto: 2e6, anda: 900, golpe: 3, volta: 0, recarga: .35 } };
 
   /* ---- mapas ---- */
   const MAPAS = {}; for (const k in DESENHOS) { const d = DESENHOS[k]; MAPAS[k] = { nome: d.nome, tema: d.tema, tam: d.duelo ? 'Duelo' : 'Grande', elfos: d.duelo ? 1 : 11, ideal: d.duelo ? [1, 1] : [3, 11], duelo: !!d.duelo, bases: d.bases.length }; }
@@ -40,7 +43,7 @@
       onda: { nome: 'Onda de Fúria', texto: 'Empurra para longe os Elfos e Anjos que estiverem colados em você.', cd: 3, raio: 300 }
     },
     troll: {
-      revela: { nome: 'Revelar Área', texto: 'Mostra por 15 s tudo o que houver num círculo enorme, em qualquer lugar do mapa. Guarda 2 cargas; cada uma volta em 60 s.', cd: 60, alvo: 'chao', raio: 2400, dur: 15, cargas: 2 },
+      revela: { nome: 'Revelar Área', texto: 'Mostra por 15 s tudo o que houver num círculo enorme, em qualquer lugar do mapa. Guarda 2 cargas.', cd: 60, alvo: 'chao', raio: 2400, dur: 15, cargas: 2 },
       sumir: { nome: 'Invisibilidade', texto: 'Fica invisível e muito mais rápido por 20 s, ou até bater. Só a Torre da Visão enxerga.', cd: 25, dur: 20, vel: 300 },
       teleporte: { nome: 'Teleporte', texto: 'Depois de 2,8 s parado, volta para a base.', cd: 40, canal: 2.8 },
       onda: { nome: 'Onda de Fúria', texto: 'Empurra para longe os Elfos e Anjos que estiverem colados em você.', cd: 3, raio: 150 }
@@ -56,12 +59,12 @@
   };
   // de que raça é cada boneco deste jogo, e qual boneco dela é usado
   const ELENCO = { elfo: ['elfo', 'druida'], fada: ['elfo', 'fada'], wisp: ['elfo', 'wisp'], trab: ['elfo', 'pm_elfo_engenheiro_1'], troll: ['troll', 'brigao'], hiena: ['troll', 'hiena'] };
-  const TROLL = { vida: 500, dano: 5, vel: 380, ve: 1200, longe: 370, alc: 1.7, bate: 1.7, solta: 30, ouro: 0, duelo: 60 }, ENT = { vida: 1, vel: 360, ve: 1200, conserta: 2, mao: 5 }, HIENA = { vida: 500, dano: 5, vel: 330, ve: 800, volta: 60, parte: .4, cedo: .2 }, FADA = { vida: 25, regen: .1, vel: 300, ve: 1400, volta: 10 };
+  const TROLL = { vida: 500, dano: 5, vel: 380, ve: 1200, longe: 370, alc: 1.7, bate: 1.7, solta: 30, duelo: 60 }, ENT = { vida: 1, vel: 360, ve: 1200, conserta: 2, mao: 5 }, HIENA = { vida: 500, dano: 5, vel: 330, ve: 800, volta: 60, parte: .4, cedo: .2 }, FADA = { vida: 25, regen: .1, vel: 300, ve: 1400, volta: 10 };
   // a cabana do Troll: o que cada nível custa e quanto dá a cada Troll e Lobo por segundo. cad: soma no ritmo de todos; troca: passa sozinha o ouro que sobra para madeira
   const CABANA = [{ ganha: 1 }, { ouro: 190, ganha: 2 }, { ouro: 320, ganha: 4 }, { ouro: 480, ganha: 8 }, { madeira: 96, ganha: 1024, cad: 200, troca: 1 }, { madeira: 256, ganha: 2048, cad: 200, troca: 1 }], CABANA1 = [{ ganha: 1 }, { ouro: 180, ganha: 2 }, { ouro: 300, ganha: 4 }, { ouro: 480, ganha: 8 }, { ouro: 1200, ganha: 16 }];
   for (const l of [CABANA, CABANA1]) for (const n of l) { n.ouro ||= 0; n.madeira ||= 0; }
-  const FONTE = { raio: 900, cura: .004 / .03 }, VEL_MAX = 550, CAD = [20, 600], TIRO = 1250, WISP = { vel: 240, max: 15, dura: 900, ate: 2400 }, DOURADO = { madeira: 2, dura: 300, max: 15, vida: 10, arm: 10 }, CONSTRUTOR = { vel: 270, ve: 400 };
-  const INICIO = { ouro: 30 }, MADEIRA = { base: 150, sobe: 5, menos: 15, min: 10 }, VENDA = .5, CEDO = 300, ANTIFEED = { golpe: 2, dura: 60, volta: .75 }, CAIU = { ouro: .1, bandeira: 60 };
+  const FONTE = { raio: 900, cura: .004 / .03 }, CAD = [20, 600], TIRO = 1250, WISP = { vel: 240, max: 15, dura: 900, ate: 2400 }, DOURADO = { madeira: 2, dura: 300, max: 15, vida: 10, arm: 10 }, CONSTRUTOR = { vel: 270, ve: 400 };
+  const INICIO = { ouro: 30 }, MADEIRA = { base: 150, sobe: 5, menos: 15, min: 10 }, VENDA = .5, ANTIFEED = { dura: 60 }, CAIU = { ouro: .1, bandeira: 60 };
   const CORES = ['#2f6fe0', '#22a6c9', '#7b5be0', '#37a04a', '#e0b52e', '#d13f8c', '#8fce3a', '#5b8fd6', '#c77bff', '#2fc49a', '#f0a04a'], COR_TROLL = ['#d8342c', '#e8622a'];
   const NOMES = ['Dona Figueira', 'Seu Ipê', 'Zé Jatobá', 'Tia Peroba', 'Cida Samambaia', 'Vovó Raiz', 'Chico Galho', 'Beto Broto', 'Rita Mangue', 'Juca Pinheiro', 'Nega Aroeira', 'Tonho Casca'], NOMES_T = ['Grumbo', 'Zanzibuka', 'Rasga-Mato'];
   const lista = (n, f) => Array.from({ length: n }, (_, i) => f(i)), armadura = a => a >= 0 ? 1 / (1 + .06 * a) : 2 - 1 / (1 - .06 * a);   // quanto do golpe passa por esta defesa
@@ -90,10 +93,11 @@
 
   /* jogadores: pessoas na sala, em ordem. lado: 'elfo', 'troll' ou nada (sorteia). elfos e trolls: quantos de cada na partida
      bots: o computador completa as vagas; sem isso elas ficam vazias, e só o lado sem ninguém ganha um computador */
-  function novo({ mapa = 'atenas', elfos = 3, trolls = 1, dif = 1, semente = Math.floor(Date.now() % 1e9), jogadores = [], lado = 'elfo', humano = true, bots = true } = {}) {
+  function novo({ mapa = 'atenas', elfos = 3, trolls = 1, dif = 1, semente = Math.floor(Date.now() % 1e9), jogadores = [], lado = 'elfo', humano = true, bots = true, vel = 1 } = {}) {
+    if (!Object.hasOwn(VELOCIDADES, vel)) vel = 1; const V = VELOCIDADES[vel];
     if (!Object.hasOwn(MAPAS, mapa)) mapa = 'atenas'; const M = montarMapa(mapa), { W, H, t: chao } = M, NIVEIS = M.D.duelo ? CABANA1 : CABANA; trolls = trolls === 2 && !M.D.duelo ? 2 : 1; elfos = Math.max(1, Math.min(M.D.elfos, Math.floor(elfos) || 1)); let s = semente >>> 0 || 1;
     const rnd = () => { s = s + 0x6D2B79F5 | 0; let q = Math.imul(s ^ s >>> 15, 1 | s); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }, mistura = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const J = { t: 0, passos: 0, mapa, M, dif, semente, js: [], obras: [], voo: [], luz: [], ev: [], fim: null, preco: MADEIRA.base, cabana: 1, NIVEIS, versao: 1, rnd }; let ids = 1, av = 1;   // luz: círculos revelados. av: muda quando alguma torre nasce, evolui ou cai (refaz as auras)
+    const J = { t: 0, passos: 0, mapa, M, dif, vel, V, semente, js: [], obras: [], voo: [], luz: [], ev: [], fim: null, preco: MADEIRA.base, cabana: 1, NIVEIS, versao: 1, rnd }; let ids = 1, av = 1;   // luz: círculos revelados. av: muda quando alguma torre nasce, evolui ou cai (refaz as auras)
     const dono = new Array(W * H).fill(null), dentro = (i, j) => i >= 0 && j >= 0 && i < W && j < H, quadro = v => Math.floor(v / L);
     const solo = (i, j) => dentro(i, j) && chao[j * W + i] !== MATA && chao[j * W + i] !== ARVORE, livre1 = (i, j) => solo(i, j) && !dono[j * W + i], livre3 = (i, j) => solo(i, j) && (!dono[j * W + i] || dono[j * W + i].k === 'muro'), livre2 = (i, j) => livre1(i, j) && livre1(i - 1, j) && livre1(i, j - 1) && livre1(i - 1, j - 1);   // 2: centro no canto (i, j)
     const passa = { 1: livre1, 2: livre2, 3: livre3 };   // 1: um quadro livre. 2: Troll e Lobo, que não cabem em vão de 1 quadro. 3: Elfo, para quem a Muralha é um portão
@@ -105,14 +109,15 @@
     const nomes = mistura(NOMES.slice()), nomesT = mistura(NOMES_T.slice()); while (T.length < (bots ? trolls : 1)) T.push({ nome: nomesT.pop() }); while (E.length < (bots ? elfos : 1)) E.push({ nome: nomes.pop() });
     // a ordem dos jogadores é a da sala: as pessoas primeiro
     for (const q of [...quem.filter(q => T.includes(q) || E.includes(q)), ...T.filter(q => !q.humano), ...E.filter(q => !q.humano)]) {
-      const troll = T.includes(q), v = troll ? T.indexOf(q) : E.indexOf(q), p = { i: J.js.length, v, nome: q.nome, lado: troll ? 'troll' : 'elfo', papel: troll ? 'troll' : 'elfo', cor: troll ? COR_TROLL[v] : CORES[v], humano: !!q.humano, bot: false, ouro: troll ? M.D.duelo ? TROLL.duelo : TROLL.ouro : INICIO.ouro, madeira: 0, bolsa: Itens.nova(), troca: true, vidas: 1, quedas: 0, renda: 0, rendaM: 0, ganho: 0, ganhoTotal: 0, abates: 0, obras: [], wisps: [], dourados: [], trab: null, treina: null, semBandeira: -99, u: null, morreu: 0, escolher: 0, ia: { pensa: 1 + rnd(), base: null, alvo: null, visto: {}, medo: -99, brio: .2 + rnd() * .2, perda: 0, hp: 0, viu: 0, luta: -99, muro: null, ronda: [], rumo: null, sem: -99 } };
+      const troll = T.includes(q), v = troll ? T.indexOf(q) : E.indexOf(q), p = { i: J.js.length, v, nome: q.nome, lado: troll ? 'troll' : 'elfo', papel: troll ? 'troll' : 'elfo', cor: troll ? COR_TROLL[v] : CORES[v], humano: !!q.humano, bot: false, ouro: troll ? M.D.duelo ? TROLL.duelo + (vel === 4 ? V.troll : 0) : V.troll : INICIO.ouro, madeira: 0, bolsa: Itens.nova(), troca: true, vidas: 1, quedas: 0, renda: 0, rendaM: 0, ganho: 0, ganhoTotal: 0, abates: 0, obras: [], wisps: [], dourados: [], trab: null, treina: null, semBandeira: -99, u: null, morreu: 0, escolher: 0, ia: { pensa: 1 + rnd(), base: null, alvo: null, visto: {}, medo: -99, brio: .2 + rnd() * .2, perda: 0, hp: 0, viu: 0, luta: -99, muro: null, ronda: [], rumo: null, sem: -99 } };
       J.js.push(p);
     }
     const elfosDe = () => J.js.filter(p => p.lado === 'elfo'), trollsDe = () => J.js.filter(p => p.lado === 'troll'), nE = E.length, nT = T.length;
     J.meu = J.js.findIndex(p => p.humano); if (J.meu < 0) J.meu = 0;
     // a dificuldade mexe só com o computador do outro lado: o aliado joga sempre no normal. Sem ninguém jogando, ela vale para o Troll
     const contra = p => { const g = J.js.filter(q => q.humano), lado = q => q.eraElfo ? 'elfo' : q.lado; return !(p.humano && !p.bot) && (g.length ? !g.some(q => lado(q) === lado(p)) : p.lado === 'troll'); }, folga = p => contra(p) ? [.7, 1, 1.8, 2.75][dif] : 1;
-    const ganha = (p, o) => { p.ouro = Math.min(TETO, p.ouro + o); p.ganho += o; }, poeM = (p, m) => { p.madeira = Math.min(TETO, p.madeira + m); };
+    J.recarga = (p, s) => p.papel === 'troll' ? s * V.recarga : s;
+    const ganha = (p, o) => { p.ouro = Math.min(V.teto, p.ouro + o); p.ganho += o; }, poeM = (p, m) => { p.madeira = Math.min(V.teto, p.madeira + m); };
     // quanto alguém do lado do Troll tem ao todo, em ouro: bolso, madeira e itens
     const valor = J.valor = p => p.ouro + p.madeira * LB + p.bolsa.reduce((s, q) => s + (q ? ITENS[q.k].ouro + ITENS[q.k].madeira * LB : 0), 0);
 
@@ -121,10 +126,10 @@
     function corpo(p, x, z) { const [a, b] = achaLivre(p.lado === 'troll' ? 2 : 1, x, z, 14) || [x / L, z / L], tam = p.lado === 'troll' ? 2 : 3, u = feito(p.papel, p, tam === 2 ? a * L : (a + .5) * L, tam === 2 ? b * L : (b + .5) * L, tam); p.u = u; if (p.papel === 'troll') u.cargas = { revela: { n: 2, t: 0 } }; contas(p, true); return u; }
     function contas(p, cheio) {
       const u = p.u, B = (k, m = 0) => Itens.soma(p.bolsa, ITENS, k) + m, cab = NIVEIS[J.cabana - 1];
-      if (p.lado === 'troll') { const D = p.papel === 'troll' ? TROLL : HIENA; p.st = { vida: D.vida + B('vida'), dano: D.dano + B('dano'), cad: Math.min(CAD[1], 100 + B('cad') + (cab.cad || 0)), regen: B('regen'), arm: B('arm'), vel: Math.min(VEL_MAX, D.vel + B('vel')), magica: Math.min(75, B('magica')), semReparo: Itens.maior(p.bolsa, ITENS, 'semReparo') }; }
+      if (p.lado === 'troll') { const D = p.papel === 'troll' ? TROLL : HIENA; p.st = { vida: D.vida + B('vida'), dano: D.dano + B('dano'), cad: Math.min(CAD[1], 100 + B('cad') + (cab.cad || 0)), regen: B('regen'), arm: B('arm'), vel: Math.min(V.anda, D.vel + B('vel')), magica: Math.min(75, B('magica')), semReparo: Itens.maior(p.bolsa, ITENS, 'semReparo') }; }
       else { const D = p.papel === 'fada' ? FADA : ENT; p.st = { vida: D.vida, dano: 0, cad: 100, regen: D.regen || 0, arm: 0, vel: D.vel, magica: 0, semReparo: 0 }; }
       if (u) { const f = cheio ? 1 : u.hp / u.vida; u.vida = p.st.vida; u.hp = u.vida * f; }
-      p.renda = 0; p.rendaM = 0; if (p.papel === 'elfo') { for (const b of p.obras) if (!b.obra) p.renda += nivel(b).ganha || 0; for (const w of p.wisps) if (w.colhe) p.rendaM += WISPS[w.nv - 1].colhe; } else if (p.lado === 'troll') p.renda = cab.ganha;
+      p.renda = 0; p.rendaM = 0; if (p.papel === 'elfo') { for (const b of p.obras) if (!b.obra) p.renda += (nivel(b).ganha || 0) * vel; for (const w of p.wisps) if (w.colhe) p.rendaM += WISPS[w.nv - 1].colhe * vel; } else if (p.lado === 'troll') p.renda = cab.ganha * vel;
     }
     const chefe = () => trollsDe().find(p => p.papel === 'troll' && vivo(p)) || trollsDe().find(p => p.papel === 'troll'), nivel = b => OBRAS[b.k].nv[b.nv - 1], vivo = p => !!p.u && !p.u.morto;
     const d2 = (a, b) => { const x = a.x - b.x, z = a.z - b.z; return x * x + z * z; }, perto = (a, b, r) => d2(a, b) < r * r, dist = (a, b) => Math.sqrt(d2(a, b));
@@ -187,7 +192,7 @@
     J.acerta = acerta;
     const parar = u => { u.rota = null; u.meta = null; };
     // em quanto cada um anda agora: soma a pressa e a invisibilidade, e tira o gelo
-    const velDe = u => { if (u.k === 'trab') return CONSTRUTOR.vel * U; const M1 = MAGIAS[u.p.papel]; let v = u.p.st.vel + (u.some > 0 && M1.sumir ? M1.sumir.vel : 0) + (u.pressa > 0 ? MAGIAS.fada.pressa.vel : 0), g = 0; for (const q of u.gelos) g += q.v; return Math.max(100, Math.min(VEL_MAX, v) * (1 - Math.min(.9, g / 100)) * (u.lento > 0 ? .5 : 1)) * U; }; J.velDe = velDe;
+    const velDe = u => { if (u.k === 'trab') return CONSTRUTOR.vel * U; const M1 = MAGIAS[u.p.papel]; let v = u.p.st.vel + (u.some > 0 && M1.sumir ? M1.sumir.vel : 0) + (u.pressa > 0 ? MAGIAS.fada.pressa.vel : 0), g = 0; for (const q of u.gelos) g += q.v; return Math.max(100, Math.min(V.anda, v) * (1 - Math.min(.9, g / 100)) * (u.lento > 0 ? .5 : 1)) * U; }; J.velDe = velDe;
     function andar(u) {
       u.px = u.x; u.pz = u.z; u.anda = 0; if (!u.rota || u.preso > 0 || u.para > 0) return; if (u.versao !== J.versao && u.meta && ((u.nov -= DT) < .9 || u.rota.length && !reta(u.tam, u.x, u.z, u.rota[0][0], u.rota[0][1]))) irPara(u, u.meta[0], u.meta[1]);   // algo mudou no mapa: refaz o caminho logo, e já, se foi erguido bem na frente
       let falta = velDe(u) * DT;
@@ -226,7 +231,7 @@
     const arvoreLivre = (p, de) => { const base = M.de[quadro(de.z) * W + quadro(de.x)] - 1; let m = null, md = 1e18; for (const a of M.arvores) { const x = (a.i + 1) * L - de.x, z = (a.j + 1) * L - de.z, d = x * x + z * z + (a.base >= 0 && a.base === base ? 0 : 400); if (d < md && !usada.has(chave(a))) { md = d; m = a; } } return m; };
     function some1(w) { w.morta = true; const l = w.ouro ? w.p.dourados : w.p.wisps, i = l.indexOf(w); if (i >= 0) l.splice(i, 1); if (w.arv) usada.delete(chave(w.arv)); }
     function colher(w, x, z, a) { if (w.arv) usada.delete(chave(w.arv)); w.arv = a; usada.add(chave(a)); w.i = a.i; w.j = a.j; w.colhe = false; w.dx = x; w.dz = z; w.x = (a.i + 1) * L; w.z = (a.j + 1) * L; const c = w.x - x, b = w.z - z; w.sai = J.t; w.chega = J.t + Math.sqrt(c * c + b * b) / (WISP.vel * U); }
-    J.semWisp = (p, nv) => { const b = naturezaDe(p); return !b ? 'arvore' : nv > 8 ? 'nao' : p.wisps.length >= WISP.max ? 'cheio' : nv < 7 && J.t > WISP.ate ? 'tarde' : ''; };
+    J.semWisp = (p, nv) => { const b = naturezaDe(p); return !b ? 'arvore' : nv > 8 ? 'nao' : p.wisps.length >= WISP.max ? 'cheio' : nv < 7 && J.t > WISP.ate / vel ? 'tarde' : ''; };
     const novoWisp = (p, nv, x, z) => ({ id: ids++, k: 'wisp', p, nv, n: 1, x, z, vida: nv ? WISPS[nv - 1].vida : DOURADO.vida, hp: nv ? WISPS[nv - 1].vida : DOURADO.vida, arm: nv ? WISPS[nv - 1].arm || 0 : DOURADO.arm, ate: nv && nv < 7 ? J.t + WISP.dura : nv ? 1e9 : J.t + DOURADO.dura, ult: -99, arv: null, morta: false });
     function compraWisp(p, nv) { if (p.papel !== 'elfo' || !Number.isInteger(nv) || !WISPS[nv - 1] || J.semWisp(p, nv)) return false; const b = naturezaDe(p), a = arvoreLivre(p, b); if (!a || !paga(p, WISPS[nv - 1].ouro, 0)) return false; const w = novoWisp(p, nv, b.x, b.z); colher(w, b.x, b.z, a); p.wisps.push(w); contas(p); J.ev.push({ t: 'wisp', p, w, b }); return true; }
     J.semDourado = p => !naturezaDe(p) ? 'arvore' : p.dourados.length + quantas(p, 'mina') >= DOURADO.max ? 'cheio' : '';
@@ -249,17 +254,17 @@
     /* ---- golpes ---- */
     function ferirObra(b, d, p) {   // devolve o dano que entrou: cada ponto vira um de ouro, a não ser com a barra antifeed cheia
       if (b.morta || b.duro > 0) return 0; const e = Math.min(b.hp, d * armadura(nivel(b).arm || 0)); b.hp -= e; b.ult = J.t; b.p.ia.medo = J.t; let o = Math.floor(e);
-      if (b.k === 'muro' && nivel(b).mana) { if (b.seco > J.t) o = 0; else if ((b.mana += ANTIFEED.golpe) >= nivel(b).mana) { b.mana = nivel(b).mana * ANTIFEED.volta; b.seco = J.t + ANTIFEED.dura; J.ev.push({ t: 'seco', b, p }); } }
-      if (p.st.semReparo) b.semReparo = Math.max(b.semReparo, p.st.semReparo); ganha(p, o * folga(p)); if (b.hp <= .001) tirar(b, 'queda'); return o;
+      if (b.k === 'muro' && nivel(b).mana) { if (b.seco > J.t) o = 0; else if ((b.mana += V.golpe) >= nivel(b).mana) { b.mana = nivel(b).mana * V.volta; b.seco = J.t + ANTIFEED.dura; J.ev.push({ t: 'seco', b, p }); } }
+      if (p.st.semReparo) b.semReparo = Math.max(b.semReparo, p.st.semReparo); ganha(p, o * vel * folga(p)); if (b.hp <= .001) tirar(b, 'queda'); return o;
     }
-    function ferirWisp(w, d, p) { if (w.morta) return 0; const e = Math.min(w.hp, d * armadura(w.arm)); w.hp -= e; w.ult = J.t; ganha(p, Math.floor(e) * folga(p)); if (w.hp > .001) return e; some1(w); contas(w.p); J.ev.push({ t: 'apaga', w, p }); return e; }
+    function ferirWisp(w, d, p) { if (w.morta) return 0; const e = Math.min(w.hp, d * armadura(w.arm)); w.hp -= e; w.ult = J.t; ganha(p, Math.floor(e) * vel * folga(p)); if (w.hp > .001) return e; some1(w); contas(w.p); J.ev.push({ t: 'apaga', w, p }); return e; }
     function ferirTrab(u, d, p) { u.hp -= d * armadura(TRABALHADORES[u.nv - 1].arm); u.ult = J.t; if (u.hp > 0 || u.morto) return; u.morto = DT; u.p.trab = null; J.ev.push({ t: 'morte', u, por: p }); }
     function ferir(u, d, por, magico) {
       if (u.morto || J.fim) return; if (u.k === 'trab') return ferirTrab(u, d, por); u.hp -= magico ? d * (1 - (u.p.st.magica || 0) / 100) : d * armadura(u.p.st.arm + u.ef.arm); u.ult = J.t; if (u.canal && u.faz !== 'teleporte') u.canal = 0; if (u.hp > 0) return; u.hp = 0; u.morto = DT; parar(u); u.ordem = null; J.ev.push({ t: 'morte', u, por }); const p = u.p; p.morreu = J.t; p.quedas++; if (por) por.abates++;
       if (p.papel === 'troll') p.vidas = 0;
       else if (p.papel === 'hiena') { p.volta = J.t + HIENA.volta * p.quedas; if (por) ganha(por, Math.max(valor(p) * .7, J.t)); }
       else if (p.papel === 'fada') { p.volta = J.t + FADA.volta * p.quedas; if (por) ganha(por, Math.max(p.ouro, J.t) / 4); p.ouro = 0; }
-      else { p.vidas = 0; if (por) ganha(por, p.ouro * CAIU.ouro); p.ouro = p.madeira = 0; for (const b of p.obras.slice()) tirar(b, 'murcha'); for (const w of [...p.wisps, ...p.dourados]) some1(w); p.trab = p.treina = null; p.quedas = 0; p.escolher = J.t + (J.t < CEDO ? 3 : 12); }
+      else { p.vidas = 0; if (por) ganha(por, p.ouro * CAIU.ouro); p.ouro = p.madeira = 0; for (const b of p.obras.slice()) tirar(b, 'murcha'); for (const w of [...p.wisps, ...p.dourados]) some1(w); p.trab = p.treina = null; p.quedas = 0; p.escolher = J.t + (J.t < V.cedo ? 3 : 12); }
       acabou();
     }
     function acabou() { if (J.fim) return; const e = J.js.some(p => p.papel === 'elfo' && p.vidas > 0), t = J.js.some(p => p.papel === 'troll' && p.vidas > 0); if (!e) J.fim = { lado: 'troll', t: J.t, por: 'caca' }; else if (!t) J.fim = { lado: 'elfo', t: J.t, por: 'queda' }; if (J.fim) J.ev.push({ t: 'fim' }); }
@@ -267,7 +272,7 @@
     const naLoja = (i, j) => i >= M.toca.X && j >= M.toca.Z && i < M.toca.X + M.toca.IX && j < M.toca.Z + M.toca.IZ, naToca = J.naToca = p => vivo(p) && naLoja(quadro(p.u.x), quadro(p.u.z));
     const ceu = () => { const l = M.anjos.length ? M.anjos : M.clareiras.map(c => [Math.floor(c.porta[0] / L), Math.floor(c.porta[1] / L)]), [i, j] = l[Math.floor(rnd() * l.length)]; return [(i + .5) * L, (j + .5) * L]; };
     function renascer(p, papel) {
-      const m = chefe(); p.escolher = 0; p.papel = papel; p.eraElfo = true; p.lado = papel === 'hiena' ? 'troll' : 'elfo'; p.ouro = p.madeira = 0; if (papel === 'hiena') { p.cor = COR_TROLL[0]; p.bolsa = Itens.nova(); const v = m ? valor(m) * (J.t <= 600 ? HIENA.cedo : HIENA.parte) : 0; p.madeira = Math.min(TETO, Math.floor(v / LB)); p.ouro = Math.min(TETO, Math.floor(v - Math.floor(v / LB) * LB)); corpo(p, M.toca.x, M.toca.z + 4); } else corpo(p, ...ceu()); J.ev.push({ t: 'renasce', p });
+      const m = chefe(); p.escolher = 0; p.papel = papel; p.eraElfo = true; p.lado = papel === 'hiena' ? 'troll' : 'elfo'; p.ouro = p.madeira = 0; if (papel === 'hiena') { p.cor = COR_TROLL[0]; p.bolsa = Itens.nova(); const v = m ? valor(m) * (J.t <= 600 ? HIENA.cedo : HIENA.parte) : 0; p.madeira = Math.min(V.teto, Math.floor(v / LB)); p.ouro = Math.min(V.teto, Math.floor(v - Math.floor(v / LB) * LB)); corpo(p, M.toca.x, M.toca.z + 4); } else corpo(p, ...ceu()); J.ev.push({ t: 'renasce', p });
     }
 
     /* ---- ordens: a única porta de entrada, conferida aqui dentro ---- */
@@ -276,16 +281,16 @@
     const ordem = J.ordem = (i, m) => {
       const p = J.js[i]; if (!p || J.fim || !m) return false; const u = p.u;
       if (m.t === 'bot') { p.bot = !!m.v; return true; }
-      if (m.t === 'papel') { if (!p.escolher || !['hiena', 'fada'].includes(m.v) || m.v === 'hiena' && J.t < CEDO) return false; renascer(p, m.v); return true; }
+      if (m.t === 'papel') { if (!p.escolher || !['hiena', 'fada'].includes(m.v) || m.v === 'hiena' && J.t < V.cedo) return false; renascer(p, m.v); return true; }
       if (u.morto) return false;
       if (p.lado === 'troll') switch (m.t) {   // a loja e a bolsa
         case 'item': { if (!Object.hasOwn(ITENS, m.k) || !naToca(p) || Itens.recusa(p.bolsa, ITENS, m.k)) return false; const I = ITENS[m.k]; if (!paga(p, I.ouro, I.madeira)) return false; Itens.poe(p.bolsa, m.k); contas(p); J.ev.push({ t: 'item', p, k: m.k }); return true; }
-        case 'vendeItem': { if (!naToca(p)) return false; const q = Itens.tira(p.bolsa, m.v); if (!q) return false; p.ouro = Math.min(TETO, p.ouro + ITENS[q.k].ouro); poeM(p, ITENS[q.k].madeira); contas(p); J.ev.push({ t: 'vendeu', p, k: q.k }); return true; }
+        case 'vendeItem': { if (!naToca(p)) return false; const q = Itens.tira(p.bolsa, m.v); if (!q) return false; p.ouro = Math.min(V.teto, p.ouro + ITENS[q.k].ouro); poeM(p, ITENS[q.k].madeira); contas(p); J.ev.push({ t: 'vendeu', p, k: q.k }); return true; }
         case 'trocaItem': return Itens.troca(p.bolsa, m.v, m.w);
-        case 'usaItem': { const q = Itens.certo(p.bolsa, m.v) && p.bolsa[m.v], I = q && ITENS[q.k]; if (!I || !I.usa || q.cd > 0 || u.mudo > 0 || !noMapa(m)) return false; q.cd = I.cd; J.luz.push({ lado: p.lado, x: m.x, z: m.z, r: I.raio * U, ate: J.t + I.dur }); J.ev.push({ t: 'usou', p, k: q.k, x: m.x, z: m.z, r: I.raio * U }); return true; }
+        case 'usaItem': { const q = Itens.certo(p.bolsa, m.v) && p.bolsa[m.v], I = q && ITENS[q.k]; if (!I || !I.usa || q.cd > 0 || u.mudo > 0 || !noMapa(m)) return false; q.cd = J.recarga(p, I.cd); J.luz.push({ lado: p.lado, x: m.x, z: m.z, r: I.raio * U, ate: J.t + I.dur }); J.ev.push({ t: 'usou', p, k: q.k, x: m.x, z: m.z, r: I.raio * U }); return true; }
         case 'cabana': { const n = NIVEIS[J.cabana]; if (!n || p.papel !== 'troll' || !pertoDaCabana(p) || !paga(p, n.ouro, n.madeira)) return false; J.cabana++; for (const q of trollsDe()) if (q.u) contas(q); J.ev.push({ t: 'cabana', p }); return true; }
         case 'troca': p.troca = !!m.v; return true;
-        case 'madeira': { if (![1, 8, -1, -8].includes(m.q) || !pertoDaCabana(p)) return false; if (m.q > 0 ? !paga(p, m.q * LB, 0) : !paga(p, 0, -m.q)) return false; if (m.q > 0) poeM(p, m.q); else p.ouro = Math.min(TETO, p.ouro - m.q * LB); J.ev.push({ t: 'madeira', p, q: m.q }); return true; }
+        case 'madeira': { if (![1, 8, -1, -8].includes(m.q) || !pertoDaCabana(p)) return false; if (m.q > 0 ? !paga(p, m.q * LB, 0) : !paga(p, 0, -m.q)) return false; if (m.q > 0) poeM(p, m.q); else p.ouro = Math.min(V.teto, p.ouro - m.q * LB); J.ev.push({ t: 'madeira', p, q: m.q }); return true; }
       }
       switch (m.t) {
         case 'ir': if (!noMapa(m) || u.canal && u.faz === 'teleporte') return false; u.canal = 0; u.ordem = { t: 'ir' }; u.alvo = null; u.golpe = 0; irPara(u, m.x, m.z); return true;
@@ -301,8 +306,8 @@
         case 'mina': return Number.isInteger(m.nv) && !!erguer(p, 'mina', m.i, m.j, m.nv);
         case 'conserta': { const b = obraDe(m.id); if (!b) return false; u.ordem = { t: 'conserta', b }; if (beira(u, b) > ENT.mao * ENT.mao * .5) irPara(u, b.x, b.z); if (p.trab && b.p === p) p.trab.ordem = { t: 'conserta', b }; return true; }
         case 'evolui': { const b = obraDe(m.id); if (!b || b.p !== p || J.porqueEvoluir(b, m.v)) return false; const n = OBRAS[b.k].nv[m.v - 1]; if (!paga(p, n.ouro, n.madeira)) return false; b.gasto += n.ouro; b.sobe = { v: m.v, falta: n.t, dur: n.t }; J.ev.push({ t: 'sobe', p, b }); return true; }
-        case 'vende': { const b = obraDe(m.id), w = !b && [...p.wisps, ...p.dourados].find(w => w.id === m.id); if (w) { some1(w); contas(p); J.ev.push({ t: 'vendido', p, w }); return true; } if (!b || b.p !== p) return false; p.ouro = Math.min(TETO, p.ouro + Math.floor(b.gasto * VENDA)); tirar(b, 'vende'); return true; }
-        case 'madeira': { if (![10, 200, -10, -200].includes(m.q) || !maior(p, 'mercador')) return false; const [o, d] = J.contaMadeira(m.q); if (m.q > 0 ? !paga(p, o, 0) : !paga(p, 0, -m.q)) return false; if (m.q > 0) poeM(p, m.q); else p.ouro = Math.min(TETO, p.ouro + o); J.preco = Math.max(MADEIRA.min, J.preco + d); J.ev.push({ t: 'madeira', p, q: m.q }); return true; }
+        case 'vende': { const b = obraDe(m.id), w = !b && [...p.wisps, ...p.dourados].find(w => w.id === m.id); if (w) { some1(w); contas(p); J.ev.push({ t: 'vendido', p, w }); return true; } if (!b || b.p !== p) return false; p.ouro = Math.min(V.teto, p.ouro + Math.floor(b.gasto * VENDA)); tirar(b, 'vende'); return true; }
+        case 'madeira': { if (![10, 200, -10, -200].includes(m.q) || !maior(p, 'mercador')) return false; const [o, d] = J.contaMadeira(m.q); if (m.q > 0 ? !paga(p, o, 0) : !paga(p, 0, -m.q)) return false; if (m.q > 0) poeM(p, m.q); else p.ouro = Math.min(V.teto, p.ouro + o); J.preco = Math.max(MADEIRA.min, J.preco + d); J.ev.push({ t: 'madeira', p, q: m.q }); return true; }
         case 'wisp': return compraWisp(p, m.nv);
         case 'dourado': return compraDourado(p);
         case 'wispSobe': { const w = Number.isInteger(m.id) && p.wisps.find(w => w.id === m.id), n = w && w.nv >= 8 && WISPS[w.nv]; if (!n || !paga(p, n.ouro, 0)) return false; w.nv++; w.vida = w.hp = n.vida; w.arm = n.arm || 0; contas(p); J.ev.push({ t: 'colher', p, w }); return true; }
@@ -324,8 +329,8 @@
       else if (m.k === 'salto') { if (u.preso > 0) return false; const l = achaLivre(1, x, z, 5); if (!l) return false; J.ev.push({ t: 'some', x: u.x, z: u.z }); u.x = u.px = pos(1, l[0]); u.z = u.pz = pos(1, l[1]); parar(u); u.ordem = null; x = u.x; z = u.z; if (u.k === 'fada') u.some = 0; }
       else if (m.k === 'onda') { for (const q of J.js) if (q !== p && q.lado === 'elfo' && vivo(q) && perto(q.u, u, R)) { const v = q.u, i = v.x - u.x, c = v.z - u.z, d = Math.sqrt(i * i + c * c) || 1, l = achaLivre(1, v.x + i / d * 300 * U, v.z + c / d * 300 * U, 5); if (l) { v.x = v.px = pos(1, l[0]); v.z = v.pz = pos(1, l[1]); parar(v); } } x = u.x; z = u.z; }
       else if (m.k === 'revela') J.luz.push({ lado: p.lado, x, z, r: R, ate: J.t + D.dur }); else if (m.k === 'sumir') { u.some = D.dur; u.alvo = null; u.golpe = 0; } else if (m.k === 'pressa') u.pressa = D.dur;
-      else { if (m.k === 'rouba' && (J.t < CEDO || !perto(u, M.toca, A + 4))) return false; u.canal = D.canal; u.faz = m.k; parar(u); u.ordem = null; u.alvo = null; u.golpe = 0; }
-      if (C) { if (C.n === D.cargas) C.t = D.cd; C.n--; } else u.cds[m.k] = D.cd; J.ev.push({ t: 'magia', p, k: m.k, x, z, b, r: R }); return true;
+      else { if (m.k === 'rouba' && (J.t < V.cedo || !perto(u, M.toca, A + 4))) return false; u.canal = D.canal; u.faz = m.k; parar(u); u.ordem = null; u.alvo = null; u.golpe = 0; }
+      if (C) { if (C.n === D.cargas) C.t = J.recarga(p, D.cd); C.n--; } else u.cds[m.k] = J.recarga(p, D.cd); J.ev.push({ t: 'magia', p, k: m.k, x, z, b, r: R }); return true;
     }
     // o que acontece quando a magia que se faz parado termina
     function canalizou(p, u) {
@@ -337,8 +342,8 @@
     /* ---- o passo de cada corpo ---- */
     const reduz = (u, k) => { if (u[k] > 0) u[k] = Math.max(0, u[k] - DT); };
     function viver(p) {
-      const u = p.u; if (!u) return; if (u.morto) { u.morto += DT; u.px = u.x; u.pz = u.z; if (p.escolher && J.t >= p.escolher) renascer(p, J.t < CEDO || p.humano && !p.bot ? 'fada' : rnd() < .5 ? 'hiena' : 'fada'); else if ((p.papel === 'hiena' || p.papel === 'fada') && J.t >= p.volta) { const cds = u.cds; corpo(p, ...(p.papel === 'hiena' ? [M.toca.x, M.toca.z + 4] : ceu())); p.u.cds = cds; J.ev.push({ t: 'renasce', p }); } return; }
-      for (const k of ['preso', 'mudo', 'para', 'some', 'lento', 'pressa']) reduz(u, k); for (const k in u.cds) reduz(u.cds, k); Itens.passa(p.bolsa, DT); if (u.venenos.length) u.venenos = u.venenos.filter(t => t > J.t); if (u.gelos.length) u.gelos = u.gelos.filter(q => q.ate > J.t); if (u.cargas) for (const k in u.cargas) { const c = u.cargas[k], D = MAGIAS[p.papel][k]; if (c.n < D.cargas && (c.t -= DT) <= 0) { c.n++; c.t = D.cd; } }
+      const u = p.u; if (!u) return; if (u.morto) { u.morto += DT; u.px = u.x; u.pz = u.z; if (p.escolher && J.t >= p.escolher) renascer(p, J.t < V.cedo || p.humano && !p.bot ? 'fada' : rnd() < .5 ? 'hiena' : 'fada'); else if ((p.papel === 'hiena' || p.papel === 'fada') && J.t >= p.volta) { const cds = u.cds; corpo(p, ...(p.papel === 'hiena' ? [M.toca.x, M.toca.z + 4] : ceu())); p.u.cds = cds; J.ev.push({ t: 'renasce', p }); } return; }
+      for (const k of ['preso', 'mudo', 'para', 'some', 'lento', 'pressa']) reduz(u, k); for (const k in u.cds) reduz(u.cds, k); Itens.passa(p.bolsa, DT); if (u.venenos.length) u.venenos = u.venenos.filter(t => t > J.t); if (u.gelos.length) u.gelos = u.gelos.filter(q => q.ate > J.t); if (u.cargas) for (const k in u.cargas) { const c = u.cargas[k], D = MAGIAS[p.papel][k]; if (c.n < D.cargas && (c.t -= DT) <= 0) { c.n++; c.t = J.recarga(p, D.cd); } }
       // as auras das torres mexem com quem passa perto
       if (p.lado === 'troll' && J.passos % 5 === u.id % 5) { const e = { arm: 0, cad: 0, regen: 0 }; for (const b of J.obras) { if (b.k !== 'torre' || b.obra) continue; const n = nivel(b); if (n.auraArm && perto(b, u, n.auraArm[1] * U)) e.arm = Math.min(e.arm, -n.auraArm[0]); if (n.furiaTroll && perto(b, u, n.furiaTroll[3] * U)) { e.cad = n.furiaTroll[1]; e.regen = n.furiaTroll[2]; e.mais = n.furiaTroll[0]; } } e.arm += e.mais || 0; u.ef = e; }
       const fonte = p.lado === 'troll' && perto(u, M.toca, FONTE.raio * U) ? u.vida * FONTE.cura : 0; u.hp = Math.min(u.vida, u.hp + ((p.st.regen + u.ef.regen) * Math.max(0, 1 - .05 * u.venenos.length) + fonte) * DT);
@@ -400,7 +405,7 @@
       if (!vivo(p)) return; const u = p.u; if (p.papel === 'elfo') pensarElfo(p); else if (p.papel === 'troll') pensarTroll(p);
       else if (p.papel === 'hiena') { compras(p); const m = chefe(); if (!m || !vivo(m)) return; if (m.u.alvo && !u.alvo) manda(p, { t: 'bater', id: m.u.alvo.id }); else if (!u.alvo && d2(u, m.u) > 30) manda(p, { t: 'bater', x: m.u.x, z: m.u.z }); }
       else { const t = trollsDe().find(q => vivo(q) && perto(q.u, u, 22) && J.ve('elfo', q.u)); let b = null, f = .6; for (const q of J.obras) if (J.t - q.ult < 6 && q.hp / q.vida < f) { f = q.hp / q.vida; b = q; } if (t && b && pronto(u, 'atordoa') && manda(p, { t: 'magia', k: 'atordoa', x: t.u.x, z: t.u.z })) return; if (t && perto(t.u, u, 10)) { if (pronto(u, 'pressa')) manda(p, { t: 'magia', k: 'pressa' }); manda(p, { t: 'ir', x: Math.max(4, Math.min(M.LX - 4, u.x * 2 - t.u.x)), z: Math.max(4, Math.min(M.LZ - 4, u.z * 2 - t.u.z)) }); return; }
-        if (u.canal) return; if (J.t > CEDO && !trollsDe().some(q => vivo(q) && perto(q.u, M.toca, 30))) { if (!manda(p, { t: 'magia', k: 'rouba' }) && !u.rota) manda(p, { t: 'ir', x: M.toca.x, z: M.toca.z + 5 }); return; } if (b && d2(u, b) > 80 && !u.rota) manda(p, { t: 'ir', x: b.x, z: b.z }); }
+        if (u.canal) return; if (J.t > V.cedo && !trollsDe().some(q => vivo(q) && perto(q.u, M.toca, 30))) { if (!manda(p, { t: 'magia', k: 'rouba' }) && !u.rota) manda(p, { t: 'ir', x: M.toca.x, z: M.toca.z + 5 }); return; } if (b && d2(u, b) > 80 && !u.rota) manda(p, { t: 'ir', x: b.x, z: b.z }); }
     }
     // Elfo: o próximo passo para ter k (no nível nv, se pedido), resolvendo antes o que ele pede
     function passoPara(p, k, nv = 0, prof = 0) {
@@ -432,7 +437,7 @@
       for (let nv = 8; nv; nv--) if (!J.semWisp(p, nv) && (WISPS[nv - 1].ouro < p.ouro || nv === 1)) { op.push([{ k: 'wisp', nv, ouro: WISPS[nv - 1].ouro, madeira: 0 }, PESO.wisp]); break; }
       if (naturezaDe(p) && (p.dourados.length || !J.semDourado(p))) for (let nv = OBRAS.mina.nv.length; nv; nv--) { const n = OBRAS.mina.nv[nv - 1]; if (!J.minaLivre(p, nv) || n.madeira > Math.max(p.madeira, 8)) continue; op.push([{ k: 'mina', nv, ouro: 0, madeira: n.madeira + (p.dourados.length ? 0 : DOURADO.madeira) }, PESO.mina]); break; }
       if (p.trab) { const n = TRABALHADORES[p.trab.nv]; if (n && !J.pede(p, n)) op.push([{ k: 'trabSobe', ouro: n.sobe[0], madeira: n.sobe[1] }, PESO.trab]); } else for (let nv = 17; nv > 0; nv -= 4) if (!J.porqueTreinar(p, nv) && TRABALHADORES[nv - 1].ouro <= Math.max(8, p.ouro)) { op.push([{ k: 'treina', nv, ouro: TRABALHADORES[nv - 1].ouro, madeira: 0 }, 1]); break; }
-      let m = null, md = 1e18; for (const [q, w] of op) { if (q.ouro > TETO || (I.sem[q.k] || 0) > J.t) continue; const v = (q.ouro + Math.max(0, q.madeira - p.madeira * .5) * P + 1) / w; if (v < md) { md = v; m = q; } } if (!m) return;
+      let m = null, md = 1e18; for (const [q, w] of op) { if (q.ouro > V.teto || (I.sem[q.k] || 0) > J.t) continue; const v = (q.ouro + Math.max(0, q.madeira - p.madeira * .5) * P + 1) / w; if (v < md) { md = v; m = q; } } if (!m) return;
       if (p.madeira < m.madeira && maior(p, 'mercador')) { const q = m.madeira - p.madeira > 150 ? 200 : 10; if (p.ouro >= J.precoMadeira(q) + (m.madeira - p.madeira <= q ? m.ouro : 0)) for (let n = 0; n < 6 && p.madeira < m.madeira; n++) if (!manda(p, { t: 'madeira', q })) break; } if (p.ouro < m.ouro && p.madeira > m.madeira * 2 + 250 && maior(p, 'mercador')) manda(p, { t: 'madeira', q: -200 });
       if (!temDe(p, m.ouro, m.madeira)) return; let fez = false;
       if (m.b) fez = manda(p, { t: 'evolui', id: m.b.id, v: m.v }); else if (m.k === 'wisp') fez = manda(p, { t: 'wisp', nv: m.nv }); else if (m.k === 'treina') fez = manda(p, { t: 'treina', nv: m.nv }); else if (m.k === 'trabSobe') fez = manda(p, { t: 'trabSobe' }); else if (m.k === 'mina') { if (!p.dourados.length) fez = manda(p, { t: 'dourado' }); else { const v = cabeNova('mina', tamDe('mina', OBRAS.mina.nv[m.nv - 1])); fez = !!v && manda(p, { t: 'mina', nv: m.nv, i: v[0], j: v[1] }); } } else fez = ergue(m.k, cabeNova(m.k));
@@ -456,7 +461,7 @@
       for (const k of falta) manda(p, { t: 'item', k });
     }
     function pensarTroll(p) {
-      const u = p.u, I = p.ia, S = p.st, casa = naToca(p); if (u.canal) return; if (casa) compras(p); if (J.t < TROLL.solta) return; const mao = p.ouro + p.madeira * LB, junto = gasto(p), rico = mao > Math.max(100, junto * .8) || p.ouro > TETO * .6;
+      const u = p.u, I = p.ia, S = p.st, casa = naToca(p); if (u.canal) return; if (casa) compras(p); if (J.t < TROLL.solta) return; const mao = p.ouro + p.madeira * LB, junto = gasto(p), rico = mao > Math.max(100, junto * .8) || p.ouro > V.teto * .6;
       const f = u.hp / u.vida, apanha = J.t - u.ult < 3, alvoObra = u.alvo && u.alvo.i !== undefined ? u.alvo : null, quase = alvoObra && alvoObra.k === 'muro' && alvoObra.hp / alvoObra.vida < .35;
       // Elfo à vista e ao alcance dos pés: vale a corrida
       const pertoDe = J.js.filter(q => q.papel === 'elfo' && vivo(q) && perto(q.u, u, 16) && J.ve('troll', q.u)).map(q => q.u).sort((a, b) => d2(a, u) - d2(b, u) || a.id - b.id)[0]; let pega = null; if (pertoDe) { const r = rota(2, u.x, u.z, pertoDe.x, pertoDe.z), e = r[r.length - 1]; if (e && (e[0] - pertoDe.x) * (e[0] - pertoDe.x) + (e[1] - pertoDe.z) * (e[1] - pertoDe.z) < 5) pega = pertoDe; }
@@ -481,7 +486,7 @@
     J.passo = () => {
       if (J.fim) { J.t += DT; J.passos++; for (const p of J.js) for (const u of [p.u, p.trab]) if (u) { u.px = u.x; u.pz = u.z; u.anda = 0; if (u.morto) u.morto += DT; } return; }
       J.passos++; J.t = J.passos * DT; if (J.luz.length) J.luz = J.luz.filter(q => q.ate > J.t);
-      for (const b of J.obras.slice()) if (b.k === 'mina' && !b.obra && (b.tem -= nivel(b).ganha * DT) <= 0) tirar(b, 'esgota');
+      for (const b of J.obras.slice()) if (b.k === 'mina' && !b.obra && (b.tem -= nivel(b).ganha * vel * DT) <= 0) tirar(b, 'esgota');
       for (const p of J.js) {
         const f = folga(p) * DT; if (p.lado === 'troll') { ganha(p, p.renda * f); if (J.cabana >= 5 && NIVEIS[4].troca && p.troca && p.ouro >= LB) { const q = Math.floor(p.ouro / LB); p.ouro -= q * LB; poeM(p, q); } continue; } if (p.papel !== 'elfo' || !p.vidas) continue;
         let muda = false; for (const w of [...p.wisps, ...p.dourados]) { if (!w.colhe && J.t >= w.chega) { w.colhe = true; muda = true; } if (J.t >= w.ate) { some1(w); muda = true; J.ev.push({ t: 'apaga', w, p: null }); } } if (muda) contas(p);
@@ -499,7 +504,7 @@
   }
   /* ---- em palavras, para o painel e para a enciclopédia: [nome, valor] ---- */
   const dec = (n, c = 0) => n.toLocaleString('pt-BR', { maximumFractionDigits: c }), seg = n => dec(n, 2) + ' s', segura = a => a ? ['Defesa', `${dec(a)} (segura ${dec(100 - 100 * armadura(a), 1)}%)`] : null;
-  const dadosDe = (k, n) => [['Vida', dec(n.vida)], segura(n.arm), n.ganha && ['Dá', dec(n.ganha) + ' de ouro por segundo'], n.tem && ['Tem', dec(n.tem) + ' de ouro'], n.dano && ['Dano', n.dano[0] === n.dano[1] ? dec(n.dano[0]) : `${dec(n.dano[0])} a ${dec(n.dano[1])}`], n.dano && ['Atira a cada', seg(n.cad)], k === 'torre' && ['Alcance', dec(n.alc + (n.maisAlc || 0))], n.mana && ['Antifeed', `${dec(Math.ceil(n.mana / ANTIFEED.golpe))} golpes`], n.t && ['Demora', seg(n.t)]].filter(Boolean);
+  const dadosDe = (k, n, V = VELOCIDADES[1]) => [['Vida', dec(n.vida)], segura(n.arm), n.ganha && ['Dá', dec(n.ganha * V.vezes) + ' de ouro por segundo'], n.tem && ['Tem', dec(n.tem) + ' de ouro'], n.dano && ['Dano', n.dano[0] === n.dano[1] ? dec(n.dano[0]) : `${dec(n.dano[0])} a ${dec(n.dano[1])}`], n.dano && ['Atira a cada', seg(n.cad)], k === 'torre' && ['Alcance', dec(n.alc + (n.maisAlc || 0))], n.mana && ['Antifeed', `${dec(Math.ceil(n.mana / V.golpe))} golpes`], n.t && ['Demora', seg(n.t)]].filter(Boolean);
   const poderes = n => [n.ve && 'Enxerga quem está invisível.', n.mira && 'Mira: no mesmo alvo, atira cada vez mais rápido (até +278 de ritmo).', n.cabeca && 'Tiro na cabeça: 5% de chance de cortar a velocidade do alvo pela metade.', n.veneno && `Veneno: cada tiro tira 5% da cura do alvo por ${n.veneno} s, e vai somando.`, n.gelo && `Gelo: 20% de chance de deixar o alvo mais lento para andar e bater por ${n.gelo > 1 ? 4 : 3} s, e vai somando.`, n.auraAlc && `Aura: as torres perto ganham ${n.auraAlc[0]} de alcance.`, n.auraArm && `Aura: o Troll que chega perto perde ${dec(n.auraArm[0])} de defesa.`, n.auraDano && `Aura: as torres perto ganham ${dec(n.auraDano[0])} de dano.`, n.auraCad && `Aura: as torres perto ganham ${n.auraCad[0]} de ritmo.`, n.lamina && 'O tiro atravessa o alvo e acerta quem estiver atrás.', n.critico && `${n.critico[0]}% de chance de dar ${n.critico[1] / 100} vezes o dano.`, n.flechas && `Atira em ${n.flechas} alvos de uma vez.`, n.pilha && `Cada tiro seguido soma ${n.pilha} de dano mágico.`, n.furiaTroll && `Cuidado: os Trolls perto dela ganham ${dec(n.furiaTroll[0])} de defesa, ${dec(n.furiaTroll[1])} de ritmo e ${dec(n.furiaTroll[2])} de cura.`, n.fim && `Tira ${dec(n.fim[0])} de vida de todos os Trolls a cada ${seg(n.fim[1])}, onde estiverem.`].filter(Boolean);
   const ATRIB = { dano: 'Dano', arm: 'Defesa', vida: 'Vida', regen: 'Cura por segundo', cad: 'Ritmo dos golpes', vel: 'Velocidade' }, dadosItem = k => { const I = ITENS[k]; return [...Object.keys(ATRIB).filter(a => I[a]).map(a => [ATRIB[a], '+' + dec(I[a])]), I.magica && ['Dano mágico', `−${I.magica}%`], I.semReparo && ['Sem conserto', seg(I.semReparo)], I.raio && ['Raio', dec(I.raio)], I.dur && ['Dura', seg(I.dur)], I.cd && ['Recarga', seg(I.cd)]].filter(Boolean); };
   const textoItem = k => ITENS[k].semReparo ? 'O que você bater não pode ser consertado por um tempo. Só cabe um.' : ITENS[k].usa ? 'Use num ponto do mapa para mostrar tudo em volta dele.' : '';
@@ -515,6 +520,6 @@
     if (k === 'muro') return ['te_muro', passoV(nv, 21), 2.56]; const [m, h, max] = { mercador: ['elfo_loja', 4.44, 3], guilda: ['te_oficina', 3.63, 1], natureza: ['elfo_bosque', 4.13, 1], mina: ['elfo_garimpo', 4.44, 10], lab: ['te_lab', 3, 14], bandeira: ['te_bandeira', .9, 1] }[k]; return [m, max > 1 ? passoV(nv, max) : k === 'bandeira' ? 1 : 4, h];
   }
   const MODELO_TROLL = { cabana: ['troll_sede', 4.94], armas: ['troll_arsenal', 4.75], armaduras: ['troll_quartel', 4.81], ritmo: ['troll_loja', 4.31], cura: ['troll_fogueira', 4.69], vida: ['troll_altarh', 4.81] };
-  const Elfos = { novo, dadosDe, poderes, dadosItem, textoItem, modelo, MODELO_TROLL, MAX_JOGADORES: 12, MAPAS, OBRAS, ELENCO, WISPS, WISP, DOURADO, TRABALHADORES, CONSTRUTOR, ITENS, LOJAS, Itens, MAGIAS, TROLL, ENT, HIENA, FADA, CABANA, CABANA1, FONTE, TIRO, CEDO, INICIO, LB, TETO, MADEIRA, VENDA, CORES, COR_TROLL, DT, L, U, MATA, ESTRADA, CLAREIRA, TOCA, ARVORE, VEDADO, alcDe, ALC, tiroDe, tamDe, armadura, montarMapa };
+  const Elfos = { novo, dadosDe, poderes, dadosItem, textoItem, modelo, MODELO_TROLL, MAX_JOGADORES: 12, MAPAS, OBRAS, ELENCO, WISPS, WISP, DOURADO, TRABALHADORES, CONSTRUTOR, ITENS, LOJAS, Itens, MAGIAS, TROLL, ENT, HIENA, FADA, CABANA, CABANA1, FONTE, TIRO, VELOCIDADES, INICIO, LB, MADEIRA, VENDA, CORES, COR_TROLL, DT, L, U, MATA, ESTRADA, CLAREIRA, TOCA, ARVORE, VEDADO, alcDe, ALC, tiroDe, tamDe, armadura, montarMapa };
   if (no) module.exports = Elfos; else g.Elfos = Elfos;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
