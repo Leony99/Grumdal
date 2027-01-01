@@ -62,5 +62,5 @@ O `monta.py` usa também o compilador de C# do .NET Framework (`csc.exe`), que j
 
 ### Blender 5.2
 
-- **Para quê:** os modelos esculpidos da pasta `modelos/`, trocados pelos em blocos. Só serve para reabrir aquele trabalho.
+- **Para quê:** fez os primeiros modelos, esculpidos, já apagados. Os de hoje, em blocos, são feitos por código e não precisam dele.
 - **Onde está:** em `ferramentas/blender/`, sem instalação. Fica guardado a pedido do dono do projeto.

@@ -21,13 +21,6 @@ class Malha:
     def __init__(s):s.p=[];s.n=[];s.c=[];s.u=[];s.u2=[];s.i=[];s.k=0
     def junta(s,p,n,c,u,u2,i):s.p.append(p);s.n.append(n);s.c.append(c);s.u.append(u);s.u2.append(u2);s.i.append(i+s.k);s.k+=len(p)
     def tudo(s):return[np.concatenate(q) for q in(s.p,s.n,s.c,s.u,s.u2,s.i)]
-    def grava(s,nome):
-        p,n,c,u,u2,i=s.tudo()
-        with open(os.path.join(AQ,'cena/malhas',nome+'.bin'),'wb') as f:
-            np.array([len(p),len(i)],np.int32).tofile(f)
-            for q in(p,n,c,u,u2):q.astype(np.float32).tofile(f)
-            i.astype(np.int32).tofile(f)
-        print(nome,len(i)//3,'tri');return s
 def giro(x=0,y=0,z=0):
     a,b,c=np.radians([x,y,z]);X=np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]]);Y=np.array([[np.cos(b),0,np.sin(b)],[0,1,0],[-np.sin(b),0,np.cos(b)]]);Z=np.array([[np.cos(c),-np.sin(c),0],[np.sin(c),np.cos(c),0],[0,0,1]]);return Y@X@Z
 FACES=[((1,0,0),(0,0,-1),(0,1,0)),((-1,0,0),(0,0,1),(0,1,0)),((0,1,0),(1,0,0),(0,0,-1)),((0,-1,0),(1,0,0),(0,0,1)),((0,0,1),(1,0,0),(0,1,0)),((0,0,-1),(-1,0,0),(0,1,0))]

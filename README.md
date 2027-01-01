@@ -30,7 +30,7 @@ Jogos de estratégia para Windows e Linux x86-64, com nove raças em blocos pixe
 
 **Atualização automática:** a cada envio para a `main` que mexa no jogo, o GitHub monta a versão, publica em *Releases* e a VPS a entrega aos launchers.
 
-O resto, que não vai para o GitHub (menos `imagens/`): `pronto/` é o que o jogador recebe (gerado), `provas/` são fotos de conferência, `imagens/` são as artes aprovadas e `modelos/` é a primeira leva de modelos, feita no Blender e fora de uso.
+O resto, que não vai para o GitHub (menos `imagens/`): `pronto/` é o que o jogador recebe (gerado), `provas/` são fotos de conferência e `imagens/` são as artes aprovadas.
 
 ## Como rodar
 

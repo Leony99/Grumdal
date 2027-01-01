@@ -14,9 +14,7 @@ O código que desenha tudo do jogo: personagens, construções, árvores, miniat
 | `cenario.py`, `leves.py` | Árvores e pedras: as detalhadas (menu) e as leves (mapas) |
 | `minis.py`, `ui2.py` | As miniaturas e as molduras em pixels |
 | `itens.py` | As imagens dos itens do Troll and Elves, direto em pixels, sem modelo (`python itens.py ../jogo/miniaturas/itens`) |
-| `fotos.py`, `folha2.py`, `finais.py`, `galeria.py` | Folhas de fotos, para conferir |
-
-Os arquivos dos estilos 1 e 3 (`estilo1.py`, `gente3.py`...) são os testes que não foram escolhidos.
+| `fotos.py`, `folhas.py`, `folhap.py`, `filme.py` | Folhas de fotos, para conferir |
 
 ## Como usar
 

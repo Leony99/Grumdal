@@ -23,7 +23,7 @@ P=[('Grumdal/','o projeto inteiro',0,TX),('Grumdal.exe','o launcher do Windows',
 ('servidor/','as salas do online (Node.js)',1,VE),('vps/','o servidor que entrega as versões',1,LA),('.github/workflows/','monta e publica a versão a cada envio',1,LA),
 ('docs/','segurança, ferramentas externas e diagramas',1,FR),
 ('pronto/','gerado pelo monta.py',1,LA),('Grumdal/','o jogo montado, para testar sem instalar',2,LA),('servidor/','o que vai para o servidor de atualizações',2,LA),
-('imagens/ · provas/','artes aprovadas e fotos de conferência',1,FR),('modelos/','modelos antigos, do Blender: fora de uso',1,FR)]
+('imagens/ · provas/','artes aprovadas e fotos de conferência',1,FR)]
 s=S(1000,70+len(P)*34+30);s.t(30,42,'Pastas do projeto',22,TX,700);pai={}
 for i,(n,d,k,c) in enumerate(P):
     y=70+i*34;x=30+k*34

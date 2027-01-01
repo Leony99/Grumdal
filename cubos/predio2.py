@@ -94,6 +94,3 @@ def rocha(ouro=0):
     if ouro:g.livre((-16,-2,-16),(18,20,14),lambda X,Y,Z:acaso(np.floor(X/3),np.floor(Y/3),np.floor(Z/3))>.62,lambda X,Y,Z:np.stack([H(c) for c in('#c98a1e','#eab23a','#ffd968')])[(acaso(X,Y,Z)*3).astype(int)],METAL,'pinta',0)
     else:g.livre((-16,8,-16),(18,20,14),lambda X,Y,Z:acaso(np.floor(X/2),np.floor(Y/2),np.floor(Z/2))>.7,lambda X,Y,Z:pix(('#4f7f35','#5f9140'))(X,Y,Z),0,'pinta',0)
     return g
-if __name__=='__main__':
-    quartel().malha(Malha(),1/19).grava('2_quartel')
-    for n,g,e in(('arvore0',arvore(1),1/19),('arvore1',arvore(2),1/21),('pinheiro',arvore(3,1),1/19),('rocha',rocha(),1/19),('ouro',rocha(1),1/17)):g.malha(Malha(),e).grava('2_'+n)

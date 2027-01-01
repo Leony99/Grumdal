@@ -83,9 +83,3 @@ ANDA_R={'tronco':(6,-6,0),'bracoD':(-28,0,-8),'anteD':(-60,0,0),'espada':(40,0,0
 GOLPE_R={'tronco':(10,20,0),'bracoD':(-140,0,-12),'anteD':(-34,0,0),'espada':(40,0,0),'bracoE':(-40,0,12),'anteE':(-52,-26,0),'escudo':(80,16,0),'pernaD':(22,0,-3),'canelaD':(14,0,0),'pernaE':(-36,0,3),'canelaE':(26,0,0),'cabeca':(-4,-12,0)}
 PARADO_M={'bracoD':(-26,0,-14),'anteD':(-40,0,8),'cajado':(66,0,4),'bracoE':(4,0,10),'anteE':(-16,0,-6),'cabeca':(2,8,0)}
 MAGIA_M={'tronco':(4,-12,0),'bracoD':(-24,0,-24),'anteD':(-52,0,10),'cajado':(72,0,6),'bracoE':(-80,0,12),'anteE':(-16,0,0),'cabeca':(-2,8,0)}
-if __name__=='__main__':
-    E=1.8/42;R=recruta();M_=maga()
-    for n,P,q in(('2_recruta_parado',R,PARADO_R),('2_recruta_anda',R,ANDA_R),('2_recruta_golpe',R,GOLPE_R),('2_maga_parado',M_,PARADO_M),('2_maga_golpe',M_,MAGIA_M)):
-        m=monta(P,q,E);y=min(a[:,1].min() for a in m.p)
-        for a in m.p:a[:,1]-=y
-        m.grava(n)

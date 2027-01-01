@@ -10,11 +10,6 @@ node_modules/
 /ferramentas/blender/
 /ferramentas/godot/
 /ferramentas/cor/
-# tentativas antigas e malhas intermediárias dos modelos
-/modelos/
-/cubos/cena/
-/cubos/real/
-/cubos/antes/
 # segredos nunca entram
 .env*
 *.key
