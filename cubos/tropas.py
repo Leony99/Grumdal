@@ -156,10 +156,11 @@ def carnical():   # devorador de cadáveres: pele e osso, peito aberto em carne 
         g.caixa((-w-3,q+1,-d-3),(w+3,y0,d+3),0,0,'-');g.caixa((-2.4,q,-d+1),(2.4,y0+1,d-1),pix(pl),var=.05);g.caixa((-2.4,q,d-2),(2.4,y0,d-1),V,0,'pinta',var=.05)   # cintura de osso
         g.caixa((-w+.6,y0,d-1.8),(w-.6,y1,d+1),0,0,'-');g.caixa((-w+.6,y0,d-2.8),(w-.6,y1,d-1.7),'#3a0c0e',var=.05);g.caixa((-1,y0,d-2),(1,y1,d+.8),V,var=.04)
         for k,y in enumerate(np.linspace(y0,y1-1.6,5)):[traco(g,[(0,y+1.4,d+.2),(s*(w-1),y+.8,d+.3),(s*(w+.2),y-.2,d-2)],.8,.75,('#e0b48a','#c98f66')[k%2]) for s in(-1,1)]
+        g.livre((-w-2,y0-1,d-3),(w+2,y1+2,d+3),lambda X,Y_,Z:(Z<d+1.6-(abs(X)>w-1))&(abs(X)<w+1)&((Y_>y1-2.2+1.5*np.sin(X*1.3))|(X>1.4+1.3*np.sin(Y_*1.1)+(Y_-y0)*.2)&(Y_<y0+6)|(X<-w+1.4+np.sin(Y_*1.7))),pix(pl),0,'+',var=.05)   # pele rasgada por cima: só parte das costelas aparece
         for y in range(q+1,q+h,3):g.cap((0,y,-d+.6),(0,y+1,-d-1.6),1.1,.5,pl[3])
         for s,b in lados(P,'ante'):
-            I=np.argwhere(b.f);y=I[:,1].min()-b.o[1]+1;b.livre((-9,y-1,-9),(9,y+10,9),lambda X,Y_,Z:Y_<y+4+acaso(np.floor(X),np.floor(Z))*5,V,0,'pinta',var=.05)   # antebraço vermelho
-            [b.cap((x,y+1,.5),(x*1.7,y-5,2),.9,.75,V) for x in(-2,0,2)];[b.cap((x*1.7,y-5,2),(x*1.6,y-10,5.4),.75,.3,'#2a1a1a') for x in(-2,0,2)];b.cap((s*-2,y+3,1),(s*-4.6,y-1,4),.9,.35,'#2a1a1a')
+            I=np.argwhere(b.f);y=I[:,1].min()-b.o[1]+1
+            [b.cap((x,y+1,.5),(x*1.7,y-5,2),.9,.75,pix(pl)) for x in(-2,0,2)];[b.cap((x*1.7,y-5,2),(x*1.6,y-10,5.4),.75,.3,'#2a1a1a') for x in(-2,0,2)];b.cap((s*-2,y+3,1),(s*-4.6,y-1,4),.9,.35,'#2a1a1a')
         for l,o_ in(('D',0),('E',3)):   # calça em farrapos, aberta na coxa e no joelho
             c=P['perna'+l][0];c.livre((-3,-9+o_,1),(2,-3+o_,9),lambda X,Y_,Z:((X+.5)/1.7)**2+((Y_+6-o_)/2.6)**2<1,V,0,'pinta',var=.05)
             k=P['canela'+l][0];k.livre((-6,-99,-6),(6,2,9),lambda X,Y_,Z:Y_<-1-acaso(np.floor(X/1.5),np.floor(Z/1.5),o_)*4,pix(pl),0,'pinta',var=.05);[k.cap((x,-2,z),(x*1.3,-7-(x>0)*2,z*1.3),.8,.4,PAL['calcav'][1]) for x,z in((-2.4,1.6),(2.4,1.8),(0,-2.6))]
