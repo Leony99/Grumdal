@@ -75,6 +75,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
+- **2027-01-02:** os peões das oito raças antigas do Pimp My Peon ganharam o corpo e o rosto das tropas básicas de hoje. Eles são modelos próprios (`r_jogos.py`): mudou uma tropa básica em `tropas.py`, mude também `base_()` e `marca()` e gere os peões de novo.
 - **2027-01-02:** construções revistas: saíram as réplicas de tropas e as cabeças de Minotauro, os Minotauros ganharam nível 5 monumental, a Cratera trocou o infernal e o meteoro por colunas de lava, e a Raiz-Mãe e a Clareira do Cervo têm árvores anciãs (`Ancia`, em `p_elfo.py`). A Ignessa perdeu o fogo da cabeça. As outras árvores dos Elfos trocam de copa a cada nível, sempre mais larga (`coroa`, em `p_elfo.py`): nunca só empilhar folhas.
 - **2027-01-02:** asas deitadas em todos os voadores, escudo preso de lado no antebraço, Ent, Dragão-Fada e asa do Grifo refeitos, espada do Aldric menor e mais cinco tropas retocadas. Nos Mortos-vivos, os Espectros entraram no lugar dos Morcegos, com os mesmos números (o id também mudou).
 - **2027-01-02:** 35 das 64 tropas comuns das raças antigas retocadas (`cubos/tropas.py`), mais simples que os heróis, para eles se destacarem: Ogro de duas cabeças, Aberração zumbi, Serpente Alada de asas abertas, Canhão com boca de dragão. Saíram os modelos e o código que ninguém usava mais; as árvores das capas são feitas na hora, fora do jogo.
@@ -89,4 +90,3 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - **2027-01-01:** Troll and Elves refeito com os números do "Troll vs Elves 4": 23 mapas, 37 torres, 15 wisps, trabalhador, mercado de madeira, base do Troll com cinco lojas e 6 espaços de itens. A enciclopédia mostra cada nível e ganhou a aba Itens.
 - **2027-01-01:** o Elfo do Troll and Elves é o druida (era o Ent); o Super Peão usa o mesmo modelo do peão do jogador, só maior; heróis do Castle Wars com uma aura em cubos para cada raça (`auras.gd`; quem mexe é o `aura.gdshaderinc`). Corrigido o desenho do Arqueiro e do Lança-Ossos.
 - **2027-01-01:** configurações de vídeo e som (`configuracoes.gd`, `luz.gd`), com três predefinições e FPS à escolha; desenho do Troll and Elves mais leve (contribuição pela primeira *pull request*).
-- **2026-12-31:** visual novo, escuro com dourado: menu, sala, enciclopédia e painéis das partidas. A sala ficou só com jogo, mapa e times, e o personagem se escolhe depois do Começar.
