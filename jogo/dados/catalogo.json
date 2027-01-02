@@ -282,11 +282,11 @@
         ],
         [
          "Vida",
-         "2.250"
+         "1.850"
         ],
         [
          "Dano",
-         "70 a cada 1,5 s"
+         "58 a cada 1,5 s"
         ],
         [
          "Luta",
@@ -1718,11 +1718,11 @@
         ],
         [
          "Vida",
-         "2.350"
+         "1.850"
         ],
         [
          "Dano",
-         "84 a cada 1,9 s"
+         "66 a cada 1,9 s"
         ],
         [
          "Luta",
@@ -3134,11 +3134,11 @@
         ],
         [
          "Vida",
-         "1.450"
+         "950"
         ],
         [
          "Dano",
-         "60 a cada 1,6 s"
+         "39 a cada 1,6 s"
         ],
         [
          "Luta",
@@ -4550,11 +4550,11 @@
         ],
         [
          "Vida",
-         "2.350"
+         "1.450"
         ],
         [
          "Dano",
-         "78 a cada 1,1 s"
+         "49 a cada 1,1 s"
         ],
         [
          "Luta",
@@ -5625,7 +5625,7 @@
       "nome": "Árvore da Vida",
       "niveis": 5,
       "papel": "Só os Elfos têm",
-      "texto": "Dá 1,4 de madeira por segundo, sem precisar de wisp.",
+      "texto": "Dá 1,4 de madeira por segundo, sem precisar de trabalhador.",
       "dados": [
        [
         [
@@ -5986,11 +5986,11 @@
         ],
         [
          "Vida",
-         "2.300"
+         "1.700"
         ],
         [
          "Dano",
-         "155 a cada 2,4 s"
+         "115 a cada 2,4 s"
         ],
         [
          "Luta",
@@ -7122,7 +7122,7 @@
  {
   "id": "demonio",
   "nome": "Demônios",
-  "frase": "Fogo e dano em área.",
+  "frase": "Uma horda em brasa. Fracos sozinhos, sem fim juntos.",
   "cor": "#c4352c",
   "grupos": [
    {
@@ -7159,7 +7159,7 @@
       "nome": "Diabretes",
       "niveis": 1,
       "papel": "",
-      "texto": "Dupla que joga fogo de perto.",
+      "texto": "Quatro por vez. Jogam fogo de perto.",
       "dados": [
        [
         [
@@ -7168,11 +7168,11 @@
         ],
         [
          "Vida",
-         "98"
+         "56"
         ],
         [
          "Dano",
-         "11 a cada 1,2 s"
+         "7 a cada 1,2 s"
         ],
         [
          "Luta",
@@ -7198,7 +7198,7 @@
       "nome": "Cão Infernal",
       "niveis": 1,
       "papel": "",
-      "texto": "A mordida queima por 4 s.",
+      "texto": "Caça em dupla, e a mordida queima por 4 s.",
       "dados": [
        [
         [
@@ -7207,11 +7207,11 @@
         ],
         [
          "Vida",
-         "195"
+         "112"
         ],
         [
          "Dano",
-         "13 a cada 0,9 s"
+         "8 a cada 0,9 s"
         ],
         [
          "Luta",
@@ -7234,10 +7234,10 @@
      },
      {
       "id": "guarda",
-      "nome": "Guarda do Abismo",
+      "nome": "Guarda do Purgatório",
       "niveis": 1,
       "papel": "",
-      "texto": "Forte na linha de frente.",
+      "texto": "Dupla que segura a linha de frente.",
       "dados": [
        [
         [
@@ -7246,11 +7246,11 @@
         ],
         [
          "Vida",
-         "308"
+         "178"
         ],
         [
          "Dano",
-         "21 a cada 1,2 s"
+         "12 a cada 1,2 s"
         ],
         [
          "Luta",
@@ -7276,7 +7276,7 @@
       "nome": "Bruxa do Fogo",
       "niveis": 1,
       "papel": "",
-      "texto": "Bola de fogo em área.",
+      "texto": "Dupla que joga bolas de fogo em área.",
       "dados": [
        [
         [
@@ -7285,11 +7285,11 @@
         ],
         [
          "Vida",
-         "126"
+         "74"
         ],
         [
          "Dano",
-         "22 a cada 1,7 s"
+         "13 a cada 1,7 s"
         ],
         [
          "Luta",
@@ -7315,7 +7315,7 @@
       "nome": "Gárgula",
       "niveis": 1,
       "papel": "",
-      "texto": "Voa e ataca de perto.",
+      "texto": "Voa em dupla e ataca de perto.",
       "dados": [
        [
         [
@@ -7324,11 +7324,11 @@
         ],
         [
          "Vida",
-         "262"
+         "152"
         ],
         [
          "Dano",
-         "21 a cada 1,1 s"
+         "12 a cada 1,1 s"
         ],
         [
          "Luta",
@@ -7398,15 +7398,15 @@
        [
         [
          "Sai de",
-         "Canil do Abismo"
+         "Canil Infernal"
         ],
         [
          "Vida",
-         "1.900"
+         "1.450"
         ],
         [
          "Dano",
-         "62 a cada 1 s"
+         "47 a cada 1 s"
         ],
         [
          "Luta",
@@ -7448,7 +7448,7 @@
        [
         [
          "Sai de",
-         "Trono do Abismo"
+         "Trono Infernal"
         ],
         [
          "Vida",
@@ -7492,7 +7492,7 @@
        [
         [
          "Sai de",
-         "Trono do Abismo"
+         "Trono Infernal"
         ],
         [
          "Vida",
@@ -7536,7 +7536,7 @@
        [
         [
          "Sai de",
-         "Trono do Abismo"
+         "Trono Infernal"
         ],
         [
          "Vida",
@@ -7783,7 +7783,7 @@
        [
         [
          "Forma",
-         "Diabretes, Cão Infernal, Guarda do Abismo"
+         "Diabretes, Cão Infernal, Guarda do Purgatório"
         ],
         [
          "Vida da tropa",
@@ -7797,7 +7797,7 @@
        [
         [
          "Forma",
-         "Diabretes, Cão Infernal, Guarda do Abismo"
+         "Diabretes, Cão Infernal, Guarda do Purgatório"
         ],
         [
          "Vida da tropa",
@@ -7811,7 +7811,7 @@
        [
         [
          "Forma",
-         "Diabretes, Cão Infernal, Guarda do Abismo"
+         "Diabretes, Cão Infernal, Guarda do Purgatório"
         ],
         [
          "Vida da tropa",
@@ -7825,7 +7825,7 @@
        [
         [
          "Forma",
-         "Diabretes, Cão Infernal, Guarda do Abismo"
+         "Diabretes, Cão Infernal, Guarda do Purgatório"
         ],
         [
          "Vida da tropa",
@@ -7839,7 +7839,7 @@
        [
         [
          "Forma",
-         "Diabretes, Cão Infernal, Guarda do Abismo"
+         "Diabretes, Cão Infernal, Guarda do Purgatório"
         ],
         [
          "Vida da tropa",
@@ -8012,7 +8012,7 @@
      },
      {
       "id": "colosso",
-      "nome": "Canil do Abismo",
+      "nome": "Canil Infernal",
       "niveis": 5,
       "papel": "Casa da tropa grande",
       "texto": "Três bocas para uma fera só.",
@@ -8091,7 +8091,7 @@
      },
      {
       "id": "altarh",
-      "nome": "Trono do Abismo",
+      "nome": "Trono Infernal",
       "niveis": 5,
       "papel": "Altar dos heróis",
       "texto": "Quem senta nele comanda a legião.",
@@ -8818,11 +8818,11 @@
         ],
         [
          "Vida",
-         "2.100"
+         "1.650"
         ],
         [
          "Dano",
-         "110 a cada 1,3 s"
+         "87 a cada 1,3 s"
         ],
         [
          "Luta",
@@ -10254,11 +10254,11 @@
         ],
         [
          "Vida",
-         "2.250"
+         "1.600"
         ],
         [
          "Dano",
-         "68 a cada 1,6 s"
+         "48 a cada 1,6 s"
         ],
         [
          "Luta",
@@ -11670,11 +11670,11 @@
         ],
         [
          "Vida",
-         "2.800"
+         "2.150"
         ],
         [
          "Dano",
-         "108 a cada 2,2 s"
+         "82 a cada 2,2 s"
         ],
         [
          "Luta",
@@ -13329,7 +13329,7 @@
         ],
         [
          "Castelo",
-         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+         "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar."
         ]
        ],
        [
@@ -13339,7 +13339,7 @@
         ],
         [
          "Castelo",
-         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+         "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar."
         ]
        ],
        [
@@ -13349,7 +13349,7 @@
         ],
         [
          "Castelo",
-         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+         "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar."
         ]
        ],
        [
@@ -13359,7 +13359,7 @@
         ],
         [
          "Castelo",
-         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+         "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar."
         ]
        ],
        [
@@ -13369,7 +13369,7 @@
         ],
         [
          "Castelo",
-         "As tropas do time nascem com 4% mais vida e 3% mais dano."
+         "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar."
         ]
        ]
       ]
@@ -13980,37 +13980,57 @@
       "id": "portalluz",
       "nome": "Portal Celeste",
       "papel": "Só dos Anjos",
-      "texto": "Aumenta em 6% o ritmo de chegada de reforços.",
+      "texto": "Sua tropa nasce com 5% mais vida e 4% mais dano.",
       "niveis": 5,
       "dados": [
        [
         [
-         "Ritmo dos reforços",
-         "+6%"
+         "Mais vida",
+         "5%"
+        ],
+        [
+         "Mais dano",
+         "4%"
         ]
        ],
        [
         [
-         "Ritmo dos reforços",
-         "+7,5%"
+         "Mais vida",
+         "6,25%"
+        ],
+        [
+         "Mais dano",
+         "5%"
         ]
        ],
        [
         [
-         "Ritmo dos reforços",
-         "+9%"
+         "Mais vida",
+         "7,5%"
+        ],
+        [
+         "Mais dano",
+         "6%"
         ]
        ],
        [
         [
-         "Ritmo dos reforços",
-         "+10,5%"
+         "Mais vida",
+         "8,75%"
+        ],
+        [
+         "Mais dano",
+         "7%"
         ]
        ],
        [
         [
-         "Ritmo dos reforços",
-         "+12%"
+         "Mais vida",
+         "10%"
+        ],
+        [
+         "Mais dano",
+         "8%"
         ]
        ]
       ]

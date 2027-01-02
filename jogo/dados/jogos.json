@@ -8876,19 +8876,14 @@
    {
     "id": "demonio",
     "nome": "Demônios",
-    "frase": "Dano de sobra, paciência nenhuma. Tudo em volta pega fogo.",
+    "frase": "Uma horda em brasa. Mais peões, que voltam depressa e caem depressa.",
     "cor": "#c4352c",
     "rosto": "demonio",
     "muda": [
      [
       "Vida",
-      "−3%",
+      "−20%",
       0
-     ],
-     [
-      "Dano",
-      "+16%",
-      1
      ],
      [
       "Velocidade",
@@ -8896,9 +8891,14 @@
       1
      ],
      [
-      "Nasce mais devagar",
-      "3%",
-      0
+      "Nasce mais rápido",
+      "16%",
+      1
+     ],
+     [
+      "Peões na tropa",
+      "+3",
+      1
      ]
     ],
     "bonus": [
@@ -8932,11 +8932,11 @@
          [
           [
            "Vida",
-           "68"
+           "56"
           ],
           [
            "Dano",
-           "10,2"
+           "8,8"
           ],
           [
            "Golpe a cada",
@@ -8954,11 +8954,11 @@
          [
           [
            "Vida",
-           "168"
+           "138"
           ],
           [
            "Dano",
-           "35,2"
+           "30,4"
           ],
           [
            "Golpe a cada",
@@ -8976,11 +8976,11 @@
          [
           [
            "Vida",
-           "267"
+           "221"
           ],
           [
            "Dano",
-           "60,2"
+           "51,9"
           ],
           [
            "Golpe a cada",
@@ -9052,11 +9052,11 @@
          [
           [
            "Vida",
-           "51"
+           "42"
           ],
           [
            "Dano",
-           "7,6"
+           "6,6"
           ],
           [
            "Golpe a cada",
@@ -9078,11 +9078,11 @@
          [
           [
            "Vida",
-           "125"
+           "103"
           ],
           [
            "Dano",
-           "26,3"
+           "22,6"
           ],
           [
            "Golpe a cada",
@@ -9104,11 +9104,11 @@
          [
           [
            "Vida",
-           "199"
+           "164"
           ],
           [
            "Dano",
-           "44,9"
+           "38,7"
           ],
           [
            "Golpe a cada",
@@ -9184,11 +9184,11 @@
          [
           [
            "Vida",
-           "49"
+           "40"
           ],
           [
            "Dano",
-           "8,4"
+           "7,3"
           ],
           [
            "Golpe a cada",
@@ -9210,11 +9210,11 @@
          [
           [
            "Vida",
-           "120"
+           "99"
           ],
           [
            "Dano",
-           "29,1"
+           "25,1"
           ],
           [
            "Golpe a cada",
@@ -9236,11 +9236,11 @@
          [
           [
            "Vida",
-           "192"
+           "158"
           ],
           [
            "Dano",
-           "49,8"
+           "43"
           ],
           [
            "Golpe a cada",
@@ -9321,11 +9321,11 @@
          [
           [
            "Vida",
-           "54"
+           "45"
           ],
           [
            "Dano",
-           "7,7"
+           "6,6"
           ],
           [
            "Golpe a cada",
@@ -9347,11 +9347,11 @@
          [
           [
            "Vida",
-           "134"
+           "110"
           ],
           [
            "Dano",
-           "26,6"
+           "22,9"
           ],
           [
            "Golpe a cada",
@@ -9373,11 +9373,11 @@
          [
           [
            "Vida",
-           "213"
+           "176"
           ],
           [
            "Dano",
-           "45,4"
+           "39,2"
           ],
           [
            "Golpe a cada",
@@ -9458,11 +9458,11 @@
          [
           [
            "Vida",
-           "63"
+           "52"
           ],
           [
            "Dano",
-           "9,9"
+           "8,6"
           ],
           [
            "Golpe a cada",
@@ -9480,11 +9480,11 @@
          [
           [
            "Vida",
-           "154"
+           "127"
           ],
           [
            "Dano",
-           "34,3"
+           "29,5"
           ],
           [
            "Golpe a cada",
@@ -9502,11 +9502,11 @@
          [
           [
            "Vida",
-           "246"
+           "203"
           ],
           [
            "Dano",
-           "58,6"
+           "50,5"
           ],
           [
            "Golpe a cada",
@@ -9583,11 +9583,11 @@
          [
           [
            "Vida",
-           "60"
+           "50"
           ],
           [
            "Dano",
-           "8,7"
+           "7,5"
           ],
           [
            "Golpe a cada",
@@ -9605,11 +9605,11 @@
          [
           [
            "Vida",
-           "148"
+           "122"
           ],
           [
            "Dano",
-           "30,1"
+           "25,9"
           ],
           [
            "Golpe a cada",
@@ -9627,11 +9627,11 @@
          [
           [
            "Vida",
-           "237"
+           "195"
           ],
           [
            "Dano",
-           "51,5"
+           "44,4"
           ],
           [
            "Golpe a cada",
@@ -9693,11 +9693,11 @@
          [
           [
            "Vida",
-           "72"
+           "60"
           ],
           [
            "Dano",
-           "9,7"
+           "8,3"
           ],
           [
            "Golpe a cada",
@@ -9715,11 +9715,11 @@
          [
           [
            "Vida",
-           "178"
+           "147"
           ],
           [
            "Dano",
-           "33,3"
+           "28,7"
           ],
           [
            "Golpe a cada",
@@ -9737,11 +9737,11 @@
          [
           [
            "Vida",
-           "284"
+           "234"
           ],
           [
            "Dano",
-           "56,9"
+           "49,1"
           ],
           [
            "Golpe a cada",
@@ -9818,11 +9818,11 @@
          [
           [
            "Vida",
-           "68"
+           "56"
           ],
           [
            "Dano",
-           "10,4"
+           "9"
           ],
           [
            "Golpe a cada",
@@ -9840,11 +9840,11 @@
          [
           [
            "Vida",
-           "168"
+           "138"
           ],
           [
            "Dano",
-           "35,9"
+           "30,9"
           ],
           [
            "Golpe a cada",
@@ -9862,11 +9862,11 @@
          [
           [
            "Vida",
-           "267"
+           "221"
           ],
           [
            "Dano",
-           "61,3"
+           "52,9"
           ],
           [
            "Golpe a cada",
@@ -9933,11 +9933,11 @@
          [
           [
            "Vida",
-           "54"
+           "45"
           ],
           [
            "Dano",
-           "10,7"
+           "9,2"
           ],
           [
            "Golpe a cada",
@@ -9959,11 +9959,11 @@
          [
           [
            "Vida",
-           "134"
+           "110"
           ],
           [
            "Dano",
-           "36,8"
+           "31,7"
           ],
           [
            "Golpe a cada",
@@ -9985,11 +9985,11 @@
          [
           [
            "Vida",
-           "213"
+           "176"
           ],
           [
            "Dano",
-           "63"
+           "54,3"
           ],
           [
            "Golpe a cada",
@@ -15997,18 +15997,18 @@
    {
     "id": "anjo",
     "nome": "Anjos",
-    "frase": "Guarda de elite. Menos peões, mais força e resistência por combatente.",
+    "frase": "Guarda de elite. Poucos peões, cada um vale por quase dois.",
     "cor": "#efc16f",
     "rosto": "anjo",
     "muda": [
      [
       "Vida",
-      "+31%",
+      "+42%",
       1
      ],
      [
       "Dano",
-      "+24%",
+      "+29%",
       1
      ],
      [
@@ -16018,12 +16018,12 @@
      ],
      [
       "Nasce mais devagar",
-      "17%",
+      "22%",
       0
      ],
      [
       "Peões na tropa",
-      "−2",
+      "−3",
       0
      ]
     ],
@@ -16058,11 +16058,11 @@
          [
           [
            "Vida",
-           "92"
+           "99"
           ],
           [
            "Dano",
-           "10,9"
+           "11,4"
           ],
           [
            "Golpe a cada",
@@ -16080,11 +16080,11 @@
          [
           [
            "Vida",
-           "226"
+           "246"
           ],
           [
            "Dano",
-           "37,6"
+           "39,2"
           ],
           [
            "Golpe a cada",
@@ -16102,11 +16102,11 @@
          [
           [
            "Vida",
-           "361"
+           "392"
           ],
           [
            "Dano",
-           "64,4"
+           "67"
           ],
           [
            "Golpe a cada",
@@ -16178,11 +16178,11 @@
          [
           [
            "Vida",
-           "68"
+           "74"
           ],
           [
            "Dano",
-           "8,1"
+           "8,5"
           ],
           [
            "Golpe a cada",
@@ -16204,11 +16204,11 @@
          [
           [
            "Vida",
-           "168"
+           "182"
           ],
           [
            "Dano",
-           "28,1"
+           "29,2"
           ],
           [
            "Golpe a cada",
@@ -16230,11 +16230,11 @@
          [
           [
            "Vida",
-           "268"
+           "291"
           ],
           [
            "Dano",
-           "48"
+           "49,9"
           ],
           [
            "Golpe a cada",
@@ -16310,11 +16310,11 @@
          [
           [
            "Vida",
-           "66"
+           "71"
           ],
           [
            "Dano",
-           "9"
+           "9,4"
           ],
           [
            "Golpe a cada",
@@ -16336,11 +16336,11 @@
          [
           [
            "Vida",
-           "162"
+           "176"
           ],
           [
            "Dano",
-           "31,1"
+           "32,4"
           ],
           [
            "Golpe a cada",
@@ -16362,11 +16362,11 @@
          [
           [
            "Vida",
-           "259"
+           "281"
           ],
           [
            "Dano",
-           "53,3"
+           "55,4"
           ],
           [
            "Golpe a cada",
@@ -16447,11 +16447,11 @@
          [
           [
            "Vida",
-           "73"
+           "79"
           ],
           [
            "Dano",
-           "8,2"
+           "8,6"
           ],
           [
            "Golpe a cada",
@@ -16473,11 +16473,11 @@
          [
           [
            "Vida",
-           "180"
+           "196"
           ],
           [
            "Dano",
-           "28,4"
+           "29,6"
           ],
           [
            "Golpe a cada",
@@ -16499,11 +16499,11 @@
          [
           [
            "Vida",
-           "288"
+           "312"
           ],
           [
            "Dano",
-           "48,6"
+           "50,5"
           ],
           [
            "Golpe a cada",
@@ -16584,11 +16584,11 @@
          [
           [
            "Vida",
-           "84"
+           "92"
           ],
           [
            "Dano",
-           "10,6"
+           "11"
           ],
           [
            "Golpe a cada",
@@ -16606,11 +16606,11 @@
          [
           [
            "Vida",
-           "208"
+           "226"
           ],
           [
            "Dano",
-           "36,6"
+           "38,1"
           ],
           [
            "Golpe a cada",
@@ -16628,11 +16628,11 @@
          [
           [
            "Vida",
-           "332"
+           "360"
           ],
           [
            "Dano",
-           "62,6"
+           "65,2"
           ],
           [
            "Golpe a cada",
@@ -16709,11 +16709,11 @@
          [
           [
            "Vida",
-           "81"
+           "88"
           ],
           [
            "Dano",
-           "9,3"
+           "9,7"
           ],
           [
            "Golpe a cada",
@@ -16731,11 +16731,11 @@
          [
           [
            "Vida",
-           "200"
+           "217"
           ],
           [
            "Dano",
-           "32,2"
+           "33,5"
           ],
           [
            "Golpe a cada",
@@ -16753,11 +16753,11 @@
          [
           [
            "Vida",
-           "320"
+           "346"
           ],
           [
            "Dano",
-           "55"
+           "57,2"
           ],
           [
            "Golpe a cada",
@@ -16819,11 +16819,11 @@
          [
           [
            "Vida",
-           "97"
+           "106"
           ],
           [
            "Dano",
-           "10,3"
+           "10,7"
           ],
           [
            "Golpe a cada",
@@ -16841,11 +16841,11 @@
          [
           [
            "Vida",
-           "241"
+           "261"
           ],
           [
            "Dano",
-           "35,6"
+           "37"
           ],
           [
            "Golpe a cada",
@@ -16863,11 +16863,11 @@
          [
           [
            "Vida",
-           "384"
+           "416"
           ],
           [
            "Dano",
-           "60,9"
+           "63,3"
           ],
           [
            "Golpe a cada",
@@ -16944,11 +16944,11 @@
          [
           [
            "Vida",
-           "92"
+           "99"
           ],
           [
            "Dano",
-           "11,1"
+           "11,6"
           ],
           [
            "Golpe a cada",
@@ -16966,11 +16966,11 @@
          [
           [
            "Vida",
-           "226"
+           "246"
           ],
           [
            "Dano",
-           "38,3"
+           "39,9"
           ],
           [
            "Golpe a cada",
@@ -16988,11 +16988,11 @@
          [
           [
            "Vida",
-           "361"
+           "392"
           ],
           [
            "Dano",
-           "65,6"
+           "68,2"
           ],
           [
            "Golpe a cada",
@@ -17059,11 +17059,11 @@
          [
           [
            "Vida",
-           "73"
+           "79"
           ],
           [
            "Dano",
-           "11,4"
+           "11,9"
           ],
           [
            "Golpe a cada",
@@ -17085,11 +17085,11 @@
          [
           [
            "Vida",
-           "180"
+           "196"
           ],
           [
            "Dano",
-           "39,4"
+           "40,9"
           ],
           [
            "Golpe a cada",
@@ -17111,11 +17111,11 @@
          [
           [
            "Vida",
-           "288"
+           "312"
           ],
           [
            "Dano",
-           "67,3"
+           "70"
           ],
           [
            "Golpe a cada",
@@ -18308,11 +18308,11 @@
           ],
           [
            "Vida",
-           "2.250"
+           "1.850"
           ],
           [
            "Dano",
-           "70 a cada 1,5 s"
+           "58 a cada 1,5 s"
           ],
           [
            "Luta",
@@ -20135,11 +20135,11 @@
           ],
           [
            "Vida",
-           "2.350"
+           "1.850"
           ],
           [
            "Dano",
-           "84 a cada 1,9 s"
+           "66 a cada 1,9 s"
           ],
           [
            "Luta",
@@ -21610,7 +21610,7 @@
           ],
           [
            "Nasce a cada",
-           "15 s"
+           "15 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -21772,7 +21772,7 @@
           ],
           [
            "Nasce a cada",
-           "19 s"
+           "19 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -21942,11 +21942,11 @@
           ],
           [
            "Vida",
-           "1.450"
+           "950"
           ],
           [
            "Dano",
-           "60 a cada 1,6 s"
+           "39 a cada 1,6 s"
           ],
           [
            "Luta",
@@ -23749,11 +23749,11 @@
           ],
           [
            "Vida",
-           "2.350"
+           "1.450"
           ],
           [
            "Dano",
-           "78 a cada 1,1 s"
+           "49 a cada 1,1 s"
           ],
           [
            "Luta",
@@ -25576,11 +25576,11 @@
           ],
           [
            "Vida",
-           "2.300"
+           "1.700"
           ],
           [
            "Dano",
-           "155 a cada 2,4 s"
+           "115 a cada 2,4 s"
           ],
           [
            "Luta",
@@ -27000,15 +27000,15 @@
    {
     "id": "demonio",
     "nome": "Demônios",
-    "frase": "Fogo e dano em área.",
+    "frase": "Uma horda em brasa. Fracos sozinhos, sem fim juntos.",
     "cor": "#c4352c",
     "rosto": "demonio",
     "bonus": [
      {
       "t": "Castelo · vale para o time",
-      "n": "Cidadela do Abismo",
-      "c": "golpes queimam",
-      "x": "Os golpes da tropa do time queimam: 3 de dano por segundo, por 4 s.",
+      "n": "Cidadela do Purgatório",
+      "c": "reforços 12% mais rápidos, um pouco mais fracos",
+      "x": "A tropa do time nasce 12% mais rápido, com 5% menos vida e 3% menos dano.",
       "mod": [
        "demonio_sede",
        3
@@ -27017,8 +27017,8 @@
      {
       "t": "Torres e muralha",
       "n": "Torres de Fogo",
-      "c": "explodem em área",
-      "x": "O tiro explode e pega em quem está em volta, com metade do dano.",
+      "c": "muitos tiros fracos, em área",
+      "x": "As torres atiram 60% mais rápido, com 35% menos dano. Cada tiro explode e pega em quem está em volta.",
       "mod": [
        "demonio_torre",
        3
@@ -27042,7 +27042,7 @@
         "nome": "Diabretes",
         "niveis": 1,
         "papel": "",
-        "texto": "Dupla que joga fogo de perto.",
+        "texto": "Quatro por vez. Jogam fogo de perto.",
         "dados": [
          [
           [
@@ -27051,7 +27051,7 @@
           ],
           [
            "Nasce a cada",
-           "16 s"
+           "16 s, 4 por vez"
           ],
           [
            "Sai de",
@@ -27059,11 +27059,11 @@
           ],
           [
            "Vida",
-           "98"
+           "56"
           ],
           [
            "Dano",
-           "11 a cada 1,2 s"
+           "7 a cada 1,2 s"
           ],
           [
            "Luta",
@@ -27096,7 +27096,7 @@
         "nome": "Cão Infernal",
         "niveis": 1,
         "papel": "",
-        "texto": "A mordida queima por 4 s.",
+        "texto": "Caça em dupla, e a mordida queima por 4 s.",
         "dados": [
          [
           [
@@ -27105,7 +27105,7 @@
           ],
           [
            "Nasce a cada",
-           "15 s"
+           "15 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -27113,11 +27113,11 @@
           ],
           [
            "Vida",
-           "195"
+           "112"
           ],
           [
            "Dano",
-           "13 a cada 0,9 s"
+           "8 a cada 0,9 s"
           ],
           [
            "Luta",
@@ -27147,10 +27147,10 @@
        },
        {
         "id": "guarda",
-        "nome": "Guarda do Abismo",
+        "nome": "Guarda do Purgatório",
         "niveis": 1,
         "papel": "",
-        "texto": "Forte na linha de frente.",
+        "texto": "Dupla que segura a linha de frente.",
         "dados": [
          [
           [
@@ -27159,7 +27159,7 @@
           ],
           [
            "Nasce a cada",
-           "18 s"
+           "18 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -27167,11 +27167,11 @@
           ],
           [
            "Vida",
-           "308"
+           "178"
           ],
           [
            "Dano",
-           "21 a cada 1,2 s"
+           "12 a cada 1,2 s"
           ],
           [
            "Luta",
@@ -27197,14 +27197,14 @@
           0
          ]
         ],
-        "veio": "Veio da base Demônios: Guarda do Abismo."
+        "veio": "Veio da base Demônios: Guarda do Purgatório."
        },
        {
         "id": "bruxa",
         "nome": "Bruxa do Fogo",
         "niveis": 1,
         "papel": "",
-        "texto": "Bola de fogo em área.",
+        "texto": "Dupla que joga bolas de fogo em área.",
         "dados": [
          [
           [
@@ -27213,7 +27213,7 @@
           ],
           [
            "Nasce a cada",
-           "23 s"
+           "23 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -27221,11 +27221,11 @@
           ],
           [
            "Vida",
-           "126"
+           "74"
           ],
           [
            "Dano",
-           "22 a cada 1,7 s"
+           "13 a cada 1,7 s"
           ],
           [
            "Luta",
@@ -27258,7 +27258,7 @@
         "nome": "Gárgula",
         "niveis": 1,
         "papel": "",
-        "texto": "Voa e ataca de perto.",
+        "texto": "Voa em dupla e ataca de perto.",
         "dados": [
          [
           [
@@ -27267,7 +27267,7 @@
           ],
           [
            "Nasce a cada",
-           "21 s"
+           "21 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -27275,11 +27275,11 @@
           ],
           [
            "Vida",
-           "262"
+           "152"
           ],
           [
            "Dano",
-           "21 a cada 1,1 s"
+           "12 a cada 1,1 s"
           ],
           [
            "Luta",
@@ -27379,15 +27379,15 @@
           ],
           [
            "Sai de",
-           "Canil do Abismo"
+           "Canil Infernal"
           ],
           [
            "Vida",
-           "1.900"
+           "1.450"
           ],
           [
            "Dano",
-           "62 a cada 1 s"
+           "47 a cada 1 s"
           ],
           [
            "Luta",
@@ -27439,7 +27439,7 @@
           ],
           [
            "Sai de",
-           "Trono do Abismo"
+           "Trono Infernal"
           ],
           [
            "Vida",
@@ -27498,7 +27498,7 @@
           ],
           [
            "Sai de",
-           "Trono do Abismo"
+           "Trono Infernal"
           ],
           [
            "Vida",
@@ -27557,7 +27557,7 @@
           ],
           [
            "Sai de",
-           "Trono do Abismo"
+           "Trono Infernal"
           ],
           [
            "Vida",
@@ -27908,7 +27908,7 @@
          [
           [
            "Forma",
-           "Diabretes, Cão Infernal, Guarda do Abismo"
+           "Diabretes, Cão Infernal, Guarda do Purgatório"
           ],
           [
            "Vida da tropa",
@@ -27922,7 +27922,7 @@
          [
           [
            "Forma",
-           "Diabretes, Cão Infernal, Guarda do Abismo"
+           "Diabretes, Cão Infernal, Guarda do Purgatório"
           ],
           [
            "Vida da tropa",
@@ -27936,7 +27936,7 @@
          [
           [
            "Forma",
-           "Diabretes, Cão Infernal, Guarda do Abismo"
+           "Diabretes, Cão Infernal, Guarda do Purgatório"
           ],
           [
            "Vida da tropa",
@@ -27950,7 +27950,7 @@
          [
           [
            "Forma",
-           "Diabretes, Cão Infernal, Guarda do Abismo"
+           "Diabretes, Cão Infernal, Guarda do Purgatório"
           ],
           [
            "Vida da tropa",
@@ -27964,7 +27964,7 @@
          [
           [
            "Forma",
-           "Diabretes, Cão Infernal, Guarda do Abismo"
+           "Diabretes, Cão Infernal, Guarda do Purgatório"
           ],
           [
            "Vida da tropa",
@@ -28206,7 +28206,7 @@
        },
        {
         "id": "colosso",
-        "nome": "Canil do Abismo",
+        "nome": "Canil Infernal",
         "niveis": 5,
         "papel": "Casa da tropa grande",
         "texto": "Três bocas para uma fera só.",
@@ -28304,11 +28304,11 @@
           5
          ]
         ],
-        "veio": "Veio da base Demônios: é a construção Canil do Abismo."
+        "veio": "Veio da base Demônios: é a construção Canil Infernal."
        },
        {
         "id": "altarh",
-        "nome": "Trono do Abismo",
+        "nome": "Trono Infernal",
         "niveis": 5,
         "papel": "Altar dos heróis",
         "texto": "Quem senta nele comanda a legião.",
@@ -28406,7 +28406,7 @@
           5
          ]
         ],
-        "veio": "Veio da base Demônios: é a construção Trono do Abismo."
+        "veio": "Veio da base Demônios: é a construção Trono Infernal."
        }
       ]
      },
@@ -28858,7 +28858,7 @@
           ],
           [
            "Nasce a cada",
-           "15 s"
+           "15 s, 2 por vez"
           ],
           [
            "Sai de",
@@ -29190,11 +29190,11 @@
           ],
           [
            "Vida",
-           "2.100"
+           "1.650"
           ],
           [
            "Dano",
-           "110 a cada 1,3 s"
+           "87 a cada 1,3 s"
           ],
           [
            "Luta",
@@ -31017,11 +31017,11 @@
           ],
           [
            "Vida",
-           "2.250"
+           "1.600"
           ],
           [
            "Dano",
-           "68 a cada 1,6 s"
+           "48 a cada 1,6 s"
           ],
           [
            "Luta",
@@ -32824,11 +32824,11 @@
           ],
           [
            "Vida",
-           "2.800"
+           "2.150"
           ],
           [
            "Dano",
-           "108 a cada 2,2 s"
+           "82 a cada 2,2 s"
           ],
           [
            "Luta",
@@ -34275,8 +34275,8 @@
      {
       "t": "Castelo · vale para o time",
       "n": "Cidadela do Sol",
-      "c": "+4% de vida e +3% de dano",
-      "x": "As tropas do time nascem com 4% mais vida e 3% mais dano.",
+      "c": "+12% de vida e +9% de dano, reforços 7% mais lentos",
+      "x": "A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar.",
       "mod": [
        "anjo_sede",
        3
@@ -34285,8 +34285,8 @@
      {
       "t": "Torres e muralha",
       "n": "Luz da Aurora",
-      "c": "magia e +2 de alcance",
-      "x": "As torres disparam luz mágica com 2 de alcance extra.",
+      "c": "poucos tiros, com o dobro da força",
+      "x": "As torres atiram mais devagar, mas cada raio causa mais que o dobro do dano e vai 2 passos mais longe.",
       "mod": [
        "anjo_torre",
        3
@@ -35809,7 +35809,7 @@
         "nome": "Portal Celeste",
         "niveis": 5,
         "papel": "Só desta raça",
-        "texto": "Aumenta em 6% o ritmo de chegada de reforços.",
+        "texto": "Sua tropa nasce com 5% mais vida e 4% mais dano.",
         "dados": [
          [
           [
@@ -35817,8 +35817,12 @@
            "190 de ouro, 150 de madeira"
           ],
           [
-           "Ritmo dos reforços",
-           "+6%"
+           "Mais vida",
+           "5%"
+          ],
+          [
+           "Mais dano",
+           "4%"
           ]
          ],
          [
@@ -35827,8 +35831,12 @@
            "190 de ouro, 150 de madeira"
           ],
           [
-           "Ritmo dos reforços",
-           "+7,5%"
+           "Mais vida",
+           "6,25%"
+          ],
+          [
+           "Mais dano",
+           "5%"
           ]
          ],
          [
@@ -35837,8 +35845,12 @@
            "190 de ouro, 150 de madeira"
           ],
           [
-           "Ritmo dos reforços",
-           "+9%"
+           "Mais vida",
+           "7,5%"
+          ],
+          [
+           "Mais dano",
+           "6%"
           ]
          ],
          [
@@ -35847,8 +35859,12 @@
            "190 de ouro, 150 de madeira"
           ],
           [
-           "Ritmo dos reforços",
-           "+10,5%"
+           "Mais vida",
+           "8,75%"
+          ],
+          [
+           "Mais dano",
+           "7%"
           ]
          ],
          [
@@ -35857,8 +35873,12 @@
            "190 de ouro, 150 de madeira"
           ],
           [
-           "Ritmo dos reforços",
-           "+12%"
+           "Mais vida",
+           "10%"
+          ],
+          [
+           "Mais dano",
+           "8%"
           ]
          ]
         ],

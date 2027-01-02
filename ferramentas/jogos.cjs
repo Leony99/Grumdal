@@ -9,6 +9,18 @@ const curto = n => n >= 1e6 ? num(n / 1e6, 1) + ' mi' : n >= 1e4 ? num(n / 1e3, 
 const anjos = require('./anjos.cjs')(Racas, C);
 const indice = cat.findIndex(r => r.id === 'anjo');
 if (indice < 0) cat.push(anjos); else cat[indice] = anjos;
+// nomes, textos e números da base seguem as regras daqui, e não as do site
+const NOMES = {};
+for (const r of cat) {
+  if (r.id === 'anjo') continue;   // já sai das regras, em anjos.cjs
+  const K = C.RACAS[r.id], A = Racas.RACAS[r.id]; r.frase = K.frase;
+  for (const g of r.grupos) for (const i of g.itens) {
+    const D = g.tipo === 'unidades' ? K.todas[i.id] : K.casas[i.id], nome = D ? D.nome : g.tipo === 'construcoes' && A[i.id] && (A[i.id].nome || A[i.id][0]);
+    if (nome && nome !== i.nome) { NOMES[i.nome] = nome; i.nome = nome; } if (D) i.texto = D.texto;
+    if (D && g.tipo === 'unidades') for (const l of i.dados[0]) { if (l[0] === 'Vida') l[1] = num(D.vida); if (l[0] === 'Dano' && !D.explode) l[1] = `${num(D.dano)} a cada ${num(D.cad, 1)} s`; }
+  }
+  for (const g of r.grupos) for (const i of g.itens) for (const d of i.dados) for (const l of d) for (const a in NOMES) l[1] = l[1].replaceAll(a, NOMES[a]);
+}
 fs.writeFileSync(path.join(__dirname, '../jogo/dados/catalogo.json'), JSON.stringify(cat, null, 1));
 const PEOES = { centelha: 1, campones: 1, servente: 1, coveiro: 1, wisp: 1, mineiro: 1, servo: 1, sucateiro: 1, lenhador: 1, lavrador: 1 };
 const base = (r, id, tipo) => { for (const g of cat.find(q => q.id === r).grupos) for (const i of g.itens) if (i.id === id && g.tipo === tipo) return { ...i, r }; throw Error('falta ' + r + ' ' + id); };
@@ -25,7 +37,7 @@ const rotulos = p => p.map(l => l.length === 1 ? '' + l[0].n : l.length === 2 ? 
 /* ---------- Castle Wars */
 const castelo = { id: 'castelo', nome: 'Castle Wars', racas: cat.map(({ id: r, nome, frase, cor }) => {
   const K = C.RACAS[r], S1 = C.SKILLS[r], custo = D => { const [o, m] = C.custoDe(r, D.k); return m ? `${num(o)} de ouro, ${num(m)} de madeira` : `${num(o)} de ouro`; };
-  const tropa = D => { const b = base(r, D.k, 'unidades'); return item(D.k, D.nome, D.titulo || '', D.texto, [[['Custa', custo(D)], ['Nasce a cada', num(D.t, 1) + ' s'], ...doJogo(b.dados[0], 'Castle Wars')]], un(D.k), { veio: deBase(r, b, 'unidades'), ...(b.magia ? { magia: b.magia } : {}), ...(D.heroi ? { heroi: true } : {}) }); };
+  const tropa = D => { const b = base(r, D.k, 'unidades'); return item(D.k, D.nome, D.titulo || '', D.texto, [[['Custa', custo(D)], ['Nasce a cada', num(D.t, 1) + ' s' + (D.q > 1 ? `, ${D.q} por vez` : '')], ...doJogo(b.dados[0], 'Castle Wars')]], un(D.k), { veio: deBase(r, b, 'unidades'), ...(b.magia ? { magia: b.magia } : {}), ...(D.heroi ? { heroi: true } : {}) }); };
   const casa = (k, D, papel) => { const q = Racas.casaDe(r, k), b = base(r, q, 'construcoes'); return item(k, D.nome, papel, D.texto, b.dados.map(d => [['Custa', custo({ k })], ...doJogo(d, 'Castle Wars')]), cinco(r + '_' + q), { veio: deBase(r, b, 'construcoes') }); };
   const q = ['quartel', 'arcano', 'arsenal', 'colosso', 'altarh'].map(k => { const b = base(r, k, 'construcoes'); return item(k, b.nome, b.papel || (k === 'altarh' ? 'Chama os heróis' : 'Forma a tropa'), b.texto, b.dados, cinco(r + '_' + k), { veio: deBase(r, b, 'construcoes') }); });
   const sede = base(r, 'sede', 'construcoes'), P = C.PESQUISAS, w = C.WISP;

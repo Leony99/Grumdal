@@ -19,8 +19,8 @@
     mino: { nome: 'Minotauros', um: 'Minotauro', frase: 'Poucos, enormes e sem freio. Um golpe acerta vários.',
       vida: 1.49, dano: 1.25, vel: .95, atk: .84, arm: 1, tropa: -3, nasce: 1.3, raio: 1.25,
       talento: ['Pancadão', 'O golpe também dá {}% do dano em quem está em volta.', n => 15 + n * 8], poder: ['Pisão', 'Atordoa e machuca os inimigos perto da tropa, com {}% da força.', n => 100 + n * 12] },
-    demonio: { nome: 'Demônios', um: 'Demônio', frase: 'Dano de sobra, paciência nenhuma. Tudo em volta pega fogo.',
-      vida: .97, dano: 1.16, vel: 1.03, atk: 1, arm: 0, tropa: 0, nasce: 1.03, raio: 1,
+    demonio: { nome: 'Demônios', um: 'Demônio', frase: 'Uma horda em brasa. Mais peões, que voltam depressa e caem depressa.',
+      vida: .8, dano: 1, vel: 1.03, atk: 1, arm: 0, tropa: 3, nasce: .86, raio: .84,
       talento: ['Brasa', 'O golpe queima o alvo: mais {}% do dano em 3 s.', n => 14 + n * 9], poder: ['Chuva de meteoros', 'Seis meteoros caem nos inimigos perto da tropa, com {}% da força. No mesmo alvo, só o primeiro pega em cheio.', n => 100 + n * 12] },
     elfo: { nome: 'Elfos', um: 'Elfo', frase: 'Leves, rápidos e difíceis de acertar. E eles sabem disso.',
       vida: .95, dano: .98, vel: 1.08, atk: 1.1, arm: 0, tropa: 0, nasce: .97, raio: .92,
@@ -28,8 +28,8 @@
     humano: { nome: 'Humanos', um: 'Humano', frase: 'Nada de especial sozinhos. Lado a lado, dão trabalho a qualquer um.',
       vida: 1.02, dano: 1.01, vel: 1, atk: 1, arm: 0, tropa: 1, nasce: .97, raio: .95,
       talento: ['Disciplina', 'Com dois companheiros por perto, bate {}% mais forte.', n => 8 + n * 5], poder: ['Escudo sagrado', 'Por 8 s, cada um ganha um escudo que segura {}% da vida dele.', n => 35 + n * 6] },
-    anjo: { nome: 'Anjos', um: 'Anjo', frase: 'Guarda de elite. Menos peões, mais força e resistência por combatente.',
-      vida: 1.31, dano: 1.24, vel: 1, atk: .96, arm: 0, tropa: -2, nasce: 1.21, raio: 1.08,
+    anjo: { nome: 'Anjos', um: 'Anjo', frase: 'Guarda de elite. Poucos peões, cada um vale por quase dois.',
+      vida: 1.42, dano: 1.29, vel: 1, atk: .96, arm: 0, tropa: -3, nasce: 1.28, raio: 1.12,
       talento: ['Última luz', 'Abaixo de metade da vida, recebe {}% menos dano.', n => 12 + n * 5], poder: ['Ascensão', 'Cura {}% da vida da tropa. Por 4 s ela causa 35% mais dano e ataca 25% mais rápido.', n => 24 + n * 5] }
   };
   /* Classes: o ofício da tropa. Os números multiplicam os da raça; alc é o alcance de quem luta de longe.
@@ -498,7 +498,7 @@
     }
 
     /* ---- IA ---- */
-    const GOSTO = { anjo: { comida: 2, elmo: 1 }, orc: { arma: 3 }, goblin: { luvas: 2, comida: 2 }, morto: { comida: 4 }, anao: { escudo: 3 }, troll: { elmo: 3 }, mino: { elmo: 2, arma: 2 }, demonio: { arma: 3, luvas: 1 }, elfo: { luvas: 3 }, humano: { arma: 1, elmo: 1, escudo: 1 } };
+    const GOSTO = { anjo: { elmo: 2, arma: 2 }, orc: { arma: 3 }, goblin: { luvas: 2, comida: 2 }, morto: { comida: 4 }, anao: { escudo: 3 }, troll: { elmo: 3 }, mino: { elmo: 2, arma: 2 }, demonio: { comida: 3, arma: 2 }, elfo: { luvas: 3 }, humano: { arma: 1, elmo: 1, escudo: 1 } };
     function pensar(p) {
       const I = p.ia, us = J.tropa(p), casa = us.filter(u => !u.onda), onda = us.filter(u => u.onda);
       if (p.ofertas.length) { const o = p.ofertas[0]; J.escolher(p, o[Math.floor(rnd() * o.length)]); }

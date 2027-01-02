@@ -18,11 +18,11 @@
     morto: { castelo: { nome: 'Necrópole', curto: '8% levantam', texto: '8% da tropa do time levanta uma vez, com metade da vida.', b: { volta: .08 } }, torres: { nome: 'Obeliscos Gelados', curto: 'inimigo 30% mais lento', texto: 'O tiro das torres deixa o inimigo mais lento por 2 s.', d: { atq: 'magia', lento: .3 } } },
     elfo: { castelo: { nome: 'Árvore-Mãe', curto: '+1 de madeira/s', texto: 'Cada jogador do time ganha 1 de madeira por segundo.', b: { madeira: 1 } }, torres: { nome: 'Torres dos Arqueiros', curto: 'dois alvos por vez', texto: 'Cada tiro acerta mais um inimigo, com 60% do dano.', d: { duplo: .6 } } },
     anao: { castelo: { nome: 'Salão do Tesouro', curto: '+0,8 de ouro/s', texto: 'Cada jogador do time ganha 0,8 de ouro por segundo.', b: { ouro: .8 } }, torres: { nome: 'Torres de Canhão', curto: '+70% de dano, mais lentas', texto: 'Tiro bem mais forte, um pouco mais devagar.', d: { atq: 'cerco', dano: 78, cad: 1.08 } } },
-    demonio: { castelo: { nome: 'Cidadela do Abismo', curto: 'golpes queimam', texto: 'Os golpes da tropa do time queimam: 3 de dano por segundo, por 4 s.', b: { veneno: 3 } }, torres: { nome: 'Torres de Fogo', curto: 'explodem em área', texto: 'O tiro explode e pega em quem está em volta, com metade do dano.', d: { atq: 'magia', area: 2 } } },
+    demonio: { castelo: { nome: 'Cidadela do Purgatório', curto: 'reforços 12% mais rápidos, um pouco mais fracos', texto: 'A tropa do time nasce 12% mais rápido, com 5% menos vida e 3% menos dano.', b: { nasce: .12, vida: -.05, dano: -.03 } }, torres: { nome: 'Torres de Fogo', curto: 'muitos tiros fracos, em área', texto: 'As torres atiram 60% mais rápido, com 35% menos dano. Cada tiro explode e pega em quem está em volta.', d: { atq: 'magia', area: 2, dano: 30, cad: .5 } } },
     goblin: { castelo: { nome: 'Banco dos Goblins', curto: '+15% de ouro por abate', texto: 'Cada abate do time paga 15% mais ouro.', b: { premio: .15 } }, torres: { nome: 'Torres Gananciosas', curto: '+50% de ouro nos abates', texto: 'O que as torres derrubam paga 50% mais ouro.', d: { ganho: .5 } } },
     troll: { castelo: { nome: 'Toca do Rei Troll', curto: 'recupera 0,9% de vida/s', texto: 'A tropa do time recupera 0,9% da vida por segundo.', b: { regen: .009 } }, torres: { nome: 'Totens da Serpente', curto: 'envenenam', texto: 'O tiro das torres envenena: 8 de dano por segundo, por 4 s.', d: { veneno: 8 } } },
     mino: { castelo: { nome: 'Labirinto Ancestral', curto: '+6% de golpe dobrado', texto: 'A tropa do time tem mais 6% de chance de bater dobrado.', b: { critico: .06 } }, torres: { nome: 'Torres de Pedra', curto: '1 em 4 atordoa', texto: 'Um em cada 4 tiros das torres atordoa por 0,8 s.', d: { atordoa: .25 } } },
-    anjo: { castelo: { nome: 'Cidadela do Sol', curto: '+4% de vida e +3% de dano', texto: 'As tropas do time nascem com 4% mais vida e 3% mais dano.', b: { vida: .04, dano: .03 } }, torres: { nome: 'Luz da Aurora', curto: 'magia e +2 de alcance', texto: 'As torres disparam luz mágica com 2 de alcance extra.', d: { atq: 'magia', alc: 20.4, dano: 50 } } }
+    anjo: { castelo: { nome: 'Cidadela do Sol', curto: '+12% de vida e +9% de dano, reforços 7% mais lentos', texto: 'A tropa do time nasce com 12% mais vida e 9% mais dano, mas 7% mais devagar.', b: { vida: .12, dano: .09, nasce: -.07 } }, torres: { nome: 'Luz da Aurora', curto: 'poucos tiros, com o dobro da força', texto: 'As torres atiram mais devagar, mas cada raio causa mais que o dobro do dano e vai 2 passos mais longe.', d: { atq: 'magia', alc: 20.4, dano: 100, cad: 1.55 } } }
   };
   const RENDA = { base: 3.4, mercado: 2, wisp: .8 };   // por segundo
   const PREMIO = .05;   // parte do preço da construção que cada tropa morta paga a quem a derrubou
@@ -87,12 +87,12 @@
       giro: T('Girocóptero', 240, 24, 236, 16, .8, 6, 5, 'furo', 'media', 'Voa e metralha.', { voa: 1, r: .75 }),
       tanque: T('Tanque a Vapor', 620, 40, 1700, 115, 2.4, 8, 2.8, 'cerco', 'pesada', 'O canhão acerta em área de longe, e o casco aguenta quase tudo.', { area: 2.2, r: 1.25, grande: 1 })
     } },
-    demonio: { nome: 'Demônios', um: 'Demônio', frase: 'Fogo e dano em área.', cor: '#c4352c', tropas: {
-      diabrete: T('Diabretes', 110, 16, 98, 11, 1.2, 5.5, 4.2, 'magia', 'leve', 'Dupla que joga fogo de perto.', { q: 2, r: .45 }),
-      cao: T('Cão Infernal', 135, 15, 195, 13, .85, 1.1, 6.2, 'corte', 'leve', 'A mordida queima por 4 s.', { veneno: 6, r: .65 }),
-      guarda: T('Guarda do Abismo', 165, 18, 308, 21, 1.2, 1.1, 3.8, 'corte', 'pesada', 'Forte na linha de frente.', { r: .62 }),
-      bruxa: T('Bruxa do Fogo', 190, 23, 126, 22, 1.7, 7.5, 3.7, 'magia', 'leve', 'Bola de fogo em área.', { area: 2 }),
-      gargula: T('Gárgula', 200, 21, 262, 21, 1.1, 1.4, 5.3, 'corte', 'media', 'Voa e ataca de perto.', { voa: 1, r: .7 }),
+    demonio: { nome: 'Demônios', um: 'Demônio', frase: 'Uma horda em brasa. Fracos sozinhos, sem fim juntos.', cor: '#c4352c', tropas: {
+      diabrete: T('Diabretes', 110, 16, 56, 6.6, 1.2, 5.5, 4.2, 'magia', 'leve', 'Quatro por vez. Jogam fogo de perto.', { q: 4, r: .42 }),
+      cao: T('Cão Infernal', 135, 15, 112, 7.6, .85, 1.1, 6.2, 'corte', 'leve', 'Caça em dupla, e a mordida queima por 4 s.', { q: 2, veneno: 4, r: .6 }),
+      guarda: T('Guarda do Purgatório', 165, 18, 178, 12.2, 1.2, 1.1, 3.8, 'corte', 'pesada', 'Dupla que segura a linha de frente.', { q: 2, r: .58 }),
+      bruxa: T('Bruxa do Fogo', 190, 23, 74, 12.8, 1.7, 7.5, 3.7, 'magia', 'leve', 'Dupla que joga bolas de fogo em área.', { q: 2, area: 2 }),
+      gargula: T('Gárgula', 200, 21, 152, 12.2, 1.1, 1.4, 5.3, 'corte', 'media', 'Voa em dupla e ataca de perto.', { q: 2, voa: 1, r: .65 }),
       infernal: T('Infernal', 280, 29, 485, 33.5, 1.8, 1.5, 3.2, 'cerco', 'pesada', 'Rocha em chamas. Esmaga construções em área.', { area: 1.9, r: 1 }),
       cerbero: T('Cérbero', 600, 40, 1450, 47, 1, 1.5, 5, 'corte', 'media', 'As três cabeças mordem todos em volta, e a mordida queima por 4 s.', { area: 1.8, veneno: 18, r: 1.25, grande: 1 })
     } },
@@ -166,7 +166,7 @@
     goblin: { torre: TO('Torre de Foguetes', 'O foguete explode em área.', 32, 1.35, 17.3, 'cerco', { area: 2.4 }), sucata: B('Ferro-Velho', 170, 100, 'Cada tropa sua que cai devolve 1,6% do preço da construção.', { sucata: .016 }), minado: B('Campo Minado', 130, 90, 'Explode quando o inimigo chega perto e se arma de novo em 16 s.', { minado: 330, raio: 4.2, recarga: 16, max: 4, sobe: [40, 30], vida: 700 }) },
     troll: { torre: TO('Totem da Serpente', 'O veneno corrói por 4 s.', 19, .95, 17.3, 'furo', { veneno: 8 }), cabana: B('Cabana Vodu', 190, 150, 'Toda a sua tropa recupera 1,3% da vida por segundo.', { bonus: { regen: .013 } }), fogueira: B('Fogueira Ancestral', 180, 130, 'Sua tropa ataca 12% mais rápido e anda 8% mais rápido.', { bonus: { cad: .12, vel: .08 } }) },
     mino: { torre: TO('Torre de Pedra', 'Um em cada 3 pedregulhos atordoa.', 40, 1.6, 16.7, 'furo', { atordoa: .33 }), labirinto: B('Labirinto', 160, 130, 'Inimigo em volta dele anda 40% mais devagar.', { lerdo: .4, raio: 13, vida: 900 }), arena: B('Arena', 190, 150, 'Mais 8% de chance de a sua tropa bater dobrado.', { bonus: { critico: .08 } }) },
-    anjo: { torre: TO('Torre Celeste', 'O cristal dispara luz mágica.', 29, 1.1, 18, 'magia'), portalluz: B('Portal Celeste', 190, 150, 'Aumenta em 6% o ritmo de chegada de reforços.', { bonus: { nasce: .06 } }), farol: B('Farol da Aurora', 180, 120, 'Por segundo, cura 2% da vida das tropas e repara 0,8% da vida das construções próximas.', { cura: .02, raio: 15 }) }
+    anjo: { torre: TO('Torre Celeste', 'O cristal dispara luz mágica.', 29, 1.1, 18, 'magia'), portalluz: B('Portal Celeste', 190, 150, 'Sua tropa nasce com 5% mais vida e 4% mais dano.', { bonus: { vida: .05, dano: .04 } }), farol: B('Farol da Aurora', 180, 120, 'Por segundo, cura 2% da vida das tropas e repara 0,8% da vida das construções próximas.', { cura: .02, raio: 15 }) }
   };
   // o nome próprio de cada herói; o que está em HEROIS (Marechal, Lich...) vira o título dele
   const PROPRIO = {

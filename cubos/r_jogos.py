@@ -44,6 +44,7 @@ def faz_classe(r,c,k):
             gente2.PAL.clear()
             gente2.PAL.update(paleta)
     o=ficha(r,c,k);nome=f'pm_{r}_{c}_{k}'
+    if r=='demonio':import r_demonios;r_demonios.veste(o,c)
     if r!='humano':faz_pessoa(nome,o);return
     P=gente2.pessoa2(o);h=P['cabeca'][0];[racas2.chapeu(h,q,5,10,5,5) for q in o['_ch']];Q,ex=golpes.tudo(P,o);grava(nome,{ps:[(P,q,E2,(0,0,0))] for ps,q in Q.items()},extra=ex)
 def monstros():

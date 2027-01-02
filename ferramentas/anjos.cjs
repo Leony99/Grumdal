@@ -19,7 +19,7 @@ module.exports = function anjos(R, C) {
       if (id === 'sede') return [['Trabalhador', 'Centelha'], ['Castelo', C.BONUS.anjo.castelo.texto]];
       if (id === 'torre') return [['Dano', num(D.dano * C.NIVEL.torre[i])], ['Alcance', num(D.alc)], ['Ataque', 'Magia']];
       if (id === 'farol') return [['Raio', num(D.raio)], ['Cura por segundo', num(100 * e * D.cura) + '%'], ['Reparo por segundo', num(.8 * e) + '%']];
-      if (id === 'portalluz') return [['Ritmo dos reforços', '+' + num(100 * e * D.bonus.nasce) + '%']];
+      if (id === 'portalluz') return [['Mais vida', num(100 * e * D.bonus.vida) + '%'], ['Mais dano', num(100 * e * D.bonus.dano) + '%']];
       if (id === 'loja') return [['Ouro por segundo', num(C.RENDA.mercado * e)]];
       return [['Nível', String(i+1)]];
     });

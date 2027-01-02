@@ -1,4 +1,4 @@
-from r_demonios import *
+from r_goblins import *
 CVT=dict(FIS['troll'],cv=16)
 def tf(**k):   # nariz comprido e caído, presas curvas para fora, orelhas longas para baixo
     d=dict(dict(w=4,h=11,d=5,ye=6,to='amarelo',nariz=[(2,4,8,2),(2,3,6,4),(3,1,4,5)],queixo=(4,-2,3,2),by=0,boca='larga',sob=3,sobc='#1c3a40',orelha=(9,-.05,3),bochecha=0,pr=1.0),**k);x0=d.get('x');p=d['pr'];a=d.get('pra',1)
