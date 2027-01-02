@@ -31,7 +31,7 @@ const Racas = (() => {
     demonio: {
       trabalho: { servo: ['Servo das Cinzas', 'Carrega brasa nas costas e enxofre nas mãos.'] },
       sede: sede('Cidadela Infernal', 'Uma rachadura no mundo que vira cidadela.'), garimpo: ['Veio de Enxofre', 'O ouro sai derretido.'], lar: ['Casulo', 'Os menores crescem no calor dele.'], loja: ['Banca dos Pactos', 'Assine aqui. O ouro vem na hora.'],
-      quartel: casa('Fosso dos Condenados', 'Solta diabretes, cães e guardas.', 'diabrete', 'cao', 'guarda'), arcano: casa('Templo das Chamas', 'As bruxas acendem o fogo, e as gárgulas acordam.', 'bruxa', 'gargula'), arsenal: casa('Cratera', 'Onde os infernais caem do céu.', 'infernal'), colosso: casa('Canil Infernal', 'Três bocas para uma fera só.', 'cerbero'), altarh: ['Trono Infernal', 'Quem senta nele comanda a legião.']
+      quartel: casa('Fosso dos Condenados', 'Solta diabretes, cães e guardas.', 'diabrete', 'cao', 'guarda'), arcano: casa('Templo das Chamas', 'As bruxas acendem o fogo, e as gárgulas acordam.', 'bruxa', 'gargula'), arsenal: casa('Cratera', 'A lava sobe em colunas, e os infernais saem dela.', 'infernal'), colosso: casa('Canil Infernal', 'Três bocas para uma fera só.', 'cerbero'), altarh: ['Trono Infernal', 'Quem senta nele comanda a legião.']
     },
     goblin: {
       trabalho: { sucateiro: ['Sucateiro', 'Conserta tudo com o que achou no lixo.'] },

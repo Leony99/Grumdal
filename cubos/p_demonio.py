@@ -103,14 +103,18 @@ def arcano(o):   # costelas de carvão em volta do fogo sagrado
     o.n(3);o.c(0,-8,20,64,4,CARC,r2=23);o.c(0,-8,23.6,67,1.8,OUF,oco=2.4);o.c(0,-8,21,66,4,AZP);[chif(o,cs_(a)*21,66,-8+sn_(a)*21,np.sign(cs_(a)),22,7,3.6,sn_(a)*6) for a in np.arange(6)*pi/3+pi/6];o.n(3,4);o.c(0,-8,20,69,24,telb(69,24),r2=1);o.fogo(0,92,-8,3,10)
     o.n(4);[fortim(o,s*50,-46,8,0,56) for s in(-1,1)];lavac(o,[(-58,22),(-48,42),(-20,58),(0,54),(24,60),(52,46)],3);[estand(o,s*27,44,28) for s in(-1,1)]
     o.n(5);o.c(0,-8,15,69,12,CAR,r2=11);o.c(0,-8,11,81,5,CARC,r2=17);o.c(0,-8,17.6,85,1.6,OUF,oco=2.4);o.c(0,-8,14,85,2,LAV,LUZ);fogao(o,0,87,-8,14,46);g=G(110,24,110,12);[chama(g,(cs_(a)*44,-7,sn_(a)*44),3.6,15) for a in np.arange(0,6.2,1.05)];o.solto['n5helice']=(g,(0,74,-8),None)
-def arsenal(o):   # cratera de onde o Infernal se levanta
+def arsenal(o):   # cratera com colunas de basalto e lava subindo
     chao(o.n(1),154,146);o.g.livre((-54,0,-44),(54,26,48),lambda X,Y,Z:(lambda q:(q<50-Y*.7-np.where(Z>18,Y*.35,0)-4*acaso(np.floor(X/5),np.floor(Y/5),np.floor(Z/5)))&(q>31+Y*.3))(np.hypot(X,(Z-2)*1.1))&(Y<np.where(Z>18,14,21)-3*acaso(np.floor(X/6),np.floor(Z/6))),ROC,var=0);o.c(0,2,33,0,3,LAV,LUZ);[o.rocha(x,z,8,10,ROC,s0=x) for x,z in((-14,-4),(12,10))];lavac(o,[(20,40),(26,54),(18,66)],3.6)
     o.n(2);[garra(o,cs_(a)*47,2+sn_(a)*43,50,6.4,7,11,-1,a) for a in(3.4,4.2,5.2,6.0)];pira(o,-60,42);pira(o,60,42)
-    o.n(3);g=o.g;INF=man(('#4a4044','#5a4e53','#6a5d62','#7a6c71'),5);[g.elip(c,r,INF,var=0) for c,r in(((0,30,0),(17,18,13)),((0,54,4),(10,9,9)))]
-    for s in(-1,1):g.cap((s*16,40,0),(s*29,30,10),7,6.4,INF,var=0);g.cap((s*29,30,10),(s*27,14,20),6.6,10,INF,var=0);chif(o,s*8,59,3,s,22,11,3.6);o.c(s*22,17,8,0,1,INF)
-    olhos(o,0,53,12.4,1.2,4);o.g.caixa((-5,47.6,8),(5,50.4,13.4),LAV,LUZ,var=0);o.g.elip((0,31,11),(7,7,3.4),LAV,LUZ,var=0);fogao(o,0,62,2,7,20);[g.elip((q*16,39,3),(4,3,7),LAV,LUZ,var=0) for q in(-1,1)];[g.elip((q*29,29,11),(7.4,2,6),LAV,LUZ,var=0) for q in(-1,1)]
+    o.n(3);g=o.g   # o coração da cratera: colunas de basalto que a lava empurra para fora
+    BAS=lambda X,Y,Z:ROC(X,Y,Z)*np.where(np.floor(Y+acaso(np.floor(X/7),np.floor(Z/7))*9)%11<1,.6,1.12)[...,None]
+    for i,(x,z,h) in enumerate(((0,-8,50),(-11,-2,41),(11,-3,44),(-6,8,31),(7,9,27),(-20,8,24),(20,6,29),(-15,-14,37),(16,-15,39),(0,19,16),(-13,20,13),(15,20,17))):o.c(x,z,6.6,0,h,BAS,p=3.2);o.c(x,z,4.8,h,1.2,LAV,LUZ,p=3.2)
+    for x,z,y0,y1 in((-3,-1.2,31,50),(-6,14.8,13,31),(7,15.8,3,27),(11,3.8,27,44)):o.b(x,z,3.4,2,y0,y1-y0,LAV,LUZ)
+    fogao(o,0,51,-8,5,16)
     o.n(4);[fortim(o,s*52,-52,10,0,56) for s in(-1,1)];[estand(o,s*32,62) for s in(-1,1)]
-    o.n(5);g=G(70,110,70,30);g.livre((-15,-15,-15),(15,15,15),lambda X,Y,Z:np.sqrt(X*X+Y*Y+Z*Z)<11+2.4*acaso(np.floor(X/4),np.floor(Y/4),np.floor(Z/4)),lambda X,Y,Z:np.where((acaso(np.floor(X/3),np.floor(Y/3),np.floor(Z/3))>.66)[...,None],LAV(X,Y,Z),ROC(X,Y,Z)),var=0);g.t[(g.c[...,0]>.8)&g.f]=LUZ;g.livre((-4,2,-24),(32,68,8),lambda X,Y,Z:(lambda t:np.hypot(X-t*.34,Z+t*.24)<10*(1-t/62)*(.6+.7*acaso(np.floor(X/2),np.floor(Y/3),np.floor(Z/2))))(Y),LAV,LUZ,var=0);o.solto['n5meteoro']=(g,(0,98,-6),None);[garra(o,cs_(a)*64,2+sn_(a)*56,66,7.4,7,14,-1,a) for a in(2.9,.24)]
+    o.n(5);g=o.g   # a coluna do meio sobe, coroada, presa por correntes às garras
+    BAS=lambda X,Y,Z:ROC(X,Y,Z)*np.where(np.floor(Y+acaso(np.floor(X/7),np.floor(Z/7))*9)%11<1,.6,1.12)[...,None];o.c(0,-8,9,48,26,BAS,p=3.2);[o.c(s*9,-10,5.4,40,24,BAS,p=3.2) for s in(-1,1)];o.c(0,-8,12,72,5,CARC,r2=14);o.c(0,-8,14.6,76,1.8,OUF,METAL,oco=3);o.c(0,-8,12.6,76,2,LAV,LUZ);fogao(o,0,78,-8,11,32);[o.b(x,.8,3.4,2.4,48,25,LAV,LUZ) for x in(-2,)];[chif(o,s*12,70,-8,s,38,15,4.4) for s in(-1,1)];joia_=o.b(0,1.4,7,2,64,7,'#ffe070',LUZ)
+    [garra(o,cs_(a)*64,2+sn_(a)*56,66,7.4,7,14,-1,a) for a in(2.9,.24)];[corr(o,(s*13,-6,74),(s*50,12,58),9,12) for s in(-1,1)]
 def colosso(o):   # o canil: três cabeças de cão, e a boca de cada uma é uma jaula
     def cabeca(x,w,h,zf):
         L=w/2;o.b(x,zf-10,w+6,24,0,h*.62,CAR);o.g.livre((x-L-4,h*.5,zf-24),(x+L+4,h+12,zf+4),lambda X,Y,Z:((X-x)/(L+3))**4+((Y-h*.78)/(h*.4))**4+((Z-zf+10)/14)**4<1,CHA,var=0);o.b(x,zf+6,w*.72,16,h*.62,h*.2,CHA);o.b(x,zf+14,w*.3,2,h*.74,h*.09,'#151012')   # focinho

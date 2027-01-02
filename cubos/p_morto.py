@@ -46,34 +46,43 @@ def quartel(o):
 def arcano(o):
     o.n(1).chao(130,130,PN);o.c(0,-8,44,0,6,NE);[o.b(np.cos(a)*34,-8+np.sin(a)*34,8,8,6,38,NEC) for a in np.arange(.39,6.4,.785) if abs(np.cos(a))>.4 or np.sin(a)<0];o.c(0,-8,24,6,36,NE);o.porta('f',0,6,16,14,20,marco=NEC,m=M_['pm']);o.c(0,-8,42,44,5,NEC);o.c(0,-8,40,49,34,ROX,r2=2);[o.b(np.cos(a)*r,-8+np.sin(a)*r,5,5,49+(40-r)*.88,4,AZP) for a in np.arange(0,6.2,1.57) for r in range(6,40,3)]
     o.n(2);[tocha(o,s*24,44) for s in(-1,1)];[vela(o,x,z) for x,z in((-40,46),(-34,52),(38,50))]
-    o.n(3);BT=pix(('#2a2230','#362c3e','#42364c'))
-    for x,y,z,s in((-26,66,14,1),(28,62,12,-1),(4,88,2,1)):o.g.elip((x,y,z),(3.4,4,3),BT,var=0);[o.g.livre((min(x+q*3,x+q*16),y-5,z-1),(max(x+q*3,x+q*16),y+8,z+1),lambda X,Y,Z,q=q:((Y-y)<(abs(X-x)*.45))&((Y-y)>(abs(X-x)*.45-6-3*np.sin(abs(X-x)))),BT,var=0) for q in(-1,1)];[o.b(x+q*1.5,z+3,1,1,y+1,1.4,'#58d8ff',LUZ) for q in(-1,1)]
-    [o.ban('f',s*31,14,13,1,1) if 0 else None for s in(1,)]
+    o.n(3)   # lampiões de alma pendurados no beiral
+    for a in np.arange(.26,np.pi,.52):x,z=np.cos(a)*43,-8+np.sin(a)*43;o.g.cap((x*.9,46,z*.9),(x,45,z),1.2,1,MAD,var=0);o.b(x,z,1.2,1.2,38,8,ACOE,METAL);o.b(x,z,6,6,36,2,'#34323e',METAL);o.b(x,z,4.4,4.4,29,7,FRI[1],LUZ);[o.b(x+p*2.4,z+q*2.4,1.2,1.2,29,7,'#34323e',METAL) for p in(-1,1) for q in(-1,1)];o.b(x,z,6,6,27,2,'#34323e',METAL)
+    [o.cav(s*17,48,29,2,FRI[1],0) for s in(-1,1)];o.cav(0,47,34,2.6,FRI[1])
     o.n(4);[agulha(o,s*48,-40,16,0,60,36) for s in(-1,1)];o.c(0,46,15,0,6,NEC,oco=3);o.c(0,46,12,2,2.6,pix(FRI),LUZ);o.cav(0,8,46,2.2,FRI[1])
     o.n(5);o.c(0,-8,14,78,22,NE);[o.jan(l,LADO[l][0]*14,82,-8+LADO[l][1]*14,7,11,FRI,cruz=0,cx='#1c1826') for l in 'fde'];o.c(0,-8,18,100,38,ROX,r2=.8);o.c(0,-8,17,104,5,AZP,r2=14.8);[o.cris(x,z,0,26,FRI,s0=x) for x,z in((-56,20),(56,20))];g=G(90,20,90,10);[g.elip((np.cos(a)*38,0,np.sin(a)*38),(3,4,3),FRI[1],LUZ) for a in np.arange(0,6.2,1.05)];o.solto['n5helice']=(g,(0,72,-8),None)
 def arsenal(o):
     CAR=pix(('#a83a3e','#c04a4a','#d46058'));o.n(1).chao(150,140,PN);o.casa(-20,-22,66,44,0,36,M_,nj=1);o.duas(-20,-22,78,56,36,26,ROX,NE);o.beiral(-20,-22,78,56,36,26,m=MADH);o.faixa(-20,-22,24,56,36,26);[o.b(34+s*14,24,4,4,0,36,MAD) for s in(-1,1)];o.b(34,24,36,4,33,4,MADH);[(o.b(26+i*8,24,1.4,1.4,24,10,ACO,METAL),o.b(26+i*8,24,6,5,12,13,CAR),o.b(26+i*8,24,4,3,7,5,'#e8d8b8')) for i in range(3)]
     o.n(2);o.b(-46,30,28,18,0,10,MAD);o.b(-46,30,30,20,9,3,'#5a2a30');o.b(-52,30,8,10,12,4,CAR);o.b(-38,32,3,14,12,12,ACO,METAL);o.b(-38,32,3,4,24,8,'#514656');o.barril(-66,14,0,5,12,'pelop');[tocha(o,x,8) for x in(-36,-4)]
-    o.n(3)   # abominação costurada
-    PV=pix(('#8aa07a','#98ae88','#a8be98'));PR=pix(('#b88a94','#c69aa2','#d4aab0'));o.g.elip((34,18,50),(12,11,9),PV,var=0);o.b(38,51,9,16,14,9,PR);[(o.b(34+s*5,50,7,8,0,10,PV)) for s in(-1,1)];o.b(34,53,10,9,27,9,PR);[o.b(34+s*2.6,57.5,1.8,1,31,2,'#58d8ff',LUZ) for s in(-1,1)];o.b(34,57.6,6,1,28,1,'#3a1a20');[o.b(34+s*14,52,6,7,8,20,PV if s>0 else PR) for s in(-1,1)];[o.b(30+i*3,59,1,1,12+i*3,4,'#2a2030') for i in range(4)];o.b(48,58,2.4,12,8,12,ACO,METAL);[o.b(q,24,1,1,0,1,'#000') for q in()]
+    o.n(3);g=o.g;FR=man(('#26242e','#32303c','#403d4a','#504c5a'),3)   # caldeirão de ossos em fogo frio
+    o.c(33,52,10,7,5,FR,r2=14);o.c(33,52,14,12,9,FR,r2=15);o.c(33,52,16,21,3,FR);o.c(33,52,13,21,3.4,pix(FRI),LUZ);[g.cap((33+np.cos(a)*11,8,52+np.sin(a)*11),(33+np.cos(a)*14,0,52+np.sin(a)*14),2,1.6,FR,var=0) for a in(.8,2.4,3.9,5.5)];[o.fogo(33+x,0,52+q,3.4,9,FA) for x,q in((-5,3),(5,2),(0,-4))];[g.livre((17,13,36),(49,18,69),lambda X,Y,Z:(abs(np.hypot(X-33,Z-52)-15.4)<1.4)&(abs(Y-15.5)<1.4),'#8a86a0',METAL,var=0)]
+    [(g.cap((33+x,22,52+q),(33+x*1.5,22+L,52+q*1.3),1.5,1.5,OS,var=0),[g.elip((33+x*1.5+s*1.6,22+L+1,52+q*1.3),(2,1.8,1.8),OS,var=0) for s in(-1,1)]) for x,q,L in((-7,-2,13),(6,-5,16),(1,-8,10))];o.cav(36,24,56,1.5,FRI[1],0);o.b(58,40,12,10,0,9,MAD);o.b(58,40,13,11,8,2,'#5a2a30');o.b(58,41,2,11,10,11,ACO,METAL);g.cap((58,20,36),(58,24,29),1.4,1.4,'#8a5a30')
     o.n(4);agulha(o,44,-32,22,0,58,40);grade(o,-70,56,-10,56);o.cav(-20,48,8,3.2,FRI[1]);o.ban('f',-50,8,1,1,1) if 0 else 0
     o.n(5);o.casa(-20,-26,36,28,54,20,M_,porta=0,nj=2);o.pir(-20,-26,48,40,74,38,ROX,p=1.3);o.cruz(-20,-26,48,40,74,38,12,p=1.3);chaminé=o.b(-52,-34,14,14,30,54,NEC);o.b(-52,-34,18,18,82,4,NE);o.fogo(-52,86,-34,5,18,FA);[(o.b(x,56,9,9,0,28,NEC),o.cav(x,28,59,2.2,FRI[1])) for x in(-6,)];[o.b(62+i*0,10+i*10,1.4,1.4,20,10,ACO,METAL) for i in range(0)]
 def colosso(o):
     o.n(1).chao(160,150,PN);o.rocha(0,-30,56,40,TUM,s0=11);o.rocha(-46,-20,24,26,TUM,s0=2);o.rocha(46,-20,24,26,TUM,s0=5);DR=PAL['osso'][2]
-    # crânio de dragão com a boca aberta como entrada
-    o.b(0,8,42,26,26,24,OS);o.b(0,10,34,24,48,6,OS);o.b(0,36,28,36,28,11,OS);o.b(0,30,20,40,38,4,OS);o.b(0,24,34,14,24,8,OS);[(o.f('f',s*13,34,21,-5.5,5.5,0,11,-4,.6,'#15121e'),o.f('f',s*13,38,21,-2.5,2.5,0,4,-3,1,FRI[1],LUZ),o.b(s*13,20,13,8,45,4,OS),o.b(s*6,54,4,2,34,3,'#15121e')) for s in(-1,1)];[o.c(s*x,z,2.6,28-L,L+1,OS,r2=2.8) for s in(-1,1) for x,z,L in((12,51,14),(12,41,9),(12.5,32,8))];[o.c(q,52,1.8,21,8,OS) for q in(-5,0,5)];o.b(0,32,30,40,0,5,OS);[o.c(s*12,z,2.2,5,8,OS,r2=.6) for s in(-1,1) for z in(46,36,28)];o.b(0,14,26,6,4,22,pix(FRI),LUZ);[traco(o.g,[(s*16,44,12),(s*28,54,-2),(s*32,64,-20)],5,1.6,DR) for s in(-1,1)]
+    # crânio de dragão meio enterrado: a boca aberta é a entrada
+    g=o.g;OB_=man(('#cdbb90','#d9c9a0','#e6d8b4','#f0e6c8'),3);esc='#15121e';E_=lambda c,r,m=OB_,t=0,md='+':g.elip(c,r,m,t,md,var=0);C_=lambda a,b,r,q,m=OB_:g.cap(a,b,r,q,m,var=0)
+    E_((0,37,2),(21,17,20));C_((0,37,16),(0,33,48),14,9);C_((0,44,14),(0,38,46),6,4);E_((0,34,52),(9,7,7));o.b(0,30,15,54,0,24,0,0,'-');o.b(0,10,26,6,0,26,pix(FRI),LUZ)
+    for s in(-1,1):
+        C_((s*5,50,20),(s*20,53,8),5,4);E_((s*14,42,22),(6.4,5.6,6),esc);E_((s*14,42,24),(2.8,2.8,3.6),FRI[1],LUZ);C_((s*20,36,8),(s*15,27,26),6,3.6);E_((s*4.4,38,56),(2,1.8,3),esc);C_((s*16,5,4),(s*9,4,48),4.6,3.6);C_((s*19,26,4),(s*16,6,4),5,4)
+        [g.cap((s*(12.6-i*1.1),27,24+i*7),(s*(12-i*1.1),27-L,25+i*7),2.3,.5,OB_,var=0) for i,L in enumerate((9,13,8,14,9))];[g.cap((s*(12.6-i*1.2),6,20+i*8),(s*(12-i*1.2),6+L,20+i*8),2,.5,OB_,var=0) for i,L in enumerate((7,9,7,10))]
+        traco(g,[(s*15,48,4),(s*28,60,-8),(s*38,76,-12),(s*36,92,-4)],6,1.2,DR);traco(g,[(s*19,40,2),(s*32,44,-8),(s*40,54,-10)],4,1,DR);[g.elip((s*q,w,z_),(4.6,4.6,4.6),DR,var=0) for q,w,z_ in()]
+    C_((-9,4,48),(9,4,48),3.6,3.6);[g.cap((q,6,50),(q,13,50),1.6,.5,OB_,var=0) for q in(-5,0,5)];[C_((0,54-i*1.5,8-i*7),(0,61-i*1.5,3-i*7),2.6,.8) for i in range(3)]
     o.n(2);[tocha(o,s*32,50) for s in(-1,1)];[o.cris(x,z,0,20,FRI,s0=x) for x,z in((-60,20),(60,16))];[lapide(o,x,z) for x,z in((-46,48),(48,46))]
     o.n(3);[o.g.cap((x,40+np.sin((x+60)*.03)*3,-24-abs(x)*.1),(x+9,40,-24),4,4,OS,var=0) for x in range(-50,42,11)] if 0 else 0;costela(o,0,-52,96,70,4,14)
-    o.n(4)   # asas de osso
+    o.n(4)   # garras de dragão saindo da terra, com um lampião de alma em cada uma
     for s in(-1,1):
-        traco(o.g,[(s*24,40,-14),(s*46,78,-18),(s*52,104,-20)],4.4,3,DR);[traco(o.g,[(s*50,100,-20),(s*x,y,-20)],2.2,1,DR) for x,y in((78,84),(80,58),(70,40))];o.g.livre((min(s*38,s*78),42,-21),(max(s*38,s*78),98,-19),lambda X,Y,Z:(Y<100-(abs(X)-48)*.62)&(Y>46+abs(((abs(X)-38)%14)-7)*1.8+(78-abs(X))*.1)&(acaso(np.floor(X/4),np.floor(Y/4))>.16)&(abs(X)>40+(Y-60)*.16),AZP,var=0)
+        P=[(s*58,0,18),(s*68,30,14),(s*64,60,12),(s*48,80,16)];traco(o.g,P,6.4,1.4,DR);[o.g.elip(P[i],(r,r*.8,r),DR,var=0) for i,r in((1,7),(2,5.6))];o.rocha(s*58,18,13,10,TUM,s0=s*9);o.b(s*48,16,1.2,1.2,66,14,ACOE,METAL);o.b(s*48,16,9,9,64,2.4,'#34323e',METAL);o.b(s*48,16,7,7,53,11,FRI[1],LUZ);[o.b(s*48+p*3.6,16+q*3.6,1.6,1.6,53,11,'#34323e',METAL) for p in(-1,1) for q in(-1,1)];o.b(s*48,16,9,9,51,2.4,'#34323e',METAL);[traco(o.g,[(s*(50+q*9),0,30-abs(q)*4),(s*(50+q*11),14,33),(s*(49+q*9),25,40)],3.4,.8,DR) for q in(-1,1)]
     o.n(5);[agulha(o,s*62,-46,18,0,66,42) for s in(-1,1)];o.cris(0,-30,38,46,FRI,n=5,r=7);[o.fogo(s*8,34,46,2.4,8,FA) for s in()];[(o.b(s*30,66,10,10,0,26,NEC),o.fogo(s*30,26,66,5,16,FA)) for s in(-1,1)]
 def altarh(o):
     o.n(1).chao(130,130,PN);[o.b(0,0,w,w,y,6,NE if i%2==0 else NEC) for i,(w,y) in enumerate(((88,0),(70,6)))];o.esc(0,35,22,4,3,5,NEC);o.b(0,-4,38,18,12,12,NEC);o.b(0,-4,44,22,24,3,NE);[vela(o,x,z,27,6) for x,z in((-18,2),(18,2),(-13,-8),(13,-8))];o.cav(0,27,2,2.6,FRI[1])
     o.n(2);[(o.b(a*36,c*36,9,9,6,34,NEC),o.c(a*36,c*36,6,40,12,ROX,r2=.6)) for a in(-1,1) for c in(-1,1)]
     o.n(3);o.b(0,-34,46,8,6,54,NE);[o.b(s*21,-32,7,9,6,62,NEC) for s in(-1,1)];o.pir(0,-34,52,14,60,20,ROX);o.g.livre((-15,18,-31),(15,54,-28),lambda X,Y,Z:np.abs(X)<np.minimum(14,(54-Y)*.8),pix(FRI),LUZ,var=0);[o.b(x,-28,2,2,18,36-abs(x)*.9,'#1c1826') for x in(-7,0,7)];o.b(0,-28,28,2,32,2,'#1c1826')
-    o.n(4)   # ceifadores de pedra
-    for s in(-1,1):o.c(s*48,6,10,0,30,NE,r2=7);o.bola(s*48,34,6,(7,8,7),NE);o.b(s*48,11.6,6,3,30,6,'#0e0c14');[o.b(s*48+q*1.6,13.4,1.4,1,32,2,FRI[1],LUZ) for q in(-1,1)];o.b(s*56,10,2.4,2.4,0,58,MAD);traco(o.g,[(s*56,56,10),(s*46,60,11),(s*36,52,12)],2.8,.8,ACO,METAL);o.b(s*48,1,16,3,10,20,AZP)
+    o.n(4)   # foices gigantes cravadas na pedra
+    for s in(-1,1):
+        o.b(s*52,8,24,20,0,7,NE);o.b(s*52,8,17,14,7,12,NEC);o.b(s*52,8,20,16,18,3,NE);o.f('f',s*52,8,15,-3,3,0,8,-1,1,FRI[1],LUZ);o.g.cap((s*52,20,8),(s*55,82,8),2.2,2.2,MAD,var=0);[o.b(s*52+s*a*.05,8,6,6,20+a,2.4,ACO,METAL) for a in(4,24,44,60)]
+        traco(o.g,[(s*60,80,8),(s*46,86,8),(s*32,80,8),(s*21,66,8)],5,.8,pix((ACO,ACOC)),METAL);o.bola(s*55,82,8,4.6,OS);o.b(s*52,15.4,11,1.4,21,16,AZP) if 0 else 0
     o.n(5);[agulha(o,s*36,-40,12,0,72,38) for s in(-1,1)];o.bola(0,92,-34,9,FRI[1],LUZ);[traco(o.g,[(s*4,78,-34),(s*14,84,-34),(s*15,98,-34),(s*8,108,-34)],3,1,'#77738e') for s in(-1,1)];g=G(80,16,80,8);[caveira(g,np.cos(a)*28,-4,np.sin(a)*28,1.3,0,FRI[1]) for a in np.arange(0,6.2,1.57)];o.solto['n5helice']=(g,(0,54,-4),None)
 def torre(o):
     o.n(1).chao(80,80,PN);o.b(0,0,38,38,0,8,NE);o.b(0,0,30,30,8,6,NEC);OB=lambda X,Y,Z:np.where(((abs((Y%16)-4)<1.4)&(acaso(np.floor((X+Z)/3),np.floor(Y/16))>.45))[...,None],H(FRI[1]),pix(('#2e3a52','#38465f','#44546e'))(X,Y,Z));o.g.livre((-11,14,-11),(11,64,11),lambda X,Y,Z:np.maximum(abs(X),abs(Z))<np.minimum(10-(Y-14)*.08,(64-Y)*.8),OB,var=0);o.cav(0,8,18,1.6,FRI[1])

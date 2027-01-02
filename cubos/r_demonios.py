@@ -150,7 +150,7 @@ def lorde():
     for k,q in K.items():[q.__setitem__(f'pata{i}',(a,0,0)) for i,a in enumerate(PT.get(k,PT['parado']))];q['rabo']=(20 if k=='anda' else 0,0,0)
     E=E2*1.12;grava('lorde',{k:[(P,q,E,(0,0,10*E))] for k,q in K.items()},extra=ex)
 # ---------------------------------------------------------------- Rainha das Brasas
-def cabeca_rainha(h):   # máscara de obsidiana sem boca, moldura de ouro, coroa de três pontas e cabelo de fogo
+def cabeca_rainha(h):   # máscara de obsidiana sem boca, moldura de ouro, coroa de três pontas e cabelo cor de vinho
     for y in range(-3,12):   # queixo fino
         w=(1.6,2.8,4,5)[y+3] if y<1 else 6
         pele(h,(-w,y,-5),(w,y+1,5.9),CV,2);[bx(h,s,(w-.4,y,3),(w+1,y+1,6.9),*OUR) for s in(-1,1)]
@@ -158,18 +158,17 @@ def cabeca_rainha(h):   # máscara de obsidiana sem boca, moldura de ouro, coroa
     for s in(-1,1):   # olhos grandes e puxados, com um risco de brasa descendo
         for x0,x1,y0,y1,c in((1.4,3,4,6,CL),(3,4.4,4.6,7,CL),(4.4,5.6,5.6,8,AM)):bx(h,s,(x0,y0,5),(x1,y1,6.5),c,LUZ,var=0)
         bx(h,s,(2.4,.6,5),(3.2,4,6.2),LA,LUZ,var=0)
-    joia(h,0,8,6,2,AM);M=('#7a1a08','#b8300c','#e8540e','#ff8a1e')
+    joia(h,0,8,6,2,AM);M=('#26100f','#3e1713','#5c2118','#7c2e1c')
     f=lambda X,Y,Z:np.stack([H(c) for c in M])[np.clip((1.4+np.sin(X*1.1+Y*.16)*1.3+acaso(X,np.floor(Y/3),Z)*1.2).astype(int),0,3)]
     h.caixa((-7,0,-7),(7,12,-1),f,0,modo='novo',var=0);h.caixa((-6,11,-6),(6,13,4),f,0,modo='novo',var=0)
     for s in(-1,1):   # mechas que descem e viram para fora
         for x,z,L,ab in((7,0,20,2),(7,-4,26,6),(3,-7,29,3)):
             pr=None
             for t in np.linspace(0,1,18):
-                p=(s*(x+ab*t*t+1.3*np.sin(t*6+x)),9-L*t,z-3*np.sin(t*3));pr and h.cap(pr,p,2.4*(1-t*.7),2.4*(1-t*.75),f if t<.8 else '#ffa62a',0 if t<.8 else LUZ,modo='novo',var=0);pr=p
+                p=(s*(x+ab*t*t+1.3*np.sin(t*6+x)),9-L*t,z-3*np.sin(t*3));pr and h.cap(pr,p,2.4*(1-t*.7),2.4*(1-t*.75),f,0,modo='novo',var=0);pr=p
     mat(h,(-8,10,-7),(8,12,7),'ouro',0,0);mat(h,(-7,12,-6),(7,13,6),'carvao',0,0)
     for x,a in((-6.5,8),(0,17),(6.5,8)):h.cap((x,11,6),(x*1.5,12+a,4),2.2,.5,CH_);h.cap((x,11,7),(x*1.4,9+a*.8,5.6),.9,.4,OUROC,METAL)
     for x in(-3.3,3.3):h.cap((x,12,6.4),(x*1.2,18,5.4),1.1,.4,OUROC,METAL)
-    chama(h,(0,12,-2),4,15)
 def cetro():   # lua de ouro segurando um sol de brasa
     g=G(50,120,30,44);mat(g,(-1,-15,-1),(1,27,1),'ferro',0,0);[ouro(g,(-2,y,-2),(2,y+1,2)) for y in(-15,-4,4,18,26)];[g.cap((0,20,0),(s*5,25,0),1.3,.5,CH_) for s in(-1,1)]
     g.livre((-10,26,-1),(10,46,2),lambda X,Y,Z:(np.hypot(X,Y-35)<8)&(np.hypot(X,Y-37)>6.2)&(Y<43),*OUR);g.elip((0,35.5,.5),(3.6,3.6,3),lambda X,Y,Z:mist('#ff6a10','#fff0a0',np.clip(1.1-np.hypot(X,Y-35.5)/3.6+acaso(X,Y,Z)*.3,0,1)),LUZ,var=0);chama(g,(0,38,.5),2.4,9);joia(g,0,28,2,2)

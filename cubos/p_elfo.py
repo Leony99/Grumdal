@@ -59,20 +59,65 @@ def arcano(o):
     o.n(3);casinha(o,-46,-24,14,0,28,luz=LUA);casinha(o,46,-24,14,0,28,luz=LUA)
     o.n(4);[traco(o.g,[(s*30,0,46),(s*32,30,44),(s*18,50,42),(0,56,42)],3.6,2.4,'#d6cdb6') for s in(-1,1)];[o.copa(s*22,50,42,7,FLR) for s in(-1,1)];lua(o,0,48,44,8);[o.cris(x,z,0,18,LUA,s0=x) for x,z in((-60,10),(60,10))]
     o.n(5);[o.copa(x,y,z,r,FLC if i%2 else FLR) for i,(x,y,z,r) in enumerate(((0,98,-28,27),(-30,88,-30,18),(31,90,-26,18)))];g=G(100,20,100,10);[g.elip((np.cos(a)*40,3*np.sin(a*2),np.sin(a)*40),(3,4,3),LUA[1],LUZ) for a in np.arange(0,6.2,.785)];o.solto['n5helice']=(g,(0,70,-26),None);lua(o,0,112,-2,16);[luzinha(o,x,y,z,LUA[1]) for x,y,z in((-18,50,0),(18,52,0),(-26,58,-10))]
-def arsenal(o):
-    o.n(1).chao(150,140,GRA);M=CAE
-    [traco(o.g,[(np.cos(a)*50,0,-10+np.sin(a)*46),(np.cos(a)*44,22,-10+np.sin(a)*40),(np.cos(a)*20,34,-10+np.sin(a)*18),(0,40,-10)],7.5,6,'#7a593d') for a in np.arange(.3,6.4,1.05)];o.g.livre((-22,0,-32),(22,46,12),lambda X,Y,Z:(np.hypot(X,Z+10)<21-(Y>28)*(Y-28)*.7),M,var=0);o.f('f',0,0,11,-9,9,0,24,-10,3,'#140e08',0,'-');o.f('f',0,0,2,-8,8,0,22,-1,1,pix(('#8aff9a','#b8ffb8','#eaffd8')),LUZ);[o.copa(x,y,z,r,FLR) for x,y,z,r in((0,56,-12,20),)]
-    o.n(2)   # ent pequeno acordando
-    tronco(o,42,36,28,8,7,raiz=0,y=6);[o.b(42+s*5,37,6,8,0,9,CAE) for s in(-1,1)];rosto(o,42,26,42,.5);[galho(o,[(42+s*6,26,36),(42+s*15,22,40),(42+s*16,10,44)],3) for s in(-1,1)];o.copa(42,40,36,11,FLR);[cogu(o,x,z,h) for x,z,h in((-34,40,12),(-42,46,8),(-26,48,7))]
-    o.n(3);tronco(o,0,-14,34,13,10,raiz=0,y=44);[o.copa(x,y,z,r,FLR) for x,y,z,r in((0,88,-14,28),(-24,80,-12,18),(24,82,-16,18))];galho(o,[(0,64,-14),(-18,74,-10),(-28,82,-8)]);galho(o,[(0,64,-14),(18,76,-14),(28,84,-14)]);o.jan('f',0,50,-1,9,12,SOL,cruz=0,cx='#7a5a34')
-    o.n(4);casinha(o,-56,-34,13,0,28);tronco(o,-46,30,34,10,8,raiz=0,y=8);[o.b(-46+s*6,31,8,10,0,11,CAE) for s in(-1,1)];rosto(o,-46,32,37,.6);[galho(o,[(-46+s*8,32,30),(-46+s*18,28,34),(-46+s*19,12,38)],3.6) for s in(-1,1)];o.copa(-46,50,30,13,FLR);o.ban('f',0,28,12,11,18)
-    o.n(5);[o.copa(x,y,z,r,FLC if i%2 else FLR) for i,(x,y,z,r) in enumerate(((0,112,-16,26),(-34,100,-20,18),(34,102,-12,18)))];[luzinha(o,np.cos(a)*26,58+4*np.sin(a*3),-12+np.sin(a)*26,'#b8ffb8') for a in np.arange(0,6.2,.7)];[pedra(o,x,z,24,11) for x,z in((-18,58),(18,58))];[o.runa('f',x,9,62,k,'#8aff9a',e=1.3) for x,k in((-18,'S'),(18,'Y'))];casinha(o,56,-34,13,0,28);[flor(o,x,z,6) for x,z in((62,14),(-66,0))]
-def colosso(o):
-    o.n(1).chao(150,140,GRA);[pedra(o,np.cos(a)*50,-6+np.sin(a)*44,h,15) for a,h in zip(np.arange(3.5,6.2,.5),(34,42,48,46,40,34))];[traco(o.g,[(s*28,0,40),(s*30,34,38),(s*18,58,36),(0,68,36)],5,3.4,'#8b6847') for s in(-1,1)];[o.copa(s*24,58,36,10,FLR) for s in(-1,1)];o.c(0,-8,26,0,3,PEL);flor(o,-44,30)
-    o.n(2);BR=pix(('#d8dce6','#e8ecf4','#f8faff'));o.g.elip((0,27,-10),(9,9,16),BR,var=0);[o.b(a*6,-10+c*11,4,5,3,18,BR) for a in(-1,1) for c in(-1,1)];o.g.cap((0,30,4),(0,44,12),6,4.6,BR,var=0);o.g.elip((0,49,16),(5,5,8),BR,var=0);o.b(0,24,4,3,46,3,'#3a3a48');[o.b(s*4,18,1.4,2,50,2,'#2b62cf',LUZ) for s in(-1,1)];[(traco(o.g,[(s*3,53,12),(s*10,64,8),(s*14,78,10)],2,1,'#c8a860'),traco(o.g,[(s*9,62,8),(s*18,68,12),(s*21,76,14)],1.6,.8,'#c8a860'),traco(o.g,[(s*12,70,9),(s*8,78,14)],1.4,.8,'#c8a860')) for s in(-1,1)];o.b(0,-10,20,14,30,7,AZP) if 0 else 0
-    o.n(3);[(pedra(o,s*52,34,30,13),o.runa('f',s*52,12,39,k,'#8ad8ff',e=1.5)) for s,k in((-1,'T'),(1,'Y'))];[o.copa(x,y,36,9,FLC) for x,y in((-8,68),(10,68))];[o.g.elip((x,58-abs(x)*.2,37),(2.4,3.4,2.4),SOL[1],LUZ) for x in(-10,0,10)]
-    o.n(4);[o.b(np.cos(a)*50,-6+np.sin(a)*44,20,12,42 if i in(0,4) else 48,6,man(('#7e8a82','#8c988f','#9aa69d','#a9b4ab'),4)) for i,a in enumerate(np.arange(3.75,6.1,.5))] if 0 else 0;tronco(o,0,-56,70,10,6,BET);[o.copa(x,y,z,r,FLR) for x,y,z,r in((0,90,-56,26),(-22,80,-50,17),(22,82,-52,17))];[flor(o,x,z,6,8) for x,z in((-20,52),(22,52),(44,14))]
-    o.n(5);lua(o,0,86,36,17);[o.copa(x,y,z,r,FLC) for x,y,z,r in((0,112,-58,22),(-34,98,-54,14),(34,100,-54,14))];g=G(90,16,90,8);[g.elip((np.cos(a)*36,0,np.sin(a)*36),(2.6,3.6,2.6),LUA[1],LUZ) for a in np.arange(0,6.2,.785)];o.solto['n5helice']=(g,(0,34,-8),None);[(o.b(s*40,52,3,3,0,30,BET),o.ban('f',s*40,8,53.5,11,20)) for s in(-1,1)];[o.cris(x,z,0,24,LUA,s0=x) for x,z in((-64,6),(64,6))]
+def semente(o,x,z,k=1.,luz='#b8ffb8'):   # semente gigante de onde nasce um Ent, num berço de raízes
+    g=o.g;[traco(g,[(x+np.cos(a)*9*k,1,z+np.sin(a)*9*k),(x+np.cos(a+.5)*13*k,4*k,z+np.sin(a+.5)*13*k),(x+np.cos(a+1.1)*14*k,2*k,z+np.sin(a+1.1)*14*k),(x+np.cos(a+1.5)*19*k,0,z+np.sin(a+1.5)*19*k)],3.2*k,1.2*k,'#7a593d') for a in np.arange(.2,6.4,.9)]
+    g.elip((x,17*k,z),(10.6*k,14*k,10.6*k),pix(('#b8904e','#c8a05c','#d6b06c','#e2c080')),var=0);o.runa('f',x,11*k,z+10.6*k,'Y',luz,e=1.3*k)
+    g.livre((x-13*k,22*k,z-13*k),(x+13*k,35*k,z+13*k),lambda X,Y,Z:((X-x)/12.4/k)**2+((Y-22*k)/11/k)**2+((Z-z)/12.4/k)**2<1,man(('#5a4028','#6e4f32','#82603e','#96724c'),2),var=0);traco(g,[(x,32*k,z),(x+2*k,38*k,z),(x-1*k,44*k,z+1)],1.8*k,1*k,'#5a8a34');[g.elip((x+s*5*k,(44+s)*k,z+1),(5*k,1.6*k,3*k),fol(('#4a8a34','#5a9c3c','#6cb048','#84c45a')),var=0) for s in(-1,1)];return o
+class Ancia:   # árvore retorcida: cordões de madeira que se enrolam num tronco só e se abrem em galhos
+    def __init__(s,o,x,z,H,r0,r1,n,giro,e0,e1,cs,vao=0,fase=.3):s.o,s.x,s.z,s.H,s.r0,s.r1,s.n,s.giro,s.e0,s.e1,s.cs,s.vao,s.fase=o,x,z,H,r0,r1,n,giro,e0,e1,cs,vao,fase
+    def p(s,i,t,f=0):
+        a=s.fase+i*6.2832/s.n+s.giro*t;r=s.r1+(s.r0-s.r1)*(1-min(t,1))**2.4+np.sin(t*9+i*2.1)*s.e0*.22+f;k=s.r0*.22
+        return (s.x+np.sin(t*4.4)*k+np.cos(a)*r,s.H*t,s.z+np.cos(t*3.7)*k*.6-k*.6+np.sin(a)*r)
+    def tronco(s,t0,t1,q=9):
+        for i in range(s.n):
+            T=np.linspace(t0,t1,q);e=lambda t:(s.e0+(s.e1-s.e0)*t)*(1+.16*np.sin(t*14+i*1.7))
+            [s.o.g.cap(s.p(i,a),s.p(i,b),e(a),e(b),s.cs[i%len(s.cs)],var=.09) for a,b in zip(T,T[1:])]
+        m=lambda X,Y,Z:np.hypot(X-s.x-np.sin(Y/s.H*4.4)*s.r0*.22,Z-s.z)<(s.r1+(s.r0-s.r1)*np.clip(1-Y/s.H,0,1)**2.4)*.86
+        s.o.g.livre((s.x-s.r0-4,s.H*t0,s.z-s.r0-4),(s.x+s.r0+4,s.H*t1,s.z+s.r0+4),m,s.cs[-1],var=.1);return s
+    def enrola(s,t0,t1,n,giro,e,fora,cs,fase=0):   # cipós grossos que se cruzam por cima, no sentido contrário
+        for i in range(n):
+            T=np.linspace(t0,t1,16);P=[]
+            for t in T:a=fase+i*6.2832/n+giro*t+.35*np.sin(t*11+i);r=s.r1+(s.r0-s.r1)*(1-min(t,1))**2.4+fora+1.6*np.sin(t*13+i*2);k=s.r0*.22;P.append((s.x+np.sin(t*4.4)*k+np.cos(a)*r,s.H*t,s.z+np.cos(t*3.7)*k*.6-k*.6+np.sin(a)*r))
+            [s.o.g.cap(a,b,e*(1+.25*np.sin(j*1.3+i)),e*(1+.25*np.sin((j+1)*1.3+i)),cs[i%len(cs)],var=.09) for j,(a,b) in enumerate(zip(P,P[1:]))]
+        return s
+    def raizes(s,L):   # cada cordão continua pelo chão, serpenteando e se dividindo
+        for i in range(s.n):
+            x,_,z=s.p(i,0);a=np.arctan2(z-s.z,x-s.x)
+            if abs(np.angle(np.exp(1j*(a-np.pi/2))))<s.vao:a+=s.vao*(1 if a>np.pi/2 else -1)
+            l=L*(.8+.2*((i*3)%4)/3);P=[(s.x+np.cos(a+b)*r,y,s.z+np.sin(a+b)*r) for r,y,b in((s.r0*.8,s.e0*1.6,0),(s.r0+l*.25,s.e0*.8,.1),(s.r0+l*.55,s.e0*.45,-.1),(s.r0+l*.8,.6,.06),(s.r0+l,-1.5,-.08))]
+            traco(s.o.g,P,s.e0*.95,s.e0*.25,s.cs[i%len(s.cs)],var=.09)
+            for k,b in((1,.3),(2,-.32)):q=P[k];c=a+b*1.6;traco(s.o.g,[q,(q[0]+np.cos(c)*l*.22,q[1]*.5,q[2]+np.sin(c)*l*.22),(q[0]+np.cos(c-b)*l*.42,-1,q[2]+np.sin(c-b)*l*.42)],s.e0*.5,s.e0*.16,s.cs[(i+1)%len(s.cs)],var=.09)
+        return s
+    def galhos(s,t,ids,L,h,r,m,m2,gros=.8,meio=.7):   # galho torto com uma forquilha e um tufo em cada ponta
+        for j,i in enumerate(ids):
+            A=s.p(i,t);B=s.p(i,t-.04);a=np.arctan2(A[2]-s.z,A[0]-s.x);l=L*(.86+.14*((j*2)%3));e=(s.e0+(s.e1-s.e0)*t)*gros;d=lambda u,b,y:(A[0]+np.cos(a+b)*l*u,A[1]+h*y,A[2]+np.sin(a+b)*l*u);v=.5 if j%2 else -.5
+            P=[B,d(.22,v*.3,.3),d(.5,v,.34),d(.76,v*.5,.72),d(1,v*.15,1)];traco(s.o.g,P,e,e*.35,s.cs[j%len(s.cs)],var=.09);F=d(.82,v*2,.95);traco(s.o.g,[P[2],d(.66,v*1.7,.5),F],e*.6,e*.28,s.cs[(j+1)%len(s.cs)],var=.09)
+            for q,k in((P[-1],1),(F,.8),(P[3],meio),(d(.95,-v*1.5,1.25),.62)):s.o.copa(q[0],q[1]+r*.3*k,q[2],(r*k,r*.6*k,r*k),m);s.o.copa(q[0]-r*.12,q[1]+r*.62*k,q[2]+r*.1,(r*.66*k,r*.44*k,r*.66*k),m2)
+        return s
+def cipo(o,x,y,z,L,c='#b8ffb8'):   # cipó com uma luz na ponta
+    o.g.livre((x-2.5,y-L,z-2.5),(x+2.5,y,z+2.5),lambda X,Y,Z:(abs(X-x)<.7)&(abs(Z-z)<.7)|(np.hypot(X-x,Z-z)<2.2)&(acaso(np.floor(Y/3),np.floor(X),np.floor(Z))>.72),fol(('#4a8a34','#5a9c3c','#6cb048','#84c45a')),var=0);return luzinha(o,x,y-L-1,z,c,1.9)
+def arsenal(o):   # a árvore anciã, mãe dos Ents: cordões de raiz embolados num tronco só, com a porta de luz
+    CS=('#5a3c26','#8a6644','#6b4a30','#a07a52','#4a3220');CV=('#b08c5e','#7a5a3a','#94703f');A=Ancia(o,0,-14,112,23,11,7,3.4,7,4.8,CS,.62,.2);o.n(1).chao(150,140,GRA);A.tronco(0,.42).enrola(.0,.42,5,-3.6,3.1,5.4,CV,.5).raizes(38);[o.g.elip(A.p(i+.5,t,3),(5.4,4.6,5.4),CS[i%5],var=.1) for i,t in((3,.2),(5,.3),(1,.33),(6,.12))]
+    o.g.livre((-9,0,-4),(9,30,34),lambda X,Y,Z:(abs(X)<8.4)&(Y<17)|(np.hypot(X,(Y-17)*.72)<8.4)&(Y>=17),0,0,'-',var=0);o.g.livre((-9,0,-5),(9,30,-2.5),lambda X,Y,Z:(abs(X)<8.4)&(Y<17)|(np.hypot(X,(Y-17)*.72)<8.4)&(Y>=17),pix(('#8aff9a','#b8ffb8','#eaffd8')),LUZ,var=0)
+    [(traco(o.g,[(s*15,0,18),(s*11.4,9,15),(s*12,18,11),(s*6,28,8),(-s*3,34,5)],3.6,2,'#a07a4e',var=.1),traco(o.g,[(s*20,0,15),(s*14,12,14),(s*14,24,9),(s*9,36,6)],3,1.6,CS[1],var=.1)) for s in(-1,1)]
+    o.n(1,2);A.galhos(.42,(0,1,2,3,4,5,6),21,14,16,FLR,FLC);o.copa(0,68,-14,(24,16,24),FLR);o.copa(-3,79,-11,(16,10,16),FLC)
+    o.n(2);semente(o,46,36,.95);[cogu(o,x,z,h) for x,z,h in((-38,44,12),(-46,50,8),(-30,52,7))]
+    o.n(3);A.tronco(.4,.68).enrola(.4,.68,5,-3.6,2.9,4.6,CV,.5).galhos(.62,(0,1,2,3,4,5,6),35,18,18,FLR,FLC,.95);o.copa(0,100,-14,(34,17,34),FLR);o.copa(14,112,-20,(18,11,18),FLC);o.copa(-13,114,-10,(20,12,20),FLC)
+    o.n(4);casinha(o,-58,-38,12,0,26);semente(o,-50,24,1.1);[(o.b(s*27,34,3,3,0,31,BET),o.ban('f',s*27,9,35.5,11,20)) for s in(-1,1)]
+    for i in(1,3,5):P=[A.p(i+.5+.3*np.sin(t*24+i),t,6) for t in np.linspace(.3,.66,16)];[o.g.cap(a,b,1,1,'#9affaa',LUZ,var=0) for a,b in zip(P,P[1:])]
+    o.n(5);A.tronco(.66,1,7).galhos(.84,(0,1,2,3,4,5,6),42,22,20,FLR,FLC,.95).galhos(.97,(0,2,3,5,6),28,28,18,FLR,FLC,.9);o.copa(0,132,-14,(42,20,42),FLR);o.copa(0,152,-14,(28,15,28),FLR);o.copa(-4,164,-11,(18,11,18),FLC);[o.copa(np.cos(a)*30,140+5*np.sin(a*2),-14+np.sin(a)*30,(15,10,15),FLC) for a in(.4,1.5,2.7,3.9,5.2)]
+    [cipo(o,np.cos(a)*r,y,-14+np.sin(a)*r,L) for a,r,y,L in((.5,46,92,22),(1.15,40,90,16),(1.9,42,92,24),(2.6,50,94,18),(3.5,46,94,22),(5.9,48,92,18))]
+    g=G(110,24,110,12);[g.elip((np.cos(a)*44,5*np.sin(a*3),np.sin(a)*44),(2.2,3,2.2),'#b8ffb8',LUZ) for a in np.arange(0,6.2,.7)];o.solto['n5helice']=(g,(0,58,-14),None)
+    [pedra(o,x,z,24,11) for x,z in((-20,60),(20,60))];[o.runa('f',x,9,64,k,'#8aff9a',e=1.3) for x,k in((-20,'S'),(20,'Y'))];casinha(o,60,-38,12,0,26);[flor(o,x,z,6) for x,z in((66,12),(-68,0))]
+def colosso(o):   # clareira: espelho d'água redondo, pedras em roda e a galhada do Cervo no meio
+    o.n(1).chao(150,140,GRA);AG=pix(('#4aa8e0','#6cc4f0','#9adcf8'));o.c(0,-4,44,0,2,PEL);o.c(0,-4,40,1,2,AG);o.c(0,-4,41,0,4,PEL,oco=3.6);o.c(0,-4,19,0,5,PEL);o.b(0,24,16,26,0,4.4,PEL);[o.b(0,z,16,1,3.6,1.2,'#8d978f') for z in(16,24,32)]
+    [pedra(o,np.cos(a)*56,-6+np.sin(a)*50,h,14) for a,h in zip(np.radians((196,222,246,294,318,344)),(28,38,46,46,38,28))];flor(o,-46,44);flor(o,46,44)
+    o.n(2);g=o.g;GA=pix(('#b8923e','#cfa94e','#e4c26a'))
+    o.c(0,-4,14,5,5,BET);o.c(0,-4,11,10,8,PEL,r2=8);o.c(0,-4,12,18,3,BET);o.c(0,-4,12.6,20.6,1.4,OU,METAL,oco=2);o.runa('f',0,10,6,'Y','#8ad8ff',e=1);g.elip((0,25,-4),(7,5,6),GA,METAL,var=0)
+    for s in(-1,1):traco(g,[(s*3,26,-4),(s*13,33,-6),(s*23,46,-6),(s*24,62,-4),(s*17,74,-2)],3.6,1.1,GA,METAL);traco(g,[(s*13,33,-6),(s*16,42,2),(s*13,50,7)],2.3,.9,GA,METAL);traco(g,[(s*23,46,-6),(s*33,53,-4),(s*35,64,-3)],2.5,.9,GA,METAL);traco(g,[(s*24,60,-4),(s*31,69,-4),(s*31,78,-4)],2,.8,GA,METAL)
+    o.n(3);[(Ancia(o,s*58,18,50,6.5,2.6,4,s*2.6,2.9,1.8,('#c8bfa8','#d9d0ba','#b8ad94','#e6dfcc','#a89c82'),0,s*.4+.9).tronco(0,1,10).raizes(9).galhos(.7,(0,1,2,3),12,8,9.5,FLR,FLC).galhos(.95,(0,1,2,3),10,10,11,FLR,FLC),o.copa(s*58,62,18,(15,10,15),FLR),o.copa(s*57,70,20,(10,7,10),FLC)) for s in(-1,1)];[o.runa('f',x,12,z,k,'#8ad8ff',e=1.5) for x,z,k in((-37.4,-34.2,'T'),(37.4,-34.2,'Y'))];[(o.c(x,z,4,2.4,1.2,pix(('#4a8a34','#6cb048'))),o.bola(x,4.6,z,1.8,'#f4f8ff')) for x,z in((-28,6),(27,-14),(-24,-22),(30,10))];o.bola(0,45,-5,7.4,LUA[2],LUZ)
+    o.n(4);AG_=Ancia(o,0,-54,100,13,6.5,6,2.4,5,3.4,('#c8bfa8','#d9d0ba','#b8ad94','#e6dfcc','#a89c82'),0,.5);AG_.tronco(0,.8,12).raizes(18).galhos(.74,(0,1,2,3,4,5),30,16,16,FLR,FLC,.9);o.copa(0,98,-54,(32,16,24),FLR);o.copa(-4,110,-50,(20,11,17),FLC);[flor(o,x,z,6,8) for x,z in((-24,52),(24,52),(62,-4))]
+    o.n(5);o.g.livre((-30,34,-16),(30,96,-11),lambda X,Y,Z:(np.hypot(X,Y-66)<27)&(np.hypot(X,Y-73)>25)&(Y<80),pix(LUA),LUZ,var=0) if 0 else lua(o,0,96,-14,17);AG_.tronco(.78,1,5).galhos(.93,(0,1,2,3,4,5),29,22,17,FLR,FLC,.95);o.copa(0,122,-54,(34,17,24),FLR);o.copa(0,138,-54,(23,13,20),FLR);o.copa(-3,148,-51,(15,9,14),FLC);[cipo(o,x,y,z,L,LUA[1]) for x,y,z,L in((-40,84,-44,20),(-27,82,-34,14),(28,82,-34,18),(42,84,-46,14))];g=G(100,16,100,8);[g.elip((np.cos(a)*40,3*np.sin(a*3),np.sin(a)*40),(2.2,3,2.2),LUA[1],LUZ) for a in np.arange(0,6.2,.785)];o.solto['n5helice']=(g,(0,30,-4),None);[(o.b(s*40,54,3,3,0,30,BET),o.ban('f',s*40,8,55.5,11,20)) for s in(-1,1)];[o.cris(x,z,0,22,LUA,s0=x) for x,z in((-66,0),(66,2))]
 def altarh(o):
     o.n(1).chao(130,126,GRA);[o.c(0,0,r,y,5,PEL) for r,y in((44,0),(34,5))];o.c(0,-2,12,10,12,PEL,r2=9);o.c(0,-2,15,21,3,PEL);lua(o,0,46,-2,20);o.b(0,-2,4,4,23,5,OU,METAL)
     o.n(2);[(o.c(a*32,c*28,4,5,30,BET),luzinha(o,a*32,40,c*28,LUA[1],4)) for a in(-1,1) for c in(-1,1)]
