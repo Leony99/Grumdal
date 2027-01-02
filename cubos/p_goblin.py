@@ -1,5 +1,5 @@
 # construções dos goblins: sucata remendada, tudo torto, canos, engrenagens, lâmpadas e foguetes
-from p_demonio import *
+from p_obsidiana import *
 SC=[('#8a4a28','#9c5630','#b0663a'),('#6a7278','#7a8288','#8c949a'),('#a87a34','#b98a40','#ca9c50'),('#7a5634','#8a6440','#9a724c'),('#5a7a5a','#6a8a68','#7c9c78')]
 def suc(k=13,s=0,cs=None):   # chapas remendadas de várias cores, com rebites e ferrugem
     C=np.stack([np.stack([H(q) for q in c]) for c in(cs or SC)])

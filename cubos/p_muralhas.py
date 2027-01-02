@@ -1,7 +1,7 @@
 # Castle Wars e Pimp My Peon. O trecho é de 3 m. Elfos usam te_muro.
 from obra import Obra, PEDRA, CLARA, VIGA, ACO, METAL, OURO, LUZ
 import p_humano as h, p_orc as orc, p_morto as morto, p_anao as anao
-import p_demonio as demo, p_goblin as gob, p_troll as troll, p_mino as mino
+import p_demonio as demonio, p_obsidiana as obs, p_goblin as gob, p_troll as troll, p_mino as mino
 
 def base(o, par, borda):
     o.n(1).b(0,0,48,15,0,5,borda).b(0,0,48,12,5,18,par).b(0,0,48,15,23,4,borda)
@@ -31,7 +31,7 @@ def horda(o):
     for x in (-16,16):
         o.n(3).b(x,0,10,14,0,25,orc.COU)
         o.n(4).b(x,0,12,16,24,6,orc.FER,METAL)
-        demo.espinho(o.n(5),x,0,18,5,5,30,orc.OS)
+        obs.espinho(o.n(5),x,0,18,5,5,30,orc.OS)
     o.n(3); brasao(o)
 
 def necropole(o):
@@ -54,18 +54,6 @@ def montanha(o):
         o.n(5).b(x,0,12,18,32,4,anao.DO,METAL)
     anao.friso(o.n(3),0,0,48,19,23)
     anao.friso(o.n(5),0,0,48,18,4)
-
-def abismo(o):
-    base(o,demo.OB,demo.OBC)
-    for x in (-18,-6,6,18):
-        demo.espinho(o,x,0,12,4,3,27)
-    o.n(2).b(0,0,48,16,22,3,'#ff5315',LUZ)
-    for x in (-16,16):
-        o.n(3).b(x,0,9,17,0,30,demo.OB)
-        demo.espinho(o.n(4),x,0,22,6,7,29)
-        o.n(5).b(x,0,3,18,4,22,'#ff771a',LUZ)
-    o.n(3); brasao(o)
-    demo.corr(o.n(5),(-17,32,7),(17,32,7),7,8)
 
 def sucata(o):
     base(o,gob.suc(),ACO)
@@ -92,12 +80,12 @@ def labirinto(o):
     base(o,mino.MA,mino.MAC)
     for x in (-17,17):
         mino.coluna(o.n(2),x,5,0,29,3.6)
-        demo.espinho(o.n(5),x,0,15,4,6,29,mino.LOU)
+        obs.espinho(o.n(5),x,0,15,4,6,29,mino.LOU)
     mino.meandro(o.n(3),'f',0,14,6,22)
     o.n(4).pir(0,0,28,18,27,9,mino.BA)
     o.n(5).b(0,0,48,16,24,2,OURO,METAL)
 
-modelos = dict(humano=humano,orc=horda,morto=necropole,anao=montanha,demonio=abismo,
+modelos = dict(humano=humano,orc=horda,morto=necropole,anao=montanha,demonio=demonio.muralha,
                goblin=sucata,troll=selva,mino=labirinto)
 if __name__ == '__main__':
     for r, construir in modelos.items():
