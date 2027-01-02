@@ -37,7 +37,6 @@ CASCA=cas()
 def fol(c=('#2a6426','#35792d','#429034','#57a83f')):return lambda X,Y,Z:np.stack([H(q) for q in c])[np.clip((acaso(X,Y,Z)*2.4+acaso(np.floor(X/4),np.floor(Y/4),np.floor(Z/4))*1.8).astype(int),0,3)]
 def man(c,k=3):P=T4(c);return lambda X,Y,Z:np.stack([H(q) for q in P])[np.clip((acaso(np.floor(X/k),np.floor(Y/k),np.floor(Z/k))*(len(P)*.65)+acaso(X,Y,Z)*(len(P)*.35)).astype(int),0,len(P)-1)]   # manchas: terra, rocha, gelo
 TERRA=man(('#5a4028','#6b4d31','#7a5a3a','#8a6846'));ROCHA=man(('#5c5f66','#6c6f76','#7c7f86','#8f9298'),4);BRASA=lambda X,Y,Z:mist('#ff5a10','#ffd860',np.round(acaso(X,Y,Z)*2)/2)
-def tijolo(c,j='#2a2420'):return ped(T4(c),j)
 def piso(c=('#7a7a78','#8a8a87','#989894','#a5a5a0'),j='#5c5a55',k=9):   # lajes no chão, de tamanhos variados
     C=np.stack([H(q) for q in c])
     def f(X,Y,Z):

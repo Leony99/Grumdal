@@ -78,8 +78,3 @@ def maga():
             A=(x*r-(1 if x<=0 else 0)-(0 if x else 0),y0,z*r-(1 if z<=0 else 0));A=np.array((x*r-(1 if x<0 else 0) if x else -1,y0,z*r-(1 if z<0 else 0) if z else -1));B=A+np.array((1 if x else 2,y1-y0,1 if z else 2));c.caixa(A,B,OURO,METAL)
     c.livre((-3,26,-3),(3,36,3),lambda X,Y,Z:np.maximum(abs(X),abs(Z))<np.minimum((Y-25)*.7,np.minimum(2.2,(36-Y)*.7)),lambda X,Y,Z:mist('#38a4f0','#d2f3ff',np.round(acaso(X,Y,Z)*3)/3),CRISTAL,var=0)
     P['cajado']=(c,(0,-11,0),'anteD');return P
-PARADO_R={'bracoD':(6,0,-6),'anteD':(-18,0,0),'espada':(138,20,0),'bracoE':(4,0,12),'anteE':(-30,0,0),'escudo':(26,24,0),'pernaD':(0,-8,-3),'canelaD':(2,0,2),'pernaE':(-4,8,3),'canelaE':(6,0,-2),'cabeca':(2,8,0)}
-ANDA_R={'tronco':(6,-6,0),'bracoD':(-28,0,-8),'anteD':(-60,0,0),'espada':(40,0,0),'bracoE':(-22,0,10),'anteE':(-66,-20,0),'escudo':(66,14,0),'pernaD':(-34,0,0),'canelaD':(22,0,0),'pernaE':(28,0,0),'canelaE':(26,0,0),'cabeca':(-2,6,0)}
-GOLPE_R={'tronco':(10,20,0),'bracoD':(-140,0,-12),'anteD':(-34,0,0),'espada':(40,0,0),'bracoE':(-40,0,12),'anteE':(-52,-26,0),'escudo':(80,16,0),'pernaD':(22,0,-3),'canelaD':(14,0,0),'pernaE':(-36,0,3),'canelaE':(26,0,0),'cabeca':(-4,-12,0)}
-PARADO_M={'bracoD':(-26,0,-14),'anteD':(-40,0,8),'cajado':(66,0,4),'bracoE':(4,0,10),'anteE':(-16,0,-6),'cabeca':(2,8,0)}
-MAGIA_M={'tronco':(4,-12,0),'bracoD':(-24,0,-24),'anteD':(-52,0,10),'cajado':(72,0,6),'bracoE':(-80,0,12),'anteE':(-16,0,0),'cabeca':(-2,8,0)}

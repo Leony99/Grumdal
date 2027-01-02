@@ -7,6 +7,8 @@ node_modules/
 /Grumdal.exe
 /pronto/
 /provas/
+/jogo/blocos/cena_*.blo
+/jogo/blocos/zz_*.blo
 /ferramentas/blender/
 /ferramentas/godot/
 /ferramentas/cor/

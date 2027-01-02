@@ -93,13 +93,6 @@ def fogueira(o):
     o.n(3);[o.g.cap((s*18,0,0),(s*4,44,0),1.8,1.6,'#5a3820') for s in(-1,1)];o.b(0,0,30,3,36,3,VIGAH);[o.g.cap((0,36,0),(0,28,0),.8,.8,'#8a8f96',METAL)];o.g.livre((-9,16,-9),(9,30,9),lambda X,Y,Z:((X/9)**2+((Y-24)/8)**2+(Z/9)**2<1)&(Y<29),ACOE,METAL);o.c(0,0,7,27,2,pix(VEN[:3]),LUZ)
     o.n(4);[(o.c(np.cos(a)*30,np.sin(a)*30,4.5,0,20,PEDRA),o.fogo(np.cos(a)*30,20,np.sin(a)*30,4,13)) for a in(.785,2.356,3.927,5.498)]
     o.n(5);o.c(0,0,26,0,4,CLARA,oco=6);o.c(0,0,27,3.4,1.4,OU,METAL,oco=2);[o.cris(np.cos(a)*30,np.sin(a)*30,0,16,('#ff9a1e','#ffc84a','#fff0a8'),s0=a) for a in(0,1.57,3.14,4.71)];o.fogo(0,30,0,9,34)
-def pmuro(o):   # trecho de muralha de 3 metros; o do nível toma o lugar do anterior
-    C1=CREME;L=48
-    o.n(1,2);[(o.c(x,0,3.4,-1,24+(i%3)*2,VIGA),o.c(x,0,3,23+(i%3)*2,6,pix(C1),r2=.7)) for i,x in enumerate(np.arange(-21,22,6))];o.g.cap((-24,14,4),(24,14,4),1.5,1.5,'#4d3322',var=0)
-    o.n(2,2);o.g.cap((-24,22,4),(24,22,4),1.5,1.5,'#4d3322',var=0);[o.b(x,0,5,5,26,2,ACO,METAL) for x in np.arange(-21,22,6)]
-    o.n(3,3);o.b(0,0,L,13,0,13,PEDRA);[(o.c(x,0,3.4,12,20+(i%2)*3,VIGA),o.c(x,0,3,31+(i%2)*3,6,ACO,METAL,r2=.7)) for i,x in enumerate(np.arange(-21,22,6))];o.g.cap((-24,24,4),(24,24,4),1.6,1.6,'#4d3322',var=0)
-    o.n(4);o.b(0,0,L,14,0,30,PEDRA);o.b(0,0,L,17,28,4,CLARA);[o.b(x,0,8,15,32,7,CLARA) for x in(-18,-2,14)];o.ban('f',0,8,7.2,12,18)
-    o.n(5);o.b(0,0,L,18,24,2.5,OU,METAL);o.b(0,0,L,15,32,8,CLARA);[(o.b(x,0,9,16,40,8,CLARA),o.b(x,0,3,3,48,6,OU,METAL)) for x in(-18,-2,14)]
 def pestaca(o):
     m=[VIGA,VIGA,VIGA,met('ferro'),met('latao')];b=[pix(CREME),ACO,ACO,ACO,OURO]
     for k in range(1,6):
@@ -110,6 +103,6 @@ def pbau(o):
     o.n(1);o.b(0,0,34,22,0,16,TAB);o.g.livre((-17,16,-11),(17,28,11),lambda X,Y,Z:((Y-16)/11)**2+(Z/11)**2<1,TAB,var=0)
     for x in(-14,0,14):o.b(x,0,4,24,0,17,OU,METAL);o.g.livre((x-2,16,-12.5),(x+2,29,12.5),lambda X,Y,Z:((Y-16)/12.4)**2+(Z/12.4)**2<1,OU,METAL,var=0)
     o.b(0,0,36,24,14,3,OU,METAL);o.b(0,12.5,8,3,10,9,OUROC,METAL);o.b(0,14,2,2,12,4,'#14100c')
-F={'te_torre1':sentinela,'te_torre2':gelo,'te_torre3':veneno,'te_torre4':espinheiro,'te_torre5':trovao,'te_torre6':falcao,'te_torre7':gemeas,'te_torre8':inverno,'te_torre9':lancag,'te_torre10':praga,'te_torre11':corros,'te_muro':muro,'te_visao':visao,'te_bandeira':bandeira,'te_lab':lab,'te_oficina':oficina,'te_arvore':arvore,'pm_fogueira':fogueira,'pm_muro':pmuro,'pm_estaca':pestaca,'pm_bau':pbau}
+F={'te_torre4':espinheiro,'te_torre5':trovao,'te_torre6':falcao,'te_torre7':gemeas,'te_torre8':inverno,'te_torre9':lancag,'te_torre10':praga,'te_torre11':corros,'te_muro':muro,'te_visao':visao,'te_bandeira':bandeira,'te_lab':lab,'te_oficina':oficina,'te_arvore':arvore,'pm_fogueira':fogueira,'pm_estaca':pestaca,'pm_bau':pbau}
 if __name__=='__main__':
     for k in(sys.argv[1:] or F):t=time.time();o=Obra(W=130,Hh=250,D=130,raca='elfo');F[k](o);r=o.salva(k);print(k,r[0],'tri',r[1]//1024,'KB',f'{time.time()-t:.1f}s',flush=True)

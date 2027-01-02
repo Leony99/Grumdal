@@ -3,7 +3,6 @@ from obra import *
 H_=dict(base=PEDRA,par=REB,viga=VIGAH,quina=VIGA)
 HP=dict(base=PEDRA,par=PEDRA,quina=CLARA)
 CALC=piso()
-CALCARIO=CALC
 def telhado(o,x,z,w,d,y,h,ax='x'):o.duas(x,z,w+10,d+10,y,h,TELHA,REB,ax);o.beiral(x,z,w+10,d+10,y,h,ax);return o
 def chamine(o,x,z,y,h):o.b(x,z,10,10,y,h,PEDRA);o.b(x,z,13,13,y+h-3,4,CLARA);o.b(x,z,6,6,y+h,2,'#1a1614');return o
 def sede(o):

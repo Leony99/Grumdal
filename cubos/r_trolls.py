@@ -21,16 +21,13 @@ def capap(P,o,F):   # capa de penas
     for l in range(6):
         for x in range(-w,w,3):y=-l*5-((x+w)//3%2)*2;c=(PNS+('#2b62cf',))[(l+(x+w)//3)%4];g.caixa((x,y-6,-l*.8-1),(x+3,y,-l*.8+1),c,var=.08);g.caixa((x+1,y-6,-l*.8-1),(x+2,y-5,-l*.8+1),'#f4ecd8')
     P['capap']=(g,(0,F['q']+F['h'],-F['d']-1),'tronco')
-def mascj(h):mascara(h,(0,6,7),8,15,'#8a5a30');cristap(h,PNS,14,14);[bx(h,s,(6,-8+i*0,7),(8,-4,9),PNS[i%3]) for s in(-1,1) for i in range(1)]
 SAP=dict(ca='pele',bo='pele')
 TROLLS=dict(
  lenhador=A(f=CVT,pele='troll',co='vermelho',cinto=('couro','argola'),sa=('couro',5),tanga=('azul',7,None),munheca='couro',D='machado_lenha',tipo='haste',**SAP,c=tf(cab=('laranja','curto'),barba=('laranja','cavanhaque',5),orelha=(8,-.1,3),pr=.6,sobc='#b84a10')),
  brigao=A(f=dict(CVT,w=7),pele='troll',forte=1,x=pinta('#e8e0c8'),colar=1,faixa='couro',cinto=('couro','argola'),sa=('trapo',5),tanga=('azul',7,None),munheca='couro',omE='pelo',D='machado_t',E='machado_t',tipo='duas',**SAP,c=tf(cab=('fogo','moicano',9),pr=1.3,brinco=1,pint=('risco','#e8e0c8'),sobc='#d8400c')),
  lanceiro=A(f=dict(CVT,w=5,q=18,t=9),pele='trollv',faixa='couro',cinto=('couro','argola'),sa=('palha',5),tanga=('azul',6,None),munheca='vermelho',D='lanca_t',tipo='haste',xp=lancas,**SAP,q=dict(golpe={'bracoD':(-140,0,-14),'anteD':(-30,0,0),'armaD':(74,0,0,W)}),c=tf(h=12,ye=7,cab=('turquesa','coque'),nariz=[(2,5,9,2),(2,3,7,4),(2,1,5,6),(2,0,3,6)],pr=.8,pra=.4,orelha=(11,.1,3),pint=('faixa','#e23a34'),sobc='#14786c')),
  vodu=A(f=CVT,pele='trollv',colar=1,x=pinta('#f4ecd8',((2,10,3,13),(4,10,5,13),(1,5,5,6),(1,3,4,4))),cinto=('couro','caveira'),sa=('palha',10,1),tanga=('azul',9,None),munheca='palha',om='folha',D='cajado_vodu',E='raio_v',tipo='magia',**SAP,c=tf(cab=('magenta','moicano',6),ch=[],pr=.7,x=lambda h:(mascara(h,(0,6,7),6,9,'#8a5a30'),cristap(h,PNS,7,12)))),
- rubro=A(f=dict(CVT,w=8,h=16,b=4,p=4),pele='trollr',forte=1,x=pinta('#e23a34',((2,11,6,13),(2,8,6,9),(1,4,5,5),(6,9,8,11))),faixa='couro',cinto=('couro','caveira'),sa=('couro',6),tanga=('azul',9,None),tw=4,munheca='couro',om='pelo',colar=1,D='machado_t',E='machado_t',tipo='duas',grande=1.16,**SAP,c=tf(w=5,cab=('vermelho','moicano',12),to='brilho',olho='#ff4a2a',pr=1.7,cic=1,pint=('mascara','#c8302a'),brinco=-1,sob=4,sobc='#8a1c10',orelha=(9,.15,4))),
- mascarado=A(f=CVT,pele='troll',colar=1,cinto=('couro','caveira'),sa=('palha',12,2),tanga=('azul',11,None),munheca='palha',om='folha',D='raio_v',E='raio_v',tipo='magia',grande=1.12,xp=capap,**SAP,q={k:{'bracoD':(-26,0,-40),'anteD':(-60,-16,0),'armaD':(0,0,0,W),'bracoE':(-26,0,40)} for k in('parado','anda')}|dict(golpe={'bracoD':(-96,0,-24),'anteD':(-10,0,0),'armaD':(0,0,0,W)}),c=tf(pr=1.0,x=mascj)),
- reitroll=A(f=dict(CVT,w=8,h=16,b=4,p=4,cv=12),pele='troll',forte=1,colar=1,x=pinta('#ffc21a',((2,11,6,12),(1,4,5,5))),gola='pelom',cinto=('ouro','rubi'),sa=('couro',7,1),tanga=('azul',11,'S'),tw=4,munheca='ouro',om='caveira',cp='azul',D='cetro_rei',tipo='haste',grande=1.28,**SAP,c=tf(w=5,cab=('branco','trancas',10),barba=('branco','cavanhaque',7),rugas=1,sob=4,sobc='#e8e9e8',pr=1.8,quebrada=1,orelha=(9,-.2,4),brinco=1,ch=[('tiara',OURO,RUB)],x=lambda h:cristap(h,('#ffc21a','#e23a34','#2b62cf'),11,11))))
+)
 PH=('#8f6c3e','#a88250','#b8925e','#d2b080')
 def manchas(g):I=np.argwhere(g.f);P_=I+.5-g.o;m=ruido(P_[:,0]*1.+30,P_[:,1],P_[:,2],3.)>.66;I=I[m];g.c[tuple(I.T)]=g.c[tuple(I.T)]*.42
 HIENA=dict(W=5,H=11,L=13,Q=12,r=2,pl=PH,ombro=1,corcova=4,felpa=.08,pesc=(4,9,5),plp=PH,cara=lambda:cara_fera(PH,w=5,hh=8,d=4,foc=(3,-3,1,5),olho='#ffd23c',ore=(4,4),claro=('#4a3426','#5a4030','#664a38','#7a5a46'),x=lambda h:(h.livre((-1,3,-6),(1,11,4),lambda X,Y,Z:Y<9-abs(Z)*.6+acaso(Z)*2,fio('fogo'),var=0),[h.caixa((x,-2,q),(x+1,-.4,q+1),'#f8f2e0') for x in(-4,3) for q in(5,7,9)])),rabo=lambda:rabo_peludo(PH,9,1.8,'#4a3426'),x=lambda g:(manchas(g),g.livre((-1,24,-4),(1,34,13),lambda X,Y,Z:Y<27+Z*.35+acaso(Z)*3,fio('fogo'),var=0),mat(g,(-6,14,-8),(6,23,0),'azul',1,0),ouro(g,(-6,14,-8),(6,15,0))),xpesc=lambda n:(manchas(n),mat(n,(-5,2,-6),(5,5,6),'couro'),[n.caixa((x,0,5),(x+1,2,7),c) for x,c in((-3,'#ffc21a'),(0,RUB),(2,'#2cae9a'))]),xpata=lambda k,i,h:manchas(k))
@@ -64,9 +61,8 @@ TRIC=dict(W=9,H=16,L=18,Q=11,r=3,pl=TR,ombro=1,corcova=2,anca=1,ventre=PAL['crem
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        import tropas
+        if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("rubro", "mascarado", "reitroll"):import herois,h_trolls;herois.HEROIS[n]();continue   # os heróis ficam em h_trolls.py
         if n in TROLLS:faz_pessoa(n,TROLLS[n])
-        if n=='hiena':faz_fera(n,HIENA,None,E2*1.15)
         if n=='totem':maquina(n,totem(),{k:{a:b for a,b in v.items() if a[:6]!='canela'} for k,v in ENTQ.items()},E2*1.02)
-        if n=='serpente':faz_fera(n,dict(P=serpente()),None,E2*1.1,q=SRQ)
-        if n=='tricorne':faz_fera(n,TRIC,None,E2*1.25,q={k:dict(v,pesc=(70 if k!='golpe' else 78,0,0),cara=(-66 if k!='golpe' else -52,6,0),rabo=(62,0,0)) for k,v in FER.items()})

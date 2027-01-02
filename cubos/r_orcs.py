@@ -11,9 +11,7 @@ ORCS=dict(
  cacador=A(f='orc',pele='orcama',cor='couro',manto='pelo',cinto=('couro','caveira'),sa=('pelo',3),tanga=('azul',5,None),munheca='couro',ca='calca',bo='couro',bp=1,D='flecha',E='arco_o',tipo='arco',c=of(w=5,cab=('castanho','moicano',4),pint=('mascara','#a82a20'),orelha=(6,.8,3),nariz=[(2,3,6,2)],queixo=(5,-2,3,2),presas=[(2,0,3,1)],sob=3,brinco=1)),
  xama=A(f='orc',pele='orcazul',colar=1,cinto=('couro','caveira'),sa=('marinho',9,1,'barra'),tanga=('azul',10,'Y'),tw=3,manto=None,om='pelo',cp='azul',munheca='couro',ca='marrom',bo='couro',D='cajado_osso',E='raio_v',tipo='magia',bolsa=(-1,1),c=of(ch=[('pelete',)],chifre=[('galhada','osso',.8)],barba=('branco','cavanhaque',3),sobc='#e8e9e8',rugas=1,to='brilho',olho='#a8ffb8',queixo=(5,-1,3,2),presas=[(3,0,4,1)])),
  ogro=A(f='ogro',pele='orcama',forte=1,barriga=3,faixa='couro',cinto=('couro','caveira'),sa=('pelo',4),tanga=('azul',7,None),tw=4,munheca='couro',omE='caveira',ca='marrom',bo='couro',D='clava',tipo='lamina',grande=1.22,q=dict(parado={'armaD':(180,0,0,W),'bracoD':(-24,0,-14),'anteD':(-24,0,0)}),c=of(w=6,h=9,d=5,cab=('castanho','lados'),ye=5,queixo=(8,-3,3,3),nariz=[(5,3,5,2),(3,5,6,1)],presas=[(5,0,5,2),(1,0,2,1)],orelha=(3,.2,3),sob=4,brinco=-1)),
- duelista=A(f='orc',pele='orc',forte=1,x=tatu('#b02a20'),faixa='couro',gola='pelo',cinto=('couro','rubi'),sa=('azul',5),tanga=('marinho',8,'X'),munheca='couro',mo='couro',omE='couro',ca='marrom',bo='couro',D='cimitarra',E='cimitarra',tipo='duas',grande=1.12,c=of(cab=('preto','trancas',9),barba=('preto','cavanhaque',2),ch=[('tapa','x',-1)],cic=1,queixo=(5,-1,3,2),nariz=[(3,3,6,2)],presas=[(3,0,4,1)],orelha=(7,.7,3),brinco=1)),
- vidente=A(f=dict(FIS['orc'],w=6,b=3,h=14),pele='orcazul',ro='marinho',ro2='azul',manto='pelob',cinto=('couro','caveira'),tanga=('azul',8,'X'),mg='azul',an='azul',boca_manga=1,mo='pele',D='cajado_osso',E='raio_v',tipo='magia',grande=1.1,c=of(w=5,cab=('branco','longo',12),chifre=[('galhada','osso',.55)],ch=[('tiara',)],to='brilho',olho='#d0ffd8',queixo=(4,-1,3,1),boca='labio',bc='#6a2a5a',by=0,presas=[(2,0,2,1)],nariz=[(2,3,6,1)],sob=1,orelha=(5,.4,3),pint=('testa','#e8f0f0'),sobc='#c4c6c6')),
- senhor=A(f=dict(FIS['orc'],w=8,h=16),pele='orc',tr='malha',pe='ferro',pe2='preto',cinto=('couro','caveira'),sa=('marinho',7,1,'barra'),tanga=('azul',10,'Y'),mg='marinho',an='ferro',mo='preto',om='espinho',cp='marinho',gola='pelop',ca='calca',bo='aco',D='machado_d',tipo='haste',grande=1.2,c=of(cab=('preto','longo',4),barba=('preto','cheia'),ch=[('coroa',RUB,'#5d6670')],chifre=[('touro','osso',.9,8)],queixo=(6,-1,3,2),presas=[(3,0,6,2)],sob=4,by=1)))
+)
 LOBO=dict(W=6,H=11,L=15,Q=13,r=2,pl=PAL['pelo'],ombro=1,corcova=2,ventre=PAL['pelob'],felpa=.13,pesc=(4,9,5),pata=PAL['pelob'],cara=lambda:cara_fera(PAL['pelo'],w=4,hh=8,claro=PAL['pelob'],ore=(5,3),olho='#ffb81a',luz=1,felp=.1),rabo=lambda:rabo_peludo(PAL['pelo'],15,3.2,'#f0ece0'),
  x=lambda g:(mat(g,(-7,17,-8),(7,26,2),'azul',2,0),ouro(g,(-7,17,-8),(7,18,2)),mat(g,(-4,24,-7),(4,27,1),'couro')),xpesc=lambda n:(mat(n,(-5,2,-6),(5,5,6),'couro'),[bx(n,s,(x,1,5.5),(x+2,3,7.5),OSSO[2]) for s in(-1,1) for x in(0,3)]))
 CAVLOBO=A(f='orc',pele='orc',faixa='couro',cinto=('couro','caveira'),tanga=('azul',5,None),munheca='couro',omD='pelo',ca='calca',bo='couro',bp=1,D='lanca_o',tipo='montado',c=of(cab=('castanho','espeto',6),pint=('risco','#b02a20'),orelha=(6,.3,4),presas=[(1,0,4,1),(4,0,3,1)]))
@@ -45,8 +43,9 @@ def catapulta():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        import tropas
+        if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("duelista", "vidente", "senhor"):import herois,h_orcs;herois.HEROIS[n]();continue   # os heróis ficam em h_orcs.py
         if n in ORCS:faz_pessoa(n,ORCS[n])
-        if n=='lobo':faz_fera(n,LOBO,CAVLOBO,E2*1.12,E2*.95,27)
         if n=='mamute':faz_fera(n,dict(P=mamute()),None,E2*1.2,q={k:dict(v,pesc=(8 if k!='golpe' else -8,0,0),cara=(0,6,0)) for k,v in FER.items()})
         if n=='catapulta':maquina(n,catapulta(),TRB,E2*1.12)

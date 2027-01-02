@@ -3,11 +3,6 @@ def af(**k):return dict(dict(w=5,h=9,d=5,ye=5,nariz=[(3,3,6,2)],sob=2,orelha=(1,
 def barril(P,o,F):
     g=G(30,40,24,16);disco(g,-8,8,6,'madeira');[disco(g,y,y+2,6.6,'ferro') for y in(-6,4)];caveira(g,0,-1,5,1,0);[g.caixa((x,-6+i%2*2,-2),(x+3,4+i%2*2,1),pix(('#a8201c','#c8302a','#dc4438')),var=0) for i,x in enumerate((-10,-7.0,7,10))];chama(g,(0,9,0),1.5,4);P['barril']=(g,(0,F['q']+8,-F['d']-6),'tronco')
 def xcint(g,F,Y):[g.caixa((s*x-1,F['q']-5,F['d']+1),(s*x+1,F['q']+1,F['d']+3),pix(('#a8201c','#c8302a','#dc4438')),var=0) for s in(-1,1) for x in(5,7)]
-def pcost(h):pass
-def xgolem(g,F,Y):
-    w,d,y1=F['w'],F['d'],F['q']+F['h'];f=pix(T('folha'));g.livre((-w,y1-2,-d),(w,y1+1,d),lambda X,Y_,Z:(acaso(X//2,Z//2)>.45)&(Y_<y1+acaso(X,Z)*1),f,modo='novo',var=0);[traco(g,[(x*.7,y1-6,-d),(x,y1+h_,-d-3)],2.2,.6,lambda X,Y_,Z:mist('#8edcf0','#f0ffff',np.round(acaso(X,Y_,Z)*2)/2),CRISTAL,var=0) for x,h_ in((-7,5),(-3,10),(2,12),(6,7))];[runa(g,k,x,y1-3,d+1,'#8fe4ff',LUZ) for k,x in(('X',-6),('Y',0),('N',6))]
-def cgolem(h):
-    [h.caixa((-r,-a,3),(r,-b,7),pix(T('pedra'),2),var=.05) for r,a,b in((6,3,-3),(5,7,3),(3,11,7))];[h.caixa((s*2-.5,-9+s,6.0),(s*2+.5,2,7.0),T('pedra')[0],0,'pinta') for s in(-1,1)];h.caixa((-5,2,6),(5,4,8),T('pedra')[3]);h.caixa((-1.5,3,6),(1.5,6,8),T('pedra')[3])
 A=dict
 ANOES=dict(
  mineiro=A(f='anao',pele='corada',tr='creme',co='azul',cinto=('couro','argola'),sa=('marrom',3),avental='couroclaro',mg='creme',mangac=1,an='pele',munheca='couro',mo='couro',ca='marrom',bo='couro',D='picareta',tipo='lamina',bolsa=(1,),c=af(cab=('castanho','curto'),barba=('castanho','cheia'),ch=[('minerador',)],olho='#6a8a3a',nariz=[(4,2,6,3)],sob=2)),
@@ -15,9 +10,7 @@ ANOES=dict(
  fuzileiro=A(f='anao',pele='clara',tr='azul',cor='couro',laco=0,cinto=('couro','rubi'),sa=('azul',4),mg='azul',an='couro',mo='couro',om='couro',manto=None,gola='pelo',ca='marrom',bo='couro',D='mosquete',tipo='tiro',bolsa=(1,-1),c=af(cab=('louro','curto'),barba=('louro','trancas',10),ch=[('aba','marrom')],olho='#4f9a6a',nariz=[(2,2,7,2),(3,2,4,3)],sob=1)),
  dinamiteiro=A(f='anao',pele='morena',forte=1,faixa='couro',cinto=('couro','rubi'),tanga=('azul',5,None),mo='couro',munheca='couro',ca='preto',bo='couro',D='dinamite',E='bomba',tipo='magia',x=xcint,xp=barril,c=af(cab=('fogo','moicano',5),barba=('preto','longa',7),ch=[('oculos_t',)],olho='#8a5a20',nariz=[(4,3,5,3)],sob=3,boca='dentes',cic=-1,sobc='#1c181a')),
  runista=A(f='anao',pele='palida',ro='marinho',ro2='azul',manto='marinho',cinto=('couro','rubi'),tanga=('creme',8,'Y'),mg='azul',an='azul',boca_manga=1,mo='pele',D='cajado_runa',E='runas_mao',tipo='magia',c=af(cab=('branco','curto'),barba=('branco','trancas',12),ch=[('pontudo','azul')],olho='#58b8e8',nariz=[(2,3,7,2),(4,2,4,3)],sob=3,rugas=1)),
- martelo=A(f='anaog',pele='corada',tr='malha',pe='aco',cinto=('couro','rubi'),sa=('azul',4),tanga=('marinho',7,'N'),mg='marinho',an='aco',mo='couro',om='aco',ca='calca',bo='aco',cp='azul',cpy=3,D='martelo_r',tipo='lamina',grande=1.16,c=af(w=6,cab=('vermelho','curto'),barba=('vermelho','longa',13),ch=[('elmo','aco'),('asas',),('nasal',)],olho='#4a8ac0',nariz=[(4,2,6,2)],sob=4)),
- polvora=A(f='anao',pele='clara',tr='azul',cor='marrom',cort=11,cinto=('couro','rubi'),sa=('marrom',5),mg='azul',an='couro',mo='couro',omD='aco',ca='preto',bo='couro',D='bacamarte',E='bomba',tipo='tiro',grande=1.1,q=dict(parado={'bracoE':(-26,0,30),'anteE':(-64,12,0),'armaE':(0,0,0,W)},anda={'armaE':(0,0,0,W),'anteE':(-60,0,0)}),bolsa=(-1,),c=af(cab=('laranja','trancas',12),ch=[('oculos_t',)],olho='#3fae5a',nariz=[(2,3,5,1)],sob=1,boca='labio',bochecha='#e08a68')),
- golem=A(f='golem',pele='pedra',pedra=(T('pedra'),'#4a4d52',0),cinto=('couro','rubi'),tanga=('azul',8,'V'),pulso='latao',tipo='punho',grande=1.12,x=xgolem,c=dict(w=5,h=9,d=5,ye=5,pedra=(T('pedra'),'#5a5d62',0),to='fundo',olho='#9ff0ff',sob=0,ch=[('elmo','cobre')],x=cgolem,boca='nada',bochecha=0)))
+)
 def canhao():
     P={};g=G(70,60,90,6)
     for s in(-1,1):mx(g,s,(5,8,-22),(7,14,10),'madeira',1,0);mx(g,s,(4,12,-4),(7,26,8),'ferro',2);bx(g,s,(6.9,13,-3),(8,25,7),pix(T('ferro')),METAL);[bx(g,s,(7,y,-4),(8,y+1,8),OURO,METAL) for y in(12,25)];[bx(g,s,(7,12,z),(8,26,z+1),OURO,METAL) for z in(-4,7)]
@@ -53,9 +46,10 @@ def maquina(nome,P,q,E,R=None,by=0,qr=None,Er=None,bz=0):grava(nome,{ps:[(P,q[ps
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        import tropas
+        if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("martelo", "polvora", "golem"):import herois,h_anoes;herois.HEROIS[n]();continue   # os heróis ficam em h_anoes.py
         if n in ANOES:faz_pessoa(n,ANOES[n])
-        if n=='canhao':maquina(n,canhao(),dict(parado={'cano':(-8,0,0)},anda={'cano':(-8,0,0),'roda1':(20,0,0),'roda-1':(20,0,0)},golpe={'cano':(-14,0,0,0,0,-4)}),E2*.98)
         if n=='tanque':maquina(n,tanque(),dict(parado={'torre':(0,10,0)},anda={'torre':(0,-8,0)},golpe={'torre':(-4,20,0)}),E2*1.12)
         if n=='giro':
             S={'pernaD':(-80,0,-8),'pernaE':(-80,0,8),'bracoD':(-50,0,-4),'bracoE':(-50,0,4),'anteD':(-20,0,0),'anteE':(-20,0,0)};maquina(n,giro(),dict(parado={},anda={'tronco':(10,0,0),'helice':(0,40,0)},golpe={'tronco':(16,0,0),'helice':(0,70,0)}),E2,pessoa(PILOTO),-4,S,E2*.95,-2)

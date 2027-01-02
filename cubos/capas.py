@@ -21,11 +21,6 @@ def moedas(R, n, c, abre, sobe):
     return r
 
 
-def espalha(R, n, c, raio, cores, tam=(.05, .14), brilho=3.0):
-    """Faíscas, brasas, poeira ou lascas em volta de um ponto"""
-    return [cubo(c[0] + R.gauss(0, raio[0]), max(.05, c[1] + R.gauss(0, raio[1])), c[2] + R.gauss(0, raio[2]), R.uniform(*tam), R.choice(cores), brilho, [R.uniform(0, 90) for _ in range(3)]) for _ in range(n)]
-
-
 def disco(x, y, z, r, cor, brilho):
     """Sol ou lua em blocos"""
     return [cubo(x, y, z - i * .3, (r * a, r * b, 1), cor, brilho) for i, (a, b) in enumerate(((1.5, 1.5), (2, 1), (1, 2)))]
@@ -115,6 +110,7 @@ def revela(n):
 
 def faz(nomes):
     os.makedirs(SAI, exist_ok=True)
+    os.path.exists('../jogo/blocos/cena_pinho.blo') or os.system(sys.executable + ' cenario.py')   # as árvores das cenas não vão no jogo: são feitas na hora
     p = f'{SAI}/_{nomes[0]}.json'
     with open(p, 'w') as f: json.dump([dict(c, nome=n, w=c.get('w', W) * 2, h=c.get('h', H) * 2) for n, c in ((n, CENAS[n]()) for n in nomes)], f)
     s = fotos.godot('res://telas/cena.tscn', '--windowed', '--resolution', '320x200', '--position', '20,20', '--', os.path.abspath(p), os.path.abspath(SAI))

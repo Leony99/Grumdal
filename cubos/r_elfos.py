@@ -14,7 +14,7 @@ ELFOS=dict(
  lamina=A(f='elfo',pele='elfo',tr='verdeesc',cor='marrom',laco=0,x=lambda g,F,Y:(folhaco(g,F,Y),saia_prata(g,F,Y)),cinto=('couro','esm'),sa=('roxo',7),tanga=('azul',9,None),tw=2,mg='verdeesc',an='couro',mo='couro',om='aco',ca='verdeesc',bo='couro',D='glaive',tipo='haste',c=ef(cab=('branco','longo',9),ch=[('tiara',ACO,'#9fe6ff')],olho='#8a6ad8',sobc='#c4c6c6',boca='seria')),
  arqueira=A(f='elfo',pele='elfov',tr='verde',cor='marrom',manto='folha',cinto=('couro','esm'),sa=('verde',6),mg='verde',mangac=1,an='couro',mo='pele',ca='bege',bo='couro',D='flecha',E='arco_e',tipo='arco',bolsa=(-1,),tanga=('azul',5,None),tw=2,c=ef(cab=('ruivo','longo',5),ch=[('folhas',)],olho='#4fc05a',pint=('risco','#3a8442'),orelha=(8,.3,3),boca='sorriso')),
  druida=A(f=dict(FIS['elfo'],w=6,b=3),pele='elfo',ro='verdeesc',ro2='verde',manto='folha',cinto=('couro','esm'),tanga=('creme',9,None),mg='verde',an='verde',boca_manga=1,mo='pele',D='cajado_galho',E='luz_folha',tipo='magia',c=ef(cab=('castanho','longo',4),barba=('castanho','longa',7),to='brilho',olho='#b0ffc0',nariz=[(2,3,6,2)],sob=3,boca='linha',x=lambda h:galhos(h,.6))),
- cacadora=dict(SYL,tipo='montado',D='flecha',E='arco_e',x=folhaco,grande=1.0,c=ef(cab=('gelo','longo',8),ch=[('tiara',OURO,'#9fe6ff')],olho='#3a9ad8',cic=-1,sobc='#94d8ec',orelha=(8,.7,3))))
+)
 CERN=A(f=dict(FIS['orc'],w=6,b=3,h=15,q=14,cz=1),pele='elfov',forte=1,manto='folha',cinto=('couro','esm'),sa=('folha',3),munheca='couro',D='cajado_galho',E='luz_folha',tipo='magia',colar=1,c=ef(cab=('laranja','longo',6),barba=('laranja','longa',8),to='brilho',olho='#b0ffc0',nariz=[(4,3,5,2)],sob=3,boca='linha',orelha=(6,-.3,4),x=lambda h:galhos(h,.95,'#c8ffd8')))
 def wisp():
     P={};g=G(60,80,60,40);g.elip((0,0,0),(8,8,8),lambda X,Y,Z:mist('#58c8f0','#f0ffff',np.round(np.clip(acaso(X,Y,Z)*.6+(Y+8)/26,0,1)*3)/3),LUZ,var=0);[g.livre((-9,-9,-9),(9,9,9),lambda X,Y,Z,a=a:(abs(np.hypot(X,Y,)-8.4)<.7)&(abs(Z+a)<1) if a else (abs(np.hypot(Z,Y)-8.4)<.7)&(abs(X)<1),'#e8ffff',LUZ,var=0) for a in(0,.01)]
@@ -51,22 +51,13 @@ def asa_fada(s):   # asa de borboleta: duas pétalas com nervuras claras
     w.livre((-46,-30,-.6),(46,46,.6),lambda X,Y,Z:(X*s>0)&(d(X,Y)[0]<1),cor,CRISTAL if 0 else 0,var=.03);return w
 def fada():
     pl=('#4a1c66','#642a84','#763696','#a05cc0');return dragao(dict(pl=pl,ventre=('#c89ab0','#e0b8c8','#e8c4d2','#f8e0e8'),W=5,H=9,L=9,Q=8,r=2,pesc=(4,3,4),cauda=(6,3.4,4),esp='#ff9ae0',cara=lambda:cara_dragao(pl,('#c89ab0','#e0b8c8','#f8e0e8'),4,6,'#ffe85a',('#f4d8c0',.8),cri='#ff7ad0'),asa=asa_fada,x=lambda g:(mat(g,(-6,10,-3),(6,18,2),'azul',1,0),ouro(g,(-6,10,-3),(6,11,2))),ponta=lambda n,z:folhagem(n,(0,0,z-1),(3,3,3)) if 0 else n.elip((0,0,z-1),(2.6,2.6,2.6),'#ff9ae0',LUZ)))
-def aurithil():
-    pl=('#125a30','#1c7a40','#268c4c','#4cb46c');return dragao(dict(pl=pl,ventre=('#b8a860','#d4c67e','#e0d490','#f4ecb8'),W=8,H=14,L=16,Q=14,r=3,pesc=(5,5,6),cauda=(8,5.4,6),esp='#ffd873',cara=lambda:cara_dragao(pl,('#d4c67e','#e0d490','#f4ecb8'),6,11,'#ffe23a',('#e8dcb0',1.5),cri='#ffd873'),asa=lambda s:asa(s,54,40,('#14663a','#1c7e48','#249056','#48b87c'),pl[2]),xpesc=lambda n:(ouro(n,(-6,-6,1),(6,6,4)),n.caixa((-2,-7,1),(2,-5,4),'#9fe6ff',CRISTAL)),x=lambda g:(mat(g,(-10,14,-7),(10,30,3),'azul',1,0),ouro(g,(-10,14,-7),(10,15,3)),ouro(g,(-10,14,-7),(10,30,-6)),ouro(g,(-10,14,2),(10,30,3)))))
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        import tropas
+        if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("guardabosque", "cacadora", "dragao"):import herois,h_elfos;herois.HEROIS[n]();continue   # os heróis ficam em h_elfos.py
         if n in ELFOS and n!='cacadora':faz_pessoa(n,ELFOS[n])
         if n=='wisp':grava(n,{ps:[(wisp(),dict(tronco=(t,a,0)),E2*.8,(0,0,0))] for ps,t,a in(('parado',0,0),('anda',16,20),('golpe',-14,50))})
-        if n=='pantera':faz_fera(n,PANT,None,E2*1.12)
-        if n=='cacadora':faz_fera(n,PANB,ELFOS[n],E2*1.2,E2*1.0,24)
-        if n=='cervo':faz_fera(n,CERVO,None,E2*1.12,q={k:dict(v,pesc=(v['pesc'][0]-14,0,0),cara=(v['cara'][0]+10,0,0)) for k,v in FER.items()})
         if n=='ent':maquina(n,ent(),ENTQ,E2*1.15)
         if n=='fada':faz_fera(n,dict(P=fada()),None,E2*1.0,q=DRG)
-        if n=='dragao':faz_fera(n,dict(P=aurithil()),None,E2*1.2,q=DRG)
-        if n=='guardabosque':
-            B=fera(CERVO);B.pop('pesc');B.pop('cara');R=pessoa(CERN);[R.pop(q+l) for q in('perna','canela') for l in 'DE'];C={}
-            Q,ex=golpes.tudo(R,CERN)
-            for ps in Q:b=ps if ps in('parado','anda') else 'parado';t=-min(0,FER[b].get('tronco',(0,0,0))[0]);C[ps]=[(B,FER[b],E2*1.08,(0,0,0)),(R,{k:v for k,v in Q[ps].items() if 'perna' not in k and 'canela' not in k},E2*1.08,(0,(17+t*.35)*E2*1.08,11*E2*1.08))]
-            grava(n,C,extra=ex)

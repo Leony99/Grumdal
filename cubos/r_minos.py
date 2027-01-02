@@ -16,10 +16,7 @@ MINOS=dict(
  anciao=A(f=dict(CVM,cv=12),pele='minob',ro='creme',ro2='azul',manto='azul',cinto=('couro','esm'),tanga=('creme',9,'V'),mg='creme',an='creme',boca_manga=1,mo='pele',D='cajado_sol',E='estrela_mao',tipo='magia',**{k:v for k,v in MN.items() if k!='mg'},c=mf('minob',olho='#6a9ab8',barba=('branco','cavanhaque',9),sobc='#ffffff',sob=4,rugas=1,chifre=[('carneiro','osso')],orelha=(5,-.4,3),ch=[('redondo',)] if 0 else [],x=junta_(tufo('branco',5)))),
  couracado=A(f=dict(FIS['mino'],w=9),pele='minom',tr='malha',pe='aco',cinto=('couro','rubi'),sa=('aco',6,1),tanga=('azul',9,'V'),an='aco',mo='couro',om='aco',D='martelo',E='escudo_mino',tipo='lamina',xp=rab(PELES['minom'][1]),mg='malha',ca='malha',bo='casco',pelo_pe='pelom',c=mf(olho='#e8a020',to='brilho',chifre=[('touro','osso',1.1,8)],x=elmo_m)),
  talos=A(f=dict(FIS['golem'],q=13,h=18,w=11),pele='pedra',pedra=(('#8a7f6c','#a09480','#aea28e','#c8beaa'),'#5e5546',0),cinto=('latao','rubi'),tanga=('azul',9,None),tw=4,pulso='latao',D='machado_rei',tipo='haste',grande=1.22,x=lambda g,F,Y:labir(g,-3.0,Y(13),F['d']),c=mf(('#968a76','#a89c88','#b6aa96','#d0c6b2'),pedra=(('#8a7f6c','#a09480','#aea28e','#c8beaa'),'#5e5546',0),to='brilho',olho='#7ce8ff',chifre=[('touro',OURO,1.3,7)],argola=1,sob=0,x=lambda h:(ouro(h,(-6,8,-6),(6,10,6)),h.caixa((-5,7,4),(5,8,7),'#8a7f6c'),labir(h,-3,9,99) if 0 else None))),
- chifre=A(f=dict(CVM,w=9,h=17,b=5),pele='minop',forte=1,faixa='couro',fs=-1,colar=1,x=pinta('#e8e0c8',((3,11,7,12),(3,9,7,10))),cinto=('couro','caveira'),sa=('pelom',5),tanga=('azul',9,'V'),tw=4,munheca='ferro',om='espinho',D='clava',tipo='lamina',pelo_pe='pelom',grande=1.18,xp=rab(PELES['minop'][1]),**MN,q=dict(parado={'armaD':(180,0,0,W),'bracoD':(-24,0,-14),'anteD':(-24,0,0)}),c=mf('minop',w=5,to='brilho',olho='#ffb52e',chifre=[('touro','osso',1.7,6)],argola=1,cic=1,x=junta_(tufo('preto',4),lambda h:[bx(h,s,(13,12,3),(17,15,8),T('ferro')[2],METAL,modo='pinta') for s in(-1,1)]))),
- oraculo=A(f=dict(CVM,w=6,b=3,h=15,cv=4),pele='minor',ro='marinho',ro2='azul',manto='marinho',x=estrelas,cinto=('ouro','esm'),tanga=('creme',9,'O'),mg='azul',an='azul',boca_manga=1,mo='pele',D='cajado_estrela',E='estrela_mao',tipo='magia',grande=1.12,c=mf('creme',w=5,focinho=(3,-1,3,4,'creme'),to='brilho',olho='#a8f0ff',sob=2,cab=('castanho','longo',10),ch=[('tiara',OURO,'#a8f0ff')],chifre=[('alto','osso',.75)],pint=('testa','#fff0a0'),x=aneis if 0 else None)),
- reimino=A(f=dict(FIS['mino'],w=10,h=18,b=5,p=4,q=16),pele='minom',tr='pele',forte=1,pe='latao',pe2='ferro',gola='pelo',cinto=('ouro','rubi'),sa=('marinho',7,1),tanga=('azul',11,'V'),tw=4,munheca='latao',om='latao',cp='azul',D='machado_rei',tipo='haste',grande=1.24,xp=rab(PELES['minom'][1],'castanho'),**MN,c=mf('minob',w=6,h=10,to='brilho',olho='#ffd23c',barba=('castanho','cavanhaque',7),chifre=[('touro','#3a3230',1.5,8)],ch=[('coroa',RUB)],argola=1,sob=4,x=lambda h:[bx(h,s,(15.4,14,2),(18,20,7),OUROC,METAL,modo='pinta') for s in(-1,1)])))
-MINOS['oraculo']['c'].pop('x')
+)
 def cara_touro(pl,k=1.2,met=0):
     h=G(90,70,70,26);bloco(h,(-6,-5,-4),(6,5,6),pl,0,0);bloco(h,(-4,-6,6),(4,1,12),PAL['bege'] if not met else T('latao'),0,0,2);h.caixa((-5,4,-4),(5,8,5),fio('castanho') if not met else pix(T('latao')),0 if not met else METAL,var=0)
     for s in(-1,1):traco(h,[(s*5,4,0),(s*(5+6*k),4,3),(s*(6+8*k),7,8),(s*(5+8*k),11,12)],2.4,.8,OSSO[2] if not met else ACOC,METAL if met else 0);bx(h,s,(3,0,6),(6,2,7),'#ff7a2a',LUZ,var=0);bx(h,s,(2.5,2,6),(7,4,8),pl[0]);bx(h,s,(1,-3,12),(3,-1,12.9),'#1a1210');bx(h,s,(6,0,-2),(11,3,0),pl[1])
@@ -38,7 +35,8 @@ def ariete():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        import tropas
+        if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("chifre", "oraculo", "reimino"):import herois,h_minos;herois.HEROIS[n]();continue   # os heróis ficam em h_minos.py
         if n in MINOS:faz_pessoa(n,MINOS[n])
-        if n=='touro':faz_fera(n,TOURO,None,E2*1.22,q={k:dict(v,pesc=(66 if k!='golpe' else 84,0,0),cara=(-58 if k!='golpe' else -40,6,0),rabo=(18,0,0)) for k,v in FER.items()})
         if n=='ariete':maquina(n,ariete(),dict(parado={},anda={'tora':(0,0,0,0,0,-6),'roda0':(20,0,0),'roda1':(20,0,0)},golpe={'tora':(0,0,0,0,0,12)}),E2*1.12)

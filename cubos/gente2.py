@@ -174,7 +174,6 @@ def cavalo2(pelo=('#5f3a20','#74492a','#7f5230','#93633e')):
         k=G(16,30,16,22);bloco(k,(-2,-16,-2),(2,2,2),pelo,borda=0);k.caixa((-3,-17,-3),(3,-13,3),fio('crina'),var=0);k.caixa((-2,-18,-2),(2,-16,3),'#1d1714');P['pata%d'%i]=(k,(x,18,z),None)
     return P
 CAV=dict(parado={'pesc':(26,0,0),'cara':(14,0,0),'rabo':(14,0,0),'pata0':(-4,0,0),'pata3':(4,0,0)},anda={'tronco':(-4,0,0),'pesc':(36,0,0),'cara':(8,0,0),'rabo':(42,0,0),'pata0':(-46,0,0),'pata1':(-20,0,0),'pata2':(40,0,0),'pata3':(24,0,0)},golpe={'tronco':(-12,0,0),'pesc':(30,0,0),'cara':(12,0,0),'rabo':(40,0,0),'pata0':(-60,0,0),'pata1':(-40,0,0),'pata2':(18,0,0),'pata3':(26,0,0)})
-MONT=dict(parado={'bracoD':(-26,0,-16),'anteD':(-46,0,0),'armaD':(4,0,-4,W),'bracoE':(-30,0,4),'anteE':(-40,-10,0),'pernaD':(-62,0,-24),'canelaD':(62,0,18),'pernaE':(-62,0,24),'canelaE':(62,0,-18),'cabeca':(2,8,0)},anda={'tronco':(8,0,0),'bracoD':(-26,0,-16),'anteD':(-50,0,0),'armaD':(34,0,-4,W),'bracoE':(-30,0,4),'anteE':(-40,-10,0),'pernaD':(-62,0,-24),'canelaD':(62,0,18),'pernaE':(-62,0,24),'canelaE':(62,0,-18)},golpe={'tronco':(12,8,0),'bracoD':(-30,0,-16),'anteD':(-56,0,0),'armaD':(84,-4,0,W),'bracoE':(-30,0,4),'anteE':(-40,-10,0),'pernaD':(-62,0,-24),'canelaD':(62,0,18),'pernaE':(-62,0,24),'canelaE':(62,0,-18)})
 def pena(c0,c1):return lambda X,Y,Z:mist(c0,c1,np.round(acaso(np.floor(X/2),np.floor((Y+(np.floor(X/2)%2)*1.5)/3),Z)*3)/3)
 def grifo2():
     P={};PT=('#a87a42','#ba8a4e','#c39556','#d3a868');PB=('#d9d3c4','#e8e3d6','#f0ece2','#fdfbf4');g=G(44,50,60,6);bloco(g,(-6,14,-15),(6,25,2),PT,borda=0);g.caixa((-6,13,0),(6,27,13),pena(PB[0],PB[3]),var=0);g.caixa((-5,11,4),(5,14,12),pena(PB[0],PB[3]),var=0);mat(g,(-7,17,-9),(7,26,1),'azul',2,0);ouro(g,(-7,17,-9),(7,18,1));mat(g,(-4,26,-8),(4,28,0),'couro');P['tronco']=(g,(0,20,0),None)
@@ -221,4 +220,4 @@ def faz(nome,E=E2,p=pessoa2,cav=cavalo2,gri=grifo2,trb=trabuco2,red=0,pre='2',se
     r=leve.salva({'maga':'arquimaga'}.get(nome,nome),[(C['parado'][i][0],{k_:L[i][1:] for k_,L in C.items()}) for i in range(len(C['parado']))],extra=ex);print(nome,r[0],'tri',r[1]//1024,'KB')
 if __name__=='__main__':
     import importlib
-    for n in sys.argv[1:]:importlib.import_module('h_humanos').HEROIS[n]() if n in('marechal','arquimaga','paladino') else faz(n)   # os heróis ficam em h_humanos.py
+    for n in sys.argv[1:]:importlib.import_module('h_humanos').HEROIS[n]() if n in('marechal','arquimaga','paladino') else importlib.import_module('tropas').T_[n]() if n in('recruta','arqueiro','cavaleiro','grifo','titan') else faz(n)   # os heróis ficam em h_humanos.py e as tropas retocadas, em tropas.py

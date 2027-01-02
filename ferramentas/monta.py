@@ -18,7 +18,7 @@ def lista(raiz,pacote):
         sub[:]=sorted(q for q in sub if q not in('editor','shader_cache'))
         for f in sorted(fs):
             c=os.path.join(d,f);r=os.path.relpath(c,raiz).replace('\\','/')
-            if (raiz==A and r.endswith(('.cs','.py'))) or r.startswith('.godot/imported/') or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
+            if (raiz==A and r.endswith(('.cs','.py'))) or r.startswith('.godot/imported/') or r.startswith(('blocos/cena_','blocos/zz_')) or r.endswith(('.md5','.uid.bak','.md','pagina.html','endereco-publico.txt')):continue
             if f+'.import' in fs and f!='icone.svg':continue          # vai só a versão já preparada pelo Godot
             q=pacote(r);L.setdefault(q,[]).append(['res://'+r,c])
             if f.endswith('.import'):
@@ -28,7 +28,7 @@ def lista(raiz,pacote):
 def pacote(r):
     n=os.path.basename(r).split('.')[0]
     if r.startswith('blocos/') and n in dono:return 'unidades-%s.pck'%dono[n]
-    if r.startswith('blocos/') and not n.startswith(('cena_','lt_')):return 'construcoes-%s.pck'%n.split('_')[0]
+    if r.startswith('blocos/') and not n.startswith('lt_'):return 'construcoes-%s.pck'%n.split('_')[0]
     return 'base.pck'
 L={os.path.join(D,k):v for k,v in lista(J,pacote).items()};L[os.path.join(P,'Grumdal','Grumdal.pck')]=lista(os.path.join(R,'atualizador'),lambda r:'x')['x']
 # o motor das partidas: o node.exe e as regras. O jogo copia tudo para user://motor quando a versão muda

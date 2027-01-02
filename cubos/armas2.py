@@ -125,7 +125,6 @@ def asa(s,L,Hh,mem,oss,ponta=None,fur=0):   # asa de morcego: do punho saem os d
     o_=T(oss)[2] if oss in PAL else oss;q3=lambda q:(s*q[0],q[1],.5);traco(w,[(0,0,.5),(s*L*.16,Hh*.20,.5),q3(p)],2.3,1.7,o_)
     for q in D[:4]:m=(p+q)/2+np.array((.03*L,.05*Hh));traco(w,[q3(p),q3(m),q3(q)],1.5,.8,o_)
     traco(w,[q3(p),(s*p[0]*1.04,p[1]+Hh*.16,1)],1.3,.6,ponta or OSSO[2]);return w
-ASA=dict(parado=dict(asaD=(0,24,-16),asaE=(0,-24,16)),anda=dict(asaD=(0,10,-16),asaE=(0,-10,16)),golpe=dict(asaD=(0,-10,-28),asaE=(0,10,28)))
 def rabo(P,F,L=14,r=1.4,cor=None,ponta=None):   # cauda fina com ponta
     g=G(30,50,60,30);z0=0;traco(g,[(0,0,0),(1,-4,-5),(2,-6,-10),(2,-3,-L)],r,r*.55,cor);
     if ponta=='seta':g.livre((-3,-5,-L-6),(6,3,-L+1),lambda X,Y,Z:(abs(X-2)<(Z+L+5)*.7)&(Z<-L)&(Z>-L-5)&(abs(Y+3)<1),cor)

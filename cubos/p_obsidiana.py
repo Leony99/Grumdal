@@ -8,9 +8,6 @@ def espinho(o,x,z,h,r=6,inc=0,y=-1,m=ESP,ang=None):   # espinho de rocha curvo
     a=np.arctan2(z,x) if ang is None else ang;dx,dz=np.cos(a),np.sin(a);n=9
     for i in range(n):t0,t1=i/n,(i+1)/n;f=lambda t:(x+dx*inc*t*t,y+h*t,z+dz*inc*t*t);o.g.cap(f(t0),f(t1),r*(1-t0*.9),r*(1-t1*.9),m,var=0)
     return o
-def torrei(o,x,z,w,y,h,ht=22,luz=FG,az=1):   # torre de obsidiana com coroa de espinhos
-    o.b(x,z,w+7,w+7,y-1 if y<2 else y,8,OB);o.b(x,z,w,w,y,h,OB);[o.b(x+a*(w/2-1.5),z+c*(w/2-1.5),5,5,y,h,OBC) for a in(-1,1) for c in(-1,1)];o.b(x,z,w+6,w+6,y+h-4,6,OBC);[espinho(o,x+a*(w/2),z+c*(w/2),ht*.8,3.4,-3 if 0 else 5,y+h+1,ang=np.arctan2(c,a)) for a in(-1,1) for c in(-1,1)];o.pir(x,z,w-1,w-1,y+h+2,ht,SAN,p=1.2);az and o.cruz(x,z,w-1,w-1,y+h+2,ht,max(4,w*.3),p=1.2)
-    [o.f(l,x+LADO[l][0]*w/2,y+h*.4,z+LADO[l][1]*w/2,-2.5,2.5,0,h*.3,-1,1,pix(luz),LUZ) for l in 'ftde'];return o
 def corr(o,a,b,cai=8,n=10):   # corrente pendurada
     [o.b(a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t,3 if i%2 else 1.6,1.6 if i%2 else 3,a[1]+(b[1]-a[1])*t-np.sin(t*np.pi)*cai-1.5,3.4,ACOE,METAL) for i,t in enumerate(np.linspace(0,1,n))];return o
 def pira(o,x,z,h=10,r=5,y=0):o.c(x,z,r*.7,y,h,OBC,r2=r*.5);o.c(x,z,r*.6,y+h,4,OB,r2=r+1);o.c(x,z,r,y+h+3,1.4,LAV,LUZ);o.fogo(x,y+h+4,z,r*.8,r*2.8);return o
