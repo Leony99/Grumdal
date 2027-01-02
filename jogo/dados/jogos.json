@@ -21759,8 +21759,8 @@
         "veio": "Veio da base Mortos-vivos: Necromante."
        },
        {
-        "id": "morcego",
-        "nome": "Morcegos",
+        "id": "espectro",
+        "nome": "Espectros",
         "niveis": 1,
         "papel": "",
         "texto": "Dupla voadora que suga vida.",
@@ -21806,11 +21806,11 @@
         ],
         "mods": [
          [
-          "morcego",
+          "espectro",
           0
          ]
         ],
-        "veio": "Veio da base Mortos-vivos: Morcegos."
+        "veio": "Veio da base Mortos-vivos: Espectros."
        },
        {
         "id": "aberracao",
@@ -22564,12 +22564,12 @@
         "nome": "Templo Sombrio",
         "niveis": 5,
         "papel": "Casa de magia",
-        "texto": "Os necromantes estudam, e os morcegos moram no teto.",
+        "texto": "Os necromantes estudam, e os espectros atravessam as paredes.",
         "dados": [
          [
           [
            "Forma",
-           "Necromante, Morcegos"
+           "Necromante, Espectros"
           ],
           [
            "Vida da tropa",
@@ -22583,7 +22583,7 @@
          [
           [
            "Forma",
-           "Necromante, Morcegos"
+           "Necromante, Espectros"
           ],
           [
            "Vida da tropa",
@@ -22597,7 +22597,7 @@
          [
           [
            "Forma",
-           "Necromante, Morcegos"
+           "Necromante, Espectros"
           ],
           [
            "Vida da tropa",
@@ -22611,7 +22611,7 @@
          [
           [
            "Forma",
-           "Necromante, Morcegos"
+           "Necromante, Espectros"
           ],
           [
            "Vida da tropa",
@@ -22625,7 +22625,7 @@
          [
           [
            "Forma",
-           "Necromante, Morcegos"
+           "Necromante, Espectros"
           ],
           [
            "Vida da tropa",

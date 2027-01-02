@@ -185,7 +185,7 @@ def grifo2():
     for i,(x,z,t) in enumerate(((-4,9,0),(4,9,0),(-4,-11,1),(4,-11,1))):
         k=G(16,30,20,22);bloco(k,(-2,-9,-3),(2,3,3),PT if t else PB,borda=0);bloco(k,(-2,-15,-1),(2,-9,2),PT if t else('#d99a2c','#e8ab38','#f0b93c'),borda=0);[k.caixa((q,-16,1),(q+1,-14,5),'#e8a72e' if not t else PT[2]) for q in((-2,0,1) if not t else(-2,-1,0,1))];[k.caixa((q,-16,5),(q+1,-15,6),'#2a211a') for q in(-2,1)];P['pata%d'%i]=(k,(x,16,z),None)
     r=G(16,40,16,30);bloco(r,(-1,-16,-1),(1,1,1),PT,borda=0);r.caixa((-2,-22,-2),(2,-16,2),'#6d4a28');P['rabo']=(r,(0,24,-15),'tronco');return P
-GRF=dict(parado={'asaD':(-22,0,-34),'asaE':(-22,0,34),'pesc':(10,0,0),'rabo':(50,0,0)},anda={'tronco':(-4,0,0),'asaD':(-60,12,-26),'asaE':(-60,-12,26),'pesc':(18,0,0),'rabo':(70,0,0),'pata0':(-40,0,0),'pata1':(-30,0,0),'pata2':(50,0,0),'pata3':(60,0,0)},golpe={'tronco':(-14,0,0),'asaD':(-50,20,12),'asaE':(-50,-20,-12),'pesc':(24,0,0),'rabo':(60,0,0),'pata0':(-70,0,0),'pata1':(-56,0,0),'pata2':(40,0,0),'pata3':(50,0,0)})
+GRF=dict(parado={**golpes.voo(80,18),'pesc':(10,0,0),'rabo':(50,0,0)},anda={'tronco':(-4,0,0),**golpes.voo(88,14),'pesc':(18,0,0),'rabo':(70,0,0),'pata0':(-40,0,0),'pata1':(-30,0,0),'pata2':(50,0,0),'pata3':(60,0,0)},golpe={'tronco':(-14,0,0),**golpes.voo(80,28),'pesc':(24,0,0),'rabo':(60,0,0),'pata0':(-70,0,0),'pata1':(-56,0,0),'pata2':(40,0,0),'pata3':(50,0,0)})
 def trabuco2():
     M=lambda g,a,b,s=0:g.caixa(a,b,__import__('predio2').f_tabua,var=0);P={};g=G(60,70,70,6);t='madeira'
     for s in(-1,1):
@@ -220,4 +220,4 @@ def faz(nome,E=E2,p=pessoa2,cav=cavalo2,gri=grifo2,trb=trabuco2,red=0,pre='2',se
     r=leve.salva({'maga':'arquimaga'}.get(nome,nome),[(C['parado'][i][0],{k_:L[i][1:] for k_,L in C.items()}) for i in range(len(C['parado']))],extra=ex);print(nome,r[0],'tri',r[1]//1024,'KB')
 if __name__=='__main__':
     import importlib
-    for n in sys.argv[1:]:importlib.import_module('h_humanos').HEROIS[n]() if n in('marechal','arquimaga','paladino') else importlib.import_module('tropas').T_[n]() if n in('recruta','arqueiro','cavaleiro','grifo','titan') else faz(n)   # os heróis ficam em h_humanos.py e as tropas retocadas, em tropas.py
+    for n in sys.argv[1:]:importlib.import_module('h_humanos').HEROIS[n]() if n in('marechal','arquimaga','paladino') else importlib.import_module('tropas').T_[n]() if n in('recruta','arqueiro','clerigo','cavaleiro','trabuco','grifo','titan') else faz(n)   # os heróis ficam em h_humanos.py e as tropas retocadas, em tropas.py

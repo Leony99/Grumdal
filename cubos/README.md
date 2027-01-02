@@ -8,7 +8,7 @@ O código que desenha tudo do jogo: personagens, construções, árvores, miniat
 | `gente2.py`, `racas2.py`, `feras2.py`, `armas2.py`, `golpes.py`, `fichas.py` | Corpos, cabeças, feras, armas e poses |
 | `gente2.py` (humanos) e `r_<raça>.py` | As unidades de cada raça |
 | `herois.py` e `h_<raça>.py` | Os três heróis de cada raça, menos Anjos e Demônios (que ficam no `r_`). Teste sem trocar o do jogo: `python h_orcs.py zz senhor` grava `zz_senhor` |
-| `tropas.py` | As 35 tropas retocadas das oito raças antigas, a partir das fichas do `r_`. Teste: `python tropas.py zz ogro` grava `zz_ogro` |
+| `tropas.py` | As 43 tropas retocadas das oito raças antigas, a partir das fichas do `r_`. Teste: `python tropas.py zz ogro` grava `zz_ogro` |
 | `r_jogos.py` | Os peões, os selvagens e o Espírito do Pimp My Peon |
 | `obra.py` e `p_<raça>.py` | As construções, em camadas do nível 1 ao 5 |
 | `p_muralhas.py` | A muralha de cada raça no Castle Wars |

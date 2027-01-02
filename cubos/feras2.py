@@ -78,8 +78,8 @@ def cara_dragao(pl,cl,w=4,foc=9,olho='#ffc21a',ch=(OSSO[2],1),osso=0,cri=None):
         if ch:c,k=ch;traco(h,[(s*(w-1),w,0),(s*(w+1),w+4*k,-4*k),(s*(w+1),w+6*k,-10*k)],1.6,.7,c);traco(h,[(s*w,1,-1),(s*(w+3),1,-4*k)],1.1,.6,c)
     if cri:[h.caixa((-.5,w+1,z),(.5,w+3+z%2,z+1),cri) for z in range(-2,5)]
     return h
-DRG=dict(parado={**arco_('pesc',3,-30),'pesc3':(20,0,0),'pesc4':(30,0,0),'cara':(56,0,0),**arco_('rabo',2,-14),**{f'rabo{i}':(8,10,0) for i in range(2,8)},'asaD':(-8,26,-20),'asaE':(-8,-26,20)},
- anda={'tronco':(-4,0,0),**arco_('pesc',3,-22),'pesc3':(20,0,0),'pesc4':(24,0,0),'cara':(34,0,0),**arco_('rabo',8,4),'asaD':(-40,16,-14),'asaE':(-40,-16,14),'pata0':(36,0,0),'pata1':(28,0,0),'pata2':(56,0,0),'pata3':(64,0,0)},
- golpe={'tronco':(-14,0,0),**arco_('pesc',3,-20),'pesc3':(34,0,0),'pesc4':(34,0,0),'cara':(34,0,0),**arco_('rabo',8,-3,8),'asaD':(-30,10,24),'asaE':(-30,-10,-24),'pata0':(-30,0,0),'pata1':(-44,0,0),'pata2':(40,0,0),'pata3':(50,0,0)})
+DRG=dict(parado={**arco_('pesc',3,-30),'pesc3':(20,0,0),'pesc4':(30,0,0),'cara':(56,0,0),**arco_('rabo',2,-14),**{f'rabo{i}':(8,10,0) for i in range(2,8)},**golpes.voo(80,16)},
+ anda={'tronco':(-4,0,0),**arco_('pesc',3,-22),'pesc3':(20,0,0),'pesc4':(24,0,0),'cara':(34,0,0),**arco_('rabo',8,4),**golpes.voo(86,12),'pata0':(36,0,0),'pata1':(28,0,0),'pata2':(56,0,0),'pata3':(64,0,0)},
+ golpe={'tronco':(-14,0,0),**arco_('pesc',3,-20),'pesc3':(34,0,0),'pesc4':(34,0,0),'cara':(34,0,0),**arco_('rabo',8,-3,8),**golpes.voo(74,26),'pata0':(-30,0,0),'pata1':(-44,0,0),'pata2':(40,0,0),'pata3':(50,0,0)})
 def costura(g,P,z,cor='#2a1a16'):   # cicatriz costurada
     for i,(x,y) in enumerate(P):g.caixa((x,y,z-1),(x+1,y+1,z+.0),cor,0,'pinta',var=0);i%2 or [g.caixa((x+a,y+b,z-1),(x+a+1,y+b+1,z),cor,0,'pinta',var=0) for a,b in((-1,1),(1,-1))]

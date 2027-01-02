@@ -68,7 +68,7 @@ def espelha(q):   # troca direita e esquerda
         r[n]=v
     return r
 def cai(l,sg):return dict(m=(sg*1.12,-.93,.10))   # braço solto ao lado
-ESC=dict(bracoE=(-6,0,13),anteE=(-48,-6,0),armaE=(0,14,0,W))
+ESC=dict(bracoE=(4,0,17),anteE=(-34,0,-8),armaE=(0,14,0,W))
 def montado(q):r=dict(q);r.update({'pernaD':(-62,0,-24),'canelaD':(62,0,18),'pernaE':(-62,0,24),'canelaE':(62,0,-18)});return r
 def jeito(o):
     D,E,t=o.get('D') or '',o.get('E') or '',o['tipo'];esc='escudo' in E
@@ -223,11 +223,20 @@ def tudo(P,o):   # todas as poses de uma pessoa: ({pose: giros}, dados da anima�
         for q in r.values():
             tr=q['tronco'][0]
             for l in 'DE':a=q.get('perna'+l,(0,))[0];q['mantoF'+l]=(min(0,a*(.62 if a<0 else .2)-tr) if a<0 else a*.2-tr,0,0);q['mantoT'+l]=(a*(.95 if a>0 else .2)-tr,0,0)
-    for k in r:cordas(P,o,r[k]);escudo(P,o,r[k])
+    for k in r:r[k].update(o.get('sobe_escudo',{}));cordas(P,o,r[k]);escudo(P,o,r[k])
     ex=dict(ritmo=rit,voa=voa(o));ex.update(luz=[['clarao',.80,.93]] if 'clarao' in P else []);return r,ex
-def escudo(P,o,q):   # afasta o escudo até a mão não atravessar
+def escudo(P,o,q):   # preso do lado de fora do antebraço, virado para o lado, com o braço solto
     if 'escudo' not in (o.get('E') or ''):return
     from leve import poses
-    T=poses(P,q)[1];R,t=T['armaE'];A,u=T['anteE'];g=P['anteE'][0];b=P['armaE'][0];V=(np.argwhere(g.f)+.5-g.o)@A.T+u;V=(V-t)@R;(x0,x1),(y0,y1),(z0,_)=[lim(b,e) for e in(0,1,2)]
-    V=V[(V[:,0]>x0)&(V[:,0]<x1)&(V[:,1]>y0)&(V[:,1]<y1)];f=(V[:,2].max()+.6-z0) if len(V) else 0;q['armaE']=dict(R=R,m=1,d=A.T@(R[:,2]*max(0,f)))
-ASAS=dict(parado=dict(asaD=(0,24,-16),asaE=(0,-24,16)),anda=dict(asaD=(0,10,-16),asaE=(0,-10,16)),golpe=dict(asaD=(0,-10,-28),asaE=(0,10,28)))
+    T=poses(P,q)[1];A,u=T['anteE'];g=P['anteE'][0];b=P['armaE'][0];R=T['tronco'][0]@giro(0,LADO,0);V=(np.argwhere(g.f)+.5-g.o)@A.T+u;V=V@R
+    if not hasattr(b,'lim_'):b.lim_=(lim(b,2)[0],*lim(b,1))
+    z0,y0,y1=b.lim_;c=(V.min(0)+V.max(0))/2;t=R@(c[0],c[1]-(y0+y1)/2,V[:,2].max()-.3-z0);q['armaE']=dict(R=R,m=1,d=A.T@(t-u)-np.array(P['armaE'][1],float))
+LADO=78   # para onde o escudo olha: 0 é a frente, 90 é o lado
+def voo(deita,abre,recua=8):   # asas na horizontal: deita = 90 é a asa toda deitada, abre = ponta acima do corpo, recua = ponta para trás
+    q={}
+    for s,l in((-1,'D'),(1,'E')):q['asa'+l]=(0,0,s*abre);q['pluma'+l]=dict(R=giro(deita,0,0)@giro(0,0,-s*recua))
+    return q
+def solta_asas(P):   # "asaD" e "asaE" viram juntas sem desenho, que o jogo bate; o desenho passa para "plumaD" e "plumaE", que o deitam
+    for l in 'DE':
+        if 'asa'+l in P and 'pluma'+l not in P:g,p,pai=P['asa'+l];P['asa'+l]=(G(4,4,4,2),p,pai);P['pluma'+l]=(g,(0,0,0),'asa'+l)
+ASAS=dict(parado=voo(52,16),anda=voo(58,14),golpe=voo(44,26))

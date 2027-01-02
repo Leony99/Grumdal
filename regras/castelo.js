@@ -64,7 +64,7 @@
       esqueleto: T('Esqueletos', 95, 15, 84, 8.6, 1, 1, 4, 'corte', 'leve', 'Vêm em dupla. Metade levanta uma vez.', { q: 2, revive: .5, r: .48 }),
       carnical: T('Carniçal', 125, 15, 162, 13.6, .95, 1, 5, 'corte', 'media', 'Recupera vida com metade do dano que causa.', { roubo: .5 }),
       necromante: T('Necromante', 190, 24, 115, 15.5, 1.6, 7.5, 3.6, 'magia', 'leve', 'Chama um esqueleto de tempos em tempos.', { invoca: 'esqueleto', invocaT: 10 }),
-      morcego: T('Morcegos', 170, 19, 88, 10, .9, 1.4, 5.8, 'corte', 'leve', 'Dupla voadora que suga vida.', { q: 2, voa: 1, roubo: .4, r: .5 }),
+      espectro: T('Espectros', 170, 19, 88, 10, .9, 1.4, 5.8, 'corte', 'leve', 'Dupla voadora que suga vida.', { q: 2, voa: 1, roubo: .4, r: .5 }),
       aberracao: T('Aberração', 260, 27, 500, 23, 1.4, 1.3, 3.3, 'corte', 'pesada', 'O corte envenena por 4 s.', { veneno: 9, r: .95 }),
       lancaossos: T('Lança-Ossos', 235, 30, 165, 42, 3, 13, 2.8, 'cerco', 'pesada', 'Derruba construção de longe e acerta em área.', { area: 2.2, r: .95 }),
       dracolich: T('Dragão de Ossos', 620, 40, 950, 39, 1.6, 5.5, 4.2, 'magia', 'media', 'Voa e sopra gelo em área, que deixa o inimigo mais lento.', { voa: 1, area: 2, lento: .35, r: 1.2, grande: 1 })

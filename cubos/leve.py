@@ -69,6 +69,10 @@ def assenta(P,q,chao,ps):   # arma e asa não atravessam o chão (que é o pé);
             v=R[:,1] if n[:4]=='arma' else np.array((lado,-.2,0.));e=np.cross(v,(0,1,0));e/=np.linalg.norm(e)+1e-9;a=np.radians(2.5);K=np.array(((0,-e[2],e[1]),(e[2],0,-e[0]),(-e[1],e[0],0)));R=(np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K)@R;q[n]=dict(R=R,m=1,d=Rp.T@d)
             if baixo(P,poses(P,q)[1],n)>=chao:break
 def salva(nome,camadas,sai=None,fixo=0,extra=None):   # camadas: [(peças, {pose: (giros, escala, base)})]; a primeira pose é a parada
+    import golpes
+    for P,ps in camadas:
+        golpes.solta_asas(P)
+        if any('plumaD' in v[0] for v in ps.values()):extra=dict(dict(bate=.4),**(extra or {}))
     L=[];Cs=[];NP=list(camadas[0][1]);chao={k:9e9 for k in NP}
     for P,ps in camadas:
         pc=[];nomes=list(P)

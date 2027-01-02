@@ -16,7 +16,7 @@ const Racas = (() => {
     morto: {
       trabalho: { coveiro: ['Coveiro', 'Cava túmulos e minas com a mesma pá.'] },
       sede: sede('Cidadela Sombria', 'O coração do império dos mortos. As agulhas crescem a cada nível.'), garimpo: ['Mina Assombrada', 'As costelas de um gigante seguram o teto.'], lar: ['Zigurate', 'Guarda a energia que mantém os mortos de pé.'], loja: ['Tumba das Relíquias', 'Vende o que foi enterrado com os reis.'],
-      quartel: casa('Ossuário', 'Junta ossos e carne em soldados.', 'esqueleto', 'carnical'), arcano: casa('Templo Sombrio', 'Os necromantes estudam, e os morcegos moram no teto.', 'necromante', 'morcego'), arsenal: casa('Abatedouro', 'Costura as aberrações e arma os lança-ossos.', 'aberracao', 'lancaossos'), colosso: casa('Sepulcro do Dragão', 'A cova onde um dragão inteiro aprende a voar de novo.', 'dracolich'), altarh: ['Altar das Sombras', 'Os heróis caídos levantam aqui.']
+      quartel: casa('Ossuário', 'Junta ossos e carne em soldados.', 'esqueleto', 'carnical'), arcano: casa('Templo Sombrio', 'Os necromantes estudam, e os espectros atravessam as paredes.', 'necromante', 'espectro'), arsenal: casa('Abatedouro', 'Costura as aberrações e arma os lança-ossos.', 'aberracao', 'lancaossos'), colosso: casa('Sepulcro do Dragão', 'A cova onde um dragão inteiro aprende a voar de novo.', 'dracolich'), altarh: ['Altar das Sombras', 'Os heróis caídos levantam aqui.']
     },
     elfo: {
       trabalho: { wisp: ['Wisp', 'Luz da floresta: colhe madeira sem ferir a árvore e vira a semente das construções.'] },

@@ -32,7 +32,7 @@ def recruta():
     def elmo(h):
         mat(h,(-6,7,-6),(6,12,6),'aco',1,0);ouro(h,(-7,7,-7),(7,8.4,7));h.caixa((-1,3,6),(1,12,7.4),OURO,METAL);h.caixa((-7,0,-7),(7,8,-3),malhinha,METAL,var=0);[mx(h,s,(5,1,-3),(7,8,4),'aco',3,0) for s in(-1,1)]
         for z in range(-8,5):h.caixa((-1,12,z),(1,14+3*np.sqrt(max(0,1-((z+1)/7.5)**2)),z+1),pix(T('azul')),var=.05)
-    o=A(**dict(HB,bo='aco'),f=dict(FIS['humano'],w=7),tr='malha',pe='aco',cinto=('couro','rubi'),sa=('azul',6),tanga=('azul',7,None),mg='azul',an='aco',D='espada',E='escudo',tipo='lamina',c=HF_(olho='#3a78c8',cab=('castanho','curto'),boca='seria',x=elmo))
+    o=A(**dict(HB,bo='aco'),f=dict(FIS['humano'],w=7),tr='malha',pe='aco',cinto=('couro','rubi'),sa=('azul',6),tanga=('azul',7,None),mg='azul',an='aco',D='espada',E='escudo',sobe_escudo=dict(bracoE=(-20,0,17),anteE=(-80,0,-8)),tipo='lamina',c=HF_(olho='#3a78c8',cab=('castanho','curto'),boca='seria',x=elmo))
     def fim(P,F):[placas(a,s,2,'aco',2,2,None) for s,a in lados(P)];troca(P,'armaE',brasao(8,12))
     pronto('recruta',o,1.0,fim)
 def HF_(**k):return dict(dict(w=5,h=10,d=5,ye=5,nariz=[(2,3,6,2)],sob=2,orelha=(1,0,3)),**k)
@@ -60,7 +60,8 @@ def cavaleiro():
 def grifo():
     def gri():
         B=gente2.grifo2();n=B['pesc'][0];mat(n,(-5,-3,-3),(5,2,6),'aco',1,0);ouro(n,(-5,1,-4),(5,2.4,7));mat(n,(-4.6,12.6,-4),(4.6,15.4,6.4),'aco',2,0);ouro(n,(-1,13,0),(1,16.4,8));[n.cap((0,y,-4),(0,y+6,-9-i),2.2,.6,'#a87a42') for i,y in enumerate((2,7,12))];g=B['tronco'][0];mat(g,(-7,16,6),(7,25,14.4),'aco',1,0);leao3(g,0,20,15,.9)
-        for s,l in((-1,'D'),(1,'E')):w=B['asa'+l][0];w.livre((-46,1,-3),(46,14,3),lambda X,Y,Z:(X*s>1)&(X*s<30)&(abs(Y-4-np.sin(np.clip(X*s/46,0,1)*2.4)*7)<2)&(abs(Z)<1.9),T('aco')[2],METAL,var=.05)
+        for s,l in((-1,'D'),(1,'E')):
+            w=asa_ave(s,CG);[w.cap((s*(4+k*6),15*np.sin((4+k*6)/38*2.2),1.4),(s*(9+k*6),15*np.sin((9+k*6)/38*2.2),1.4),2.5,2.3,(T('aco')[2],OURO)[k%2],METAL,var=.03) for k in range(4)];B['asa'+l]=(w,(s*5,24,3),'tronco')
         return B
     gente2.faz('grifo',p=lambda o:cavaleiro_arma(gente2.pessoa2(o)),gri=gri)
 @tropa
@@ -301,17 +302,19 @@ def hiena():
     def x(g):[g.cap((0,24,z),(0,32,z-6),1.8,.6,(PNS+('#2b62cf',))[i%4]) for i,z in enumerate((8,2,-4,-10))];[mx(g,s,(5.4,13,3),(7.6,20,11),'osso',1,0) for s in(-1,1)]
     faz_fera('hiena',dict(HIENA,x=mais(HIENA['x'],x),cara=cara,xpesc=mais(HIENA['xpesc'],lambda n:[bx(n,s,(4.6,2.4,z),(7.4,4,z+1.6),OSSO[2]) for s in(-1,1) for z in(-4,0,4)])),None,E2*1.18)
 PV=('#12705f','#1f9c82','#4fd0a8');PQ=('#c42a26','#f04a30');PA=('#e8a01c','#ffd44a');PZ=('#1f4fb8','#3f7cf0')
-def asa_ave(s):   # asa aberta, pena por pena: as da ponta viram para fora e as de dentro caem
-    w=G(124,110,16,56);B=lambda t:np.array((38*t,15*np.sin(t*2.2)))
+CV_=dict(fora=(PV[0],PV[1],PQ[1]),meio=(PV[1],'#2fb593',PA[1]),perto=(PZ[0],PZ[1]),osso=SP)   # cores da Serpente Alada
+CG=dict(fora=('#7a5430','#8d6238','#4a3220'),meio=('#e2d6bc','#f4ecd8','#b98d54'),perto=('#fbf6e8','#ece2cc'),osso=('#a87a42','#ba8a4e','#c39556','#d3a868'))   # e do Grifo
+def asa_ave(s,c=CV_):   # asa aberta, pena por pena: as da ponta viram para fora e as de dentro caem
+    w=G(150,120,16,64);B=lambda t:np.array((38*t,15*np.sin(t*2.2)))
     def pena(r,a,L,larg,z,cs):
         d=np.array((np.cos(a),np.sin(a)));X0=s*r[0];lo=(min(X0,X0+s*d[0]*L)-4,min(r[1],r[1]+d[1]*L)-4,z);hi=(max(X0,X0+s*d[0]*L)+4,max(r[1],r[1]+d[1]*L)+4,z+1)
         al=lambda X,Y:((X*s-r[0])*d[0]+(Y-r[1])*d[1])/L;pe=lambda X,Y:abs(-(X*s-r[0])*d[1]+(Y-r[1])*d[0])
         w.livre(lo,hi,lambda X,Y,Z:(al(X,Y)>0)&(pe(X,Y)<larg*np.sqrt(np.clip(1.25-np.clip((al(X,Y)-.6)/.4,0,1)**3,0,1))),lambda X,Y,Z:np.stack([H(c) for c in cs])[np.digitize(al(X,Y),(.62,.86))],var=0)
-    for i in range(9):t=i/8;pena(B(t),np.radians(-98+t*100),18+t*13,3.5,-2+i%2,(PV[i%2],PV[i%2],PQ[1]))
-    for i in range(7):t=i/6*.92;pena(B(t),np.radians(-92+t*88),11+t*4,3.4,0+i%2,((PV[1],'#2fb593')[i%2],)*2+(PA[1],))
-    for i in range(6):t=i/5*.85;pena(B(t),np.radians(-85+t*75),6,3.4,2,(PZ[i%2],)*3)
-    for i in range(14):a,b=B(i/14),B((i+1)/14);w.cap((s*a[0],a[1],.5),(s*b[0],b[1],.5),2.6-i*.08,2.5-i*.08,pix(SP),var=.03)
-    return w
+    for i in range(9):t=i/8;pena(B(t),np.radians(-98+t*100),18+t*13,3.5,-2+i%2,(c['fora'][i%2],)*2+(c['fora'][2],))
+    for i in range(7):t=i/6*.92;pena(B(t),np.radians(-92+t*88),11+t*4,3.4,0+i%2,(c['meio'][i%2],)*2+(c['meio'][2],))
+    for i in range(6):t=i/5*.85;pena(B(t),np.radians(-85+t*75),6,3.4,2,(c['perto'][i%2],)*3)
+    for i in range(14):a,b=B(i/14),B((i+1)/14);w.cap((s*a[0],a[1],.5),(s*b[0],b[1],.5),2.6-i*.08,2.5-i*.08,pix(c['osso']),var=.03)
+    w.f,w.c,w.t=[q[:,:,::-1].copy() for q in(w.f,w.c,w.t)];return w   # deitada, as penas coloridas ficam para cima
 def cara_serpe():   # cabeça larga de víbora, de boca aberta, com presas compridas e sobrancelha de ouro
     h=G(90,90,90,40);BV=('#e8cc62','#f0d870','#fff0a0');bloco(h,(-7,0,-5),(7,7,6),SP,0,0);bloco(h,(-5.6,0,6),(5.6,5.4,12),SP,0,0,2);bloco(h,(-4,0,12),(4,4,16),SP,0,0,4);h.caixa((-3,7,-5),(3,8.4,5),pix(PV[:3]),var=.03)
     bloco(h,(-5.6,-4,-4),(5.6,-2,3),BV,0,0,1);[bloco(h,(-5+i*.5,-4-i*1.2,2+i*3),(5-i*.5,-2-i*1.2,5+i*3),BV,0,0,i) for i in range(4)];h.caixa((-5,-2,-3),(5,0,3),'#7a1a22');h.caixa((-4,-.9,2),(4,0,14),'#a8303a')
@@ -330,8 +333,8 @@ def serpe():
     def leque(n):[(n.cap((0,0,-1),(np.sin(a)*13,np.cos(a)*2,-4-np.cos(a)*13),1.9,1.6,(PV[1],PV[0])[abs(i)%2]),n.cap((np.sin(a)*13,np.cos(a)*2,-4-np.cos(a)*13),(np.sin(a)*15,np.cos(a)*2,-4-np.cos(a)*15),1.7,1,PQ[1])) for i,a in zip(range(-3,4),np.linspace(-1,1,7))]
     k=G(50,30,50,14);leque(k);P['leque']=(k,(0,0,-4),'rabo11');return P
 RS=lambda f,k=1:{f'rabo{i}':((-14,-6,2,8,10,8,0,-8,-12,-12,-8,0)[i],k*(10,26,32,28,10,-14,-28,-32,-26,-16,0,10)[i]+f*9*np.sin(i*.9),0) for i in range(12)}
-SRP=dict(parado={'pesc0':(-34,0,0),'pesc1':(-34,0,0),'pesc2':(-22,0,0),'pesc3':(6,0,0),'pesc4':(26,0,0),'pesc5':(30,0,0),'cara':(24,0,0),**RS(0),'asaD':(-12,22,-16),'asaE':(-12,-22,16)})
-SRP['anda']=dict(SRP['parado'],**RS(1),asaD=(-44,14,-10),asaE=(-44,-14,10));SRP['golpe']=dict(SRP['parado'],**RS(-1),pesc0=(-20,0,0),pesc1=(-14,0,0),pesc2=(-4,0,0),pesc3=(10,0,0),pesc4=(18,0,0),pesc5=(14,0,0),cara=(2,0,0),asaD=(-20,10,-34),asaE=(-20,-10,34))
+SRP=dict(parado={'pesc0':(-34,0,0),'pesc1':(-34,0,0),'pesc2':(-22,0,0),'pesc3':(6,0,0),'pesc4':(26,0,0),'pesc5':(30,0,0),'cara':(24,0,0),**RS(0),**golpes.voo(78,18,4)})
+SRP['anda']=dict(SRP['parado'],**RS(1),**golpes.voo(86,14,4));SRP['golpe']=dict(SRP['parado'],**RS(-1),pesc0=(-20,0,0),pesc1=(-14,0,0),pesc2=(-4,0,0),pesc3=(10,0,0),pesc4=(18,0,0),pesc5=(14,0,0),cara=(2,0,0),**golpes.voo(74,30,4))
 @tropa
 def serpente_():faz_fera('serpente',dict(P=serpe()),None,E2*1.05,q=SRP)
 @tropa
@@ -392,4 +395,144 @@ def roda():
     for n in a or list(T_):
         try:T_[n]()
         except Exception:print('ERRO',n,traceback.format_exc()[-500:])
+# ---- segunda leva: Dragão-Fada, Ent, Espectros, Clérigo, Ancião, Trabuco, Girocóptero e Javali
+def asa_borboleta(s):   # asa de borboleta aberta: duas folhas de borda escura com pontos de luz e o meio em degradê
+    w=G(140,110,8,54);C=[H(q) for q in('#ffe08a','#ff9ac8','#d04ab8','#7a2c9c')]
+    def folha(X,Y,cx,cy,rx,ry,g_):
+        a=np.radians(g_);x,y=X*s-cx,Y-cy;u,v=x*np.cos(a)+y*np.sin(a),-x*np.sin(a)+y*np.cos(a);an=np.arctan2(v/ry,u/rx);return np.hypot(u/rx,v/ry)/(1-.07*abs(np.sin(an*4.5))),an
+    def d(X,Y):a,i=folha(X,Y,27,13,27,13,24);b,j=folha(X,Y,18,-14,18,13,-38);return np.where(a<b,a,b),np.where(a<b,i,j)
+    def cor(X,Y,Z):
+        k,an=d(X,Y);r=np.hypot(X*s,Y)/50;raio=np.arctan2(Y+1,X*s+3);c=np.stack(C)[np.clip((r*4.2+acaso(X//2,Y//2)*.8-.4).astype(int),0,3)];c=np.where((abs((raio*5.5)%1-.5)<.06)[...,None],H('#5a1c7c'),c)
+        return np.where((k>.84)[...,None],np.where(((np.sin(an*13)>.62)&(k>.87)&(k<.97))[...,None],H('#ffe9a8'),H('#2c1046')),c)
+    w.livre((-66,-44,-.6),(66,48,.6),lambda X,Y,Z:(X*s>0)&(d(X,Y)[0]<1),cor,0,var=.03);traco(w,[(0,0,.5),(s*22,13,.5),(s*50,26,.5)],2,1,'#4a1c66');traco(w,[(0,0,.5),(s*14,-9,.5),(s*26,-22,.5)],1.6,.8,'#4a1c66');return w
+@tropa
+def fada():   # dragãozinho de olhos grandes, antenas e colar de flores
+    pl=('#5a2480','#7434a0','#8c48b8','#b87ae0');ve=('#e8b8cc','#f4ccd8','#fbdde4','#fff2f4')
+    def cara():
+        h=cara_dragao(pl,ve,5,5,'#ffe85a',None)
+        for s in(-1,1):
+            bx(h,s,(4.2,0,1),(5.8,5,5.6),'#1c0c2c',var=0);bx(h,s,(5,.8,1.8),(6.4,4.2,4.8),'#7cf0ff',LUZ,var=0);bx(h,s,(5.4,2.8,3.6),(6.8,4.2,4.8),'#ffffff',LUZ,var=0);traco(h,[(s*2,5,2),(s*4,11,3),(s*8,15,6)],.9,.6,'#4a1c66');h.elip((s*8,15.5,6),(1.9,1.9,1.9),'#ffe08a',LUZ,var=0);traco(h,[(s*4,4,-2),(s*7,7,-7),(s*7,9,-12)],1.6,.5,'#fbe8c8')
+        [h.cap((0,5,z),(0,9-abs(z)*.5,z-3),1.2,.4,'#ff7ac8') for z in(2,-1,-4)];return h
+    def x(g):mat(g,(-6,10,-3),(6,18,2),'azul',1,0);ouro(g,(-6,10,-3),(6,11,2))
+    def flores(n):
+        for a in np.arange(0,2*pi,pi/4):c=(np.sin(a)*5,np.cos(a)*5,1);n.elip(c,(1.9,1.9,1.9),('#ff7ac8','#ffe08a')[int(round(a/(pi/4)))%2],0);n.elip((c[0],c[1],2.6),(.9,.9,.9),'#ffffff',0)
+    P=dragao(dict(pl=pl,ventre=ve,W=5,H=10,L=9,Q=8,r=2,pesc=(4,3.6,4),cauda=(7,3.8,4),esp='#ff9ae0',cara=cara,asa=asa_borboleta,x=x,xpesc=flores,ponta=lambda n,z:(n.elip((0,0,z-1),(3,3,3),'#ff9ae0',LUZ),[n.cap((0,0,z),(a,b,z-7),1.3,.5,'#ffd0f0',LUZ) for a,b in((4,3),(-4,3),(0,6))])))
+    faz_fera('fada',dict(P=P),None,E2,q={k:dict(v,**golpes.voo(dict(parado=78,anda=84,golpe=72)[k],dict(parado=26,anda=20,golpe=34)[k],0)) for k,v in DRG.items()})
+@tropa
+def ent():   # gigante de tronco: rosto entalhado, barba de musgo, ombros de raiz e copa em galhos
+    CA=T('casca');FO=T('folha');P={};LU='#d8ff7a'
+    def f(X,Y,Z):a=np.arctan2(X,Z);v=np.sin(a*9+np.sin(Y*.16)*1.6)*.5+.5;return np.stack([H(q) for q in CA])[np.clip((v*2.3+acaso(np.floor(X),np.floor(Y/4),np.floor(Z))*1.5).astype(int),0,3)]
+    mus=pix(('#3e5a1e','#567a2a','#6e9636','#94bc4c'));fo=lambda c,r:lambda X,Y,Z:np.stack([H(q) for q in FO])[np.clip((acaso(X,Y,Z)*2.2+np.clip((Y-c[1])/r[1],-1,1)*.9+.8).astype(int),0,3)];tufo=lambda g,c,r,s=0:g.livre(np.array(c)-r,np.array(c)+r,lambda X,Y,Z:sum(((v-c[i])/r[i])**2 for i,v in enumerate((X,Y,Z)))<.80+.30*acaso(np.floor(X/3),np.floor(Y/3),np.floor(Z/3)+s),fo(c,r),var=0);P0=lambda g,c,r:g.elip(c,r,mus,modo='novo',var=0)
+    g=G(110,90,90,10);g.torno((0,0),(20,26,34,44,52,56),(8,8.5,10,14,15,10),f,var=0,zx=.8)
+    for s in(-1,1):   # músculos de raiz que sobem do quadril ao ombro, e a raiz grossa do ombro
+        traco(g,[(s*6,20,5),(s*4,32,8),(s*9,44,10),(s*16,52,5)],3,3.6,f,var=0);traco(g,[(s*4,22,-6),(s*8,38,-9),(s*16,52,-4)],3,3.4,f,var=0);g.cap((s*8,52,0),(s*19,53,0),7,7.5,f,var=0);P0(g,(s*17,58,0),(9,4,8));[g.cap((s*(14+i*4),58,-3+i*3),(s*(17+i*5),68-i*4,-6+i*4),1.9,.6,CA[1]) for i in range(3)]
+    for x,y,z,r in((15,60,7,3.4),(21,59,4,2.5),(-19,59,5,2.8)):g.cap((x,y,z),(x,y+r*1.5,z),r*.36,r*.36,'#f0e2c4');g.elip((x,y+r*1.5,z),(r,r*.85,r),'#c8382a',corta=lambda X,Y,Z,b=y+r*1.3:Y>b);[g.elip((x+a*r,y+r*2,z+c*r),(.9,.9,.9),'#fff4e0',0,'pinta') for a,c in((-.5,.5),(.5,.2),(0,-.5))]   # cogumelos
+    g.livre((-20,22,-20),(20,56,20),lambda X,Y,Z:abs(Y-38-X*.55)<2.2,pix(T('azul')),0,'pinta',var=.03);g.livre((-20,22,-20),(20,56,20),lambda X,Y,Z:abs(abs(Y-38-X*.55)-2.4)<.6,OURO,METAL,'pinta',var=.03);mat(g,(-9,19,-8),(9,23,8),'couro',1,0);joia(g,0,21,8,2,'#7cf06a',LUZ);franja(g,(-8,10,6),(8,20,9),'folha',6,1);franja(g,(-8,10,-9),(8,20,-6),'folha',6,2)
+    traco(g,[(-4,48,-9),(-12,62,-15),(-20,76,-16),(-30,84,-14)],4,1.6,f,var=0);traco(g,[(4,48,-9),(11,64,-15),(18,80,-17),(28,86,-12)],4,1.6,f,var=0);traco(g,[(0,50,-10),(0,70,-17),(-3,86,-18)],3.6,1.6,f,var=0)   # galhos das costas
+    P['tronco']=(g,(0,20,0),None)
+    k=G(110,70,70,30)
+    [tufo(k,c,r,i) for i,(c,r) in enumerate((((-22,18,0),(11,6.5,10)),((21,20,2),(11,6.5,10)),((-2,26,-2),(14,8,11)),((-12,24,-9),(9,6,8)),((12,25,-9),(9,6,8))))];P['copa']=(k,(0,64,-15),'tronco')
+    h=G(50,70,50,24);h.torno((0,0),(-4,4,12,18),(6.5,7.6,7.6,5.6),f,var=0)
+    for s in(-1,1):
+        h.cap((s*1.6,10.5,8),(s*7.4,13,5.4),2,1.6,CA[3],var=.06);bx(h,s,(1.8,6.6,6),(5.6,9.6,8.2),'#140d08',var=0);bx(h,s,(2.6,7,7),(4.8,9.2,8.8),LU,LUZ,var=0);h.cap((s*5,4,6),(s*6.6,-1,4),1.9,1.2,CA[2]);traco(h,[(s*5,14,0),(s*10,20,-2),(s*10,28,-5)],2.2,.7,CA[1]);traco(h,[(s*9,20,-2),(s*14,23,0)],1.3,.5,CA[2]);tufo(h,(s*11,28,-5),(3.6,3,3.4),s+2);tufo(h,(s*14,24,0),(2.6,2.2,2.6),s+5)
+    h.cap((0,10,7),(0,3.6,11),1.9,2.2,CA[3],var=.06);h.caixa((-3.6,-.4,6),(3.6,1.6,8.4),'#140d08',var=0);h.elip((0,18,-2),(7,3.4,6),mus,var=0)
+    h.livre((-7,-22,0),(7,1,10),lambda X,Y,Z:(abs(X)<6.2+Y*.16)&(abs(Z-7+Y*.06)<2-.03*abs(Y))&(Y<-.6)&(Y>-20+abs(X)*1.8+acaso(np.floor(X),4)*5),lambda X,Y,Z:mus(X,np.floor(Y/3),Z),var=0);P['cabeca']=(h,(0,54,7),'tronco')
+    for s,l in((-1,'D'),(1,'E')):
+        a=G(50,60,50,44);a.cap((0,1,0),(s*4,-17,0),5.6,4.4,f,var=0);P0(a,(0,3,0),(6.4,4,6.4));a.cap((s*3,-8,3),(s*9,-5,7),1.5,.5,CA[1])
+        b=G(60,70,60,50);b.cap((0,1,0),(0,-16,2),4.6,6.6,f,var=0);b.cap((s*3,-4,-3),(s*6,3,-10),2,.6,CA[1]);P0(b,(s*3.4,-8,-1),(3.6,5,4.6));[traco(b,[(x,-17,2+z),(x*1.5,-23,4+z*1.4),(x*1.2,-29,7+z*1.2)],2.3,.9,CA[2]) for x,z in((-4.4,2),(-1.4,4),(1.8,4),(4.6,1))];traco(b,[(s*-5,-13,2),(s*-9,-18,5),(s*-7,-22,8)],2.1,.9,CA[2])
+        P['braco'+l]=(a,(s*21,52,0),'tronco');P['ante'+l]=(b,(s*4,-17,0),'braco'+l)
+        c=G(40,40,40,26);c.cap((0,2,0),(0,-9,1),6,5.2,f,var=0);d=G(50,40,50,26);d.cap((0,1,0),(0,-7,0),5,5.8,f,var=0);[traco(d,[(x*.5,-7,z*.5),(x*1.2,-9.6,z*1.2),(x*1.9,-10.4,z*1.9)],2.6,1,CA[1]) for x,z in((-4,4),(0,6.4),(4,4),(-5,-2),(5,-2),(0,-5))];P0(d,(s*3,-3,2),(3,3,4));P['perna'+l]=(c,(s*7,20,0),None);P['canela'+l]=(d,(0,-9,1),'perna'+l)
+    Q=dict(parado={'bracoD':(6,0,-12),'anteD':(-26,0,4),'bracoE':(-4,0,12),'anteE':(-34,0,-4),'cabeca':(4,0,0)},
+        anda={'tronco':(8,-6,0),'cabeca':(-4,4,0),'bracoD':(30,0,-12),'anteD':(-34,0,0),'bracoE':(-36,0,12),'anteE':(-30,0,0),'pernaD':(-30,0,0),'canelaD':(18,0,0),'pernaE':(24,0,0),'canelaE':(8,0,0)},
+        golpe={'tronco':(16,14,0),'cabeca':(-8,-8,0),'bracoD':(-140,0,-16),'anteD':(-22,0,0),'bracoE':(-118,0,16),'anteE':(-30,0,0),'pernaD':(16,0,-3),'canelaD':(4,0,0),'pernaE':(-24,0,3),'canelaE':(12,0,0)})
+    grava('ent',{k:[(P,Q[k],E2*1.0,(0,0,0))] for k in QUAIS})
+@tropa
+def espectro():   # alma penada: capuz vazio com caveira, garras de osso e o manto que se desfaz em luz verde
+    VD=('#1f8f52','#4fe08a','#b6ffce');MA=('#14181c','#1e252a','#2a3438','#3c4a4c');pano=pix(MA)
+    def cab(h):
+        h.caixa((-30,-20,-30),(30,40,30),0,modo='-');caveira(h,0,6,1,2,0);[(bx(h,s,(1,5,2),(4.4,9,5.6),'#06100b',var=0),bx(h,s,(1.8,6,3),(3.6,8,6.2),'#1fe070',LUZ,var=0)) for s in(-1,1)]
+        h.livre((-9,-4,-10),(9,18,9),lambda X,Y,Z:((X/8.4)**2+((Y-6)/10.5)**2+((Z+1)/9)**2<1)&~(((X/5.6)**2+((Y-5)/8)**2<1)&(Z>-3)),pano,0,'novo',var=.03)
+        h.caixa((-5,-2,-4),(5,13,-2),'#07110c',0,'novo',var=0);pr=(0,14,-4)
+        for t in np.linspace(.1,1,9):p=(2*np.sin(t*4),15-t*9,-4-t*15);h.cap(pr,p,4.4*(1-t*.8),4.2*(1-t*.8),pano,modo='novo',var=.03);pr=p
+        [bx(h,s,(5.4,-2+i*3,5-abs(i-2)*.6),(7.4,1+i*3,7.4-abs(i-2)*.6),MA[3]) for s in(-1,1) for i in range(5)]
+    F=dict(w=5,d=3,q=20,h=14,b=2,la=11,lf=11,lm=3,t=7,p=2,cz=0)
+    o=A(f=F,pele='osso',ro='preto',ro2='preto',flutua=1,mg='preto',an='osso',mo='pele',tipo='punho',semxale=1,c=dict(sem=1,w=5,h=10,x=cab),
+        q=dict(parado={'bracoD':(-58,0,-24),'anteD':(-34,0,10),'bracoE':(-40,0,30),'anteE':(-52,0,-8)},anda={'tronco':(26,0,0),'cabeca':(-22,0,0),'bracoD':(-88,0,-16),'anteD':(-14,0,0),'bracoE':(-76,0,22),'anteE':(-26,0,0)}))
+    P=pessoa(o);g=P['tronco'][0];g.caixa((-30,-14,-30),(30,18,30),0,modo='-')
+    c=G(70,90,70,54)
+    for i,a in enumerate(np.arange(0,2*pi,pi/9)):   # tiras: escuras em cima, verdes acesas na ponta
+        L=24+acaso(i,7)*17;pr=None
+        for t in np.linspace(0,1,15):
+            r=5.4+5*np.sin(t*2.3);p=(np.sin(a+t*.8)*r,-L*t,np.cos(a+t*.8)*r*.8-7*t*t)
+            pr and c.cap(pr,p,2.5*(1-t*.75),2.5*(1-t*.8),(pix(T('azul')) if i%4==0 else pano) if t<.58 else VD[0] if t<.72 else VD[1] if t<.88 else VD[2],LUZ if t>=.58 else 0,modo='novo',var=0);pr=p
+    c.elip((0,-7,0),(4,7,3.4),lambda X,Y,Z:mist(VD[0],VD[1],acaso(X,Y,Z)),LUZ,'novo',var=0);P['cauda']=(c,(0,20,0),'tronco')
+    z=F['d'];[traco(g,[(s*1,y,z+1),(s*5,y-1,z+1.6),(s*6.4,y-1.6,z-2)],1,.8,OSSO[2]) for s in(-1,1) for y in(21.5,25,28.5)];g.cap((0,20,z+1),(0,31,z+1),1,1,OSSO[1]);g.elip((0,25,z),(2.6,3.2,2),VD[1],LUZ,var=0)
+    for s,b in lados(P,'ante'):
+        [b.livre((-4,-9-L,q),(4,-1,q+2),lambda X,Y,Z:abs(X)<3.6+Y*.08,pano,var=0) for q,L in((-5,9),(-3,5))];y=np.argwhere(b.f)[:,1].min()-b.o[1] if 0 else -11
+        [b.cap((x,y,1),(x*1.8,y-5,3),1,.8,OSSO[2]) for x in(-2,0,2)];[b.cap((x*1.8,y-5,3),(x*1.5,y-11,7),.8,.35,VD[1],LUZ,var=0) for x in(-2,0,2)]
+    for s,a in lados(P):franja(a,(-5,-9,-5),(5,3,5),MA,6,s+2)
+    capona(P,F,'preto',L=20,larg=6,rasga=12,barra=0);k=G(60,60,40,20)   # corrente quebrada com um cadeado, no peito
+    for i in range(7):t=i/6;k.elip((-7+14*t,8-10*np.sin(t*pi)*.5-t*3,5+np.sin(t*pi)*1.5),(1.5,1.2,1.2),T('ferro')[2+i%2],METAL)
+    ouro(k,(-2,-3,5),(2,2,8));k.caixa((-.6,-1.6,7.6),(.6,.6,8.6),'#0c140f',var=0);P['corrente']=(k,(0,25,0),'tronco')
+    K,ex=golpes.tudo(P,o)
+    for n,v in K.items():v['cauda']=(30,0,0) if n=='anda' else (16,0,0) if n in('golpe','fim') else (4,0,0);v['capona']=(24,0,0) if n=='anda' else (10,0,0)
+    E=E2*1.0;salva('espectro',{k:[(P,v,E,(0,20*E,0))] for k,v in K.items()},ex)
+def livro_sol(fr='azul'):   # livro aberto sobre a mão, com o sol aceso
+    g=G(40,30,30,8);mat(g,(-8,-1,-1),(8,1,8),fr,1,0);[g.caixa((s*.6 if s>0 else -7.4,1,0),(7.4 if s>0 else -.6,2.6,7.4),'#f4ead0',var=.03) for s in(-1,1)];[g.caixa((x,2.6,z),(x+4,3.1,z+.9),'#a08a60',0,var=0) for x in(-6.4,2.2) for z in(1,3,5)];ouro(g,(-8,-1,-1),(-7,1,8));ouro(g,(7,-1,-1),(8,1,8))
+    g.elip((0,9,3.5),(2.6,2.6,2.6),'#fff3b0',LUZ,var=0);[g.caixa((np.cos(a)*5-.6,9+np.sin(a)*5-.6,3),(np.cos(a)*5+.6,9+np.sin(a)*5+.6,4),'#ffd85a',LUZ,var=0) for a in np.arange(0,2*pi,pi/4)];return g
+@tropa
+def clerigo():   # mitra alta, estola dourada e livro aberto na mão
+    def mitra(h):
+        mat(h,(-6,8,-6),(6,11,6),'ouro',2,0)
+        for y in range(11,23):l=6-max(0,y-15)*.72;h.caixa((-l,y,-4.6),(l,y+1,-1),pix(T('branco')),var=.03);h.caixa((-l,y,1),(l,y+1,4.6),pix(T('branco')),var=.03)
+        h.caixa((-1,11,4),(1,21,5.6),OURO,METAL);h.caixa((-3.4,15,4),(3.4,17,5.6),OURO,METAL);joia(h,0,16,6,1,'#67ccff',LUZ);joia(h,0,9.4,6,1,RUB);[h.caixa((x-1,-6,-7),(x+1,9,-6),pix(T('azul')),var=.03) for x in(-3,3)]
+    def peito(g,F,Y):
+        z=F['d']+1
+        for s in(-1,1):mx(g,s,(1.6,3,z),(4.6,Y(12),z+1.6),'azul',1,0);[bx(g,s,(1.6,y,z+1),(4.6,y+1,z+2),OURO,METAL) for y in(4,9,14)];bx(g,s,(1.6,2,z),(4.6,3.4,z+2),OURO,METAL)
+        joia(g,0,int(Y(9)),z+1,2,'#ffe27a',LUZ)
+    o=A(pele='palida',f=dict(FIS['humano'],w=6,q=17),ro='creme',ro2='azul',manto='azul',cinto=('ouro','rubi'),mg='creme',an='creme',boca_manga=1,mo='pele',D='cajado_sol',E='estrela_mao',tipo='magia',semxale=1,x=peito,c=HF_(cab=('branco','curto'),barba=('branco','longa',8),olho='#6b8fb0',sobc='#ffffff',rugas=1,x=mitra))
+    def fim(P,F):troca(P,'armaE',livro_sol());[placas(a,s,3,'creme',2,2,'#ffe27a',LUZ) for s,a in lados(P)];capona(P,F,'azul',larg=4)
+    pronto('clerigo',o,1.02,fim)
+@tropa
+def anciao():   # minotauro velho: chifres com argolas e pele de carneiro nos ombros
+    def cab(h):
+        for s in(-1,1):traco(h,[(s*6,9,0),(s*12,11,-2),(s*16,17,-1),(s*15,25,1)],3,.8,OSSO[2]);[h.cap((s*a,b,c),(s*(a+1.2),b+.6,c),r,r,OUROC,METAL) for a,b,c,r in((9.4,10,-1.4,3.1),(14.4,14,-1.6,2.6))];traco(h,[(s*16,17,-1),(s*17,11,0)],.6,.5,OUROC,METAL);joia(h,s*17,9.6,1,1,'#67ccff',LUZ)
+        mat(h,(-6,8,-5),(6,10,6),'ouro',2,0);joia(h,0,9,6,1,'#ffe27a',LUZ)
+    def peito(g,F,Y):
+        z=F['d'];[g.cap((np.sin(a)*(F['w']-1),Y(12)-np.cos(a)*5,z+1.5),(np.sin(a)*(F['w']-1)+.1,Y(12)-np.cos(a)*5-2.4,z+2),1.3,.7,(OSSO[2],'#2c7fe0',OUROC)[i%3]) for i,a in enumerate(np.linspace(-1.3,1.3,7))]
+    c=dict(MINOS['anciao']['c']);b=c.get('x');o=muda(MINOS['anciao'],chifre=None,x=peito,c=dict(chifre=[],x=mais(b,cab)))
+    def fim(P,F):[franja(a,(-6,-4,-6),(6,5,6),'creme',5,s+2) for s,a in lados(P)];capona(P,F,'azul',larg=5,pelo='creme')
+    pronto('anciao',o,MINOS['anciao'].get('grande',1),fim)
+@tropa
+def trabuco():   # máquina de cerco com proa de leão, chapas de aço e pedra em chamas
+    def t():
+        B=gente2.trabuco2();g=B['tronco'][0]
+        mat(g,(-9,8,24),(9,20,27),'aco',1,0);ouro(g,(-9,19,24),(9,20.6,28));leao3(g,0,14,27,1.5);[g.cap((s*9,10,25),(s*12,8,35),1.8,.5,ACOC,METAL) for s in(-1,1)]
+        for s in(-1,1):
+            mx(g,s,(12,8,-14),(14,20,14),'azul',1,0);[bx(g,s,(12,y,-14),(14.6,y+1.6,14),OURO,METAL) for y in(7.4,19)];[bx(g,s,(12,8,z),(14.6,20,z+1.6),OURO,METAL) for z in(-14,12.4)];[bx(g,s,(14,12-abs(a)*.5,a*2-1),(15.2,16-abs(a)*.7,a*2+1),OUROC,METAL) for a in range(-2,3)]
+            bandeira(g,s*10,34,-4,18);[bx(g,s,(7.6,y,-2.4),(12.6,y+2,2.4),T('aco')[2],METAL) for y in(18,26)]
+        b=B['alav'][0];b.elip((0,7,-42),(5.4,5.4,5.4),lambda X,Y,Z:mist('#4a3a34','#7a6658',acaso(X//2,Y//2,Z//2)),0);chama(b,(0,8,-42),5,11);[ouro(b,(-2.6,-2.6,z),(2.6,2.6,z+1.4)) for z in(-22,-10,0)]
+        for k in range(4):r=B['roda%d'%k][0];[r.caixa((-3,np.sin(a)*6.6-1,np.cos(a)*6.6-1),(3,np.sin(a)*6.6+1,np.cos(a)*6.6+1),T('aco')[2],METAL) for a in np.arange(0,2*pi,pi/4)]
+        return B
+    gente2.faz('trabuco',trb=t)
+@tropa
+def giro():   # focinho de tubarão de latão, canhões e rotor mais curto, para a máquina ficar maior
+    import r_anoes as an
+    P=an.giro();g=P['tronco'][0];DT='#f6f0e0'
+    g.livre((-9,-9,14),(9,9,27),lambda X,Y,Z:(Y<-1.4)&(Y>-4.6),'#3a1014',0,'pinta',var=0);[g.caixa((x,(-3 if k%2 else -4.6),z0),(x+1,(-1.4 if k%2 else -3),z0+1),DT,0,'pinta',var=0) for k,x in enumerate(range(-7,7)) for z0 in range(14,26)]
+    for s in(-1,1):
+        bx(g,s,(6.4,1,15),(8,5,19),'#fff6d0',LUZ,var=0);bx(g,s,(7,1.6,16.6),(8.4,4,18),'#140e0c',var=0);mx(g,s,(7,-3,-9),(18,-1,1),'azul',1,0);bx(g,s,(7,-3,1),(18,-1,2.6),OURO,METAL);[tubo(g,-8,8,1.8,-4.6,'latao',x=s*a) for a in(12,16)];[g.cap((s*a,-4.6,8),(s*a,-4.6,11),1.5,.5,'#e03a24') for a in(12,16)]
+    ouro(g,(-1,8,8),(1,10,20));g.cap((0,8,18),(0,13,13),1.5,.5,OUROC,METAL)
+    h=G(110,12,110,6);[h.livre((-36,-1,-36),(36,1,36),lambda X,Y,Z,a=a:(abs(X*np.cos(a)+Z*np.sin(a))<3.4)&(np.hypot(X,Z)<35)&(Y<1),lambda X,Y,Z:np.where((np.hypot(X,Z)>28)[...,None],pix(T('azul'))(X,Y,Z),np.where((abs(np.hypot(X,Z)-26)<1.6)[...,None],H(OURO),pix(T('ferro'))(X,Y,Z))),var=.03) for a in(.4,.4+pi/2)];ouro(h,(-4,-1,-4),(4,4,4));P['helice']=(h,*P['helice'][1:])
+    S={'pernaD':(-80,0,-8),'pernaE':(-80,0,8),'bracoD':(-50,0,-4),'bracoE':(-50,0,4),'anteD':(-20,0,0),'anteE':(-20,0,0)};an.maquina('giro',P,dict(parado={},anda={'tronco':(10,0,0),'helice':(0,40,0)},golpe={'tronco':(16,0,0),'helice':(0,70,0)}),E2*1.06,pessoa(an.PILOTO),-4,S,E2*1.0,-2)
+@tropa
+def javali():   # javali blindado, com chapa na testa, e o goblin de elmo de chifres
+    import r_goblins as go
+    def cara():
+        h=go.JAV['cara']();mat(h,(-5.6,4,-2),(5.6,8.6,5),'ferro',1,0);h.caixa((-2.4,0,4),(2.4,5,11.4),pix(T('ferro')),METAL,var=.04);[g_ for g_ in(h.cap((0,7,4),(0,13,9),1.8,.5,OSSO[2]),)];[traco(h,[(s*4,-2,8),(s*9,-1,11),(s*11,6,14)],2.2,.7,OSSO[3]) for s in(-1,1)];[bx(h,s,(4.6,1.6,2.4),(5.8,3.6,4.6),'#ff5a24',LUZ,var=0) for s in(-1,1)];rebites(h,[(x,6,5) for x in(-4,3)]);return h
+    def x(g):
+        for s in(-1,1):mx(g,s,(6,9,4),(9,19,12),'ferro',1,0);mx(g,s,(6,9,-13),(9,18,-7),'ferro',2,0);[g.cap((s*9,16,z),(s*13,18,z),1.6,.5,OSSO[2]) for z in(6,10,-10)];[bx(g,s,(8.4,10,z),(9.6,11.4,z+1.4),OUROC,METAL) for z in(5,9,-12)]
+        [g.cap((0,23,z),(0,29,z-3),1.6,.5,OSSO[2]) for z in(8,12)]
+    def elmo(h):[traco(h,[(s*5,9,0),(s*10,11,0),(s*12,17,1)],2,.6,OSSO[2]) for s in(-1,1)];ouro(h,(-1,8,5),(1,13,7))
+    cv=go.GPIL;cv=dict(cv,c=dict(cv['c'],x=mais(cv['c'].get('x'),elmo)));J=dict(go.JAV,x=mais(go.JAV['x'],x),cara=cara);faz_fera('javali',J,cv,E2*1.14,E2*1.02,23)
 if __name__=='__main__':roda()

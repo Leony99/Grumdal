@@ -57,7 +57,7 @@ def acende(nome,de=-99,so=None):   # fio da arma em brasa
     return f
 # a unidade comum usa a mesma base: corpo de carvão rachado, olhos e boca em brasa. Os três heróis têm função própria, mais abaixo
 MINI={k:{'bracoD':(-20,0,-34),'anteD':(-64,-16,0),'armaD':(0,0,0,W)} for k in('parado','anda')}|dict(golpe={'bracoD':(-60,0,-20),'anteD':(-40,0,0),'armaD':(0,0,0,W)})
-VOA=dict(anda={'tronco':(60,0,0),'cabeca':(-48,0,0),'asaD':(0,6,-10),'asaE':(0,-6,10),'pernaD':(50,0,0),'pernaE':(58,0,0),'canelaD':(20,0,0),'canelaE':(14,0,0),'bracoD':(-30,0,-24),'bracoE':(-20,0,24)})
+VOA=dict(anda={'tronco':(60,0,0),'cabeca':(-48,0,0),**golpes.voo(24,14),'pernaD':(50,0,0),'pernaE':(58,0,0),'canelaD':(20,0,0),'canelaE':(14,0,0),'bracoD':(-30,0,-24),'bracoE':(-20,0,24)})
 V=((-3,10,-1,6),(3,10,1,5),(-1,6,2,2));PEDRA=(T('rocha'),('#ff6a10','#ffd860'),LUZ)
 def junta(*fs):return lambda P,o,F:[f(P,o,F) for f in fs]
 DEM=dict(
@@ -194,7 +194,7 @@ def rainha():
     K,ex=golpes.tudo(P,o);co=golpes.Corpo(P,o)
     for k in('parado','anda'):   # cetro longe do rosto
         ba={n:v for n,v in K[k].items() if n[:5] in('perna','canel','manto')};K[k]=golpes.pose(co,ba,(0,0,0) if k=='parado' else (6,-3,0),(0,6,0),D=dict(m=(-2.15,-.52,.42),a=(0,0,0),fora=34),E=dict(m=(1.5,-.3,.66),a=(0,0,0),fora=20))
-    for k,q in K.items():q.update(golpes.ASAS[k if k in('parado','anda') else 'parado' if k[:4]=='prep' else 'golpe'])
+    for k,q in K.items():q.update(golpes.ASAS['golpe' if k in('golpe','fim') else 'parado'])   # ela não voa: andando, a asa fica como parada
     grava('brasas',{k:[(P,q,E2*1.18,(0,0,0))] for k,q in K.items()},extra=ex)
 # ---------------------------------------------------------------- Ceifador de Almas
 def capuz_ceifador(h):   # capuz estreito que termina em ponta caída para trás; dentro, só os olhos

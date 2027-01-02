@@ -63,7 +63,8 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - **Item novo no Troll and Elves:** número e frase em `elfos_tabela.js`, desenho em `cubos/itens.py` e, no `.import` da imagem, `mipmaps/generate=true` (sem isso, ela fica serrilhada).
 - **Manto comprido (`ro` em `cubos/`):** tem pernas como os outros, finas por baixo do pano, e a barra é dividida em quatro panos que seguem as pernas (`panos` e `afina`, em `gente2.py`; ângulos em `golpes.py`). Só a Dama (`flutua`) não tem pernas.
 - **Trabalhador do Castle Wars:** é o da raça do castelo do time (`trabalhador()`, em `ponte_castelo.js`). Nas regras, ele continua se chamando `wisp`.
-- **Voador novo:** o jogo só bate peça chamada `asaD` e `asaE`, e as pernas precisam de ângulos iguais dos dois lados, senão ele anda no ar. `bate`, no `.blo`, aumenta a batida (exemplo: `voo()`, em `cubos/r_anjos.py`).
+- **Voador novo:** o jogo só bate peça chamada `asaD` e `asaE`, e as pernas precisam de ângulos iguais dos dois lados, senão ele anda no ar. `bate`, no `.blo`, aumenta a batida (exemplo: `voo()`, em `cubos/r_anjos.py`). A asa deita pela `plumaD`/`plumaE`, com os ângulos de `voo()`, em `golpes.py`; quem não voa, como a Ignessa, mantém a asa da pose parada.
+- **Escudo:** `escudo()`, em `golpes.py`, prende qualquer arma `escudo*` do lado de fora do antebraço. `sobe_escudo`, na ficha, levanta o braço (exemplo: Recruta).
 - **Ficou de fora do mapa do Dota:** lojas do livro e do urso, botas 3, Dmg 16 a 18, trabalhadores 6 a 9 e o construtor, convite de bandeira, aspectos, mascotes e doações.
 
 ## Próximos passos
@@ -73,6 +74,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
+- **2027-01-02:** asas deitadas em todos os voadores, escudo preso de lado no antebraço, Ent, Dragão-Fada e asa do Grifo refeitos, espada do Aldric menor e mais cinco tropas retocadas. Nos Mortos-vivos, os Espectros entraram no lugar dos Morcegos, com os mesmos números (o id também mudou).
 - **2027-01-02:** 35 das 64 tropas comuns das raças antigas retocadas (`cubos/tropas.py`), mais simples que os heróis, para eles se destacarem: Ogro de duas cabeças, Aberração zumbi, Serpente Alada de asas abertas, Canhão com boca de dragão. Saíram os modelos e o código que ninguém usava mais; as árvores das capas são feitas na hora, fora do jogo.
 - **2027-01-02:** os 24 heróis das oito raças antigas refeitos no nível dos Anjos, cada um com corpo próprio (`cubos/h_<raça>.py`, com peças em `herois.py`). Aldric virou guerreiro de espada de duas mãos, Helga virou Helgar e, no lugar do Jin'mbala, entrou a Zeh'lani, encantadora de serpentes. O id no código não mudou.
 - **2027-01-01:** Demônios refeitos em "Brasa viva" (carvão rachado com fogo por dentro: tropas em `r_demonios.py`, edifícios e muralha em `p_demonio.py`) e com a premissa de horda: 4 Diabretes ou 2 das outras tropas comuns por vez, cada um com cerca de metade da força. Anjos são o contrário: poucos e fortes. Os bônus dos dois jogos seguem isso. "Abismo" saiu dos nomes, porque será outra raça.
@@ -87,4 +89,3 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - **2027-01-01:** configurações de vídeo e som (`configuracoes.gd`, `luz.gd`), com três predefinições e FPS à escolha; desenho do Troll and Elves mais leve (contribuição pela primeira *pull request*).
 - **2026-12-31:** visual novo, escuro com dourado: menu, sala, enciclopédia e painéis das partidas. A sala ficou só com jogo, mapa e times, e o personagem se escolhe depois do Começar.
 - **2026-12-31:** Pimp My Peon: modo Unificado, Bombardeiro nas nove raças, baú de captura (5 s por perto) e chefes de quatro raridades, que dão carta da mesma raridade. Dificuldade Mogador nos três jogos; tamanho e computador por time.
-- **2026-12-31:** Castle Wars: bases maiores, muralha por raça, até 8 torres por time (6 por cartas), 24 wisps por pessoa e partida parada até os dois times votarem.

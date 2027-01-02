@@ -3,10 +3,10 @@ from herois import *
 HF=lambda **k:dict(dict(w=5,h=10,d=5,ye=5,nariz=[(2,3,6,2)],sob=2,orelha=(1,0,3)),**k)
 def montante():   # espada de duas mãos: lâmina larga com veio aceso e guarda de leão alado
     g=G(60,150,30,24);f=lambda X,Y,Z:np.where((X>0)[...,None],H('#eaf0f6'),H('#a9b7c6'))
-    L=lambda Y:np.where(Y<22,6.,np.where(Y<62,5.,5-(Y-62)*.5))
-    g.livre((-8,10,-1),(8,73,1),lambda X,Y,Z:abs(X)<L(Y),f,0,var=.02);g.livre((-8,10,-2),(8,60,2),lambda X,Y,Z:abs(X)<2,T('aco')[1],0,var=.03)
-    g.livre((-8,13,-2),(8,58,2),lambda X,Y,Z:(abs(X)<1),luz2('#3aa0f0','#c8f0ff'),LUZ,'pinta',var=0);[ouro(g,(-3,y,-2),(3,y+2,2)) for y in(24,58)]
-    for s in(-1,1):[bx(g,s,(2+i*2.4,7+i*1.3,-1.6),(4.6+i*2.4,11+i*2.2,1.6),(OURO,OUROC)[i%2],0) for i in range(4)]
+    L=lambda Y:np.where(Y<20,5.,np.where(Y<46,4.2,4.2-(Y-46)*.5))
+    g.livre((-8,10,-1),(8,55,1),lambda X,Y,Z:abs(X)<L(Y),f,0,var=.02);g.livre((-8,10,-2),(8,44,2),lambda X,Y,Z:abs(X)<2,T('aco')[1],0,var=.03)
+    g.livre((-8,13,-2),(8,42,2),lambda X,Y,Z:(abs(X)<1),luz2('#3aa0f0','#c8f0ff'),LUZ,'pinta',var=0);[ouro(g,(-3,y,-2),(3,y+2,2)) for y in(21,42)]
+    for s in(-1,1):[bx(g,s,(2+i*2,7+i*1.1,-1.6),(4.2+i*2,10.6+i*1.9,1.6),(OURO,OUROC)[i%2],0) for i in range(4)]
     ouro(g,(-4,5,-3),(4,11,3));[joia(g,0,8,z,1,'#7cd4ff',LUZ) for z in(3,-4)]
     g.caixa((-1,-12,-1),(1,5,1),lambda X,Y,Z:np.where((np.floor(Y/2)%2<1)[...,None],H('#2a4a9a'),H('#1c2f66')),var=.04);ouro(g,(-2,-14,-2),(2,-11,2));g.elip((0,-14.5,0),(2.5,2.5,2.5),OUROC,0);return golpes.vira(g)
 @heroi

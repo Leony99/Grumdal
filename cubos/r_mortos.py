@@ -13,13 +13,6 @@ MORTOS=dict(
  necromante=A(f='humano',pele='morto',ro='preto',ro2='azul',manto='preto',om='caveira',cinto=('couro','caveira'),tanga=('marinho',9,'X'),mg='preto',an='preto',boca_manga=1,mo='pele',D='cajado_cav',E='raio_v',tipo='magia',c=dict(ch=[('capuz','preto')],barba=('branco','longa',9),to='brilho',olho='#8cff9a',nariz=[(2,3,6,1)],sob=1,bochecha='#5a6a50')),
  aberracao=A(f=dict(FIS['ogro'],cv=6),pele='carne',forte=1,barriga=4,faixa='couro',cinto=('couro','argola'),sa=('couro',6),munheca='couro',omE='couro',ca='marrom',bo='couro',D='cutelo',E='corrente',tipo='duas',grande=1.2,q=dict(parado={'armaE':(0,0,0,W)},anda={'armaE':(20,0,0,W)},golpe={'armaE':(-40,0,0,W)}),x=barriga_cost,c=dict(w=5,h=9,ye=4,to='cego',nariz=[(2,3,4,1)],queixo=(6,-2,2,2),boca='dentes',by=0,sob=0,x=cab_aberr,bochecha=0,orelha=(1,0,3))),
 )
-def morcego():
-    P={};pl=('#4a2a3a','#643a4c','#74465a','#98687c');g=G(40,50,40,20);g.elip((0,0,0),(5.5,7,5),pix(pl),var=0);g.livre((-5,0,-4),(5,7,6),lambda X,Y,Z:np.hypot(X,Y-2)<4.6,lambda X,Y,Z:pix(PAL['pelom'][2:]+('#c8a08a',))(X,np.floor(Y/2),Z),modo='pinta',var=0);felpa(g,.2);mat(g,(-6,-3,-5),(6,-1,6),'azul',1,0);[g.caixa((s*2-1,-10,0),(s*2+1,-5,2),pl[0]) for s in(-1,1)];[g.caixa((s*2+q,-12,1),(s*2+q+.9,-9,3),'#2a1c1c') for s in(-1,1) for q in(-1,0.2)];P['tronco']=(g,(0,0,0),None)
-    h=G(40,50,40,14);bloco(h,(-5,-3,-4),(5,5,5),pl,0,0);bloco(h,(-2,-2,5),(2,1,7),pl[2:]+('#c8a08a',),0,0);h.caixa((-1,0,7),(1,1,8),'#1a1012')
-    for s in(-1,1):bx(h,s,(1.5,1,4),(4,3,5.6),'#ff2a1a',LUZ,var=0);bx(h,s,(1,3,4),(5,4,6),pl[0]);bx(h,s,(.6,-4,5.4),(1.6,-1.9,6.6),'#fff8ea');[bx(h,s,(2.0+i*.25,5+i,-1),(5.6-i*.3,6+i,1),pl[1]) for i in range(8)];[bx(h,s,(2.9+i*.2,5+i,0),(4.7-i*.3,6+i,1.0),'#c87a7a',modo='pinta') for i in range(6)]
-    felpa(h,.08);P['cara']=(h,(0,7,1),'tronco')
-    for s,l in((-1,'D'),(1,'E')):P['asa'+l]=(asa(s,30,24,('#5a1c26','#74283200'[:7],'#8a323e','#a84a54'),'#3a2230'),(s*4,3,-2),'tronco')
-    return P
 def lancaossos():
     P={};f=T('osso');g=G(70,80,100,6)
     for s in(-1,1):
@@ -38,5 +31,4 @@ if __name__=='__main__':
         if n in tropas.T_:tropas.T_[n]();continue   # as tropas retocadas ficam em tropas.py
         if n in("semcabeca", "dama", "lich"):import herois,h_mortos;herois.HEROIS[n]();continue   # os heróis ficam em h_mortos.py
         if n in MORTOS:faz_pessoa(n,MORTOS[n])
-        if n=='morcego':grava(n,{ps:[(morcego(),dict(tronco=(t,0,0),asaD=(0,10,a),asaE=(0,-10,-a)),E2*.95,(0,0,0))] for ps,t,a in(('parado',0,14),('anda',58,-10),('golpe',-20,34))})
         if n=='lancaossos':maquina(n,lancaossos(),TRB,E2*1.1)

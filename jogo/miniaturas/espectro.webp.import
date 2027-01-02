@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://y62fdw1wr2pj"
-path="res://.godot/imported/morcego.webp-b861125e0541bd5b836428a6687d93b7.ctex"
+uid="uid://m8nrnkfryo2n"
+path="res://.godot/imported/espectro.webp-be0bc70532f514464459a054637f540f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://miniaturas/morcego.webp"
-dest_files=["res://.godot/imported/morcego.webp-b861125e0541bd5b836428a6687d93b7.ctex"]
+source_file="res://miniaturas/espectro.webp"
+dest_files=["res://.godot/imported/espectro.webp-be0bc70532f514464459a054637f540f.ctex"]
 
 [params]
 
