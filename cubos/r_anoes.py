@@ -53,6 +53,7 @@ def maquina(nome,P,q,E,R=None,by=0,qr=None,Er=None,bz=0):grava(nome,{ps:[(P,q[ps
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("martelo", "polvora", "golem"):import herois,h_anoes;herois.HEROIS[n]();continue   # os heróis ficam em h_anoes.py
         if n in ANOES:faz_pessoa(n,ANOES[n])
         if n=='canhao':maquina(n,canhao(),dict(parado={'cano':(-8,0,0)},anda={'cano':(-8,0,0),'roda1':(20,0,0),'roda-1':(20,0,0)},golpe={'cano':(-14,0,0,0,0,-4)}),E2*.98)
         if n=='tanque':maquina(n,tanque(),dict(parado={'torre':(0,10,0)},anda={'torre':(0,-8,0)},golpe={'torre':(-4,20,0)}),E2*1.12)

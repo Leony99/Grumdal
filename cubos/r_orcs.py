@@ -45,6 +45,7 @@ def catapulta():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("duelista", "vidente", "senhor"):import herois,h_orcs;herois.HEROIS[n]();continue   # os heróis ficam em h_orcs.py
         if n in ORCS:faz_pessoa(n,ORCS[n])
         if n=='lobo':faz_fera(n,LOBO,CAVLOBO,E2*1.12,E2*.95,27)
         if n=='mamute':faz_fera(n,dict(P=mamute()),None,E2*1.2,q={k:dict(v,pesc=(8 if k!='golpe' else -8,0,0),cara=(0,6,0)) for k,v in FER.items()})

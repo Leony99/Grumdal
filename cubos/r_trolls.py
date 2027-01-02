@@ -64,6 +64,7 @@ TRIC=dict(W=9,H=16,L=18,Q=11,r=3,pl=TR,ombro=1,corcova=2,anca=1,ventre=PAL['crem
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("rubro", "mascarado", "reitroll"):import herois,h_trolls;herois.HEROIS[n]();continue   # os heróis ficam em h_trolls.py
         if n in TROLLS:faz_pessoa(n,TROLLS[n])
         if n=='hiena':faz_fera(n,HIENA,None,E2*1.15)
         if n=='totem':maquina(n,totem(),{k:{a:b for a,b in v.items() if a[:6]!='canela'} for k,v in ENTQ.items()},E2*1.02)

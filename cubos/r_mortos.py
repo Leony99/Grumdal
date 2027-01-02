@@ -43,6 +43,7 @@ def dracolich():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("semcabeca", "dama", "lich"):import herois,h_mortos;herois.HEROIS[n]();continue   # os heróis ficam em h_mortos.py
         if n in MORTOS:faz_pessoa(n,MORTOS[n])
         if n=='morcego':grava(n,{ps:[(morcego(),dict(tronco=(t,0,0),asaD=(0,10,a),asaE=(0,-10,-a)),E2*.95,(0,0,0))] for ps,t,a in(('parado',0,14),('anda',58,-10),('golpe',-20,34))})
         if n=='lancaossos':maquina(n,lancaossos(),TRB,E2*1.1)

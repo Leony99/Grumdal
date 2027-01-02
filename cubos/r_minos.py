@@ -38,6 +38,7 @@ def ariete():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("chifre", "oraculo", "reimino"):import herois,h_minos;herois.HEROIS[n]();continue   # os heróis ficam em h_minos.py
         if n in MINOS:faz_pessoa(n,MINOS[n])
         if n=='touro':faz_fera(n,TOURO,None,E2*1.22,q={k:dict(v,pesc=(66 if k!='golpe' else 84,0,0),cara=(-58 if k!='golpe' else -40,6,0),rabo=(18,0,0)) for k,v in FER.items()})
         if n=='ariete':maquina(n,ariete(),dict(parado={},anda={'tora':(0,0,0,0,0,-6),'roda0':(20,0,0),'roda1':(20,0,0)},golpe={'tora':(0,0,0,0,0,12)}),E2*1.12)

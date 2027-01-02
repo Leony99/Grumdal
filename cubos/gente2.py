@@ -220,4 +220,5 @@ def faz(nome,E=E2,p=pessoa2,cav=cavalo2,gri=grifo2,trb=trabuco2,red=0,pre='2',se
     import leve
     r=leve.salva({'maga':'arquimaga'}.get(nome,nome),[(C['parado'][i][0],{k_:L[i][1:] for k_,L in C.items()}) for i in range(len(C['parado']))],extra=ex);print(nome,r[0],'tri',r[1]//1024,'KB')
 if __name__=='__main__':
-    for n in sys.argv[1:]:faz(n)
+    import importlib
+    for n in sys.argv[1:]:importlib.import_module('h_humanos').HEROIS[n]() if n in('marechal','arquimaga','paladino') else faz(n)   # os heróis ficam em h_humanos.py

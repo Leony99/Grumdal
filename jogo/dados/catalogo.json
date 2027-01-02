@@ -323,7 +323,7 @@
        "texto": "Os aliados em volta batem 25% mais forte e mais rápido por 5 s. A cada 14 s"
       },
       "papel": "Marechal",
-      "texto": "Vai na frente com o estandarte, e a espada corta quem está em volta.",
+      "texto": "A espada de duas mãos corta todos em volta.",
       "dados": [
        [
         [
@@ -6063,14 +6063,14 @@
      },
      {
       "id": "polvora",
-      "nome": "Helga Pavio-Curto",
+      "nome": "Helgar Pavio-Curto",
       "niveis": 1,
       "heroi": true,
       "magia": {
        "nome": "Barragem",
        "texto": "Foguetes em área. A cada 12 s"
       },
-      "papel": "Mestra da Pólvora",
+      "papel": "Mestre da Pólvora",
       "texto": "Um tiro forte de cada vez.",
       "dados": [
        [
@@ -6683,7 +6683,7 @@
        [
         [
          "Chama",
-         "Durgan Quebra-Rocha, Helga Pavio-Curto, Grumdur"
+         "Durgan Quebra-Rocha, Helgar Pavio-Curto, Grumdur"
         ],
         [
          "Vida do herói",
@@ -6697,7 +6697,7 @@
        [
         [
          "Chama",
-         "Durgan Quebra-Rocha, Helga Pavio-Curto, Grumdur"
+         "Durgan Quebra-Rocha, Helgar Pavio-Curto, Grumdur"
         ],
         [
          "Vida do herói",
@@ -6711,7 +6711,7 @@
        [
         [
          "Chama",
-         "Durgan Quebra-Rocha, Helga Pavio-Curto, Grumdur"
+         "Durgan Quebra-Rocha, Helgar Pavio-Curto, Grumdur"
         ],
         [
          "Vida do herói",
@@ -6725,7 +6725,7 @@
        [
         [
          "Chama",
-         "Durgan Quebra-Rocha, Helga Pavio-Curto, Grumdur"
+         "Durgan Quebra-Rocha, Helgar Pavio-Curto, Grumdur"
         ],
         [
          "Vida do herói",
@@ -6739,7 +6739,7 @@
        [
         [
          "Chama",
-         "Durgan Quebra-Rocha, Helga Pavio-Curto, Grumdur"
+         "Durgan Quebra-Rocha, Helgar Pavio-Curto, Grumdur"
         ],
         [
          "Vida do herói",
@@ -10331,15 +10331,15 @@
      },
      {
       "id": "mascarado",
-      "nome": "Jin'mbala",
+      "nome": "Zeh'lani",
       "niveis": 1,
       "heroi": true,
       "magia": {
        "nome": "Dança da Cura",
        "texto": "Cura 20% da vida dos aliados em volta. A cada 11 s"
       },
-      "papel": "Mascarado",
-      "texto": "A maldição corrói o alvo e quem está em volta dele.",
+      "papel": "Encantadora de Serpentes",
+      "texto": "O veneno corrói o alvo e quem está em volta dele.",
       "dados": [
        [
         [
@@ -10951,7 +10951,7 @@
        [
         [
          "Chama",
-         "Zul'karu, Jin'mbala, Rakh'tonga"
+         "Zul'karu, Zeh'lani, Rakh'tonga"
         ],
         [
          "Vida do herói",
@@ -10965,7 +10965,7 @@
        [
         [
          "Chama",
-         "Zul'karu, Jin'mbala, Rakh'tonga"
+         "Zul'karu, Zeh'lani, Rakh'tonga"
         ],
         [
          "Vida do herói",
@@ -10979,7 +10979,7 @@
        [
         [
          "Chama",
-         "Zul'karu, Jin'mbala, Rakh'tonga"
+         "Zul'karu, Zeh'lani, Rakh'tonga"
         ],
         [
          "Vida do herói",
@@ -10993,7 +10993,7 @@
        [
         [
          "Chama",
-         "Zul'karu, Jin'mbala, Rakh'tonga"
+         "Zul'karu, Zeh'lani, Rakh'tonga"
         ],
         [
          "Vida do herói",
@@ -11007,7 +11007,7 @@
        [
         [
          "Chama",
-         "Zul'karu, Jin'mbala, Rakh'tonga"
+         "Zul'karu, Zeh'lani, Rakh'tonga"
         ],
         [
          "Vida do herói",

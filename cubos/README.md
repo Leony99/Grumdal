@@ -7,6 +7,7 @@ O código que desenha tudo do jogo: personagens, construções, árvores, miniat
 | `nucleo.py`, `estilo2.py`, `leve.py` | A base: grade de cubinhos, texturas e a gravação no formato `.blo` |
 | `gente2.py`, `racas2.py`, `feras2.py`, `armas2.py`, `golpes.py`, `fichas.py` | Corpos, cabeças, feras, armas e poses |
 | `gente2.py` (humanos) e `r_<raça>.py` | As unidades de cada raça |
+| `herois.py` e `h_<raça>.py` | Os três heróis de cada raça, menos Anjos e Demônios (que ficam no `r_`). Teste sem trocar o do jogo: `python h_orcs.py zz senhor` grava `zz_senhor` |
 | `r_jogos.py` | Os peões, os selvagens e o Espírito do Pimp My Peon |
 | `obra.py` e `p_<raça>.py` | As construções, em camadas do nível 1 ao 5 |
 | `p_muralhas.py` | A muralha de cada raça no Castle Wars |

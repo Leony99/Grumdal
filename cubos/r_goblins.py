@@ -56,6 +56,7 @@ if __name__=='__main__':
     import sys
     S={'pernaD':(-80,0,-8),'pernaE':(-80,0,8),'bracoD':(-50,0,-4),'bracoE':(-50,0,4),'anteD':(-20,0,0),'anteE':(-20,0,0)}
     for n in sys.argv[1:]:
+        if n in("barao", "mecha", "trambolho"):import herois,h_goblins;herois.HEROIS[n]();continue   # os heróis ficam em h_goblins.py
         if n in GOBS:faz_pessoa(n,GOBS[n])
         if n=='javali':faz_fera(n,JAV,GPIL,E2*1.12,E2*1.0,23)
         if n=='balao':

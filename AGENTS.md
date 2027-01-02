@@ -73,6 +73,7 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 
 ## Mudanças recentes
 
+- **2027-01-02:** os 24 heróis das oito raças antigas refeitos no nível dos Anjos, cada um com corpo próprio (`cubos/h_<raça>.py`, com peças em `herois.py`). Aldric virou guerreiro de espada de duas mãos, Helga virou Helgar e, no lugar do Jin'mbala, entrou a Zeh'lani, encantadora de serpentes. O id no código não mudou.
 - **2027-01-01:** Demônios refeitos em "Brasa viva" (carvão rachado com fogo por dentro: tropas em `r_demonios.py`, edifícios e muralha em `p_demonio.py`) e com a premissa de horda: 4 Diabretes ou 2 das outras tropas comuns por vez, cada um com cerca de metade da força. Anjos são o contrário: poucos e fortes. Os bônus dos dois jogos seguem isso. "Abismo" saiu dos nomes, porque será outra raça.
 - **2027-01-01:** capas novas dos três jogos e imagem parada no menu, no lugar do cenário 3D, feitas com os modelos do jogo (`cubos/capas.py`): limpas, sem efeitos soltos, e com ação. O usuário recusou a arte gerada por IA.
 - **2027-01-01:** Castle Wars: cada time colhe madeira com o trabalhador da raça do castelo, e não mais só com o Wisp. O Super Peão saiu da enciclopédia, por ser o próprio peão em tamanho maior.
@@ -87,4 +88,3 @@ O original fica em `../Struplay` e é **só para leitura**: serve para copiar re
 - **2026-12-31:** Pimp My Peon: modo Unificado, Bombardeiro nas nove raças, baú de captura (5 s por perto) e chefes de quatro raridades, que dão carta da mesma raridade. Dificuldade Mogador nos três jogos; tamanho e computador por time.
 - **2026-12-31:** Castle Wars: bases maiores, muralha por raça, até 8 torres por time (6 por cartas), 24 wisps por pessoa e partida parada até os dois times votarem.
 - **2026-12-31:** launcher único em C#, que instala e desinstala; versão para Linux em AppImage.
-- **2026-12-31:** Pimp My Peon com escolha de mapa (1x1 a 4x4; ele só cresce sozinho quando falta base) e sem caminhos de terra entre as bases (o Castle Wars mantém a estrada). Os testes com `--tela` não gravam as preferências da pessoa.

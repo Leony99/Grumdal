@@ -16,7 +16,7 @@ for (const r of cat) {
   const K = C.RACAS[r.id], A = Racas.RACAS[r.id]; r.frase = K.frase;
   for (const g of r.grupos) for (const i of g.itens) {
     const D = g.tipo === 'unidades' ? K.todas[i.id] : K.casas[i.id], nome = D ? D.nome : g.tipo === 'construcoes' && A[i.id] && (A[i.id].nome || A[i.id][0]);
-    if (nome && nome !== i.nome) { NOMES[i.nome] = nome; i.nome = nome; } if (D) i.texto = D.texto;
+    if (nome && nome !== i.nome) { NOMES[i.nome] = nome; i.nome = nome; } if (D) i.texto = D.texto; if (D && D.titulo) i.papel = D.titulo;
     if (D && g.tipo === 'unidades') for (const l of i.dados[0]) { if (l[0] === 'Vida') l[1] = num(D.vida); if (l[0] === 'Dano' && !D.explode) l[1] = `${num(D.dano)} a cada ${num(D.cad, 1)} s`; }
   }
   for (const g of r.grupos) for (const i of g.itens) for (const d of i.dados) for (const l of d) for (const a in NOMES) l[1] = l[1].replaceAll(a, NOMES[a]);

@@ -56,6 +56,7 @@ def aurithil():
 if __name__=='__main__':
     import sys
     for n in sys.argv[1:]:
+        if n in("guardabosque", "cacadora", "dragao"):import herois,h_elfos;herois.HEROIS[n]();continue   # os heróis ficam em h_elfos.py
         if n in ELFOS and n!='cacadora':faz_pessoa(n,ELFOS[n])
         if n=='wisp':grava(n,{ps:[(wisp(),dict(tronco=(t,a,0)),E2*.8,(0,0,0))] for ps,t,a in(('parado',0,0),('anda',16,20),('golpe',-14,50))})
         if n=='pantera':faz_fera(n,PANT,None,E2*1.12)
